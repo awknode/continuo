@@ -124,7 +124,7 @@ class FakeEngine(unittest.TestCase):
 
     def test_device_rule(self):
         os.environ.pop("FILM_SUITE_SCENE_DEVICE", None)
-        self.assertEqual(self.mod.choose_device("empty"), "cuda")
+        self.assertEqual(self.mod.choose_device("empty"), "mps" if sys.platform == "darwin" else "cuda")
         self.assertEqual(self.mod.choose_device("busy"), "cpu")
         self.assertEqual(self.mod.choose_device("unreachable"), "cpu")
 

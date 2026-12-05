@@ -30,6 +30,11 @@ ENROLLMENT_PATH = (
 )
 
 
+def _open_descriptor_count() -> int:
+    """Open descriptors of this process: /proc/self/fd on Linux, /dev/fd where there is no /proc (macOS)."""
+    return len(os.listdir("/proc/self/fd" if os.path.isdir("/proc/self/fd") else "/dev/fd"))
+
+
 def load_module():
     spec = importlib.util.spec_from_file_location(
         "receipt_key_enrollment_under_test", ENROLLMENT_PATH
@@ -358,7 +363,7 @@ def test_posix_required_capability_fails_before_open_without_mutation(
             paths.receipt_dir, directory=True
         )
         try:
-            fd_count_before = len(os.listdir("/proc/self/fd"))
+            fd_count_before = _open_descriptor_count()
             with monkeypatch.context() as capability_patch:
                 if capability_state == "absent":
                     capability_patch.delattr(module.os, capability, raising=False)
@@ -379,7 +384,7 @@ def test_posix_required_capability_fails_before_open_without_mutation(
                     )
                 assert caught.value.code == "image_state_unavailable"
                 assert caught.value.reason_code == "image_state_unavailable"
-                assert len(os.listdir("/proc/self/fd")) == fd_count_before
+                assert _open_descriptor_count() == fd_count_before
                 assert record_path.read_bytes() == record_before
         finally:
             parent.close()
@@ -444,7 +449,7 @@ def test_posix_evidence_open_closes_fd_on_ordinary_and_process_control_failure(r
         paths = module._paths(home)
         parent, _identity = module.path_boundary._open_existing(paths.receipt_dir, directory=True)
         real_identity = module.path_boundary._identity_from_handle
-        before = len(os.listdir("/proc/self/fd"))
+        before = _open_descriptor_count()
 
         def fail_identity(_handle, _fallback):
             raise raised("injected identity failure")
@@ -460,7 +465,7 @@ def test_posix_evidence_open_closes_fd_on_ordinary_and_process_control_failure(r
         finally:
             module.path_boundary._identity_from_handle = real_identity
             parent.close()
-        assert len(os.listdir("/proc/self/fd")) == before - 1
+        assert _open_descriptor_count() == before - 1
 
 
 @pytest.mark.skipif(os.name == "nt", reason="requires POSIX descriptor cleanup")
@@ -470,7 +475,7 @@ def test_posix_inspect_closes_parent_on_process_control_failure():
         home = Path(directory) / "profile"
         module.ReceiptKeyEnrollment.open(home)
         paths = module._paths(home)
-        before_count = len(os.listdir("/proc/self/fd"))
+        before_count = _open_descriptor_count()
 
         def interrupt(_path: Path, _name: str) -> None:
             raise SystemExit("injected evidence-open interruption")
@@ -481,7 +486,7 @@ def test_posix_inspect_closes_parent_on_process_control_failure():
                 module._inspect(paths)
         finally:
             module._before_posix_child_open = lambda _path, _name: None
-        after_count = len(os.listdir("/proc/self/fd"))
+        after_count = _open_descriptor_count()
         try:
             assert after_count == before_count
         finally:

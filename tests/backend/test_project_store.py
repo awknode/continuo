@@ -308,7 +308,7 @@ class ProjectPathTests(unittest.TestCase):
 
     @unittest.skipIf(os.name == "nt", "requires real POSIX renameat2")
     def test_posix_exact_cleanup_keeps_owned_bytes_under_private_tombstone(self) -> None:
-        root = Path(tempfile.mkdtemp(prefix="hermes-posix-cleanup-", dir="/tmp"))
+        root = Path(tempfile.mkdtemp(prefix="hermes-posix-cleanup-", dir=os.path.realpath("/tmp")))
         self.addCleanup(shutil.rmtree, root, ignore_errors=True)
         source = root / "source.bin"
         foreign = root / "foreign.bin"
@@ -342,7 +342,7 @@ class ProjectPathTests(unittest.TestCase):
 
     @unittest.skipIf(os.name == "nt", "requires real POSIX renameat2")
     def test_posix_unsupported_renameat2_fails_closed(self) -> None:
-        root = Path(tempfile.mkdtemp(prefix="hermes-posix-renameat2-", dir="/tmp"))
+        root = Path(tempfile.mkdtemp(prefix="hermes-posix-renameat2-", dir=os.path.realpath("/tmp")))
         self.addCleanup(shutil.rmtree, root, ignore_errors=True)
         source = root / "source.bin"
         foreign = root / "foreign.bin"
@@ -378,7 +378,7 @@ class ProjectPathTests(unittest.TestCase):
 
     @unittest.skipIf(os.name == "nt", "requires real POSIX renameat2")
     def test_posix_hash_mutation_after_exchange_rolls_back_without_unlink(self) -> None:
-        root = Path(tempfile.mkdtemp(prefix="hermes-posix-hash-mutation-", dir="/tmp"))
+        root = Path(tempfile.mkdtemp(prefix="hermes-posix-hash-mutation-", dir=os.path.realpath("/tmp")))
         self.addCleanup(shutil.rmtree, root, ignore_errors=True)
         source = root / "source.bin"
         owned_bytes = b"owned-source-bytes"
@@ -419,7 +419,7 @@ class ProjectPathTests(unittest.TestCase):
 
     @unittest.skipIf(os.name == "nt", "requires real POSIX renameat2")
     def test_posix_source_rebind_preserves_foreign_source_and_owned_tombstone(self) -> None:
-        root = Path(tempfile.mkdtemp(prefix="hermes-posix-source-rebind-", dir="/tmp"))
+        root = Path(tempfile.mkdtemp(prefix="hermes-posix-source-rebind-", dir=os.path.realpath("/tmp")))
         self.addCleanup(shutil.rmtree, root, ignore_errors=True)
         source = root / "source.bin"
         owned_bytes = b"owned-source-bytes"
@@ -3215,6 +3215,10 @@ class ProjectWriteTests(unittest.TestCase):
         target.write_bytes(b"foreign")
         link = self.directory / (".studio-" + "e" * 32 + ".tmp")
         symlink_available = _try_symlink(link, target)
+        if symlink_available and os.utime not in os.supports_follow_symlinks:
+            # Windows can grant the link and still not set a link's own time, so the link cannot be aged.
+            link.unlink()
+            symlink_available = False
         if not symlink_available:
             # This host does not grant file-symlink creation, so exercise the
             # same production branch with a deterministic reparse lstat view.

@@ -240,6 +240,15 @@ def _describe(proc: psutil.Process) -> str:
         return f"pid {proc.pid}"
 
 
+def _is_resource_tracker(proc: psutil.Process) -> bool:
+    """The standard library's own helper: multiprocessing starts it once per interpreter under the spawn start method
+    (the default on macOS) and it lives until the interpreter exits. No test owns it."""
+    try:
+        return "multiprocessing.resource_tracker import main" in " ".join(proc.cmdline())
+    except psutil.Error:
+        return False
+
+
 def _path_delta(before: list[str], after: list[str]) -> list[str]:
     out = []
     if before[:HEAD] != after[:HEAD]:
@@ -281,7 +290,7 @@ def _no_leaked_process_state(request):
         delta.append(f"os.getcwd() {cwd!r} -> {os.getcwd()!r}")
     if _tests_file() != tests_file:
         delta.append(f"sys.modules['tests'] {tests_file} -> {_tests_file()}")
-    new = [p for pid, p in _children().items() if pid not in children]
+    new = [p for pid, p in _children().items() if pid not in children and not _is_resource_tracker(p)]
     _gone, alive = psutil.wait_procs(new, timeout=GRACE_S) if new else ([], [])
     delta += [f"child process left running: {_describe(p)}" for p in alive]
     # Hand the next module the state this one started with, whatever the verdict.

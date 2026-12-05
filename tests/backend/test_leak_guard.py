@@ -93,6 +93,16 @@ class LeakGuardSelfTest(unittest.TestCase):
         self.assertIn("time.sleep(60)", out)
         self.assertIn("PASSED planted/test_b_after.py::test_starts_clean", out)
 
+    def test_the_multiprocessing_resource_tracker_is_not_a_leak(self) -> None:
+        result = run_planted({
+            "test_a_event.py": """
+                import multiprocessing
+                def test_makes_a_spawn_event():
+                    multiprocessing.get_context("spawn").Event()
+            """,
+        })
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_a_clean_module_passes(self) -> None:
         result = run_planted({
             "test_a_restores.py": """
