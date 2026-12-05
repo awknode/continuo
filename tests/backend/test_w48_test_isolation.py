@@ -76,6 +76,20 @@ def test_every_tier_line_names_a_test_file_and_the_tiers_partition_the_suite() -
     assert root_conftest.tier_of("tests/backend/test_not_listed_anywhere.py::t", tiers) == "core"
 
 
+def test_a_shard_split_puts_every_test_file_in_exactly_one_shard() -> None:
+    files = sorted(p.relative_to(root_conftest.ROOT).as_posix() for p in (root_conftest.TESTS / "backend").glob("test_*.py"))
+    for count in (2, 3, 4):
+        shards = [root_conftest.shard_of(f + "::t", count) for f in files]
+        assert set(shards) == set(range(1, count + 1))
+        # Every test of a file, whatever its class or parameters, is in the file's shard.
+        assert all(root_conftest.shard_of(f + "::Other::t[param]", count) == s for f, s in zip(files, shards))
+    assert root_conftest.parse_shard("") is None
+    assert root_conftest.parse_shard("2/3") == (2, 3)
+    for bad in ("0/3", "4/3", "2", "a/b", "2/0"):
+        with pytest.raises(pytest.UsageError):
+            root_conftest.parse_shard(bad)
+
+
 def test_the_private_overlay_is_opt_in_only() -> None:
     # w48-os6: the installer reads CONTINUO_PRIVATE_OVERLAY by default; a test that builds its own fake repository and
     # installs it must never pick up the outer overlay. It is out of os.environ for every test that does not ask.

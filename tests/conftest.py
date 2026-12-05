@@ -9,6 +9,7 @@ Each test gets exactly one tier marker, by what it needs from the machine:
 
 The tier of a test comes from ``tests/tiers.txt`` (longest matching node-id prefix wins); a test that is not listed
 there is ``core``. Select a tier with pytest's marker filter, for example ``pytest tests/backend -m core``.
+``--shard=I/N`` runs one of N parts of the selection (split by test file), so CI can run a long tier as several jobs.
 
 ``tests/known-failures.txt`` lists known red tests. A listed test still runs and is reported (XFAIL while red,
 XPASS once it passes again); it does not fail the run. The list is not a place to hide a new failure: every line names
@@ -31,6 +32,7 @@ import os
 import shutil
 import sys
 import tempfile
+import zlib
 from pathlib import Path
 
 import pytest
@@ -210,6 +212,22 @@ def tier_of(nodeid: str, tiers: dict[str, str]) -> str:
     return tier
 
 
+def parse_shard(text: str) -> tuple[int, int] | None:
+    """``--shard=I/N`` as ``(I, N)``; None when the option is not given."""
+    if not text:
+        return None
+    index, _, count = text.partition("/")
+    if not (index.isdigit() and count.isdigit() and 1 <= int(index) <= int(count)):
+        raise pytest.UsageError(f"--shard expects I/N with 1 <= I <= N, for example 2/3: {text!r}")
+    return int(index), int(count)
+
+
+def shard_of(nodeid: str, count: int) -> int:
+    """The shard (1..count) of a test: a stable hash of its file's path. A file's tests stay together (module fixtures,
+    the per-module leak guard), and adding a file never moves another one."""
+    return zlib.crc32(nodeid.split("::")[0].encode("utf-8")) % count + 1
+
+
 def _selected(config, tier: str) -> bool:
     """Whether ``-m`` selects a test that carries only this tier marker (True when no ``-m`` is given)."""
     expr = config.getoption("markexpr", "") or ""
@@ -245,12 +263,18 @@ def pytest_ignore_collect(collection_path, config):
     return True
 
 
+def pytest_addoption(parser):
+    parser.addoption("--shard", default="", metavar="I/N",
+                     help="run only the test files of shard I of N (a stable split by file path)")
+
+
 def pytest_configure(config):
     for name in TIERS:
         config.addinivalue_line("markers", f"{name}: test tier, {TIER_HELP[name]} (tests/conftest.py)")
     config._continuo_quarantine = load_quarantine()
     config._continuo_tiers = load_tiers()
     config._continuo_platform_only = load_platform_only()
+    config._continuo_shard = parse_shard(config.getoption("shard", "") or "")
 
 
 def pytest_collection_modifyitems(config, items):
@@ -266,6 +290,12 @@ def pytest_collection_modifyitems(config, items):
         cause = quarantine.get(item.nodeid)
         if cause is not None:
             item.add_marker(pytest.mark.xfail(reason=f"known failure (tests/known-failures.txt): {cause}", strict=False))
+    if config._continuo_shard:
+        index, count = config._continuo_shard
+        other = [item for item in items if shard_of(item.nodeid, count) != index]
+        if other:
+            items[:] = [item for item in items if shard_of(item.nodeid, count) == index]
+            config.hook.pytest_deselected(items=other)
 
 
 def pytest_terminal_summary(terminalreporter, exitstatus, config):
