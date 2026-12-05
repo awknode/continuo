@@ -1,0 +1,46 @@
+{
+  "schema": "studio.timeline/1",
+  "project_id": "prj_00000000000000000000000000000001",
+  "revision": 7,
+  "updated_at": "2026-10-19T12:00:00Z",
+  "state": {
+    "active": "tl_01",
+    "timelines": [{
+      "id": "tl_01",
+      "name": "Cut 1",
+      "rate": { "num": 24, "den": 1 },
+      "format": { "width": 1280, "height": 704, "fit": "fit" },
+      "start_tc_frame": 86400,
+      "tracks": [
+        { "id": "V1", "kind": "video", "role": "storyline", "enabled": true, "locked": false, "items": [
+          { "id": "c_a1", "type": "clip", "duration_frames": 30,
+            "source": { "kind": "take", "ref": "take_a24" }, "source_in_frame": 1,
+            "source_rate": { "num": 24, "den": 1 }, "audio": "on", "enabled": true, "label": "A open", "note": "" },
+          { "id": "c_b1", "type": "clip", "duration_frames": 20,
+            "source": { "kind": "take", "ref": "take_b48" }, "source_in_frame": 10,
+            "source_rate": { "num": 48, "den": 1 }, "audio": "off", "enabled": true, "label": "B fast", "note": "" },
+          { "id": "g_1", "type": "gap", "duration_frames": 6 },
+          { "id": "c_s1", "type": "clip", "duration_frames": 12,
+            "source": { "kind": "picture", "ref": "pic_43" }, "source_in_frame": 0,
+            "audio": "off", "enabled": true, "label": "Still 4:3", "note": "" },
+          { "id": "c_a2", "type": "clip", "duration_frames": 24,
+            "source": { "kind": "take", "ref": "take_a24" }, "source_in_frame": 40,
+            "source_rate": { "num": 24, "den": 1 }, "audio": "off", "enabled": true, "label": "A again", "note": "" }
+        ] },
+        { "id": "V2", "kind": "video", "role": "overlay", "enabled": true, "locked": false, "items": [
+          { "id": "c_o1", "type": "clip", "record_start_frame": 52, "duration_frames": 10,
+            "source": { "kind": "media", "ref": "media_c24" }, "source_in_frame": 3,
+            "source_rate": { "num": 24, "den": 1 }, "audio": "off", "enabled": true, "label": "Overlay", "note": "" }
+        ] },
+        { "id": "M1", "kind": "music", "music": {
+            "track_sha256": "MUSIC_SHA", "map_id": "map_01",
+            "record_start_frame": 40, "source_in_frame": 24, "duration_frames": 52, "gain_db": 0 } }
+      ],
+      "transitions": [],
+      "markers": [
+        { "id": "m1", "frame": 31, "duration_frames": 0, "name": "B in", "note": "", "kind": "note", "color": "red", "shot_id": null, "by": "artist" },
+        { "id": "m2", "frame": 64, "duration_frames": 0, "name": "Chorus & \"lift\"", "note": "<check>", "kind": "music", "color": "blue", "shot_id": null, "by": "hermes" }
+      ]
+    }]
+  }
+}

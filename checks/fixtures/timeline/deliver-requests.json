@@ -1,0 +1,54 @@
+{
+ "note": "Recorded by checks/page-live/timeline-deliver.cjs (TL_RECORD=1); run through continuo_timeline_export by tests/backend/test_timeline_export_deliver.py.",
+ "requests": [
+  {
+   "name": "whole-fcpxml",
+   "body": {
+    "schema": "studio.timeline-export-request/1",
+    "project_ref": {
+     "project_id": "prj_77777777777777777777777777777777"
+    },
+    "kind": "fcpxml",
+    "wait_ms": 0
+   }
+  },
+  {
+   "name": "film-lossless",
+   "body": {
+    "schema": "studio.timeline-export-request/1",
+    "project_ref": {
+     "project_id": "prj_77777777777777777777777777777777"
+    },
+    "kind": "film",
+    "quality": "lossless",
+    "loudness": {
+     "target_lufs": -14,
+     "ceiling_dbtp": -1,
+     "lra_lu": 11
+    },
+    "range": {
+     "in_frame": 30,
+     "out_frame": 90
+    },
+    "name": "Harbour cut",
+    "wait_ms": 0
+   }
+  },
+  {
+   "name": "inout-fcp7",
+   "body": {
+    "schema": "studio.timeline-export-request/1",
+    "project_ref": {
+     "project_id": "prj_77777777777777777777777777777777"
+    },
+    "kind": "fcp7",
+    "range": {
+     "in_frame": 30,
+     "out_frame": 90
+    },
+    "name": "Harbour cut",
+    "wait_ms": 0
+   }
+  }
+ ]
+}

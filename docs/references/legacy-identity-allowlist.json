@@ -1,0 +1,64 @@
+{
+  "schema": "film-suite.legacy-identity-allowlist/1",
+  "reason": "Exact historical F2 replay and F6 migration/test/guard lines only; additions in these files also fail. Generated plugin checked through build --check.",
+  "line_sha256": {
+    "backend/film-suite/dashboard/generation/legacy_plugin_migration.py": [
+      "1a40c87aa818a9f8df376caffa6eff6e6175067116b23e0124760fca791ed2c3",
+      "82ceffb47db3e4d305c1f7f473412ae83f598d8f34f22bd33621395ca6492e41"
+    ],
+    "checks/plugin-identity-migration.cjs": [
+      "0ceddd47859ebbb629e6a055f6556150ffa9462a31ae7dbe4922fdad942ebae8",
+      "58b622bb32cc7c45786a80779189c59218d3a910b511b5841ff8035a9f38d210",
+      "b8bada384413f725c2514e797a5d901c908a45f4653d5df37505bd59d90e5ab3"
+    ],
+    "desktop/film-suite/src/shared/api/legacy-plugin-migration.js": [
+      "c354032fbdc7dc4feb3f8dfd92101429eb42e9cff47adff859e965e84a25e9cc",
+      "589d075903c0e9058078644d021b4149738751a4f2efd8e5fd9d7a7f2cc2da9f"
+    ],
+    "scripts/check-legacy-identity.py": [
+      "ec1d86183758389143922e968ffe8abef70c3cb79e205856430af97ece6af691"
+    ],
+    "tests/backend/conftest.py": [
+      "15eaeafad5ff874dd1c4d182bafff4bc1f88eda2bcbc7047b1bc6751f9102376"
+    ],
+    "tests/backend/test_install_local.py": [
+      "e7ad85154237aab6b1b916265c7dfd74e1419cff871000d15d6761e09c5ac1bb",
+      "ce2d70bc83ca51da8df47df77d6fb78bf6f240fb1eed6c69047d273567d01052",
+      "591b2895ecfefa3cbf3a2507e938baab1f125e996ace85652303c673e46110a6",
+      "f54734c646a303618444c95ee5d321c7c0aa7458437e285e6cf40d035789f840",
+      "9ab52b23ede69031f9cb0d741fce9101cf9db72ad5b11912f5bb0899f34d5bb7",
+      "3b3b9a08bc5af986dc7a25887938384996a93eae1c475f499c80a5f91211a2ac"
+    ],
+    "tests/backend/test_installed_rename_state.py": [
+      "ddb757940395e38b5e73a57a1727a4a835b517eff974c9ec53d72dfa7fd425dc",
+      "3ed56b0dbdcd13f91ca145fa17750c2de79169e0cc4fef6ed3ad81cc5f1b7e43"
+    ],
+    "tests/backend/test_legacy_identity_policy.py": [
+      "b6b23ba712a5fbc44c3b74eba7be2729232277cd87608587d2d12e01206493f4",
+      "fd985b27dfe130baf94ce4c54bd5edc87a0bc75312b9d1a2897d01ce728efdef",
+      "55198ad2ed8aefa02ea2940096d59289155b29ce179a23e8a232429ee5e56f58"
+    ],
+    "tests/backend/test_plugin_identity_migration.py": [
+      "20f42e0001323d74989782cb212d9f5ddc63f9ea5e0e52a11a8c56c78ef2d8ae",
+      "a6a3b42a1ec0ae4e6316807cf58371f7ed53581d3b3ae8299ec4bcea471b1bab",
+      "28b33985ddfe5f3c2530cce6ca4bea53a546f6f5da4d66b0d3f948d4656eec48",
+      "cb892587a80888fc500603804c81552b24e656326851fca8e7bfafd122dcd171",
+      "157b902c98412b242b59ac508bb6715233c8c467957d72dcda516f5521d7271f",
+      "8ff4908258be513454e65c65c681ac47e8e61c6737a7a1f63ab3477a3c2e0371",
+      "4a495c034b39f67124cae0c9fc7c80889eabb489cd7e7acf3e71a6d7d9ab288e",
+      "dfc3d8fef66bf21f71822a1cf0674a0c4d7ecee4556f9562faa6e94ffeb5080d",
+      "11b187091873678ff5369c1c9c053a849364dc4a823a5062c530743192b7ca22",
+      "647550ef7ed99326e23bcf5b5c39acd89da813252f5f368f3a35c206f6827a49"
+    ],
+    "tools/split/module-map.json": [
+      "50e97c0992c434d3a3c2a16767661b5846b38794d43d2ae16f9d42aaac732993"
+    ],
+    "tools/split/test.cjs": [
+      "168e8d2fbc79b41d37819727d85e61919ef0c8c865b6bb61b3c92258f60c70b3",
+      "e74bb0283fe8d39226fa3c694661bf25f540f044bb17500fa48af220f90ab2de",
+      "9f2c12ddbfe7e0571ea933e518e94c3a635542bfc20fc925ef106e800d706dae",
+      "c6b6e58bfcda0fcb207f11d906d009f91b6b1a26ba00326ca7e3b99e3eb6ad3b",
+      "145db1c37dc1f169a577d06396510b6a3a570428addba4ea8a712e3e94d3fcb7"
+    ]
+  }
+}

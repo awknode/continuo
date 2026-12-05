@@ -1,0 +1,41 @@
+{
+ "note": "Every input a gate check reads, for the gate cache key (checks/lib/gate-cache.cjs). repo: paths under the repo, content-hashed (a directory = every file in it, sorted path + bytes). files: files outside the repo, content-hashed (${VAR:-default} expands). tools: executables, hashed by path + size + mtime. checks/gate-inputs.cjs fails when a check reads a backend/ or tests/ file that no repo entry covers. git objects of fixed revisions (submit-equivalence, image-submit-equivalence) are immutable and not listed.",
+ "repo": [
+  "desktop/film-suite/plugin.js",
+  "desktop/film-suite/src",
+  "checks",
+  "tools/build.cjs",
+  "tools/bundle-paths.cjs",
+  "tools/node-packages.cjs",
+  "workflows",
+  "backend/film-suite",
+  "backend/film-suite/agent_tools.py",
+  "backend/film-suite/dashboard/film_events.py",
+  "backend/film-suite/dashboard/image_bridge.py",
+  "backend/film-suite/dashboard/music_bridge.py",
+  "backend/film-suite/dashboard/generation",
+  "backend/film-suite/dashboard/image_builder",
+  "backend/film-suite/dashboard/script",
+  "backend/film-suite/dashboard/timeline",
+  "backend/film-suite/dashboard/timeline_export",
+  "backend/film-suite/dashboard/routes/shared/suite_bridge.py",
+  "tests/__init__.py",
+  "tests/backend/__init__.py",
+  "tests/backend/helpers.py",
+  "tests/backend/fixtures/script",
+  "tests/backend/fixtures/timeline",
+  "tests/backend/fixtures/timeline_export",
+  "checks/fixtures/h3-window-rule.json"
+ ],
+ "files": [
+  "${HERMES_AGENT_ROOT}/apps/desktop/src/sdk/index.ts",
+  "${HERMES_AGENT_ROOT}/apps/desktop/src/lib/icons.ts",
+  "${HERMES_AGENT_ROOT}/node_modules/.package-lock.json",
+  "${HERMES_AGENT_ROOT}/node_modules/.pnpm/lock.yaml"
+ ],
+ "tools": [
+  "${CHROME_EXE:-}",
+  "${HERMES_PYTHON:-python}",
+  "${FFMPEG_PATH:-C:/ffmpeg/bin/ffmpeg.exe}"
+ ]
+}

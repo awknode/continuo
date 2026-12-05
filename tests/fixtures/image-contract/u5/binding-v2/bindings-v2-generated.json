@@ -1,0 +1,99 @@
+{
+  "schema": "studio.image-bindings/2",
+  "project_id": "prj_99999999999999999999999999999999",
+  "revision": 2,
+  "updated_at": "2026-09-08T10:02:00Z",
+  "receipt_key_fingerprint": "4444444444444444444444444444444444444444444444444444444444444444",
+  "receipt_key_enrollment_id": "imgkey_ffffffffffffffffffffffffffffffff",
+  "state": {
+    "bindings": [
+      {
+        "binding_id": "imgbind_12121212121212121212121212121212",
+        "label": "Dawn portrait reference",
+        "film_reference_id": "filmref_13131313131313131313131313131313",
+        "active_adoption_id": "imgadopt_14141414141414141414141414141414",
+        "adoptions": [
+          {
+            "adoption_id": "imgadopt_14141414141414141414141414141414",
+            "source_context_id": "imgctx_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_work_id": "imgwork_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "source_revision_id": "imgrev_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "snapshot": {
+              "revision": {
+                "revision_id": "imgrev_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+                "work_id": "imgwork_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "parent_revision_id": null,
+                "saved_at": "2026-09-08T09:59:00Z",
+                "content": {
+                  "intent": "A quiet portrait at dawn, rain on the window, preserve the cobalt scarf.",
+                  "intent_sha256": "04aa0cc581de8e37f66190fbdaf4ede093d12ec247b40a30764831a6268c7afc",
+                  "notes": "Keep the face natural; no automatic style substitution.",
+                  "references": [],
+                  "alternatives": [
+                    {
+                      "schema": "studio.image-artifact-ref/2",
+                      "material_id": "imgmat_55555555555555555555555555555555",
+                      "origin": "generated",
+                      "producer_job_id": "imgjob_66666666666666666666666666666666",
+                      "producer_job_schema": "studio.image-producer-job/1",
+                      "request_snapshot_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+                      "artifact_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+                      "format": "png",
+                      "mime_type": "image/png",
+                      "byte_size": 79,
+                      "width": 16,
+                      "height": 16,
+                      "artifact_version": 1
+                    }
+                  ]
+                },
+                "selected_artifact": "imgmat_55555555555555555555555555555555",
+                "material_ids": [
+                  "imgmat_55555555555555555555555555555555"
+                ]
+              },
+              "materials": [
+                {
+                  "material_id": "imgmat_55555555555555555555555555555555",
+                  "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+                  "media_type": "image",
+                  "label": "generated portrait.png",
+                  "availability": "available"
+                }
+              ]
+            },
+            "adopted_at": "2026-09-08T10:02:00Z",
+            "operation_id": "imgop_15151515151515151515151515151515"
+          }
+        ]
+      }
+    ],
+    "receipts": [
+      {
+        "operation_id": "imgop_15151515151515151515151515151515",
+        "operation_kind": "film_image_adopt",
+        "issued_at": "2026-09-08T10:01:30Z",
+        "expires_at": "2026-09-09T10:01:30Z",
+        "payload_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+        "expected_revision": 1,
+        "target_scope": {
+          "scope_kind": "film_binding",
+          "project_id": "prj_99999999999999999999999999999999",
+          "binding_id": "imgbind_12121212121212121212121212121212",
+          "film_reference_id": "filmref_13131313131313131313131313131313"
+        },
+        "status": "committed",
+        "committed_revision": 2,
+        "result": {
+          "context_id": "imgctx_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "work_id": "imgwork_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "revision_id": "imgrev_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "material_id": null,
+          "binding_id": "imgbind_12121212121212121212121212121212",
+          "adoption_id": "imgadopt_14141414141414141414141414141414"
+        }
+      }
+    ],
+    "receipt_floor_at": "2026-09-08T09:00:00Z"
+  }
+}

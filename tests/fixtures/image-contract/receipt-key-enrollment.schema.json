@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "studio.receipt-key-enrollment/1",
+  "title": "Profile-global receipt-key enrollment evidence (planning contract)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "owner_scope",
+    "enrollment_id",
+    "enrollment_revision",
+    "receipt_key_fingerprint",
+    "key_length",
+    "enrolled_at"
+  ],
+  "properties": {
+    "schema": {"const": "studio.receipt-key-enrollment/1"},
+    "owner_scope": {"const": "profile"},
+    "enrollment_id": {"$ref": "#/$defs/enrollmentId"},
+    "enrollment_revision": {"const": 1},
+    "receipt_key_fingerprint": {"$ref": "#/$defs/sha256"},
+    "key_length": {"const": 32},
+    "enrolled_at": {"$ref": "#/$defs/timestamp"}
+  },
+  "$defs": {
+    "enrollmentId": {
+      "type": "string",
+      "pattern": "^imgkey_[0-9a-f]{32}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    }
+  }
+}

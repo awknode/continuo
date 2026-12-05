@@ -1,0 +1,464 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "studio.image-producer-operation/1",
+  "type": "object",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/submit"
+    },
+    {
+      "$ref": "#/$defs/status"
+    },
+    {
+      "$ref": "#/$defs/cancel"
+    },
+    {
+      "$ref": "#/$defs/retry"
+    },
+    {
+      "$ref": "#/$defs/ingest"
+    },
+    {
+      "$ref": "#/$defs/attachCurrent"
+    },
+    {
+      "$ref": "#/$defs/attachSpecified"
+    },
+    {
+      "$ref": "#/$defs/response"
+    }
+  ],
+  "$defs": {
+    "job": {
+      "type": "string",
+      "pattern": "^imgjob_[0-9a-f]{32}$"
+    },
+    "sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "basis": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "context_id",
+            "work_id",
+            "basis_kind",
+            "revision_id",
+            "draft_generation",
+            "basis_content_sha256"
+          ],
+          "properties": {
+            "context_id": {
+              "type": "string",
+              "pattern": "^imgctx_[0-9a-f]{32}$"
+            },
+            "work_id": {
+              "type": "string",
+              "pattern": "^imgwork_[0-9a-f]{32}$"
+            },
+            "basis_content_sha256": {
+              "$ref": "#/$defs/sha"
+            },
+            "basis_kind": {
+              "const": "saved_revision"
+            },
+            "revision_id": {
+              "type": "string",
+              "pattern": "^imgrev_[0-9a-f]{32}$"
+            },
+            "draft_generation": {
+              "const": null
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "context_id",
+            "work_id",
+            "basis_kind",
+            "revision_id",
+            "draft_generation",
+            "basis_content_sha256"
+          ],
+          "properties": {
+            "context_id": {
+              "type": "string",
+              "pattern": "^imgctx_[0-9a-f]{32}$"
+            },
+            "work_id": {
+              "type": "string",
+              "pattern": "^imgwork_[0-9a-f]{32}$"
+            },
+            "basis_content_sha256": {
+              "$ref": "#/$defs/sha"
+            },
+            "basis_kind": {
+              "const": "draft"
+            },
+            "revision_id": {
+              "const": null
+            },
+            "draft_generation": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          }
+        }
+      ]
+    },
+    "descriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "filename",
+        "subfolder",
+        "type",
+        "mime_type",
+        "extension"
+      ],
+      "properties": {
+        "filename": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "subfolder": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "type": {
+          "const": "temp"
+        },
+        "mime_type": {
+          "type": "string"
+        },
+        "extension": {
+          "type": "string"
+        }
+      }
+    },
+    "submit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "image_producer_job_id",
+        "client_request_id",
+        "request_snapshot_sha256"
+      ],
+      "properties": {
+        "kind": {
+          "const": "submit"
+        },
+        "image_producer_job_id": {
+          "$ref": "#/$defs/job"
+        },
+        "client_request_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+        },
+        "request_snapshot_sha256": {
+          "$ref": "#/$defs/sha"
+        }
+      }
+    },
+    "status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "image_producer_job_id",
+        "provider_prompt_id"
+      ],
+      "properties": {
+        "kind": {
+          "const": "status"
+        },
+        "image_producer_job_id": {
+          "$ref": "#/$defs/job"
+        },
+        "provider_prompt_id": {
+          "$ref": "#/$defs/prompt"
+        }
+      }
+    },
+    "cancel": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/cancelLocal"
+        },
+        {
+          "$ref": "#/$defs/cancelProvider"
+        }
+      ]
+    },
+    "cancelLocal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "image_producer_job_id",
+        "cancel_scope",
+        "provider_prompt_id"
+      ],
+      "properties": {
+        "kind": {
+          "const": "cancel"
+        },
+        "image_producer_job_id": {
+          "$ref": "#/$defs/job"
+        },
+        "cancel_scope": {
+          "const": "local"
+        },
+        "provider_prompt_id": {
+          "const": null
+        }
+      }
+    },
+    "cancelProvider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "image_producer_job_id",
+        "cancel_scope",
+        "provider_prompt_id"
+      ],
+      "properties": {
+        "kind": {
+          "const": "cancel"
+        },
+        "image_producer_job_id": {
+          "$ref": "#/$defs/job"
+        },
+        "cancel_scope": {
+          "const": "provider"
+        },
+        "provider_prompt_id": {
+          "$ref": "#/$defs/prompt"
+        }
+      }
+    },
+    "retry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "image_producer_job_id",
+        "retry_key"
+      ],
+      "properties": {
+        "kind": {
+          "const": "retry"
+        },
+        "image_producer_job_id": {
+          "$ref": "#/$defs/job"
+        },
+        "retry_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+        }
+      }
+    },
+    "ingest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "image_producer_job_id",
+        "provider_id",
+        "provider_prompt_id",
+        "target_id",
+        "capability_manifest_sha256",
+        "api_graph_sha256",
+        "request_snapshot_sha256",
+        "context_basis",
+        "result_sha256",
+        "descriptors"
+      ],
+      "properties": {
+        "kind": {
+          "const": "ingest"
+        },
+        "image_producer_job_id": {
+          "$ref": "#/$defs/job"
+        },
+        "provider_id": {
+          "const": "local-comfyui"
+        },
+        "provider_prompt_id": {
+          "$ref": "#/$defs/prompt"
+        },
+        "target_id": {
+          "const": "krea2-turbo-t2i-create"
+        },
+        "capability_manifest_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "api_graph_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "request_snapshot_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "context_basis": {
+          "$ref": "#/$defs/basis"
+        },
+        "result_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "descriptors": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/descriptor"
+          }
+        }
+      }
+    },
+    "baseAttach": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "image_producer_job_id",
+        "mode",
+        "expected_revision",
+        "owner_token"
+      ],
+      "properties": {
+        "kind": {
+          "const": "attach"
+        },
+        "image_producer_job_id": {
+          "$ref": "#/$defs/job"
+        },
+        "mode": {
+          "const": "current"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "owner_token": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+        }
+      }
+    },
+    "attachCurrent": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseAttach"
+        }
+      ]
+    },
+    "attachSpecified": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "image_producer_job_id",
+        "mode",
+        "expected_revision",
+        "owner_token",
+        "context_id",
+        "work_id",
+        "revision_id"
+      ],
+      "properties": {
+        "kind": {
+          "const": "attach"
+        },
+        "image_producer_job_id": {
+          "$ref": "#/$defs/job"
+        },
+        "mode": {
+          "const": "specified"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "owner_token": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+        },
+        "context_id": {
+          "type": "string",
+          "pattern": "^imgctx_[0-9a-f]{32}$"
+        },
+        "work_id": {
+          "type": "string",
+          "pattern": "^imgwork_[0-9a-f]{32}$"
+        },
+        "revision_id": {
+          "type": "string",
+          "pattern": "^imgrev_[0-9a-f]{32}$"
+        }
+      }
+    },
+    "response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "operation",
+        "image_producer_job_id",
+        "status"
+      ],
+      "properties": {
+        "kind": {
+          "const": "response"
+        },
+        "operation": {
+          "enum": [
+            "submit",
+            "status",
+            "cancel",
+            "retry",
+            "ingest",
+            "attach"
+          ]
+        },
+        "image_producer_job_id": {
+          "$ref": "#/$defs/job"
+        },
+        "status": {
+          "enum": [
+            "accepted",
+            "submitting",
+            "queued",
+            "running",
+            "ready",
+            "ingested",
+            "published",
+            "failed",
+            "cancelled",
+            "quarantined",
+            "conflict"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 160
+        }
+      }
+    }
+  }
+}

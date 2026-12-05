@@ -1,0 +1,440 @@
+{
+ "name": "clip-fade",
+ "before_state": {
+  "active": "tl_1",
+  "slots": [],
+  "timelines": [
+   {
+    "id": "tl_1",
+    "name": "Cut 1",
+    "rate": {
+     "num": 24,
+     "den": 1
+    },
+    "format": {
+     "width": 1280,
+     "height": 704,
+     "fit": "fit"
+    },
+    "start_tc_frame": 86400,
+    "transitions": [],
+    "markers": [],
+    "tracks": [
+     {
+      "id": "V1",
+      "kind": "video",
+      "role": "storyline",
+      "enabled": true,
+      "locked": false,
+      "items": [
+       {
+        "id": "c_1",
+        "type": "clip",
+        "duration_frames": 48,
+        "source": {
+         "kind": "take",
+         "ref": "studio:5eed5eed5eed5eed5eed5eed5eed5eed"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 480,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Night bus",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c_2",
+        "type": "clip",
+        "duration_frames": 48,
+        "source": {
+         "kind": "take",
+         "ref": "studio:5eed5eed5eed5eed5eed5eed5eed5eed"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 480,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Rain",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       }
+      ]
+     },
+     {
+      "id": "V2",
+      "kind": "video",
+      "role": "overlay",
+      "enabled": true,
+      "locked": false,
+      "items": []
+     },
+     {
+      "id": "M1",
+      "kind": "music",
+      "enabled": true,
+      "locked": false,
+      "music": null
+     },
+     {
+      "id": "A1",
+      "kind": "audio",
+      "role": "dialogue",
+      "gain_db": 0,
+      "mute": false,
+      "solo": false,
+      "locked": false,
+      "items": [
+       {
+        "id": "a_1",
+        "type": "clip",
+        "duration_frames": 48,
+        "source": {
+         "kind": "media",
+         "ref": "file:8ee7ef65b55e5b6a7d07ca53fdf835198c56fc3901bba37fd1dbdb7b9261723e"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 48,
+         "sample_rate": 24000,
+         "channels": 1
+        },
+        "record_start_frame": 12,
+        "gain_db": -2,
+        "fade_in_frames": 6,
+        "fade_out_frames": 12,
+        "enabled": true,
+        "label": "voice.flac",
+        "note": ""
+       }
+      ]
+     },
+     {
+      "id": "A2",
+      "kind": "audio",
+      "role": "music",
+      "gain_db": -4,
+      "mute": false,
+      "solo": false,
+      "locked": false,
+      "items": [
+       {
+        "id": "a_2",
+        "type": "clip",
+        "duration_frames": 72,
+        "source": {
+         "kind": "media",
+         "ref": "file:46ceff5db5641d64c77a9d7ce985d4251f55a00bf39652757eb583cf80569a80"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 72,
+         "sample_rate": 48000,
+         "channels": 2
+        },
+        "record_start_frame": 0,
+        "gain_db": 0,
+        "fade_in_frames": 0,
+        "fade_out_frames": 24,
+        "enabled": true,
+        "label": "bed.flac",
+        "note": ""
+       }
+      ]
+     },
+     {
+      "id": "A3",
+      "kind": "audio",
+      "role": "effects",
+      "gain_db": 0,
+      "mute": false,
+      "solo": false,
+      "locked": false,
+      "items": [
+       {
+        "id": "a_3",
+        "type": "clip",
+        "duration_frames": 24,
+        "source": {
+         "kind": "media",
+         "ref": "file:240b6bba9588cd924b96a9994a7bb816ad66d7cfd8f3c12db12d6c7181ce57df"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 24,
+         "sample_rate": 48000,
+         "channels": 1
+        },
+        "record_start_frame": 72,
+        "gain_db": -6,
+        "fade_in_frames": 0,
+        "fade_out_frames": 0,
+        "enabled": true,
+        "label": "hit.flac",
+        "note": ""
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "ops": [
+  {
+   "op": "set_fades",
+   "clip": "a_1",
+   "fade_in_frames": 12
+  }
+ ],
+ "after": {
+  "active": "tl_1",
+  "slots": [],
+  "timelines": [
+   {
+    "id": "tl_1",
+    "name": "Cut 1",
+    "rate": {
+     "num": 24,
+     "den": 1
+    },
+    "format": {
+     "width": 1280,
+     "height": 704,
+     "fit": "fit"
+    },
+    "start_tc_frame": 86400,
+    "transitions": [],
+    "markers": [],
+    "tracks": [
+     {
+      "id": "V1",
+      "kind": "video",
+      "role": "storyline",
+      "enabled": true,
+      "locked": false,
+      "items": [
+       {
+        "id": "c_1",
+        "type": "clip",
+        "duration_frames": 48,
+        "source": {
+         "kind": "take",
+         "ref": "studio:5eed5eed5eed5eed5eed5eed5eed5eed"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 480,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Night bus",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c_2",
+        "type": "clip",
+        "duration_frames": 48,
+        "source": {
+         "kind": "take",
+         "ref": "studio:5eed5eed5eed5eed5eed5eed5eed5eed"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 480,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Rain",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       }
+      ]
+     },
+     {
+      "id": "V2",
+      "kind": "video",
+      "role": "overlay",
+      "enabled": true,
+      "locked": false,
+      "items": []
+     },
+     {
+      "id": "M1",
+      "kind": "music",
+      "enabled": true,
+      "locked": false,
+      "music": null
+     },
+     {
+      "id": "A1",
+      "kind": "audio",
+      "role": "dialogue",
+      "gain_db": 0,
+      "mute": false,
+      "solo": false,
+      "locked": false,
+      "items": [
+       {
+        "id": "a_1",
+        "type": "clip",
+        "duration_frames": 48,
+        "source": {
+         "kind": "media",
+         "ref": "file:8ee7ef65b55e5b6a7d07ca53fdf835198c56fc3901bba37fd1dbdb7b9261723e"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 48,
+         "sample_rate": 24000,
+         "channels": 1
+        },
+        "record_start_frame": 12,
+        "gain_db": -2,
+        "fade_in_frames": 12,
+        "fade_out_frames": 12,
+        "enabled": true,
+        "label": "voice.flac",
+        "note": ""
+       }
+      ]
+     },
+     {
+      "id": "A2",
+      "kind": "audio",
+      "role": "music",
+      "gain_db": -4,
+      "mute": false,
+      "solo": false,
+      "locked": false,
+      "items": [
+       {
+        "id": "a_2",
+        "type": "clip",
+        "duration_frames": 72,
+        "source": {
+         "kind": "media",
+         "ref": "file:46ceff5db5641d64c77a9d7ce985d4251f55a00bf39652757eb583cf80569a80"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 72,
+         "sample_rate": 48000,
+         "channels": 2
+        },
+        "record_start_frame": 0,
+        "gain_db": 0,
+        "fade_in_frames": 0,
+        "fade_out_frames": 24,
+        "enabled": true,
+        "label": "bed.flac",
+        "note": ""
+       }
+      ]
+     },
+     {
+      "id": "A3",
+      "kind": "audio",
+      "role": "effects",
+      "gain_db": 0,
+      "mute": false,
+      "solo": false,
+      "locked": false,
+      "items": [
+       {
+        "id": "a_3",
+        "type": "clip",
+        "duration_frames": 24,
+        "source": {
+         "kind": "media",
+         "ref": "file:240b6bba9588cd924b96a9994a7bb816ad66d7cfd8f3c12db12d6c7181ce57df"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 24,
+         "sample_rate": 48000,
+         "channels": 1
+        },
+        "record_start_frame": 72,
+        "gain_db": -6,
+        "fade_in_frames": 0,
+        "fade_out_frames": 0,
+        "enabled": true,
+        "label": "hit.flac",
+        "note": ""
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

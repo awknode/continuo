@@ -1,0 +1,215 @@
+workflows/minimax-h3-t2v/manifest.json text eol=lf
+workflows/minimax-h3-t2v/workflow-api.json text eol=lf
+workflows/minimax-h3-t2v/official-editor-template.json text eol=lf
+workflows/minimax-h3-t2v/COMFYUI-WORKFLOW-TEMPLATES-LICENSE.txt text eol=lf
+backend/film-suite/dashboard/generation/__init__.py text eol=lf
+backend/film-suite/dashboard/generation/bounded_download.py text eol=lf
+backend/film-suite/dashboard/generation/comfyui_client.py text eol=lf
+backend/film-suite/dashboard/generation/comfyui_provider.py text eol=lf
+backend/film-suite/dashboard/generation/contract.py text eol=lf
+backend/film-suite/dashboard/generation/flux3_provider.py text eol=lf
+backend/film-suite/dashboard/generation/job_store.py text eol=lf
+backend/film-suite/dashboard/generation/publishing.py text eol=lf
+backend/film-suite/dashboard/generation/registry.py text eol=lf
+backend/film-suite/dashboard/generation/request_identity.py text eol=lf
+backend/film-suite/dashboard/generation/workflow_manifest.py text eol=lf
+backend/film-suite/dashboard/plugin_api.py text eol=lf
+backend/film-suite/__init__.py text eol=lf
+backend/film-suite/dashboard/music_analysis.py text eol=lf
+backend/film-suite/dashboard/known-recordings.v1.json text eol=lf
+backend/film-suite/dashboard/music_core/__init__.py text eol=lf
+backend/film-suite/dashboard/music_core/beat_calibration.py text eol=lf
+backend/film-suite/dashboard/music_core/beat_engine.py text eol=lf
+backend/film-suite/dashboard/music_core/beat_runner.py text eol=lf
+backend/film-suite/dashboard/music_core/contracts.py text eol=lf
+backend/film-suite/dashboard/music_core/evidence_store.py text eol=lf
+backend/film-suite/dashboard/music_core/import_v6.py text eol=lf
+backend/film-suite/dashboard/music_core/local_recordings.py text eol=lf
+backend/film-suite/dashboard/music_core/resolver.py text eol=lf
+backend/film-suite/dashboard/music_core/scratch_store.py text eol=lf
+backend/film-suite/dashboard/studio_core/__init__.py text eol=lf
+backend/film-suite/dashboard/studio_core/path_boundary.py text eol=lf
+backend/film-suite/dashboard/studio_core/private_operations.py text eol=lf
+backend/film-suite/dashboard/studio_core/project_store.py text eol=lf
+desktop/film-suite/plugin.js text eol=lf
+# Baseline-hashed / fingerprinted surfaces added after the pins above.  Raw-byte
+# hashes (docs/references/baseline.json, krea2 adapter GRAPH/CAPABILITY sha256)
+# are of the LF git blobs, so a core.autocrlf checkout must not rewrite them.
+backend/film-suite/plugin.yaml text eol=lf
+backend/film-suite/dashboard/music_bridge.py text eol=lf
+backend/film-suite/dashboard/image_bridge.py text eol=lf
+backend/film-suite/dashboard/film_events.py text eol=lf
+backend/film-suite/dashboard/generation/_managed_gateway_vendor.py text eol=lf
+backend/film-suite/dashboard/generation/image_attach.py text eol=lf
+backend/film-suite/dashboard/generation/image_collect.py text eol=lf
+backend/film-suite/dashboard/generation/image_contract.py text eol=lf
+backend/film-suite/dashboard/generation/image_coordinator.py text eol=lf
+backend/film-suite/dashboard/generation/image_ingest.py text eol=lf
+backend/film-suite/dashboard/generation/image_job_store.py text eol=lf
+backend/film-suite/dashboard/generation/image_material_read.py text eol=lf
+backend/film-suite/dashboard/generation/krea2_create_adapter.py text eol=lf
+backend/film-suite/dashboard/generation/krea2_render_spec.py text eol=lf
+backend/film-suite/dashboard/generation/model_catalog.py text eol=lf
+backend/film-suite/dashboard/generation/comfyui_preview.py text eol=lf
+backend/film-suite/dashboard/generation/model_catalog.v1.json text eol=lf
+tests/backend/fixtures/model_catalog/*.json text eol=lf
+backend/film-suite/dashboard/generation/model_evidence.v1.json text eol=lf
+backend/film-suite/dashboard/image_builder/krea2-builder-catalog.v1.json text eol=lf
+backend/film-suite/dashboard/image_builder/legacy-presentation.v1.json text eol=lf
+backend/film-suite/dashboard/studio_core/image_core/*.py text eol=lf
+workflows/krea2-turbo-t2i-create/*.json text eol=lf
+workflows/krea2-raw-t2i-create/*.json text eol=lf
+tests/backend/fixtures/krea-create-api-graph/*.candidate.json text eol=lf
+backend/film-suite/dashboard/generation/image_mask_jobs.py text eol=lf
+backend/film-suite/dashboard/generation/image_edit_contract.py text eol=lf
+backend/film-suite/dashboard/generation/image_edit_service.py text eol=lf
+backend/film-suite/dashboard/generation/image_edit_capabilities.v1.json text eol=lf
+backend/film-suite/dashboard/generation/qwen_image_edit_adapter.py text eol=lf
+workflows/qwen-image-2.1-edit-pe-v3/*.json text eol=lf
+backend/film-suite/dashboard/generation/gmi_cloud_provider.py text eol=lf
+# Style browser (package 6): index is binary, sources LF.
+backend/film-suite/dashboard/generation/style_boards.py text eol=lf
+backend/film-suite/dashboard/generation/style_categories.py text eol=lf
+backend/film-suite/dashboard/image_builder/style-boards.v1.json.gz binary
+scripts/build-style-boards.py text eol=lf
+# The parity gate is executed by bash even on native Windows checkouts.
+checks/run-bundle-parity.sh text eol=lf
+# Stage 2 declaration-byte replay and deterministic build inputs.
+desktop/film-suite/src/**/*.js text eol=lf
+desktop/film-suite/src/index.js text eol=lf
+tools/build.cjs text eol=lf
+tools/split/*.cjs text eol=lf
+tools/split/module-map.json text eol=lf
+backend/film-suite/dashboard/generation/qwen_image_workflow_adapter.py text eol=lf
+backend/film-suite/dashboard/generation/qwen_enhancer_guard.py text eol=lf
+workflows/qwen-image-2.1-create-pe-v3-v2/*.json text eol=lf
+workflows/qwen-image-2.1-edit-pe-v3-v2/*.json text eol=lf
+tests/backend/fixtures/qwen-image-pe-v3/*.json text eol=lf
+# Additive Image workflow runtime/snapshot/route bytes survive Windows checkout.
+backend/film-suite/dashboard/generation/image_workflow_contract.py text eol=lf
+backend/film-suite/dashboard/generation/image_workflow_runtime.py text eol=lf
+backend/film-suite/dashboard/routes/image/workflow_1.py text eol=lf
+checks/*.cjs text eol=lf
+checks/page-live/*.cjs text eol=lf
+# Pinned catalog Create targets (Anima, Klein T2I, Ideogram 4, MOSS, FLUX.3).
+backend/film-suite/dashboard/generation/catalog_create_workflow_adapter.py text eol=lf
+workflows/anima-turbo-create-v1/*.json text eol=lf
+workflows/flux2-klein-9b-t2i-v1/*.json text eol=lf
+workflows/ideogram4-create-v1/*.json text eol=lf
+workflows/moss-image-sft-create-v1/*.json text eol=lf
+workflows/flux3-klein-sd-create-v1/*.json text eol=lf
+workflows/krea2-identity-edit-v2/*.json text eol=lf
+workflows/krea2-general-edit-v2/*.json text eol=lf
+workflows/flux3-klein-sd-edit-v1/*.json text eol=lf
+backend/film-suite/dashboard/generation/flux3_klein_edit_adapter.py text eol=lf
+workflows/flux2-klein-9b-kv-edit-v1/*.json text eol=lf
+backend/film-suite/dashboard/generation/flux2_klein_edit_adapter.py text eol=lf
+tests/backend/test_timeline_export_resolve_fixes.py text eol=lf
+backend/film-suite/dashboard/timeline_export/export_range.py text eol=lf
+tests/backend/test_timeline_export_deliver.py text eol=lf
+# Pinned local H3 conditioning targets: byte-pinned graphs/manifests and fixtures.
+workflows/minimax-h3-frames-v1/*.json text eol=lf
+workflows/minimax-h3-references-v1/*.json text eol=lf
+backend/film-suite/dashboard/generation/h3_conditioning.py text eol=lf
+workflows/minimax-h3-extend-mctx-v1/*.json text eol=lf
+workflows/minimax-h3-prepend-mctx-v1/*.json text eol=lf
+workflows/minimax-h3-bridge-mctx-v1/*.json text eol=lf
+backend/film-suite/dashboard/generation/h3_mctx.py text eol=lf
+backend/film-suite/dashboard/generation/h3_continuation.py text eol=lf
+tests/backend/fixtures/h3_mctx/*.safetensors binary
+backend/film-suite/dashboard/generation/h3_media.py text eol=lf
+tests/backend/fixtures/h3/*.json text eol=lf
+backend/film-suite/dashboard/generation/take_ids.py text eol=lf
+backend/film-suite/dashboard/generation/runtime_policy.py text eol=lf
+# H3 finishing: byte-pinned graph/manifest and its module.
+workflows/minimax-h3-finish-v1/*.json text eol=lf
+backend/film-suite/dashboard/generation/h3_finish.py text eol=lf
+backend/film-suite/dashboard/timeline/ops_audio.py text eol=lf
+tests/backend/fixtures/timeline/audio.json text eol=lf
+backend/film-suite/dashboard/routes/projects/timeline_audio_1.py text eol=lf
+tests/backend/test_timeline_audio_sources.py text eol=lf
+backend/film-suite/dashboard/timeline_export/render_mix.py text eol=lf
+tests/backend/test_timeline_export_sound.py text eol=lf
+tests/backend/fixtures/timeline_export/golden_no_sound.py text eol=lf
+tests/backend/fixtures/timeline_export/golden-no-sound-d8bdfe8.json text eol=lf
+backend/film-suite/dashboard/routes/projects/timeline_peaks_1.py text eol=lf
+tests/backend/test_timeline_peaks.py text eol=lf
+backend/film-suite/dashboard/routes/generation/h3_sound_1.py text eol=lf
+backend/film-suite/dashboard/routes/media/sound_1.py text eol=lf
+tests/backend/test_media_sound.py text eol=lf
+tests/backend/test_media_sound_ui.py text eol=lf
+backend/film-suite/dashboard/script/** text eol=lf
+backend/film-suite/dashboard/routes/projects/script_1.py text eol=lf
+tests/backend/test_script*.py text eol=lf
+tests/backend/fixtures/script/** -text
+backend/film-suite/dashboard/generation/image_upscale.py text eol=lf
+backend/film-suite/dashboard/routes/image/upscale_1.py text eol=lf
+backend/film-suite/dashboard/generation/image_export.py text eol=lf
+backend/film-suite/dashboard/routes/image/export_1.py text eol=lf
+backend/film-suite/dashboard/generation/image_workflow_run.py text eol=lf
+workflows/omnivoice-clone-v1/*.json text eol=lf
+workflows/omnivoice-design-v1/*.json text eol=lf
+workflows/drama3-clone-v1/*.json text eol=lf
+# H3 inspector controls: the pure control module and its route unit stay LF.
+backend/film-suite/dashboard/generation/h3_controls.py text eol=lf
+backend/film-suite/dashboard/routes/generation/h3_controls_1.py text eol=lf
+workflows/flux3-klein-box-edit-v1/*.json text eol=lf
+backend/film-suite/dashboard/generation/image_box.py text eol=lf
+backend/film-suite/dashboard/generation/image_box_find.py text eol=lf
+backend/film-suite/dashboard/generation/flux3_klein_box_adapter.py text eol=lf
+backend/film-suite/dashboard/routes/image/box_1.py text eol=lf
+tests/backend/test_image_box.py text eol=lf
+backend/film-suite/dashboard/routes/audio/stems_1.py text eol=lf
+backend/film-suite/dashboard/generation/audio_stems.py text eol=lf
+tests/backend/test_audio_stems.py text eol=lf
+workflows/audio-stems-v1/*.json text eol=lf
+backend/film-suite/dashboard/routes/audio/takes_1.py text eol=lf
+backend/film-suite/dashboard/voice/takecut.py text eol=lf
+backend/film-suite/dashboard/scene_core/*.py text eol=lf
+tests/backend/test_scene_*.py text eol=lf
+scripts/install-scene-engine.py text eol=lf
+backend/film-suite/dashboard/routes/scene/*.py text eol=lf
+desktop/film-suite/src/shoot/panel/take-sync.js text eol=lf
+checks/page-live/take-sync.cjs text eol=lf
+scripts/install-song-engine.py text eol=lf
+scripts/pinned_source.py text eol=lf
+tests/backend/test_engine_installer_sources.py text eol=lf
+backend/film-suite/dashboard/generation/comfy_root.py text eol=lf
+tests/backend/test_comfy_root.py text eol=lf
+backend/film-suite/dashboard/generation/model_choice.py text eol=lf
+tests/backend/test_model_choice.py text eol=lf
+backend/film-suite/dashboard/routes/generation/model_choices_1.py text eol=lf
+backend/film-suite/dashboard/generation/take_length.py text eol=lf
+backend/film-suite/dashboard/routes/generation/take_length_1.py text eol=lf
+tests/backend/test_w49_take_length.py text eol=lf
+tests/backend/test_w49_take_frames.py text eol=lf
+tests/backend/test_model_choices_route.py text eol=lf
+scripts/engine-locks/** text eol=lf
+tests/backend/fixtures/script/p14-bootsverleiherin.fountain text eol=lf
+backend/film-suite/dashboard/inpaint_core/__init__.py text eol=lf
+backend/film-suite/dashboard/inpaint_core/lama_engine.py text eol=lf
+backend/film-suite/dashboard/inpaint_core/lama_runner.py text eol=lf
+workflows/sa3-small-music-v1/*.json text eol=lf
+workflows/yue2-song-v1/*.json text eol=lf
+workflows/foundation1-loop-v1/*.json text eol=lf
+
+# pinned RelayVSR workflow bytes
+workflows/relayvsr-video-upscale-v1/*.json -text
+tests/backend/fixtures/vsr/*.json -text
+# pinned P-H3-Image workflow bytes
+workflows/p-h3-image-lora-t2i-v1/*.json -text
+workflows/p-h3-image-lora-edit-v1/*.json -text
+
+# pinned Krea 2 Edit workflows (hashes of the LF bytes)
+workflows/krea2-edit-kroma-v1/*.json text eol=lf
+workflows/krea2-edit-turbo-v1/*.json text eol=lf
+# pinned MiniMax-H3-Image workflow bytes and its 0.45.0 object_info fixture
+workflows/minimax-h3-image-create-v1/*.json -text
+tests/backend/fixtures/h3image/*.json text eol=lf
+# CI files: LF everywhere (bash runs them on the Windows runner too; hashed lock files stay byte-stable)
+ci/** text eol=lf
+.github/** text eol=lf
+.gitleaks.toml text eol=lf
+tests/conftest.py text eol=lf
+tests/tiers.txt text eol=lf
+tests/known-failures.txt text eol=lf

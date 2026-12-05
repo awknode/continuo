@@ -1,0 +1,13 @@
+{
+  "schema": "studio.image-operation/1",
+  "kind": "image_operation_status",
+  "context_id": "imgctx_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "operation_id": "imgop_15151515151515151515151515151515",
+  "expected_revision": 1,
+  "target_scope": {
+    "scope_kind": "film_binding",
+    "project_id": "prj_99999999999999999999999999999999",
+    "binding_id": "imgbind_12121212121212121212121212121212",
+    "film_reference_id": "filmref_13131313131313131313131313131313"
+  }
+}

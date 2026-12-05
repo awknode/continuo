@@ -1,0 +1,172 @@
+{
+ "name": "song-in-out",
+ "before": "inline",
+ "before_state": {
+  "active": "tl_1",
+  "slots": [],
+  "timelines": [
+   {
+    "id": "tl_1",
+    "name": "Cut 1",
+    "rate": {
+     "num": 24,
+     "den": 1
+    },
+    "format": {
+     "width": 1280,
+     "height": 704,
+     "fit": "fit"
+    },
+    "start_tc_frame": 86400,
+    "transitions": [],
+    "markers": [],
+    "tracks": [
+     {
+      "id": "V1",
+      "kind": "video",
+      "role": "storyline",
+      "enabled": true,
+      "locked": false,
+      "items": []
+     },
+     {
+      "id": "V2",
+      "kind": "video",
+      "role": "overlay",
+      "enabled": true,
+      "locked": false,
+      "items": []
+     },
+     {
+      "id": "M1",
+      "kind": "music",
+      "enabled": true,
+      "locked": false,
+      "music": null
+     }
+    ]
+   }
+  ]
+ },
+ "resolve": {
+  "studio:11111111-2222-3333-4444-555555555555": {
+   "media_info": {
+    "frames": 72,
+    "width": 1280,
+    "height": 704,
+    "has_audio": true
+   },
+   "source_rate": {
+    "num": 24,
+    "den": 1
+   }
+  },
+  "studio:a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4": {
+   "media_info": {
+    "frames": 48,
+    "width": 1280,
+    "height": 704,
+    "has_audio": true
+   },
+   "source_rate": {
+    "num": 24,
+    "den": 1
+   }
+  }
+ },
+ "ops": [
+  {
+   "op": "place_music",
+   "track_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "map_id": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+   "record_start_frame": 0,
+   "source_in_frame": 0,
+   "duration_frames": 480
+  }
+ ],
+ "after": {
+  "active": "tl_1",
+  "slots": [],
+  "timelines": [
+   {
+    "id": "tl_1",
+    "name": "Cut 1",
+    "rate": {
+     "num": 24,
+     "den": 1
+    },
+    "format": {
+     "width": 1280,
+     "height": 704,
+     "fit": "fit"
+    },
+    "start_tc_frame": 86400,
+    "transitions": [],
+    "markers": [],
+    "tracks": [
+     {
+      "id": "V1",
+      "kind": "video",
+      "role": "storyline",
+      "enabled": true,
+      "locked": false,
+      "items": []
+     },
+     {
+      "id": "V2",
+      "kind": "video",
+      "role": "overlay",
+      "enabled": true,
+      "locked": false,
+      "items": []
+     },
+     {
+      "id": "M1",
+      "kind": "music",
+      "enabled": true,
+      "locked": false,
+      "music": null
+     },
+     {
+      "id": "A1",
+      "kind": "audio",
+      "role": "music",
+      "gain_db": 0,
+      "mute": false,
+      "solo": false,
+      "locked": false,
+      "items": [
+       {
+        "id": "a1",
+        "type": "clip",
+        "duration_frames": 480,
+        "source": {
+         "kind": "media",
+         "ref": "file:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 480,
+         "sample_rate": null,
+         "channels": null
+        },
+        "record_start_frame": 0,
+        "gain_db": 0,
+        "fade_in_frames": 0,
+        "fade_out_frames": 0,
+        "enabled": true,
+        "label": "Song",
+        "note": "",
+        "map_id": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

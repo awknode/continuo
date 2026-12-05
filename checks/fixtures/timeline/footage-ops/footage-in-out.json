@@ -1,0 +1,244 @@
+{
+ "name": "footage-in-out",
+ "before": "inline",
+ "before_state": {
+  "active": "tl_1",
+  "slots": [],
+  "timelines": [
+   {
+    "id": "tl_1",
+    "name": "Cut 1",
+    "rate": {
+     "num": 24,
+     "den": 1
+    },
+    "format": {
+     "width": 1280,
+     "height": 704,
+     "fit": "fit"
+    },
+    "start_tc_frame": 86400,
+    "transitions": [],
+    "markers": [],
+    "tracks": [
+     {
+      "id": "V1",
+      "kind": "video",
+      "role": "storyline",
+      "enabled": true,
+      "locked": false,
+      "items": [
+       {
+        "id": "c1",
+        "type": "clip",
+        "duration_frames": 120,
+        "source": {
+         "kind": "media",
+         "ref": "file:5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 120,
+         "width": 320,
+         "height": 180,
+         "has_audio": false
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "street walk.mp4",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       }
+      ]
+     },
+     {
+      "id": "V2",
+      "kind": "video",
+      "role": "overlay",
+      "enabled": true,
+      "locked": false,
+      "items": []
+     },
+     {
+      "id": "M1",
+      "kind": "music",
+      "enabled": true,
+      "locked": false,
+      "music": null
+     }
+    ]
+   }
+  ]
+ },
+ "resolve": {
+  "file:5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e": {
+   "kind": "video",
+   "frames": 120,
+   "rate": {
+    "num": 24,
+    "den": 1
+   },
+   "width": 320,
+   "height": 180,
+   "has_audio": false,
+   "codec": "vp8",
+   "vfr": false,
+   "name": "street walk.mp4"
+  }
+ },
+ "ops": [
+  {
+   "op": "insert",
+   "clip": {
+    "source": {
+     "kind": "media",
+     "ref": "file:5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e"
+    },
+    "label": "street walk.mp4",
+    "source_in_frame": 10,
+    "duration_frames": 21
+   },
+   "at_frame": 10,
+   "track": "V1"
+  }
+ ],
+ "after": {
+  "active": "tl_1",
+  "slots": [],
+  "timelines": [
+   {
+    "id": "tl_1",
+    "name": "Cut 1",
+    "rate": {
+     "num": 24,
+     "den": 1
+    },
+    "format": {
+     "width": 1280,
+     "height": 704,
+     "fit": "fit"
+    },
+    "start_tc_frame": 86400,
+    "transitions": [],
+    "markers": [],
+    "tracks": [
+     {
+      "id": "V1",
+      "kind": "video",
+      "role": "storyline",
+      "enabled": true,
+      "locked": false,
+      "items": [
+       {
+        "id": "c1",
+        "type": "clip",
+        "duration_frames": 10,
+        "source": {
+         "kind": "media",
+         "ref": "file:5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 120,
+         "width": 320,
+         "height": 180,
+         "has_audio": false
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "street walk.mp4",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c3",
+        "type": "clip",
+        "duration_frames": 21,
+        "source": {
+         "kind": "media",
+         "ref": "file:5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e"
+        },
+        "source_in_frame": 10,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 120,
+         "width": 320,
+         "height": 180,
+         "has_audio": false
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "street walk.mp4",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c2",
+        "type": "clip",
+        "duration_frames": 110,
+        "source": {
+         "kind": "media",
+         "ref": "file:5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e"
+        },
+        "source_in_frame": 10,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 120,
+         "width": 320,
+         "height": 180,
+         "has_audio": false
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "street walk.mp4",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       }
+      ]
+     },
+     {
+      "id": "V2",
+      "kind": "video",
+      "role": "overlay",
+      "enabled": true,
+      "locked": false,
+      "items": []
+     },
+     {
+      "id": "M1",
+      "kind": "music",
+      "enabled": true,
+      "locked": false,
+      "music": null
+     }
+    ]
+   }
+  ]
+ }
+}

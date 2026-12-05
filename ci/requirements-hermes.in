@@ -1,0 +1,4 @@
+# Extra packages the hermes tier needs from the pinned Hermes Agent checkout (its own pins, pyproject.toml).
+# After a change:
+#   uv pip compile ci/requirements.in ci/requirements-hermes.in --generate-hashes --universal --python-version 3.11 -o ci/requirements-hermes.txt
+ruamel.yaml==0.18.16

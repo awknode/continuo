@@ -1,0 +1,98 @@
+{
+ "built_on": "9c4bd3db",
+ "note": "w29-fix2 W29F-P0: P-H3-Image Create request snapshots built by build_snapshot on 9c4bd3db (= 5c1ab792^, the manifest before w28 IMG-219), as a job persisted then stores them.",
+ "snapshots": {
+  "defaults": {
+   "api_graph_sha256": "8c817d5e1fc371777ac7028c471eb4fb3ad9d341e8e6deb98b910c3557a49c51",
+   "artist_input": {
+    "height": 2912,
+    "prompt": "The ferry at dusk, harbour lights on the water.",
+    "seed": 0,
+    "width": 2912
+   },
+   "attach_policy": {
+    "expected_revision": 1,
+    "mode": "current",
+    "owner_token": "tok"
+   },
+   "capability_manifest_sha256": "868b0ae07bacd3486e29e9318e9b3f65f80a98c5b740c1041f76ae191d4b843d",
+   "context_basis": {
+    "basis_content_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "basis_kind": "draft",
+    "context_id": "imgctx_44444444444444444444444444444444",
+    "draft_generation": 0,
+    "revision_id": null,
+    "work_id": "imgwork_77777777777777777777777777777777"
+   },
+   "effective_input": {
+    "output": {
+     "format": "png",
+     "kind": "image",
+     "size_policy": "explicit"
+    },
+    "owned_references": [],
+    "workflow": {
+     "controls": {
+      "aspect_ratio": "1:1 (Square)",
+      "lora_strength": 1.0,
+      "megapixels": 8.0,
+      "sampler": "euler",
+      "seed": 0
+     },
+     "prompt": "The ferry at dusk, harbour lights on the water.",
+     "references": [],
+     "schema": "studio.image-workflow-request/1",
+     "target_id": "p-h3-image-lora-t2i-v1"
+    }
+   },
+   "operation": "workflow_create",
+   "target_id": "p-h3-image-lora-t2i-v1"
+  },
+  "seeded": {
+   "api_graph_sha256": "8c817d5e1fc371777ac7028c471eb4fb3ad9d341e8e6deb98b910c3557a49c51",
+   "artist_input": {
+    "height": 2912,
+    "prompt": "The ferry at dusk, harbour lights on the water.",
+    "seed": 472,
+    "width": 2912
+   },
+   "attach_policy": {
+    "expected_revision": 1,
+    "mode": "current",
+    "owner_token": "tok"
+   },
+   "capability_manifest_sha256": "868b0ae07bacd3486e29e9318e9b3f65f80a98c5b740c1041f76ae191d4b843d",
+   "context_basis": {
+    "basis_content_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "basis_kind": "draft",
+    "context_id": "imgctx_44444444444444444444444444444444",
+    "draft_generation": 0,
+    "revision_id": null,
+    "work_id": "imgwork_77777777777777777777777777777777"
+   },
+   "effective_input": {
+    "output": {
+     "format": "png",
+     "kind": "image",
+     "size_policy": "explicit"
+    },
+    "owned_references": [],
+    "workflow": {
+     "controls": {
+      "aspect_ratio": "1:1 (Square)",
+      "lora_strength": 1.0,
+      "megapixels": 8.0,
+      "sampler": "euler",
+      "seed": 472
+     },
+     "prompt": "The ferry at dusk, harbour lights on the water.",
+     "references": [],
+     "schema": "studio.image-workflow-request/1",
+     "target_id": "p-h3-image-lora-t2i-v1"
+    }
+   },
+   "operation": "workflow_create",
+   "target_id": "p-h3-image-lora-t2i-v1"
+  }
+ }
+}

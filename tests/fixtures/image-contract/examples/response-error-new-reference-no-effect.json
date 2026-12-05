@@ -1,0 +1,16 @@
+{
+  "schema": "studio.image-operation/2",
+  "kind": "image_operation_error",
+  "branch_version": "new_reference/1",
+  "owner_scope": "film_owner:prj_99999999999999999999999999999999",
+  "operation_kind": "film_image_adopt_new_reference",
+  "status": "no_effect",
+  "reason_code": "image_operation_no_effect",
+  "operation_id": null,
+  "target_scope": {
+    "scope_kind": "film_binding",
+    "project_id": "prj_99999999999999999999999999999999",
+    "binding_id": "imgbind_66666666666666666666666666666666",
+    "film_reference_id": "filmref_77777777777777777777777777777777"
+  }
+}

@@ -1,0 +1,414 @@
+{
+ "schema": "studio.script-pages-cases/1",
+ "note": "Shared by backend/film-suite/dashboard/script/pages.py (tests/backend/test_script_pages.py) and desktop/film-suite/src/script/editor/pages.js (checks/script-editor.cjs). Each case: scenes as Fountain, optional metric overrides, the exact expected result. Values worked out by hand from the rules in pages.py.",
+ "wrap": [
+  {
+   "text": "aaaa well-known",
+   "cpl": 10,
+   "lines": [
+    "aaaa well-",
+    "known"
+   ]
+  },
+  {
+   "text": "aaaaaa well-known",
+   "cpl": 10,
+   "lines": [
+    "aaaaaa",
+    "well-known"
+   ]
+  },
+  {
+   "text": "aaaaa word—word",
+   "cpl": 10,
+   "lines": [
+    "aaaaa word",
+    "—word"
+   ]
+  },
+  {
+   "text": "aaaaaaaa?!abcd",
+   "cpl": 10,
+   "lines": [
+    "aaaaaaaa?!",
+    "abcd"
+   ]
+  },
+  {
+   "text": "abcdefghijklmnopqrstu",
+   "cpl": 10,
+   "lines": [
+    "abcdefghij",
+    "klmnopqrst",
+    "u"
+   ]
+  },
+  {
+   "text": "aaaa   bbbbb",
+   "cpl": 10,
+   "lines": [
+    "aaaa",
+    "bbbbb"
+   ]
+  },
+  {
+   "text": "aaaaaa a--bcd",
+   "cpl": 10,
+   "lines": [
+    "aaaaaa a--",
+    "bcd"
+   ]
+  },
+  {
+   "text": "aaaaa a-b-c-d-e",
+   "cpl": 10,
+   "lines": [
+    "aaaaa a-b-",
+    "c-d-e"
+   ]
+  },
+  {
+   "text": "We should go before it gets dark out there tonight.",
+   "cpl": 26,
+   "lines": [
+    "We should go before it",
+    "gets dark out there",
+    "tonight."
+   ]
+  },
+  {
+   "text": "",
+   "cpl": 10,
+   "lines": [
+    ""
+   ]
+  },
+  {
+   "text": "one\ntwo",
+   "cpl": 10,
+   "lines": [
+    "one",
+    "two"
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "name": "one short scene fits on page 1",
+   "scenes": [
+    {
+     "id": "s-00000001",
+     "fountain": "INT. KITCHEN - NIGHT\n\nMara waits."
+    }
+   ],
+   "expect": {
+    "pages": 1,
+    "breaks": [],
+    "scenes": [
+     {
+      "id": "s-00000001",
+      "from": 1,
+      "to": 1,
+      "eighths": 1
+     }
+    ]
+   }
+  },
+  {
+   "name": "a heading is never left alone at the foot of a page",
+   "metrics": {
+    "lines": 6
+   },
+   "scenes": [
+    {
+     "id": "s-00000001",
+     "fountain": "INT. A - DAY\n\nOne."
+    },
+    {
+     "id": "s-00000002",
+     "fountain": "INT. B - DAY\n\nTwo."
+    }
+   ],
+   "expect": {
+    "pages": 2,
+    "breaks": [
+     {
+      "page": 2,
+      "at": [
+       1,
+       0,
+       0
+      ],
+      "more": null,
+      "within": false,
+      "ended": 3
+     }
+    ],
+    "scenes": [
+     {
+      "id": "s-00000001",
+      "from": 1,
+      "to": 1,
+      "eighths": 4
+     },
+     {
+      "id": "s-00000002",
+      "from": 2,
+      "to": 2,
+      "eighths": 4
+     }
+    ]
+   }
+  },
+  {
+   "name": "a long speech splits with (MORE) and NAME (CONT'D)",
+   "metrics": {
+    "lines": 10
+   },
+   "scenes": [
+    {
+     "id": "s-00000001",
+     "fountain": "INT. A - DAY\n\nOne.\n\nMARA\nLine 1.\nLine 2.\nLine 3.\nLine 4.\nLine 5.\nLine 6."
+    }
+   ],
+   "expect": {
+    "pages": 2,
+    "breaks": [
+     {
+      "page": 2,
+      "at": [
+       0,
+       3,
+       4
+      ],
+      "more": "MARA",
+      "within": false,
+      "ended": 9
+     }
+    ],
+    "scenes": [
+     {
+      "id": "s-00000001",
+      "from": 1,
+      "to": 2,
+      "eighths": 10
+     }
+    ]
+   }
+  },
+  {
+   "name": "a speech that would keep fewer than 2 lines moves whole",
+   "metrics": {
+    "lines": 10
+   },
+   "scenes": [
+    {
+     "id": "s-00000001",
+     "fountain": "INT. A - DAY\n\nOne.\nTwo.\nThree.\nFour.\n\nMARA\nA.\nB.\nC."
+    }
+   ],
+   "expect": {
+    "pages": 2,
+    "breaks": [
+     {
+      "page": 2,
+      "at": [
+       0,
+       2,
+       0
+      ],
+      "more": null,
+      "within": false,
+      "ended": 6
+     }
+    ],
+    "scenes": [
+     {
+      "id": "s-00000001",
+      "from": 1,
+      "to": 2,
+      "eighths": 8
+     }
+    ]
+   }
+  },
+  {
+   "name": "a page never ends on a parenthetical",
+   "metrics": {
+    "lines": 10
+   },
+   "scenes": [
+    {
+     "id": "s-00000001",
+     "fountain": "INT. A - DAY\n\nOne.\nTwo.\n\nMARA\nA.\nB.\n(beat)\nC.\nD."
+    }
+   ],
+   "expect": {
+    "pages": 2,
+    "breaks": [
+     {
+      "page": 2,
+      "at": [
+       0,
+       4,
+       0
+      ],
+      "more": "MARA",
+      "within": false,
+      "ended": 8
+     }
+    ],
+    "scenes": [
+     {
+      "id": "s-00000001",
+      "from": 1,
+      "to": 2,
+      "eighths": 10
+     }
+    ]
+   }
+  },
+  {
+   "name": "a speech longer than a page turns again with (MORE)",
+   "metrics": {
+    "lines": 6
+   },
+   "scenes": [
+    {
+     "id": "s-00000001",
+     "fountain": "INT. A - DAY\n\nOne.\n\nMARA\nLine 1.\nLine 2.\nLine 3.\nLine 4.\nLine 5.\nLine 6.\nLine 7.\nLine 8."
+    }
+   ],
+   "expect": {
+    "pages": 3,
+    "breaks": [
+     {
+      "page": 2,
+      "at": [
+       0,
+       2,
+       0
+      ],
+      "more": null,
+      "within": false,
+      "ended": 3
+     },
+     {
+      "page": 3,
+      "at": [
+       0,
+       3,
+       4
+      ],
+      "more": "MARA",
+      "within": false,
+      "ended": 5
+     }
+    ],
+    "scenes": [
+     {
+      "id": "s-00000001",
+      "from": 1,
+      "to": 3,
+      "eighths": 17
+     }
+    ]
+   }
+  },
+  {
+   "name": "dual dialogue is one block as deep as its deeper column",
+   "metrics": {
+    "lines": 8
+   },
+   "scenes": [
+    {
+     "id": "s-00000001",
+     "fountain": "EXT. STREET - NIGHT\n\nTwo people talk over each other.\n\nMARA\nWe should go before it gets dark out there tonight.\n\nJONAH ^\nNot until the others are back.\n\nMARA\nFine."
+    }
+   ],
+   "expect": {
+    "pages": 2,
+    "breaks": [
+     {
+      "page": 2,
+      "at": [
+       0,
+       6,
+       0
+      ],
+      "more": null,
+      "within": false,
+      "ended": 8
+     }
+    ],
+    "scenes": [
+     {
+      "id": "s-00000001",
+      "from": 1,
+      "to": 2,
+      "eighths": 10
+     }
+    ]
+   }
+  },
+  {
+   "name": "=== starts a new page",
+   "scenes": [
+    {
+     "id": "s-00000001",
+     "fountain": "INT. A - DAY\n\nOne.\n\n===\n\nTwo."
+    }
+   ],
+   "expect": {
+    "pages": 2,
+    "breaks": [
+     {
+      "page": 2,
+      "at": [
+       0,
+       2,
+       0
+      ],
+      "more": null,
+      "within": false,
+      "ended": 3
+     }
+    ],
+    "scenes": [
+     {
+      "id": "s-00000001",
+      "from": 1,
+      "to": 2,
+      "eighths": 1
+     }
+    ]
+   }
+  },
+  {
+   "name": "element columns: character 40, parenthetical 25, dialogue 35, transition 20 characters",
+   "metrics": {
+    "lines": 12
+   },
+   "scenes": [
+    {
+     "id": "s-00000001",
+     "fountain": "INT. A - DAY\n\nMARA AND THE VERY LONG NAME OF HER SECOND COUSIN\n(quietly, almost not at all, looking away)\nThis line has exactly forty characters!!\n\nSMASH CUT TO THE NEXT MORNING TO:"
+    }
+   ],
+   "expect": {
+    "pages": 1,
+    "breaks": [],
+    "scenes": [
+     {
+      "id": "s-00000001",
+      "from": 1,
+      "to": 1,
+      "eighths": 7
+     }
+    ]
+   }
+  },
+    {"name": "p5b-scr: an automatic (CONT'D) that wraps a long cue takes its second row (Letter)", "scenes": [{"id": "s-00000101", "fountain": "INT. QUAY - NIGHT\n\nTHE VERY LONG NAMED HARBOUR MASTER\nOne.\n\nHe turns.\n\nTHE VERY LONG NAMED HARBOUR MASTER\nTwo.\n\nBeat 0.\n\nBeat 1.\n\nBeat 2.\n\nBeat 3.\n\nBeat 4.\n\nBeat 5.\n\nBeat 6.\n\nBeat 7.\n\nBeat 8.\n\nBeat 9.\n\nBeat 10.\n\nBeat 11.\n\nBeat 12.\n\nBeat 13.\n\nBeat 14.\n\nBeat 15.\n\nBeat 16.\n\nBeat 17.\n\nBeat 18.\n\nBeat 19.\n\nBeat 20.\n\nBeat 21.\n\nBeat 22.\n\nBeat 23.\n\nTHE VERY LONG NAMED HARBOUR MASTER\nThree.\n\nTHE VERY LONG NAMED HARBOUR MASTER\nFour."}], "expect": {"pages": 2, "breaks": [{"page": 2, "at": [0, 28, 0], "more": null, "within": false, "ended": 54}], "scenes": [{"id": "s-00000101", "from": 1, "to": 2, "eighths": 9}]}},
+    {"name": "p5b-scr: A4 metrics (58 lines, Character 38) and a speech split with (MORE)/(CONT'D)", "metrics": {"lines": 58, "cpl": {"character": 38}}, "scenes": [{"id": "s-00000102", "fountain": "INT. ROOM - DAY\n\nBeat 0.\nBeat 1.\nBeat 2.\nBeat 3.\nBeat 4.\nBeat 5.\nBeat 6.\nBeat 7.\nBeat 8.\nBeat 9.\nBeat 10.\nBeat 11.\nBeat 12.\nBeat 13.\nBeat 14.\nBeat 15.\nBeat 16.\nBeat 17.\nBeat 18.\nBeat 19.\nBeat 20.\nBeat 21.\nBeat 22.\nBeat 23.\nBeat 24.\nBeat 25.\nBeat 26.\nBeat 27.\nBeat 28.\nBeat 29.\nBeat 30.\nBeat 31.\nBeat 32.\nBeat 33.\n\nMARA\nLine 0 of the speech.\nLine 1 of the speech.\nLine 2 of the speech.\nLine 3 of the speech.\nLine 4 of the speech.\nLine 5 of the speech.\nLine 6 of the speech.\nLine 7 of the speech.\nLine 8 of the speech.\nLine 9 of the speech.\nLine 10 of the speech.\nLine 11 of the speech.\nLine 12 of the speech.\nLine 13 of the speech.\nLine 14 of the speech.\nLine 15 of the speech.\nLine 16 of the speech.\nLine 17 of the speech.\nLine 18 of the speech.\nLine 19 of the speech.\nLine 20 of the speech.\nLine 21 of the speech.\nLine 22 of the speech.\nLine 23 of the speech.\nLine 24 of the speech.\nLine 25 of the speech.\nLine 26 of the speech.\nLine 27 of the speech.\nLine 28 of the speech.\nLine 29 of the speech."}], "expect": {"pages": 2, "breaks": [{"page": 2, "at": [0, 3, 19], "more": "MARA", "within": false, "ended": 57}], "scenes": [{"id": "s-00000102", "from": 1, "to": 2, "eighths": 10}]}}
+  ]
+}

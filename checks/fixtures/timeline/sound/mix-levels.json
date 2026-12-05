@@ -1,0 +1,32 @@
+{
+ "note": "RMS dBFS of the export's audio/mix.wav (render_mix) for docs.json mix, by tests/backend/test_timeline_sound_ui.py.",
+ "sample_rate": 48000,
+ "fps": 24,
+ "probes": [
+  {
+   "from_frame": 2,
+   "frames": 2,
+   "rms_dbfs": -24.08
+  },
+  {
+   "from_frame": 13,
+   "frames": 2,
+   "rms_dbfs": -22.05
+  },
+  {
+   "from_frame": 36,
+   "frames": 2,
+   "rms_dbfs": -16.26
+  },
+  {
+   "from_frame": 64,
+   "frames": 2,
+   "rms_dbfs": -34.76
+  },
+  {
+   "from_frame": 80,
+   "frames": 2,
+   "rms_dbfs": -25.68
+  }
+ ]
+}

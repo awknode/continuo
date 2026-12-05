@@ -1,0 +1,142 @@
+{
+ "built_on": "cc633713",
+ "note": "w32-fix5 IMG-216b: P-H3-Image Edit snapshots built on cc633713 (edit manifest pin 9077fa79, before Steps), as a job persisted then stores them: 'crop_edit' through /image/edit (image_edit_contract.build_edit_snapshot, target p-h3-image-lora-crop-edit-v1), 'workflow_edit' through workflow-submit (image_workflow_contract.build_snapshot, target p-h3-image-lora-edit-v1).",
+ "snapshots": {
+  "crop_edit": {
+   "api_graph_sha256": "6753056a8d63ac6b249e1001a883ab462b2c8f8aa842d62d1ecc93fc730446d8",
+   "artist_input": {
+    "height": 2048,
+    "prompt": "Replace the boat in the center of the picture completely with a red boat, so that nothing of the boat in the center of the picture remains, lit like the rest of the picture: the same direction, colour and softness of light, with matching shadows and reflections. Keep everything else in the picture exactly the same.",
+    "seed": 4321,
+    "width": 2048
+   },
+   "attach_policy": {
+    "expected_revision": 1,
+    "mode": "current",
+    "owner_token": "tok_abc"
+   },
+   "capability_manifest_sha256": "9077fa79fa7f03e7fbd565e3e38b136ed84da849fd53545f5289479d52e28c90",
+   "context_basis": {
+    "basis_content_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "basis_kind": "draft",
+    "context_id": "imgctx_22222222222222222222222222222222",
+    "draft_generation": 0,
+    "revision_id": null,
+    "work_id": "imgwork_33333333333333333333333333333333"
+   },
+   "effective_input": {
+    "batch": 1,
+    "cfg": 1.0,
+    "denoise": 1,
+    "edit": {
+     "color_match": false,
+     "context_factor": 1.2,
+     "crop_box": [
+      0,
+      0,
+      1024,
+      1024
+     ],
+     "crop_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "edit_id": "imgedit_11111111111111111111111111111111",
+     "image": "filmsuite-edit-cccccccccccccccccccccccccccccccc.png [temp]",
+     "instruction_mode": "template",
+     "mask_bbox": [
+      400,
+      400,
+      560,
+      560
+     ],
+     "mask_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "negative": "",
+     "operation": "replace",
+     "prompt": "a red boat",
+     "prompt_enhancer": false,
+     "references": [],
+     "schema": "studio.image-edit-snapshot/1",
+     "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "source_size": [
+      1024,
+      1024
+     ],
+     "target": "the boat",
+     "variant_index": 0,
+     "variants": 1,
+     "work_size": [
+      2048,
+      2048
+     ]
+    },
+    "encoder": "p-h3-image_text_encoder_int8_convrot.safetensors",
+    "lora": "p-h3-image_lora_bf16.safetensors",
+    "lora_strength": 1,
+    "model": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+    "prompt_enhancer_model": null,
+    "sampler": "euler",
+    "scheduler": "manual_sigmas",
+    "steps": 8,
+    "vae": "p-h3-image_vae_int8_convrot.safetensors"
+   },
+   "operation": "edit",
+   "target_id": "p-h3-image-lora-crop-edit-v1"
+  },
+  "workflow_edit": {
+   "api_graph_sha256": "6753056a8d63ac6b249e1001a883ab462b2c8f8aa842d62d1ecc93fc730446d8",
+   "artist_input": {
+    "height": 1536,
+    "prompt": "Make the boat red.",
+    "seed": 7,
+    "width": 2720
+   },
+   "attach_policy": {
+    "expected_revision": 1,
+    "mode": "current",
+    "owner_token": "tok_abc"
+   },
+   "capability_manifest_sha256": "9077fa79fa7f03e7fbd565e3e38b136ed84da849fd53545f5289479d52e28c90",
+   "context_basis": {
+    "basis_content_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "basis_kind": "draft",
+    "context_id": "imgctx_22222222222222222222222222222222",
+    "draft_generation": 0,
+    "revision_id": null,
+    "work_id": "imgwork_33333333333333333333333333333333"
+   },
+   "effective_input": {
+    "output": {
+     "format": "png",
+     "kind": "image",
+     "size_policy": "first_reference"
+    },
+    "owned_references": [
+     {
+      "height": 1152,
+      "image_producer_job_id": "imgjob_55555555555555555555555555555555",
+      "role": "target",
+      "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "width": 2048
+     }
+    ],
+    "workflow": {
+     "controls": {
+      "lora_strength": 1.0,
+      "megapixels": 4.0,
+      "sampler": "euler",
+      "seed": 7
+     },
+     "prompt": "Make the boat red.",
+     "references": [
+      {
+       "image": "filmsuite-ref-ffffffffffffffffffffffffffffffff.png [temp]",
+       "role": "target"
+      }
+     ],
+     "schema": "studio.image-workflow-request/1",
+     "target_id": "p-h3-image-lora-edit-v1"
+    }
+   },
+   "operation": "workflow_edit",
+   "target_id": "p-h3-image-lora-edit-v1"
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "studio.image-operation/1",
+  "kind": "image_prepare_operation",
+  "context_id": "imgctx_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "target_kind": "image_update_draft",
+  "expected_revision": 2,
+  "target_scope": {
+    "scope_kind": "image_context",
+    "context_id": "imgctx_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "work_id": "imgwork_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "material_id": null
+  },
+  "payload": {
+    "work_id": "imgwork_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "draft": {
+      "intent": "A quiet portrait at dawn, rain on the window, preserve the cobalt scarf.",
+      "notes": "Keep the face natural; no automatic style substitution.",
+      "references": [
+        {
+          "reference_id": "imgref_cccccccccccccccccccccccccccccccc",
+          "material_id": "imgmat_dddddddddddddddddddddddddddddddd",
+          "role": "cobalt scarf",
+          "instruction": "Use the scarf colour and weave as visual reference.",
+          "preserve": "Do not change the scarf to a different garment."
+        }
+      ],
+      "alternatives": [],
+      "based_on_revision_id": "imgrev_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    }
+  }
+}

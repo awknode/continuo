@@ -1,0 +1,32 @@
+{
+  "_comment": "A Video page state as Continuo 1.1.x saved it (use-shoot-persistence.js at public-1.1.1): the page's own waiting list (pending) and the take in flight (outgoing) with queueSchemaVersion 2. 1.2.0 keeps version 2: on first load they are sent once into the shared take line, outgoing first, then pending in saved order.",
+  "queueSchemaVersion": 2,
+  "selectedProviderId": "comfyui-local",
+  "selectedTargetId": "minimax-h3-t2v",
+  "heldQueue": [],
+  "jobs": [],
+  "lastSubmitAt": 1763400000000,
+  "outgoing": {
+    "key": "1763400000000-a1", "mode": "text_to_video", "name": "Take 1", "folder": "", "filename": "", "attempts": 0,
+    "args": { "prompt": "Harbour crane at dusk", "duration_seconds": 5, "seed": 11, "aspect_ratio": "16:9 (Widescreen)", "megapixels": 1 },
+    "providerId": "comfyui-local", "targetId": "minimax-h3-t2v", "providerLabel": "Local", "targetLabel": "MiniMax H3 · Text",
+    "rowContract": 4, "expectedProjectId": null, "approvedRoots": [], "originContextKey": "no-project", "contextEpoch": 1,
+    "clientRequestId": "w47p2-saved-0001"
+  },
+  "pending": [
+    {
+      "key": "1763400005000-b2", "mode": "text_to_video", "name": "Take 2", "folder": "", "filename": "", "attempts": 0,
+      "args": { "prompt": "Rain on the tram window", "duration_seconds": 5, "seed": 12, "aspect_ratio": "16:9 (Widescreen)", "megapixels": 1 },
+      "providerId": "comfyui-local", "targetId": "minimax-h3-t2v", "providerLabel": "Local", "targetLabel": "MiniMax H3 · Text",
+      "rowContract": 4, "expectedProjectId": null, "approvedRoots": [], "originContextKey": "no-project", "contextEpoch": 1,
+      "clientRequestId": "w47p2-saved-0002"
+    },
+    {
+      "key": "1763400009000-c3", "mode": "text_to_video", "name": "Take 3", "folder": "", "filename": "", "attempts": 0,
+      "args": { "prompt": "Gull over the pier", "duration_seconds": 5, "seed": 13, "aspect_ratio": "16:9 (Widescreen)", "megapixels": 1 },
+      "providerId": "comfyui-local", "targetId": "minimax-h3-t2v", "providerLabel": "Local", "targetLabel": "MiniMax H3 · Text",
+      "rowContract": 4, "expectedProjectId": null, "approvedRoots": [], "originContextKey": "no-project", "contextEpoch": 1,
+      "clientRequestId": "w47p2-saved-0003"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "studio.image-operation/2",
+  "kind": "film_image_preview_new_reference_ready",
+  "branch_version": "new_reference/1",
+  "owner_scope": "film_owner:prj_99999999999999999999999999999999",
+  "expected_revision": 1,
+  "target_scope": {
+    "scope_kind": "film_binding",
+    "project_id": "prj_99999999999999999999999999999999",
+    "binding_id": "imgbind_66666666666666666666666666666666",
+    "film_reference_id": "filmref_77777777777777777777777777777777"
+  },
+  "operation_intent": {
+    "branch_version": "new_reference/1",
+    "target_scope": {
+      "scope_kind": "film_binding",
+      "project_id": "prj_99999999999999999999999999999999",
+      "binding_id": "imgbind_66666666666666666666666666666666",
+      "film_reference_id": "filmref_77777777777777777777777777777777"
+    },
+    "expected_revision": 1,
+    "label": "Dawn portrait reference",
+    "source_context_id": "imgctx_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "source_work_id": "imgwork_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "source_revision_id": "imgrev_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "snapshot_sha256": "5555555555555555555555555555555555555555555555555555555555555555"
+  },
+  "preview_token": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+  "expires_at": "2026-09-08T10:12:00Z",
+  "label": "Dawn portrait reference",
+  "source_context_id": "imgctx_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "source_work_id": "imgwork_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "source_revision_id": "imgrev_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+  "snapshot_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+  "snapshot": {
+    "revision": {
+      "revision_id": "imgrev_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "work_id": "imgwork_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "parent_revision_id": null,
+      "saved_at": "2026-09-08T09:59:00Z",
+      "content": {
+        "intent": "A quiet portrait at dawn.",
+        "intent_sha256": "04aa0cc581de8e37f66190fbdaf4ede093d12ec247b40a30764831a6268c7afc",
+        "notes": "Keep the face natural.",
+        "references": [],
+        "alternatives": []
+      },
+      "selected_artifact": "imgmat_dddddddddddddddddddddddddddddddd",
+      "material_ids": ["imgmat_dddddddddddddddddddddddddddddddd"]
+    },
+    "materials": [
+      {
+        "material_id": "imgmat_dddddddddddddddddddddddddddddddd",
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "media_type": "image",
+        "label": "dawn reference.png",
+        "availability": "available"
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "studio.image-operation/2",
+  "kind": "film_image_preview_new_reference",
+  "branch_version": "new_reference/1",
+  "expected_revision": 1,
+  "target_scope": {
+    "scope_kind": "film_binding_new_reference",
+    "project_id": "prj_99999999999999999999999999999999",
+    "binding_id": null,
+    "film_reference_id": null
+  },
+  "label": "Dawn portrait reference",
+  "source_context_id": "imgctx_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "source_work_id": "imgwork_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "source_revision_id": "imgrev_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+}

@@ -1,0 +1,102 @@
+{
+ "built_on": "b8c5197b",
+ "note": "w41-img-a F4: Anima Turbo create request snapshots built by build_snapshot on the base before the official negative, as a job persisted then stores them.",
+ "snapshots": {
+  "defaults": {
+   "api_graph_sha256": "ee308c511359d4ebd8c2f707a76a44de4953436845a9dbf3c75f505d0ac359b6",
+   "artist_input": {
+    "height": 1024,
+    "prompt": "1girl, short hair, holding a lantern on a harbour pier at dusk",
+    "seed": 0,
+    "width": 1024
+   },
+   "attach_policy": {
+    "expected_revision": 1,
+    "mode": "current",
+    "owner_token": "tok"
+   },
+   "capability_manifest_sha256": "af497492a81939fe90eeba38e86d4d7034784ca74ee4124d5c9f50eccf5a7235",
+   "context_basis": {
+    "basis_content_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "basis_kind": "draft",
+    "context_id": "imgctx_44444444444444444444444444444444",
+    "draft_generation": 0,
+    "revision_id": null,
+    "work_id": "imgwork_77777777777777777777777777777777"
+   },
+   "effective_input": {
+    "output": {
+     "format": "png",
+     "kind": "image",
+     "size_policy": "explicit"
+    },
+    "owned_references": [],
+    "workflow": {
+     "controls": {
+      "aspect_ratio": "1:1 (Square)",
+      "cfg": 1.0,
+      "megapixels": 1.0,
+      "sampler": "euler_ancestral",
+      "scheduler": "beta",
+      "seed": 0,
+      "steps": 10
+     },
+     "prompt": "1girl, short hair, holding a lantern on a harbour pier at dusk",
+     "references": [],
+     "schema": "studio.image-workflow-request/1",
+     "target_id": "anima-turbo-create-v1"
+    }
+   },
+   "operation": "workflow_create",
+   "target_id": "anima-turbo-create-v1"
+  },
+  "guided": {
+   "api_graph_sha256": "ee308c511359d4ebd8c2f707a76a44de4953436845a9dbf3c75f505d0ac359b6",
+   "artist_input": {
+    "height": 1024,
+    "prompt": "1girl, short hair, holding a lantern on a harbour pier at dusk",
+    "seed": 7,
+    "width": 1024
+   },
+   "attach_policy": {
+    "expected_revision": 1,
+    "mode": "current",
+    "owner_token": "tok"
+   },
+   "capability_manifest_sha256": "af497492a81939fe90eeba38e86d4d7034784ca74ee4124d5c9f50eccf5a7235",
+   "context_basis": {
+    "basis_content_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "basis_kind": "draft",
+    "context_id": "imgctx_44444444444444444444444444444444",
+    "draft_generation": 0,
+    "revision_id": null,
+    "work_id": "imgwork_77777777777777777777777777777777"
+   },
+   "effective_input": {
+    "output": {
+     "format": "png",
+     "kind": "image",
+     "size_policy": "explicit"
+    },
+    "owned_references": [],
+    "workflow": {
+     "controls": {
+      "aspect_ratio": "1:1 (Square)",
+      "cfg": 4.0,
+      "megapixels": 1.0,
+      "sampler": "euler_ancestral",
+      "scheduler": "beta",
+      "seed": 7,
+      "steps": 30
+     },
+     "prompt": "1girl, short hair, holding a lantern on a harbour pier at dusk",
+     "references": [],
+     "schema": "studio.image-workflow-request/1",
+     "target_id": "anima-turbo-create-v1"
+    }
+   },
+   "operation": "workflow_create",
+   "target_id": "anima-turbo-create-v1"
+  }
+ }
+}

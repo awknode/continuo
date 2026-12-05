@@ -1,0 +1,31 @@
+{
+  "schema": "studio.image-operation/2",
+  "kind": "image_prepare_operation",
+  "branch_version": "new_reference/1",
+  "owner_scope": "film_owner:prj_99999999999999999999999999999999",
+  "context_id": "imgctx_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "target_kind": "film_image_adopt_new_reference",
+  "expected_revision": 1,
+  "target_scope": {
+    "scope_kind": "film_binding",
+    "project_id": "prj_99999999999999999999999999999999",
+    "binding_id": "imgbind_66666666666666666666666666666666",
+    "film_reference_id": "filmref_77777777777777777777777777777777"
+  },
+  "operation_intent": {
+    "branch_version": "new_reference/1",
+    "target_scope": {
+      "scope_kind": "film_binding",
+      "project_id": "prj_99999999999999999999999999999999",
+      "binding_id": "imgbind_66666666666666666666666666666666",
+      "film_reference_id": "filmref_77777777777777777777777777777777"
+    },
+    "expected_revision": 1,
+    "label": "Dawn portrait reference",
+    "source_context_id": "imgctx_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "source_work_id": "imgwork_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "source_revision_id": "imgrev_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "snapshot_sha256": "5555555555555555555555555555555555555555555555555555555555555555"
+  },
+  "payload": {"preview_token": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"}
+}

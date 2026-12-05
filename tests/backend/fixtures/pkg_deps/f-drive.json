@@ -1,0 +1,90 @@
+{
+  "ok": false,
+  "checks": [
+    {
+      "name": "manifest",
+      "ok": true,
+      "detail": "plugin.yaml parses"
+    },
+    {
+      "name": "manifest fields",
+      "ok": true,
+      "detail": "name, version, description present"
+    },
+    {
+      "name": "requires_hermes",
+      "ok": true,
+      "detail": "spec '>=0.22.7' parses"
+    },
+    {
+      "name": "config schema",
+      "ok": true,
+      "detail": "not declared"
+    },
+    {
+      "name": "requires_env",
+      "ok": true,
+      "detail": "all entries UPPER_SNAKE"
+    },
+    {
+      "name": "oauth",
+      "ok": true,
+      "detail": "not declared"
+    },
+    {
+      "name": "loadable",
+      "ok": true,
+      "detail": "entry: __init__.py, desktop/plugin.js"
+    },
+    {
+      "name": "python dependencies",
+      "ok": true,
+      "detail": "4 requirements from manifest"
+    },
+    {
+      "name": "capability probe",
+      "ok": false,
+      "detail": "capability probe produced no result (exit 3221225794)"
+    },
+    {
+      "name": "built-in tool collisions",
+      "ok": true,
+      "detail": "no collisions"
+    },
+    {
+      "name": "security scan",
+      "ok": true,
+      "detail": "caution"
+    },
+    {
+      "name": "no core override",
+      "ok": true,
+      "detail": "no runtime rebinds of Hermes core"
+    },
+    {
+      "name": "desktop surface",
+      "ok": true,
+      "detail": "stays inside the plugin SDK surface"
+    }
+  ],
+  "warnings": [
+    "security scan caution: proc_access (path_boundary.py:1077)",
+    "private core imports (catalog rule 9: public surfaces only; these can break on any release): dashboard/studio_core/image_core/caller_scope.py:117 hermes_cli.dashboard_auth.base.Session; dashboard/studio_core/image_core/caller_scope.py:143 hermes_cli.web_server. Use ctx.* / documented plugin APIs, or open an issue for the seam you need.",
+    "desktop surface review (catalog rule 8: SDK surface only): raw bridge window.hermesDesktop (desktop/plugin.js:20067); app markup selector (desktop/plugin.js:27101); app markup selector (desktop/plugin.js:28093); app markup selector (desktop/plugin.js:29095); app markup selector (desktop/plugin.js:34656); app markup selector (desktop/plugin.js:36574); app markup selector (desktop/plugin.js:36927); app markup selector (desktop/plugin.js:39369) (+53 more). Use ctx.files / ctx.os / host.request and SDK slots, or open an issue for the hook you need."
+  ],
+  "isolation": {
+    "verdict": "host",
+    "host_ready": true,
+    "reasons": [],
+    "notes": [
+      "dashboard backend API is served through the plugin host (buffered responses)"
+    ],
+    "ctx_methods": [
+      "register_operation",
+      "register_provider",
+      "register_route_tools",
+      "register_target",
+      "register_tool"
+    ]
+  }
+}

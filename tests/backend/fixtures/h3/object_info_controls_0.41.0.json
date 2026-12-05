@@ -1,0 +1,2476 @@
+{
+ "BlockSparseAttention": {
+  "api_node": false,
+  "category": "model/patch",
+  "deprecated": false,
+  "description": "Applies block-sparse attention to eligible model attention layers, reducing compute for long sequences. The speed gain grows with sequence length since short sequences are usually faster dense. Outside the start/end_percent, dense_blocks and under min_tokens, the model uses the dense model attention backend. Use the node Model Attention Backend to select that fallback.",
+  "dev_only": false,
+  "display_name": "Model Sparse Attention",
+  "essentials_category": null,
+  "experimental": true,
+  "has_intermediate_output": false,
+  "input": {
+   "required": {
+    "dense_blocks": [
+     "STRING",
+     {
+      "advanced": true,
+      "default": "",
+      "multiline": false,
+      "tooltip": "Transformer blocks that always run dense, e.g. '0, 1, 47-49'."
+     }
+    ],
+    "end_percent": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "max": 1.0,
+      "min": 0.0,
+      "step": 0.01,
+      "tooltip": "Percentage point when sparse attention ends. After this point, attention returns to dense."
+     }
+    ],
+    "extra_tokens": [
+     "INT",
+     {
+      "advanced": true,
+      "default": 256,
+      "max": 256,
+      "min": 0,
+      "step": 64,
+      "tooltip": "Extra top-scoring tokens each query block attends beyond its selected blocks. Closer to dense for more attention time; 256 recommended, 0 disables. Ignored for VSA."
+     }
+    ],
+    "min_tokens": [
+     "INT",
+     {
+      "advanced": true,
+      "default": 12288,
+      "max": 1048576,
+      "min": 0,
+      "step": 512,
+      "tooltip": "Sequences shorter than this stay dense."
+     }
+    ],
+    "model": [
+     "MODEL",
+     {
+      "tooltip": "The model to patch."
+     }
+    ],
+    "selection": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "display_name": "method",
+      "options": [
+       {
+        "inputs": {
+         "required": {
+          "tau": [
+           "FLOAT",
+           {
+            "default": 1.3,
+            "max": 4.0,
+            "min": 0.0,
+            "step": 0.05,
+            "tooltip": "Threshold in score-distribution sigmas. Higher is sparser: 1.0 keeps ~16% of key blocks exact, 1.5 ~7%, 2.0 ~2.7%."
+           }
+          ]
+         }
+        },
+        "key": "sol-attn"
+       },
+       {
+        "inputs": {
+         "required": {
+          "keep_percent": [
+           "FLOAT",
+           {
+            "default": 10.0,
+            "max": 95.0,
+            "min": 0.5,
+            "step": 0.5,
+            "tooltip": "Percent of key blocks each query block keeps exactly (sinks and the diagonal ride on top). The selection SLA-style LoRAs are distilled against; without such a LoRA higher is closer to dense."
+           }
+          ]
+         }
+        },
+        "key": "sla"
+       },
+       {
+        "inputs": {
+         "required": {
+          "keep_percent": [
+           "FLOAT",
+           {
+            "default": 10.0,
+            "max": 95.0,
+            "min": 0.5,
+            "step": 0.5,
+            "tooltip": "Percent of video cubes each query cube keeps; FastH3-VSA checkpoints are trained at 10. Uses the model's to_gate_compress layers for the coarse branch when present."
+           }
+          ]
+         }
+        },
+        "key": "vsa"
+       }
+      ],
+      "tooltip": "Method used to choose key blocks for full token-level attention. sol-attn: Sparsifying Online Attention uses a training-free adaptive threshold for each attention head and query block. sla: Sparse-Linear Attention keeps a fixed percentage of the highest-scoring key blocks; use only with model weights trained for this pattern. vsa: Video Sparse Attention (FastVideo) uses 3D video-cube tiling and a learned coarse attention branch; requires FastH3 model weights."
+     }
+    ],
+    "sink_conditioning": [
+     "COMBO",
+     {
+      "advanced": true,
+      "default": "exact_kv_and_rows",
+      "multiselect": false,
+      "options": [
+       "exact_kv",
+       "exact_kv_and_rows",
+       "off"
+      ],
+      "tooltip": "MiniMax-H3 only. exact_kv: every query attends the packed text/audio/reference rows exactly (~3% cost). exact_kv_and_rows: additionally runs the target-audio query rows dense (keeps generated audio intact)."
+     }
+    ],
+    "start_percent": [
+     "FLOAT",
+     {
+      "default": 0.2,
+      "max": 1.0,
+      "min": 0.0,
+      "step": 0.01,
+      "tooltip": "Percentage point when sparse attention begins. Before this point, attention stays dense."
+     }
+    ],
+    "verbose": [
+     "BOOLEAN",
+     {
+      "advanced": true,
+      "default": false,
+      "tooltip": "Logs whether each attention shape used sparse attention or why it stayed dense."
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model",
+    "selection",
+    "start_percent",
+    "end_percent",
+    "dense_blocks",
+    "min_tokens",
+    "extra_tokens",
+    "sink_conditioning",
+    "verbose"
+   ]
+  },
+  "is_input_list": false,
+  "name": "BlockSparseAttention",
+  "output": [
+   "MODEL"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_matchtypes": null,
+  "output_name": [
+   "model"
+  ],
+  "output_node": false,
+  "output_tooltips": [
+   "The model with block-sparse attention applied."
+  ],
+  "price_badge": null,
+  "python_module": "comfy_extras.nodes_sparse_attention",
+  "search_aliases": [
+   "Block Sparse Attention"
+  ]
+ },
+ "ClownOptions_ExtraOptions_Beta": {
+  "category": "RES4LYF/sampler_options",
+  "description": "",
+  "display_name": "ClownOptions Extra Options",
+  "has_intermediate_output": false,
+  "input": {
+   "optional": {
+    "options": [
+     "OPTIONS"
+    ]
+   },
+   "required": {
+    "extra_options": [
+     "STRING",
+     {
+      "default": "",
+      "multiline": true
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "optional": [
+    "options"
+   ],
+   "required": [
+    "extra_options"
+   ]
+  },
+  "is_input_list": false,
+  "name": "ClownOptions_ExtraOptions_Beta",
+  "output": [
+   "OPTIONS"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "options"
+  ],
+  "output_node": false,
+  "python_module": "custom_nodes.RES4LYF",
+  "search_aliases": []
+ },
+ "ClownsharKSampler_Beta": {
+  "api_node": false,
+  "category": "RES4LYF/samplers",
+  "deprecated": false,
+  "description": "",
+  "dev_only": false,
+  "display_name": "ClownsharKSampler",
+  "essentials_category": null,
+  "experimental": false,
+  "has_intermediate_output": false,
+  "input": {
+   "optional": {
+    "guides": [
+     "GUIDES",
+     {}
+    ],
+    "latent_image": [
+     "LATENT",
+     {}
+    ],
+    "model": [
+     "MODEL",
+     {}
+    ],
+    "negative": [
+     "CONDITIONING",
+     {}
+    ],
+    "options_group": [
+     "COMFY_AUTOGROW_V3",
+     {
+      "template": {
+       "input": {
+        "optional": {
+         "options": [
+          "OPTIONS",
+          {}
+         ]
+        },
+        "required": {}
+       },
+       "max": 20,
+       "min": 0,
+       "prefix": "options"
+      }
+     }
+    ],
+    "positive": [
+     "CONDITIONING",
+     {}
+    ],
+    "sigmas": [
+     "SIGMAS",
+     {}
+    ]
+   },
+   "required": {
+    "bongmath": [
+     "BOOLEAN",
+     {
+      "default": true
+     }
+    ],
+    "cfg": [
+     "FLOAT",
+     {
+      "default": 5.5,
+      "max": 100.0,
+      "min": -100.0,
+      "round": false,
+      "step": 0.01
+     }
+    ],
+    "denoise": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "max": 10000.0,
+      "min": -10000.0,
+      "step": 0.01
+     }
+    ],
+    "eta": [
+     "FLOAT",
+     {
+      "default": 0.5,
+      "max": 100.0,
+      "min": -100.0,
+      "round": false,
+      "step": 0.01,
+      "tooltip": "Calculated noise amount to be added, then removed, after each step."
+     }
+    ],
+    "sampler_mode": [
+     "COMBO",
+     {
+      "default": "standard",
+      "multiselect": false,
+      "options": [
+       "unsample",
+       "standard",
+       "resample"
+      ]
+     }
+    ],
+    "sampler_name": [
+     "COMBO",
+     {
+      "default": "multistep/res_2m",
+      "multiselect": false,
+      "options": [
+       "none",
+       "multistep/res_2m",
+       "multistep/res_3m",
+       "multistep/dpmpp_2m",
+       "multistep/dpmpp_3m",
+       "multistep/abnorsett_2m",
+       "multistep/abnorsett_3m",
+       "multistep/abnorsett_4m",
+       "multistep/deis_2m",
+       "multistep/deis_3m",
+       "multistep/deis_4m",
+       "exponential/res_2s_rkmk2e",
+       "exponential/res_2s",
+       "exponential/res_2s_stable",
+       "exponential/res_3s",
+       "exponential/res_3s_non-monotonic",
+       "exponential/res_3s_alt",
+       "exponential/res_3s_cox_matthews",
+       "exponential/res_3s_lie",
+       "exponential/res_3s_sunstar",
+       "exponential/res_3s_strehmel_weiner",
+       "exponential/res_4s_krogstad",
+       "exponential/res_4s_krogstad_alt",
+       "exponential/res_4s_strehmel_weiner",
+       "exponential/res_4s_strehmel_weiner_alt",
+       "exponential/res_4s_cox_matthews",
+       "exponential/res_4s_cfree4",
+       "exponential/res_4s_friedli",
+       "exponential/res_4s_minchev",
+       "exponential/res_4s_munthe-kaas",
+       "exponential/res_5s",
+       "exponential/res_5s_hochbruck-ostermann",
+       "exponential/res_6s",
+       "exponential/res_8s",
+       "exponential/res_8s_alt",
+       "exponential/res_10s",
+       "exponential/res_15s",
+       "exponential/res_16s",
+       "exponential/etdrk2_2s",
+       "exponential/etdrk3_a_3s",
+       "exponential/etdrk3_b_3s",
+       "exponential/etdrk4_4s",
+       "exponential/etdrk4_4s_alt",
+       "exponential/dpmpp_2s",
+       "exponential/dpmpp_sde_2s",
+       "exponential/dpmpp_3s",
+       "exponential/lawson2a_2s",
+       "exponential/lawson2b_2s",
+       "exponential/lawson4_4s",
+       "exponential/lawson41-gen_4s",
+       "exponential/lawson41-gen-mod_4s",
+       "exponential/ddim",
+       "hybrid/pec423_2h2s",
+       "hybrid/pec433_2h3s",
+       "hybrid/abnorsett2_1h2s",
+       "hybrid/abnorsett3_2h2s",
+       "hybrid/abnorsett4_3h2s",
+       "hybrid/lawson42-gen-mod_1h4s",
+       "hybrid/lawson43-gen-mod_2h4s",
+       "hybrid/lawson44-gen-mod_3h4s",
+       "hybrid/lawson45-gen-mod_4h4s",
+       "linear/ralston_2s",
+       "linear/ralston_3s",
+       "linear/ralston_4s",
+       "linear/midpoint_2s",
+       "linear/heun_2s",
+       "linear/heun_3s",
+       "linear/houwen-wray_3s",
+       "linear/kutta_3s",
+       "linear/ssprk3_3s",
+       "linear/ssprk4_4s",
+       "linear/rk38_4s",
+       "linear/rk4_4s",
+       "linear/rk5_7s",
+       "linear/rk6_7s",
+       "linear/bogacki-shampine_4s",
+       "linear/bogacki-shampine_7s",
+       "linear/dormand-prince_6s",
+       "linear/dormand-prince_13s",
+       "linear/tsi_7s",
+       "linear/euler",
+       "diag_implicit/irk_exp_diag_2s",
+       "diag_implicit/kraaijevanger_spijker_2s",
+       "diag_implicit/qin_zhang_2s",
+       "diag_implicit/pareschi_russo_2s",
+       "diag_implicit/pareschi_russo_alt_2s",
+       "diag_implicit/crouzeix_2s",
+       "diag_implicit/crouzeix_3s",
+       "diag_implicit/crouzeix_3s_alt",
+       "fully_implicit/gauss-legendre_2s",
+       "fully_implicit/gauss-legendre_3s",
+       "fully_implicit/gauss-legendre_4s",
+       "fully_implicit/gauss-legendre_4s_alternating_a",
+       "fully_implicit/gauss-legendre_4s_ascending_a",
+       "fully_implicit/gauss-legendre_4s_alt",
+       "fully_implicit/gauss-legendre_5s",
+       "fully_implicit/gauss-legendre_5s_ascending",
+       "fully_implicit/radau_ia_2s",
+       "fully_implicit/radau_ia_3s",
+       "fully_implicit/radau_iia_2s",
+       "fully_implicit/radau_iia_3s",
+       "fully_implicit/radau_iia_3s_alt",
+       "fully_implicit/radau_iia_5s",
+       "fully_implicit/radau_iia_7s",
+       "fully_implicit/radau_iia_9s",
+       "fully_implicit/radau_iia_11s",
+       "fully_implicit/lobatto_iiia_2s",
+       "fully_implicit/lobatto_iiia_3s",
+       "fully_implicit/lobatto_iiia_4s",
+       "fully_implicit/lobatto_iiib_2s",
+       "fully_implicit/lobatto_iiib_3s",
+       "fully_implicit/lobatto_iiib_4s",
+       "fully_implicit/lobatto_iiic_2s",
+       "fully_implicit/lobatto_iiic_3s",
+       "fully_implicit/lobatto_iiic_4s",
+       "fully_implicit/lobatto_iiic_star_2s",
+       "fully_implicit/lobatto_iiic_star_3s",
+       "fully_implicit/lobatto_iiid_2s",
+       "fully_implicit/lobatto_iiid_3s"
+      ]
+     }
+    ],
+    "scheduler": [
+     "COMBO",
+     {
+      "default": "beta57",
+      "multiselect": false,
+      "options": [
+       "simple",
+       "sgm_uniform",
+       "karras",
+       "exponential",
+       "ddim_uniform",
+       "beta",
+       "normal",
+       "linear_quadratic",
+       "kl_optimal",
+       "beta57",
+       "bong_tangent"
+      ]
+     }
+    ],
+    "seed": [
+     "INT",
+     {
+      "default": 0,
+      "max": 18446744073709551615,
+      "min": -1
+     }
+    ],
+    "steps": [
+     "INT",
+     {
+      "default": 30,
+      "max": 10000,
+      "min": 1
+     }
+    ],
+    "steps_to_run": [
+     "INT",
+     {
+      "default": -1,
+      "max": 10000,
+      "min": -1
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "optional": [
+    "model",
+    "positive",
+    "negative",
+    "latent_image",
+    "sigmas",
+    "guides",
+    "options_group"
+   ],
+   "required": [
+    "eta",
+    "sampler_name",
+    "scheduler",
+    "steps",
+    "steps_to_run",
+    "denoise",
+    "cfg",
+    "seed",
+    "sampler_mode",
+    "bongmath"
+   ]
+  },
+  "is_input_list": false,
+  "name": "ClownsharKSampler_Beta",
+  "output": [
+   "LATENT",
+   "LATENT",
+   "OPTIONS"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false
+  ],
+  "output_matchtypes": null,
+  "output_name": [
+   "output",
+   "denoised",
+   "options"
+  ],
+  "output_node": false,
+  "output_tooltips": [
+   null,
+   null,
+   null
+  ],
+  "price_badge": null,
+  "python_module": "custom_nodes.RES4LYF",
+  "search_aliases": null
+ },
+ "ClownsharkChainsampler_Beta": {
+  "api_node": false,
+  "category": "RES4LYF/samplers",
+  "deprecated": false,
+  "description": "",
+  "dev_only": false,
+  "display_name": "ClownsharkChainsampler",
+  "essentials_category": null,
+  "experimental": false,
+  "has_intermediate_output": false,
+  "input": {
+   "optional": {
+    "guides": [
+     "GUIDES",
+     {}
+    ],
+    "latent_image": [
+     "LATENT",
+     {}
+    ],
+    "model": [
+     "MODEL",
+     {}
+    ],
+    "negative": [
+     "CONDITIONING",
+     {}
+    ],
+    "options_group": [
+     "COMFY_AUTOGROW_V3",
+     {
+      "template": {
+       "input": {
+        "optional": {
+         "options": [
+          "OPTIONS",
+          {}
+         ]
+        },
+        "required": {}
+       },
+       "max": 20,
+       "min": 0,
+       "prefix": "options"
+      }
+     }
+    ],
+    "positive": [
+     "CONDITIONING",
+     {}
+    ],
+    "sigmas": [
+     "SIGMAS",
+     {}
+    ]
+   },
+   "required": {
+    "bongmath": [
+     "BOOLEAN",
+     {
+      "default": true
+     }
+    ],
+    "cfg": [
+     "FLOAT",
+     {
+      "default": 5.5,
+      "max": 10000.0,
+      "min": -10000.0,
+      "round": false,
+      "step": 0.01,
+      "tooltip": "Negative values use channelwise CFG."
+     }
+    ],
+    "eta": [
+     "FLOAT",
+     {
+      "default": 0.5,
+      "max": 100.0,
+      "min": -100.0,
+      "round": false,
+      "step": 0.01,
+      "tooltip": "Calculated noise amount to be added, then removed, after each step."
+     }
+    ],
+    "sampler_mode": [
+     "COMBO",
+     {
+      "default": "resample",
+      "multiselect": false,
+      "options": [
+       "unsample",
+       "resample"
+      ]
+     }
+    ],
+    "sampler_name": [
+     "COMBO",
+     {
+      "default": "multistep/res_2m",
+      "multiselect": false,
+      "options": [
+       "none",
+       "multistep/res_2m",
+       "multistep/res_3m",
+       "multistep/dpmpp_2m",
+       "multistep/dpmpp_3m",
+       "multistep/abnorsett_2m",
+       "multistep/abnorsett_3m",
+       "multistep/abnorsett_4m",
+       "multistep/deis_2m",
+       "multistep/deis_3m",
+       "multistep/deis_4m",
+       "exponential/res_2s_rkmk2e",
+       "exponential/res_2s",
+       "exponential/res_2s_stable",
+       "exponential/res_3s",
+       "exponential/res_3s_non-monotonic",
+       "exponential/res_3s_alt",
+       "exponential/res_3s_cox_matthews",
+       "exponential/res_3s_lie",
+       "exponential/res_3s_sunstar",
+       "exponential/res_3s_strehmel_weiner",
+       "exponential/res_4s_krogstad",
+       "exponential/res_4s_krogstad_alt",
+       "exponential/res_4s_strehmel_weiner",
+       "exponential/res_4s_strehmel_weiner_alt",
+       "exponential/res_4s_cox_matthews",
+       "exponential/res_4s_cfree4",
+       "exponential/res_4s_friedli",
+       "exponential/res_4s_minchev",
+       "exponential/res_4s_munthe-kaas",
+       "exponential/res_5s",
+       "exponential/res_5s_hochbruck-ostermann",
+       "exponential/res_6s",
+       "exponential/res_8s",
+       "exponential/res_8s_alt",
+       "exponential/res_10s",
+       "exponential/res_15s",
+       "exponential/res_16s",
+       "exponential/etdrk2_2s",
+       "exponential/etdrk3_a_3s",
+       "exponential/etdrk3_b_3s",
+       "exponential/etdrk4_4s",
+       "exponential/etdrk4_4s_alt",
+       "exponential/dpmpp_2s",
+       "exponential/dpmpp_sde_2s",
+       "exponential/dpmpp_3s",
+       "exponential/lawson2a_2s",
+       "exponential/lawson2b_2s",
+       "exponential/lawson4_4s",
+       "exponential/lawson41-gen_4s",
+       "exponential/lawson41-gen-mod_4s",
+       "exponential/ddim",
+       "hybrid/pec423_2h2s",
+       "hybrid/pec433_2h3s",
+       "hybrid/abnorsett2_1h2s",
+       "hybrid/abnorsett3_2h2s",
+       "hybrid/abnorsett4_3h2s",
+       "hybrid/lawson42-gen-mod_1h4s",
+       "hybrid/lawson43-gen-mod_2h4s",
+       "hybrid/lawson44-gen-mod_3h4s",
+       "hybrid/lawson45-gen-mod_4h4s",
+       "linear/ralston_2s",
+       "linear/ralston_3s",
+       "linear/ralston_4s",
+       "linear/midpoint_2s",
+       "linear/heun_2s",
+       "linear/heun_3s",
+       "linear/houwen-wray_3s",
+       "linear/kutta_3s",
+       "linear/ssprk3_3s",
+       "linear/ssprk4_4s",
+       "linear/rk38_4s",
+       "linear/rk4_4s",
+       "linear/rk5_7s",
+       "linear/rk6_7s",
+       "linear/bogacki-shampine_4s",
+       "linear/bogacki-shampine_7s",
+       "linear/dormand-prince_6s",
+       "linear/dormand-prince_13s",
+       "linear/tsi_7s",
+       "linear/euler",
+       "diag_implicit/irk_exp_diag_2s",
+       "diag_implicit/kraaijevanger_spijker_2s",
+       "diag_implicit/qin_zhang_2s",
+       "diag_implicit/pareschi_russo_2s",
+       "diag_implicit/pareschi_russo_alt_2s",
+       "diag_implicit/crouzeix_2s",
+       "diag_implicit/crouzeix_3s",
+       "diag_implicit/crouzeix_3s_alt",
+       "fully_implicit/gauss-legendre_2s",
+       "fully_implicit/gauss-legendre_3s",
+       "fully_implicit/gauss-legendre_4s",
+       "fully_implicit/gauss-legendre_4s_alternating_a",
+       "fully_implicit/gauss-legendre_4s_ascending_a",
+       "fully_implicit/gauss-legendre_4s_alt",
+       "fully_implicit/gauss-legendre_5s",
+       "fully_implicit/gauss-legendre_5s_ascending",
+       "fully_implicit/radau_ia_2s",
+       "fully_implicit/radau_ia_3s",
+       "fully_implicit/radau_iia_2s",
+       "fully_implicit/radau_iia_3s",
+       "fully_implicit/radau_iia_3s_alt",
+       "fully_implicit/radau_iia_5s",
+       "fully_implicit/radau_iia_7s",
+       "fully_implicit/radau_iia_9s",
+       "fully_implicit/radau_iia_11s",
+       "fully_implicit/lobatto_iiia_2s",
+       "fully_implicit/lobatto_iiia_3s",
+       "fully_implicit/lobatto_iiia_4s",
+       "fully_implicit/lobatto_iiib_2s",
+       "fully_implicit/lobatto_iiib_3s",
+       "fully_implicit/lobatto_iiib_4s",
+       "fully_implicit/lobatto_iiic_2s",
+       "fully_implicit/lobatto_iiic_3s",
+       "fully_implicit/lobatto_iiic_4s",
+       "fully_implicit/lobatto_iiic_star_2s",
+       "fully_implicit/lobatto_iiic_star_3s",
+       "fully_implicit/lobatto_iiid_2s",
+       "fully_implicit/lobatto_iiid_3s"
+      ]
+     }
+    ],
+    "steps_to_run": [
+     "INT",
+     {
+      "default": -1,
+      "max": 10000,
+      "min": -1
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "optional": [
+    "model",
+    "positive",
+    "negative",
+    "sigmas",
+    "latent_image",
+    "guides",
+    "options_group"
+   ],
+   "required": [
+    "eta",
+    "sampler_name",
+    "steps_to_run",
+    "cfg",
+    "sampler_mode",
+    "bongmath"
+   ]
+  },
+  "is_input_list": false,
+  "name": "ClownsharkChainsampler_Beta",
+  "output": [
+   "LATENT",
+   "LATENT",
+   "OPTIONS"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false
+  ],
+  "output_matchtypes": null,
+  "output_name": [
+   "output",
+   "denoised",
+   "options"
+  ],
+  "output_node": false,
+  "output_tooltips": [
+   null,
+   null,
+   null
+  ],
+  "price_badge": null,
+  "python_module": "custom_nodes.RES4LYF",
+  "search_aliases": null
+ },
+ "ConditioningZeroOut": {
+  "category": "model/conditioning/transform",
+  "description": "",
+  "display_name": "Conditioning Zero Out",
+  "has_intermediate_output": false,
+  "input": {
+   "required": {
+    "conditioning": [
+     "CONDITIONING"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "conditioning"
+   ]
+  },
+  "is_input_list": false,
+  "name": "ConditioningZeroOut",
+  "output": [
+   "CONDITIONING"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "CONDITIONING"
+  ],
+  "output_node": false,
+  "python_module": "nodes",
+  "search_aliases": [
+   "null conditioning",
+   "clear conditioning"
+  ]
+ },
+ "DisableNoise": {
+  "api_node": false,
+  "category": "model/sampling/noise",
+  "deprecated": false,
+  "description": "",
+  "dev_only": false,
+  "display_name": null,
+  "essentials_category": null,
+  "experimental": false,
+  "has_intermediate_output": false,
+  "input": {
+   "required": {}
+  },
+  "input_order": {
+   "required": []
+  },
+  "is_input_list": false,
+  "name": "DisableNoise",
+  "output": [
+   "NOISE"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_matchtypes": null,
+  "output_name": [
+   "NOISE"
+  ],
+  "output_node": false,
+  "output_tooltips": [
+   null
+  ],
+  "price_badge": null,
+  "python_module": "comfy_extras.nodes_custom_sampler",
+  "search_aliases": [
+   "zero noise"
+  ]
+ },
+ "H3AdaLNLoRAFix": {
+  "api_node": false,
+  "category": "PlagueKind/model_patches/minimax",
+  "deprecated": false,
+  "description": "Rebases dense MiniMax-H3 LoRA AdaLN weights onto a pruned (curve-form) checkpoint, so they are applied instead of being skipped with 51 'ERROR lora ... adaln_proj' lines. Place it after your LoRA loader. Works in both directions: dense LoRA on a pruned base, or curve-form LoRA on a full one.",
+  "dev_only": false,
+  "display_name": "H3 AdaLN LoRA Fix",
+  "essentials_category": null,
+  "experimental": false,
+  "has_intermediate_output": false,
+  "input": {
+   "required": {
+    "mode": [
+     "COMBO",
+     {
+      "default": "port",
+      "multiselect": false,
+      "options": [
+       "port",
+       "strip",
+       "off"
+      ],
+      "tooltip": "port: rebase the AdaLN weights onto the basis the model actually uses - quiet log, and the timestep modulation is restored. strip: just drop the incompatible weights - quiet log, output identical to having no fix at all. off: passthrough, leaves the errors in place."
+     }
+    ],
+    "model": [
+     "MODEL",
+     {
+      "tooltip": "MODEL, after the LoRA loader(s)."
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model",
+    "mode"
+   ]
+  },
+  "is_input_list": false,
+  "name": "H3AdaLNLoRAFix",
+  "output": [
+   "MODEL"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_matchtypes": null,
+  "output_name": [
+   "MODEL"
+  ],
+  "output_node": false,
+  "output_tooltips": [
+   null
+  ],
+  "price_badge": null,
+  "python_module": "custom_nodes.plaguekind-nodes",
+  "search_aliases": null
+ },
+ "H3SLAAttention": {
+  "api_node": false,
+  "category": "PlagueKind/model_patches/minimax",
+  "deprecated": false,
+  "description": "Block-sparse attention for MiniMax-H3, matching the inference sequences benefit most, so the gain grows with resolution and duration; short ones fall back to dense automatically.",
+  "dev_only": false,
+  "display_name": "H3 SLA Attention",
+  "essentials_category": null,
+  "experimental": false,
+  "has_intermediate_output": false,
+  "input": {
+   "optional": {
+    "dense_backend": [
+     "COMBO",
+     {
+      "default": "comfy_kitchen",
+      "multiselect": false,
+      "options": [
+       "pytorch",
+       "comfy_kitchen",
+       "sage:auto",
+       "sage:qk_int8_pv_fp16_cuda",
+       "sage:qk_int8_pv_fp16_triton",
+       "sage:qk_int8_pv_fp8_cuda",
+       "sage:qk_int8_pv_fp8_cuda++",
+       "auto"
+      ],
+      "tooltip": "Attention kernel used on every dense fall-through (short sequences, dense_last_steps, dense_steps). 'comfy_kitchen' (default, Comfy Kitchen int8) is fast enough on the handful of dense steps this node runs to be worth its precision tradeoff there. 'pytorch' pins the plain reference kernel instead if you want zero quantization anywhere in the dense path, at real cost to dense-step speed -- dense steps are the ones this node already decided must be exact, so that's the safest choice if you're chasing maximum quality over speed there. The 'sage:*' modes match an existing sage-attention kernel dropdown one-for-one -- 'sage:auto' lets the sageattention package pick; the rest pin a specific kernel + pv_accum_dtype: fp16_cuda uses fp32 accum (safest), fp8_cuda uses fp32+fp32 (safest of the fp8 pair), fp8_cuda++ uses fp32+fp16 (faster, more overflow-prone -- try this first if fp8_cuda works but you want more speed). Needs the sageattention package installed; falls back to whatever's already active with a logged warning if it isn't, or if a specific kernel is missing from your installed version. 'auto' restores the old behaviour of using whatever backend is already active globally. The sparse path is unaffected by this setting either way -- it never goes through backend selection at all."
+     }
+    ],
+    "dense_last_steps": [
+     "INT",
+     {
+      "default": 0,
+      "max": 8,
+      "min": 0,
+      "tooltip": "Run the last N sampling steps at full attention. 0 matches the turbo LoRA's original distillation setup exactly. 1 costs a little speed and can recover fine detail, since the final step's error is the one you actually see. Stacks with dense_steps below rather than replacing it."
+     }
+    ],
+    "dense_steps": [
+     "STRING",
+     {
+      "default": "1",
+      "multiline": false,
+      "tooltip": "Explicit 0-based step indices to force dense, on top of dense_last_steps -- e.g. '0,1' or '0-2'. Early steps set global composition and prompt adherence, so keeping just those exact and sparsifying the rest can fix prompt-following regressions without paying for full attention on every step. Blank = none."
+     }
+    ],
+    "disable_fp16_accum": [
+     "BOOLEAN",
+     {
+      "default": true,
+      "label_off": "follow --fast",
+      "label_on": "disabled (recommended)",
+      "tooltip": "Force off the fp16/bf16 reduced-precision matmul reduction path for this model's sampling run, regardless of the global --fast fp16_accumulation flag. Measured to cost quality on H3 with no throughput gain. Turn off only to A/B against the global flag."
+     }
+    ],
+    "enabled": [
+     "BOOLEAN",
+     {
+      "default": true,
+      "label_off": "dense (bypass)",
+      "label_on": "sparse",
+      "tooltip": "Turn off to pass the model straight through, for a like-for-like speed baseline without rewiring."
+     }
+    ],
+    "engine": [
+     "COMBO",
+     {
+      "default": "comfy_kitchen",
+      "multiselect": false,
+      "options": [
+       "triton",
+       "comfy_kitchen"
+      ],
+      "tooltip": "Which attention implementation runs the sparse path. triton (default) is this node pack's own kernel -- every other widget above applies to it fully. comfy_kitchen instead calls comfy_kitchen's real compiled sol_attn kernel (Comfy-Org/ComfyUI PR #16072, needs comfy-kitchen>=0.2.32 installed): genuine CUDA int8 compute and a built-in pooled tail term, but it can only express ONE contiguous protected range, has no reference-quota tier, and has no cross-step stabilize_motion -- reference_protection, multi-span protect_ranges, and stabilize_motion are silently disabled (one-time log warning each) rather than approximated, and tail_correction/use_int8_qk above are ignored since the real kernel quantizes internally regardless, but now honours tail_correction's on/off setting rather than always applying it. Both fall back to dense the same as any other kernel failure if their kernel is unavailable or throws."
+     }
+    ],
+    "min_seq_len": [
+     "INT",
+     {
+      "default": 12228,
+      "max": 1000000,
+      "min": 0,
+      "step": 1024,
+      "tooltip": "Sequences shorter than this stay dense. Guards two things: the short text-refiner attention, which must never be sparsified, and low-resolution or short clips, where block selection would cost more than it saves. Lower it only if you know your sequence is long enough to benefit."
+     }
+    ],
+    "protect_audio": [
+     "BOOLEAN",
+     {
+      "default": false,
+      "label_off": "uniform (turbo parity)",
+      "label_on": "protect",
+      "tooltip": "Always attend blocks overlapping actual language tokens, target audio, and audio-reference segments. Visual-reference blocks are controlled separately. Disable only for turbo-style uniform sparsity; testing found partial or unprotected audio unstable for very little speed gain."
+     }
+    ],
+    "reference_protection": [
+     "COMBO",
+     {
+      "default": "Off",
+      "display_name": "Protect Vid/Ref",
+      "multiselect": false,
+      "options": [
+       "Heavy Enforcement",
+       "Light",
+       "Off"
+      ],
+      "tooltip": "Protect Image/Video Reference. Heavy Enforcement guarantees every Qwen vision-token, conditioning/image-reference, and video-reference block, matching the broad legacy prefix protection -- this is a reinforcement of those blocks, not a protection tuned for reference quality, and is most likely unusable with max ref size mode. Light uses fixed 0.85 reference sparsity and guarantees the best-scoring 15% of each visual-reference range. Off adds no special quota; references still participate in ordinary top-k. Default Off preserves the precise audio patch's fastest behaviour."
+     }
+    ],
+    "stabilize_motion": [
+     "BOOLEAN",
+     {
+      "default": false,
+      "label_off": "off",
+      "label_on": "on",
+      "tooltip": "Bias each layer's block selection toward what it picked last step, so a near-tie between two blocks doesn't flip for no reason and show up as a faint double-exposure on fast motion. Only target-video query rows are stabilized; text and audio choices remain step-local. It is a fix for that one specific symptom, not a general quality dial. - Uses more Vram "
+     }
+    ],
+    "tail_correction": [
+     "BOOLEAN",
+     {
+      "default": false,
+      "label_off": "off",
+      "label_on": "on (experimental)",
+      "tooltip": "Instead of a hard zero for every key block topk left out, fold in one pooled term standing in for all of them, so nothing leaves the softmax -- same idea as a widely-used block-sparse kernel's tail handling. Scored from the same pooled centroids selection already computes, so the only added cost is one more mean-pool of V plus a small reduction per call, not a second attention pass. Should help most at high sparsity, where the discarded tail is largest. Off by default: new, and its effect on H3 output quality specifically hasn't been validated the way sparsity_ratio's defaults have -- test before trusting it in a real render."
+     }
+    ],
+    "use_int8_qk": [
+     "BOOLEAN",
+     {
+      "default": true,
+      "label_off": "off",
+      "label_on": "on (experimental)",
+      "tooltip": "Quantize Q and K to int8 (per-token, dynamic scale) before the QK dot product on the selected topk blocks -- PV stays full precision (the mirror use_int8_pv toggle was removed from this node: its hidden widget could still be converted to an input socket and connected, which broke the node -- PV quantization is no longer exposed here). This is SageAttention's qk_int8_pv_fp16 split, not full int8 attention, and it's a different lever from dense_backend above: that setting only affects dense fall-through steps, this affects the sparse compute itself, on every sparse step. Ignored entirely when engine is comfy_kitchen, which quantizes internally regardless. UNTESTED ON HARDWARE: the quantize/dequantize math checks out against exact fp32 scores in isolation, but real speed, launch stability, and output quality on H3 have not been measured on a GPU. Try it against a known-good render before trusting it, and expect to possibly hit a launch failure on some GPU/Triton combinations before it's been shaken out."
+     }
+    ]
+   },
+   "required": {
+    "block_size": [
+     "COMBO",
+     {
+      "default": "32",
+      "multiselect": false,
+      "options": [
+       "32",
+       "64",
+       "128"
+      ],
+      "tooltip": "How many sequence tokens share one key selection. Unrelated to the model's 128-wide heads. This matters far more for audio than video: H3 packs audio at 80 rows per second, so a 128-row block forces 1.6 s of audio down one attention pattern, while the same 128 rows are only 3% of a video frame. Speech came out robotic at 128 and clean at 64, for about 2% more time -- halving the block doubles the block count, so the attention work is identical and only the routing gets finer. Use 128 only if you generate without meaningful audio. Coming down to 32 has increased the quality even further for marginal slowdown "
+     }
+    ],
+    "model": [
+     "MODEL",
+     {
+      "tooltip": "MODEL,"
+     }
+    ],
+    "sparsity_ratio": [
+     "FLOAT",
+     {
+      "default": 0.8,
+      "max": 0.95,
+      "min": 0.0,
+      "round": false,
+      "step": 0.05,
+      "tooltip": "Fraction of key blocks skipped. 0.85 is the shipped default and what the SLA turbo LoRA was distilled against; 0.90 is the value validated here and is ~15% faster. Sparsity did NOT turn out to drive the speech artefacts on H3 -- step count did, so use 6 steps rather than lowering this. Break-even is about 0.60 -- below that this kernel is SLOWER than dense attention,0.0 disables sparsity without removing the node."
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "optional": [
+    "min_seq_len",
+    "dense_last_steps",
+    "protect_audio",
+    "enabled",
+    "dense_steps",
+    "dense_backend",
+    "disable_fp16_accum",
+    "stabilize_motion",
+    "reference_protection",
+    "tail_correction",
+    "use_int8_qk",
+    "engine"
+   ],
+   "required": [
+    "model",
+    "sparsity_ratio",
+    "block_size"
+   ]
+  },
+  "is_input_list": false,
+  "name": "H3SLAAttention",
+  "output": [
+   "MODEL"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_matchtypes": null,
+  "output_name": [
+   "MODEL"
+  ],
+  "output_node": false,
+  "output_tooltips": [
+   null
+  ],
+  "price_badge": null,
+  "python_module": "custom_nodes.plaguekind-nodes",
+  "search_aliases": null
+ },
+ "KSamplerSelect": {
+  "api_node": false,
+  "category": "model/sampling/samplers",
+  "deprecated": false,
+  "description": "",
+  "dev_only": false,
+  "display_name": null,
+  "essentials_category": null,
+  "experimental": false,
+  "has_intermediate_output": false,
+  "input": {
+   "required": {
+    "sampler_name": [
+     "COMBO",
+     {
+      "multiselect": false,
+      "options": [
+       "euler",
+       "euler_cfg_pp",
+       "euler_ancestral",
+       "euler_ancestral_cfg_pp",
+       "heun",
+       "heunpp2",
+       "exp_heun_2_x0",
+       "exp_heun_2_x0_sde",
+       "dpm_2",
+       "dpm_2_ancestral",
+       "lms",
+       "dpm_fast",
+       "dpm_adaptive",
+       "dpmpp_2s_ancestral",
+       "dpmpp_2s_ancestral_cfg_pp",
+       "dpmpp_sde",
+       "dpmpp_sde_gpu",
+       "dpmpp_2m",
+       "dpmpp_2m_cfg_pp",
+       "dpmpp_2m_sde",
+       "dpmpp_2m_sde_gpu",
+       "dpmpp_2m_sde_heun",
+       "dpmpp_2m_sde_heun_gpu",
+       "dpmpp_3m_sde",
+       "dpmpp_3m_sde_gpu",
+       "ddpm",
+       "lcm",
+       "ipndm",
+       "ipndm_v",
+       "deis",
+       "cfgpp_ud10_ab",
+       "res_multistep",
+       "res_multistep_cfg_pp",
+       "res_multistep_ancestral",
+       "res_multistep_ancestral_cfg_pp",
+       "gradient_estimation",
+       "gradient_estimation_cfg_pp",
+       "er_sde",
+       "seeds_2",
+       "seeds_3",
+       "sa_solver",
+       "sa_solver_pece",
+       "ddim",
+       "uni_pc",
+       "uni_pc_bh2",
+       "legacy_rk",
+       "rk",
+       "rk_beta",
+       "deis_3m_ode",
+       "deis_2m_ode",
+       "deis_3m",
+       "deis_2m",
+       "res_6s_ode",
+       "res_5s_ode",
+       "res_3s_ode",
+       "res_2s_ode",
+       "res_3m_ode",
+       "res_2m_ode",
+       "res_6s",
+       "res_5s",
+       "res_3s",
+       "res_2s",
+       "res_3m",
+       "res_2m"
+      ]
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "sampler_name"
+   ]
+  },
+  "is_input_list": false,
+  "name": "KSamplerSelect",
+  "output": [
+   "SAMPLER"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_matchtypes": null,
+  "output_name": [
+   "SAMPLER"
+  ],
+  "output_node": false,
+  "output_tooltips": [
+   null
+  ],
+  "price_badge": null,
+  "python_module": "comfy_extras.nodes_custom_sampler",
+  "search_aliases": null
+ },
+ "LTXVConcatAVLatent": {
+  "api_node": false,
+  "category": "model/latent/ltxv",
+  "deprecated": false,
+  "description": "Merge a video latent and an audio latent into a joint AV latent (any AV model, e.g. LTXV or MiniMax H3).",
+  "dev_only": false,
+  "display_name": "Concat AV Latent",
+  "essentials_category": null,
+  "experimental": false,
+  "has_intermediate_output": false,
+  "input": {
+   "required": {
+    "audio_latent": [
+     "LATENT",
+     {}
+    ],
+    "video_latent": [
+     "LATENT",
+     {}
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "video_latent",
+    "audio_latent"
+   ]
+  },
+  "is_input_list": false,
+  "name": "LTXVConcatAVLatent",
+  "output": [
+   "LATENT"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_matchtypes": null,
+  "output_name": [
+   "latent"
+  ],
+  "output_node": false,
+  "output_tooltips": [
+   null
+  ],
+  "price_badge": null,
+  "python_module": "comfy_extras.nodes_lt",
+  "search_aliases": null
+ },
+ "LTXVSeparateAVLatent": {
+  "api_node": false,
+  "category": "model/latent/ltxv",
+  "deprecated": false,
+  "description": "Split a joint AV latent into its video and audio latents (any AV model, e.g. LTXV or MiniMax H3).",
+  "dev_only": false,
+  "display_name": "Separate AV Latent",
+  "essentials_category": null,
+  "experimental": false,
+  "has_intermediate_output": false,
+  "input": {
+   "required": {
+    "av_latent": [
+     "LATENT",
+     {}
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "av_latent"
+   ]
+  },
+  "is_input_list": false,
+  "name": "LTXVSeparateAVLatent",
+  "output": [
+   "LATENT",
+   "LATENT"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_matchtypes": null,
+  "output_name": [
+   "video_latent",
+   "audio_latent"
+  ],
+  "output_node": false,
+  "output_tooltips": [
+   null,
+   null
+  ],
+  "price_badge": null,
+  "python_module": "comfy_extras.nodes_lt",
+  "search_aliases": null
+ },
+ "LoraLoaderModelOnly": {
+  "category": "model/loaders",
+  "description": "This LoRAs loader is used to modify the diffusion model, altering the way in which latents are denoised such as applying styles. Multiple LoRA nodes can be linked together.",
+  "display_name": "Load LoRA",
+  "essentials_category": "Image Generation",
+  "has_intermediate_output": false,
+  "input": {
+   "required": {
+    "lora_name": [
+     [
+      "H3-motion-style-a.safetensors",
+      "krea2/krea2-style-d.safetensors",
+      "minimax_h3_turbo_v4_step600_ema_pruned_comfyui.safetensors"
+     ]
+    ],
+    "model": [
+     "MODEL"
+    ],
+    "strength_model": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "max": 100.0,
+      "min": -100.0,
+      "step": 0.01
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model",
+    "lora_name",
+    "strength_model"
+   ]
+  },
+  "is_input_list": false,
+  "name": "LoraLoaderModelOnly",
+  "output": [
+   "MODEL"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "MODEL"
+  ],
+  "output_node": false,
+  "output_tooltips": [
+   "The modified diffusion model.",
+   "The modified CLIP model."
+  ],
+  "python_module": "nodes",
+  "search_aliases": [
+   "lora",
+   "load lora",
+   "apply lora",
+   "lora loader",
+   "lora model"
+  ]
+ },
+ "ManualSigmas": {
+  "api_node": false,
+  "category": "model/sampling/sigmas",
+  "deprecated": false,
+  "description": "",
+  "dev_only": false,
+  "display_name": null,
+  "essentials_category": null,
+  "experimental": true,
+  "has_intermediate_output": false,
+  "input": {
+   "required": {
+    "sigmas": [
+     "STRING",
+     {
+      "default": "1, 0.5",
+      "multiline": false
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "sigmas"
+   ]
+  },
+  "is_input_list": false,
+  "name": "ManualSigmas",
+  "output": [
+   "SIGMAS"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_matchtypes": null,
+  "output_name": [
+   "SIGMAS"
+  ],
+  "output_node": false,
+  "output_tooltips": [
+   null
+  ],
+  "price_badge": null,
+  "python_module": "comfy_extras.nodes_custom_sampler",
+  "search_aliases": [
+   "custom noise schedule",
+   "define sigmas"
+  ]
+ },
+ "MiniMaxH3BlockCacheT8": {
+  "api_node": false,
+  "category": "advanced/model_patches",
+  "deprecated": false,
+  "description": "H3-specific F1B0 residual cache. Recomputes the first block and skips later blocks when both audio and video are stable.",
+  "dev_only": false,
+  "display_name": "MiniMax H3 Block Cache (T8)",
+  "essentials_category": null,
+  "experimental": true,
+  "has_intermediate_output": false,
+  "input": {
+   "required": {
+    "cache_device": [
+     "COMBO",
+     {
+      "advanced": true,
+      "default": "cpu",
+      "multiselect": false,
+      "options": [
+       "cpu",
+       "gpu"
+      ],
+      "tooltip": "CPU saves VRAM; GPU avoids residual transfers."
+     }
+    ],
+    "end_percent": [
+     "FLOAT",
+     {
+      "advanced": true,
+      "default": 0.95,
+      "max": 1.0,
+      "min": 0.0,
+      "step": 0.01,
+      "tooltip": "Sampling progress after which the cache is disabled."
+     }
+    ],
+    "max_consecutive_hits": [
+     "INT",
+     {
+      "advanced": true,
+      "default": 2,
+      "max": 10,
+      "min": 1,
+      "step": 1,
+      "tooltip": "Maximum cached forwards before a mandatory refresh."
+     }
+    ],
+    "metric_stride": [
+     "INT",
+     {
+      "advanced": true,
+      "default": 8,
+      "max": 32,
+      "min": 1,
+      "step": 1,
+      "tooltip": "Stride used for the audio/video stability metric. Lower values use more memory."
+     }
+    ],
+    "model": [
+     "MODEL",
+     {
+      "tooltip": "A native MiniMax H3 diffusion model."
+     }
+    ],
+    "residual_diff_threshold": [
+     "FLOAT",
+     {
+      "default": 0.12,
+      "max": 1.0,
+      "min": 0.0,
+      "step": 0.01,
+      "tooltip": "Higher values cache more model forwards and may change the result."
+     }
+    ],
+    "start_percent": [
+     "FLOAT",
+     {
+      "advanced": true,
+      "default": 0.08,
+      "max": 1.0,
+      "min": 0.0,
+      "step": 0.01,
+      "tooltip": "Sampling progress before which the cache stays in warmup."
+     }
+    ],
+    "verbose": [
+     "BOOLEAN",
+     {
+      "advanced": true,
+      "default": false,
+      "tooltip": "Log per-forward audio/video cache scores."
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model",
+    "residual_diff_threshold",
+    "start_percent",
+    "end_percent",
+    "max_consecutive_hits",
+    "cache_device",
+    "metric_stride",
+    "verbose"
+   ]
+  },
+  "is_input_list": false,
+  "name": "MiniMaxH3BlockCacheT8",
+  "output": [
+   "MODEL"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_matchtypes": null,
+  "output_name": [
+   "MODEL"
+  ],
+  "output_node": false,
+  "output_tooltips": [
+   "The cloned MiniMax H3 model with Block Cache."
+  ],
+  "price_badge": null,
+  "python_module": "custom_nodes.comfyui-minimax-h3-blockcache-T8",
+  "search_aliases": null
+ },
+ "MiniMaxH3MemoryEfficientSageAttentionPatch": {
+  "api_node": false,
+  "category": "KJNodes/minimax",
+  "deprecated": false,
+  "description": "EXPERIMENTAL! Activates custom sageattention on the MiniMax H3 self-attention to reduce peak VRAM usage, overrides the attention mode. Requires latest sageattention version.",
+  "dev_only": false,
+  "display_name": "MiniMax H3 Mem Eff Sage Attention Patch",
+  "essentials_category": null,
+  "experimental": true,
+  "has_intermediate_output": false,
+  "input": {
+   "required": {
+    "model": [
+     "MODEL",
+     {}
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model"
+   ]
+  },
+  "is_input_list": false,
+  "name": "MiniMaxH3MemoryEfficientSageAttentionPatch",
+  "output": [
+   "MODEL"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_matchtypes": null,
+  "output_name": [
+   "model"
+  ],
+  "output_node": false,
+  "output_tooltips": [
+   null
+  ],
+  "price_badge": null,
+  "python_module": "custom_nodes.comfyui-kjnodes",
+  "search_aliases": null
+ },
+ "MiniMaxH3SigmaShift": {
+  "api_node": false,
+  "category": "model/patch/minimax",
+  "deprecated": false,
+  "description": "Set the video/audio flow shifts.",
+  "dev_only": false,
+  "display_name": "ModelSamplingMiniMaxH3",
+  "essentials_category": null,
+  "experimental": false,
+  "has_intermediate_output": false,
+  "input": {
+   "required": {
+    "model": [
+     "MODEL",
+     {}
+    ],
+    "shift_audio": [
+     "FLOAT",
+     {
+      "default": 3.0,
+      "max": 100.0,
+      "min": 0.01,
+      "step": 0.01
+     }
+    ],
+    "shift_video": [
+     "FLOAT",
+     {
+      "default": 12.0,
+      "max": 100.0,
+      "min": 0.01,
+      "step": 0.01
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model",
+    "shift_video",
+    "shift_audio"
+   ]
+  },
+  "is_input_list": false,
+  "name": "MiniMaxH3SigmaShift",
+  "output": [
+   "MODEL"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_matchtypes": null,
+  "output_name": [
+   "MODEL"
+  ],
+  "output_node": false,
+  "output_tooltips": [
+   null
+  ],
+  "price_badge": null,
+  "python_module": "comfy_extras.nodes_minimax_h3",
+  "search_aliases": [
+   "sigma shift",
+   "minimax shift"
+  ]
+ },
+ "MinimaxH3LatentUpscaler3D": {
+  "api_node": false,
+  "category": "video/MinimaxH3",
+  "deprecated": false,
+  "description": "",
+  "dev_only": false,
+  "display_name": "Minimax H3 Latent Upscaler (3D)",
+  "essentials_category": null,
+  "experimental": false,
+  "has_intermediate_output": false,
+  "input": {
+   "required": {
+    "align": [
+     "INT",
+     {
+      "default": 32,
+      "max": 512,
+      "min": 1,
+      "step": 1,
+      "tooltip": "Pixel-space alignment. 32 is strictly recommended."
+     }
+    ],
+    "device": [
+     "COMBO",
+     {
+      "default": "cuda",
+      "multiselect": false,
+      "options": [
+       "cuda",
+       "rocm",
+       "cpu"
+      ]
+     }
+    ],
+    "enable_temporal_chunking": [
+     "BOOLEAN",
+     {
+      "default": true,
+      "tooltip": "Enable temporal chunking to save VRAM for long videos and fix end-frame flickering."
+     }
+    ],
+    "force_unload": [
+     "BOOLEAN",
+     {
+      "default": true,
+      "tooltip": "Unload model to CPU after inference to free VRAM for subsequent nodes. Disable if you run this node repeatedly to avoid reload overhead."
+     }
+    ],
+    "latent": [
+     "*",
+     {
+      "tooltip": "Input latent (image or video)."
+     }
+    ],
+    "mode": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "options": [
+       {
+        "inputs": {
+         "required": {
+          "scale": [
+           "FLOAT",
+           {
+            "default": 2.0,
+            "max": 4.0,
+            "min": 1.0,
+            "step": 0.05,
+            "tooltip": "Upscale factor."
+           }
+          ]
+         }
+        },
+        "key": "scale by multiplier"
+       },
+       {
+        "inputs": {
+         "required": {
+          "height": [
+           "INT",
+           {
+            "default": 704,
+            "max": 8192,
+            "min": 64,
+            "step": 8,
+            "tooltip": "Target pixel height."
+           }
+          ],
+          "width": [
+           "INT",
+           {
+            "default": 1280,
+            "max": 8192,
+            "min": 64,
+            "step": 8,
+            "tooltip": "Target pixel width."
+           }
+          ]
+         }
+        },
+        "key": "target dimensions"
+       },
+       {
+        "inputs": {
+         "required": {
+          "megapixels": [
+           "FLOAT",
+           {
+            "default": 1.0,
+            "max": 16.0,
+            "min": 0.1,
+            "step": 0.1,
+            "tooltip": "Target megapixels."
+           }
+          ]
+         }
+        },
+        "key": "megapixels"
+       }
+      ],
+      "tooltip": "How the target size is computed."
+     }
+    ],
+    "model_name": [
+     "COMBO",
+     {
+      "multiselect": false,
+      "options": [
+       "minimax_h3_latent_upscaler_3d_fp16.safetensors"
+      ],
+      "tooltip": "Minimax H3 upscale model."
+     }
+    ],
+    "precision": [
+     "COMBO",
+     {
+      "default": "fp16",
+      "multiselect": false,
+      "options": [
+       "fp32",
+       "fp16",
+       "bf16"
+      ]
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "latent",
+    "model_name",
+    "mode",
+    "align",
+    "enable_temporal_chunking",
+    "force_unload",
+    "device",
+    "precision"
+   ]
+  },
+  "is_input_list": false,
+  "name": "MinimaxH3LatentUpscaler3D",
+  "output": [
+   "*"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_matchtypes": null,
+  "output_name": [
+   "latent"
+  ],
+  "output_node": false,
+  "output_tooltips": [
+   "Upscaled latent."
+  ],
+  "price_badge": null,
+  "python_module": "custom_nodes.Comfyui_Minimax_h3_latent_Upscaler",
+  "search_aliases": [
+   "minimax",
+   "h3",
+   "latent",
+   "upscale",
+   "3d"
+  ]
+ },
+ "ModelAttentionBackend": {
+  "api_node": false,
+  "category": "model/patch",
+  "deprecated": false,
+  "description": "Selects the dense attention implementation for the model. When used with Block Sparse Attention, this backend is used whenever sparse attention is inactive or unsupported.",
+  "dev_only": false,
+  "display_name": "Model Attention Backend",
+  "essentials_category": null,
+  "experimental": true,
+  "has_intermediate_output": false,
+  "input": {
+   "required": {
+    "attention": [
+     "COMBO",
+     {
+      "default": "pytorch attention",
+      "display_name": "backend",
+      "multiselect": false,
+      "options": [
+       "pytorch attention",
+       "comfy kitchen attention"
+      ],
+      "tooltip": "The dense attention backend. Comfy Kitchen attention uses quantized INT8 attention and is available only on Nvidia and AMD GPUs."
+     }
+    ],
+    "model": [
+     "MODEL",
+     {
+      "tooltip": "The model to patch."
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model",
+    "attention"
+   ]
+  },
+  "is_input_list": false,
+  "name": "ModelAttentionBackend",
+  "output": [
+   "MODEL"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_matchtypes": null,
+  "output_name": [
+   "model"
+  ],
+  "output_node": false,
+  "output_tooltips": [
+   "The model with the selected attention backend."
+  ],
+  "price_badge": null,
+  "python_module": "comfy_extras.nodes_model_advanced",
+  "search_aliases": [
+   "comfy kitchen",
+   "attention",
+   "pytorch",
+   "kitchen attention"
+  ]
+ },
+ "PathchSageAttentionKJ": {
+  "category": "KJNodes/experimental",
+  "description": "Experimental node for patching attention mode. This doesn't use the model patching system and thus can't be disabled without running the node again with 'disabled' option.",
+  "display_name": "Patch Sage Attention KJ",
+  "experimental": true,
+  "has_intermediate_output": false,
+  "input": {
+   "optional": {
+    "allow_compile": [
+     "BOOLEAN",
+     {
+      "default": false,
+      "tooltip": "Allow the use of torch.compile for the sage attention function, requires latest sageattn 2.2.0 or higher."
+     }
+    ]
+   },
+   "required": {
+    "model": [
+     "MODEL"
+    ],
+    "sage_attention": [
+     [
+      "disabled",
+      "auto",
+      "sageattn_qk_int8_pv_fp16_cuda",
+      "sageattn_qk_int8_pv_fp16_triton",
+      "sageattn_qk_int8_pv_fp8_cuda",
+      "sageattn_qk_int8_pv_fp8_cuda++",
+      "sageattn3",
+      "sageattn3_per_block_mean"
+     ],
+     {
+      "default": false,
+      "tooltip": "Patch the attention of the model passing through this node to use sageattn. To revert, run this node again with the disabled option. Requires the sageattention library to be installed."
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "optional": [
+    "allow_compile"
+   ],
+   "required": [
+    "model",
+    "sage_attention"
+   ]
+  },
+  "is_input_list": false,
+  "name": "PathchSageAttentionKJ",
+  "output": [
+   "MODEL"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "MODEL"
+  ],
+  "output_node": false,
+  "python_module": "custom_nodes.comfyui-kjnodes",
+  "search_aliases": []
+ },
+ "SamplerCustomAdvanced": {
+  "api_node": false,
+  "category": "model/sampling/custom",
+  "deprecated": false,
+  "description": "",
+  "dev_only": false,
+  "display_name": null,
+  "essentials_category": null,
+  "experimental": false,
+  "has_intermediate_output": false,
+  "input": {
+   "required": {
+    "guider": [
+     "GUIDER",
+     {}
+    ],
+    "latent_image": [
+     "LATENT",
+     {}
+    ],
+    "noise": [
+     "NOISE",
+     {}
+    ],
+    "sampler": [
+     "SAMPLER",
+     {}
+    ],
+    "sigmas": [
+     "SIGMAS",
+     {}
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "noise",
+    "guider",
+    "sampler",
+    "sigmas",
+    "latent_image"
+   ]
+  },
+  "is_input_list": false,
+  "name": "SamplerCustomAdvanced",
+  "output": [
+   "LATENT",
+   "LATENT"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_matchtypes": null,
+  "output_name": [
+   "output",
+   "denoised_output"
+  ],
+  "output_node": false,
+  "output_tooltips": [
+   null,
+   null
+  ],
+  "price_badge": null,
+  "python_module": "comfy_extras.nodes_custom_sampler",
+  "search_aliases": null
+ },
+ "SpectrumApplyMiniMaxH3": {
+  "category": "sampling/spectrum",
+  "description": "",
+  "display_name": "Spectrum Apply MiniMax H3",
+  "has_intermediate_output": false,
+  "input": {
+   "optional": {
+    "anchor_residual_feedback": [
+     "BOOLEAN",
+     {
+      "default": false,
+      "tooltip": "Experimental video-scored actual-refresh guard; never injects a hidden residual. Disable offline_smoothing_replay before enabling this mode."
+     }
+    ],
+    "audio_blend_weight": [
+     "FLOAT",
+     {
+      "default": 0.0,
+      "max": 1.0,
+      "min": 0.0,
+      "step": 0.01,
+      "tooltip": "Direct audio spectral share. The default 0 prevents spectral mixing of audio rows. The default offline replay path also isolates capture from video-to-audio trajectory coupling."
+     }
+    ],
+    "bootstrap_first_forecast": [
+     "BOOLEAN",
+     {
+      "default": true,
+      "tooltip": "Forecast solver step 1 from the actual step-0 feature. Requires degree=1 and warmup_steps<=1; incompatible settings disable it with a console warning."
+     }
+    ],
+    "generic_correction_attenuation": [
+     [
+      "mode_default",
+      "no_attenuation",
+      "general_confidence",
+      "correction_reliability",
+      "combined_conservative"
+     ],
+     {
+      "default": "no_attenuation",
+      "tooltip": "Full-mode attenuation policy. no_attenuation is the validated coordinate_rls default. mode_default with legacy exactly preserves the previous correction path. This setting adds no transformer evaluation."
+     }
+    ],
+    "generic_correction_limit": [
+     "FLOAT",
+     {
+      "default": 0.4,
+      "max": 1.0,
+      "min": 0.01,
+      "step": 0.01,
+      "tooltip": "Symmetric gain-limit scale. 0.40 is validated with coordinate_rls/hard_clip; use 0.25 with legacy/rational/mode_default for the previous exact baseline."
+     }
+    ],
+    "generic_correction_limiter": [
+     [
+      "rational",
+      "hard_clip",
+      "tanh"
+     ],
+     {
+      "default": "hard_clip",
+      "tooltip": "Generic-correction gain limiter. hard_clip with limit 0.40 is the validated full-mode default. rational with 0.25 remains the exact legacy reproduction setting."
+     }
+    ],
+    "generic_correction_mode": [
+     [
+      "legacy",
+      "coordinate_rls",
+      "coordinate_rls_reliability",
+      "regional"
+     ],
+     {
+      "default": "coordinate_rls",
+      "tooltip": "Full-mode correction controller. coordinate_rls is the validated default from three-run hidden-space and decoded-media ER-SDE evidence. Legacy retains the exact previous EWMA path for reproduction. Regional mode remains experimental. No mode adds a transformer evaluation."
+     }
+    ],
+    "history_storage": [
+     [
+      "system_ram",
+      "vram"
+     ],
+     {
+      "default": "system_ram",
+      "tooltip": "Storage for the bounded causal history, capped by max_history. Offline replay uses the separate offline_archive_storage setting."
+     }
+    ],
+    "model_aware_mode": [
+     [
+      "off",
+      "schedule",
+      "schedule_confidence",
+      "full"
+     ],
+     {
+      "default": "off",
+      "tooltip": "Experimental model/patch-aware scheduling and confidence. 'schedule' may replace risky forecasts with actual evaluations. 'schedule_confidence' also adapts ridge regularization, usable degree, and spectral share without applying a correction. 'full' additionally applies the bounded generic latest-delta residual correction. Current controlled native ER-SDE testing prefers full single-pass among the compared model-aware quality modes. No equivalent conclusion is established for other samplers. The correction itself adds no denoiser forward."
+     }
+    ],
+    "model_aware_replay_generic_correction": [
+     "BOOLEAN",
+     {
+      "default": false,
+      "tooltip": "Offline replay-only legacy/ablation switch for model_aware_mode='full'. False is the supported default: do not transplant the causal PR #39 latest-delta scalar onto the different future-bracket replay direction. True explicitly restores that old replay transfer for regression/scientific reproduction. The causal PR #39 correction, validation attenuation, local/spectral blending, scheduling, and transformer NFE are unchanged."
+     }
+    ],
+    "model_aware_risk_threshold": [
+     "FLOAT",
+     {
+      "default": 0.65,
+      "max": 1.0,
+      "min": 0.0,
+      "step": 0.01,
+      "tooltip": "Advanced threshold for converting a prospective forecast into an actual model evaluation. Lower values are more conservative and may spend more NFEs."
+     }
+    ],
+    "model_aware_trust_shrinkage": [
+     "BOOLEAN",
+     {
+      "default": false,
+      "tooltip": "Experimental research/reproduction switch for model_aware_mode='full'. The supported default is false and current native ER-SDE perceptual A/B testing does not recommend promotion. Offline replay keeps the rejected causal-kappa transfer disabled and uses shadow-only diagnostics. No transformer evaluation is added."
+     }
+    ],
+    "offline_archive_storage": [
+     [
+      "system_ram",
+      "vram"
+     ],
+     {
+      "default": "system_ram",
+      "tooltip": "Storage for every actual anchor retained until offline replay completes. This archive is not capped by max_history. Keep system_ram for constrained GPUs; vram is an explicit speed/memory tradeoff."
+     }
+    ],
+    "offline_smoothing_replay": [
+     "BOOLEAN",
+     {
+      "default": true,
+      "tooltip": "Compatibility-safe default and historically validated H3 audio/stutter path: capture a local-only trajectory, then apply configured blends using past and future anchors without causal video-to-audio feedback. It uses a second sampler pass and retains every actual anchor. Current controlled native ER-SDE testing favored full single-pass for one recurring temporal facial artifact; replay remains supported."
+     }
+    ],
+    "sa_pece_forecast_policy": [
+     [
+      "max_speed",
+      "balanced",
+      "stable_start"
+     ],
+     {
+      "default": "balanced",
+      "tooltip": "Active SA-Solver PECE only. balanced is the released default after matched production testing; it keeps P0/P1 exact (clean 10-step topology: 11 actual / 8 forecast). max_speed protects only P0 (10/9) and trades one more actual evaluation for speed, while stable_start keeps P0/P1/P2 exact (12/7). Continuum, hard patch transitions, fallbacks, force-actual conditions, and a larger warmup_steps value always remain authoritative."
+     }
+    ],
+    "selective_rollback_correction": [
+     "BOOLEAN",
+     {
+      "default": false,
+      "tooltip": "Experimental thresholded, budgeted rollback for the reviewed deterministic Euler sampler only. Disable offline_smoothing_replay before enabling this mode."
+     }
+    ]
+   },
+   "required": {
+    "blend_weight": [
+     "FLOAT",
+     {
+      "default": 0.5,
+      "max": 1.0,
+      "min": 0.0,
+      "step": 0.01,
+      "tooltip": "Direct video spectral share. Audio uses the separate audio_blend_weight setting. In ordinary single-pass H3, video forecasts can still affect later audio through joint transformer calls."
+     }
+    ],
+    "debug": [
+     "BOOLEAN",
+     {
+      "default": false
+     }
+    ],
+    "degree": [
+     "INT",
+     {
+      "default": 1,
+      "max": 16,
+      "min": 1,
+      "step": 1,
+      "tooltip": "Polynomial degree. Values other than 1 disable bootstrap_first_forecast."
+     }
+    ],
+    "enabled": [
+     "BOOLEAN",
+     {
+      "default": true
+     }
+    ],
+    "flex_window": [
+     "FLOAT",
+     {
+      "default": 0.75,
+      "max": 8.0,
+      "min": 0.0,
+      "step": 0.05
+     }
+    ],
+    "max_history": [
+     "INT",
+     {
+      "default": 8,
+      "max": 64,
+      "min": 2,
+      "step": 1
+     }
+    ],
+    "model": [
+     "MODEL"
+    ],
+    "ridge_lambda": [
+     "FLOAT",
+     {
+      "default": 0.1,
+      "max": 10.0,
+      "min": 0.0,
+      "step": 0.01
+     }
+    ],
+    "tail_actual_steps": [
+     "INT",
+     {
+      "default": 1,
+      "max": 64,
+      "min": 0,
+      "step": 1,
+      "tooltip": "Requested final native tail. RES does not add a hidden tail floor; its separate one-actual post-forecast refresh remains enforced. ER-SDE offline replay promotes only a penultimate step that the normal schedule would forecast, preserving a future exact terminal anchor without a blanket two-step tail."
+     }
+    ],
+    "warmup_steps": [
+     "INT",
+     {
+      "default": 1,
+      "max": 64,
+      "min": 0,
+      "step": 1,
+      "tooltip": "Initial native solver steps. Values above 1 disable bootstrap_first_forecast."
+     }
+    ],
+    "window_size": [
+     "FLOAT",
+     {
+      "default": 2.0,
+      "max": 16.0,
+      "min": 1.0,
+      "step": 0.05
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "optional": [
+    "history_storage",
+    "bootstrap_first_forecast",
+    "anchor_residual_feedback",
+    "selective_rollback_correction",
+    "offline_smoothing_replay",
+    "audio_blend_weight",
+    "offline_archive_storage",
+    "model_aware_mode",
+    "model_aware_risk_threshold",
+    "model_aware_trust_shrinkage",
+    "model_aware_replay_generic_correction",
+    "generic_correction_mode",
+    "generic_correction_limiter",
+    "generic_correction_limit",
+    "generic_correction_attenuation",
+    "sa_pece_forecast_policy"
+   ],
+   "required": [
+    "model",
+    "enabled",
+    "blend_weight",
+    "degree",
+    "ridge_lambda",
+    "window_size",
+    "flex_window",
+    "warmup_steps",
+    "tail_actual_steps",
+    "max_history",
+    "debug"
+   ]
+  },
+  "is_input_list": false,
+  "name": "SpectrumApplyMiniMaxH3",
+  "output": [
+   "MODEL"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "model"
+  ],
+  "output_node": false,
+  "python_module": "custom_nodes.ComfyUI-Spectrum-MiniMax-H3",
+  "search_aliases": []
+ },
+ "SplitSigmas": {
+  "api_node": false,
+  "category": "model/sampling/sigmas",
+  "deprecated": false,
+  "description": "",
+  "dev_only": false,
+  "display_name": null,
+  "essentials_category": null,
+  "experimental": false,
+  "has_intermediate_output": false,
+  "input": {
+   "required": {
+    "sigmas": [
+     "SIGMAS",
+     {}
+    ],
+    "step": [
+     "INT",
+     {
+      "default": 0,
+      "max": 10000,
+      "min": 0
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "sigmas",
+    "step"
+   ]
+  },
+  "is_input_list": false,
+  "name": "SplitSigmas",
+  "output": [
+   "SIGMAS",
+   "SIGMAS"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_matchtypes": null,
+  "output_name": [
+   "high_sigmas",
+   "low_sigmas"
+  ],
+  "output_node": false,
+  "output_tooltips": [
+   null,
+   null
+  ],
+  "price_badge": null,
+  "python_module": "comfy_extras.nodes_custom_sampler",
+  "search_aliases": null
+ }
+}

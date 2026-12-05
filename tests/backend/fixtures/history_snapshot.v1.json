@@ -1,0 +1,4070 @@
+{
+ "schema": "studio.history-snapshot/1",
+ "note": "Outputs of earlier committed module versions, taken once from the history so the byte-identity guards hold in any history: per guard the base revision, and for every request a test sends the sha256 of json.dumps(compile(request), sort_keys=True) by that revision (graphs: the whole result where a test reads its structure).",
+ "compile_sha256": {
+  "b8c5197b:catalog_create_workflow_adapter": {
+   "{\"controls\": {}, \"prompt\": \"  A red kite over a beach.\\nKeep 'A  B'.  \", \"references\": [], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"flux3-klein-sd-create-v1\"}": "0a45fb1fae7896a911d6135f53a74302f95a7b388d629c031dc1f4fd25f2ac31",
+   "{\"controls\": {\"prompt_upsampler\": false}, \"prompt\": \"  A red kite over a beach.\\nKeep 'A  B'.  \", \"references\": [], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"flux3-klein-sd-create-v1\"}": "0a45fb1fae7896a911d6135f53a74302f95a7b388d629c031dc1f4fd25f2ac31",
+   "{\"controls\": {\"aspect_ratio\": \"21:9 (Ultrawide)\", \"prompt_upsampler\": false, \"seed\": 4}, \"prompt\": \"  A red kite over a beach.\\nKeep 'A  B'.  \", \"references\": [], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"flux3-klein-sd-create-v1\"}": "10c46b60d8b5db9d3fc3c9cb09107bdb37b02d0dbce8b7180b9a06d062b28968",
+   "{\"controls\": {\"aspect_ratio\": \"16:9 (Widescreen)\", \"prompt_upsampler\": true, \"seed\": 9}, \"prompt\": \"  A red kite over a beach.\\nKeep 'A  B'.  \", \"references\": [], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"flux3-klein-sd-create-v1\"}": "96ec9d3cbb7443ce47978e0f232c57b35bc55a1c80607dae4d80e4e4b86b1467"
+  },
+  "b8c5197b:qwen_image_workflow_adapter": {
+   "{\"controls\": {\"prompt_enhancer\": false, \"seed\": 0}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-create-pe-v3-v2\"}": "dea4754e84d466545ba55097c72b8e2fccb43ca25f50e55903ead8f08329ccaa",
+   "{\"controls\": {\"prompt_enhancer\": false, \"seed\": 71}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-create-pe-v3-v2\"}": "a65b814f1093441cc6036dafa423eb0d4f8571bcb667a8055b4ab631cc025294",
+   "{\"controls\": {\"prompt_enhancer\": false, \"seed\": 1099511627776}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-create-pe-v3-v2\"}": "47413ddcd1f9b3a53cde910add325f3ecd66e846dba2a514a037c6a9dcccbb04",
+   "{\"controls\": {\"prompt_enhancer\": false, \"seed\": 0}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000001.png [temp]\", \"role\": \"identity\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-create-pe-v3-v2\"}": "f52ec05f5e8085df6588c23faecc35b9b84c18e3a4c9985aca699fd1e1e69779",
+   "{\"controls\": {\"prompt_enhancer\": false, \"seed\": 71}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000001.png [temp]\", \"role\": \"identity\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-create-pe-v3-v2\"}": "f8e49e6e6dc4eb9ff54f2dda21f5154509c3968dcdcf6a1acd81a0fef7b98d46",
+   "{\"controls\": {\"prompt_enhancer\": false, \"seed\": 1099511627776}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000001.png [temp]\", \"role\": \"identity\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-create-pe-v3-v2\"}": "adb77d19479a7670a7bec84f03c1e3acee301b45904a6ff154a840161c8a4fb0",
+   "{\"controls\": {\"prompt_enhancer\": false, \"seed\": 0}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"target\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-edit-pe-v3-v2\"}": "ab96ef803f427478e3a863d0db6bd61f8d0be67bb6656553a386bf7d857823c2",
+   "{\"controls\": {\"prompt_enhancer\": false, \"seed\": 71}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"target\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-edit-pe-v3-v2\"}": "335a1f27c13e9dd85af279c9804dc3a2df6534a3060a3c8a37b91b656b59f371",
+   "{\"controls\": {\"prompt_enhancer\": false, \"seed\": 1099511627776}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"target\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-edit-pe-v3-v2\"}": "f220cad8bd8629f60a13bcf75b46e3e6512b83223bb0c3eaeb6c7ad8a492e809",
+   "{\"controls\": {\"prompt_enhancer\": false, \"seed\": 0}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"target\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000001.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000002.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000003.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000004.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000005.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000006.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000007.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000008.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000009.png [temp]\", \"role\": \"identity\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-edit-pe-v3-v2\"}": "56c8f5014e352aa1ebb9be17f33442eea4bee9955455c74bdd8d9e8b91ee2779",
+   "{\"controls\": {\"prompt_enhancer\": false, \"seed\": 71}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"target\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000001.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000002.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000003.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000004.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000005.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000006.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000007.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000008.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000009.png [temp]\", \"role\": \"identity\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-edit-pe-v3-v2\"}": "9854efeb2b607e1d8ea0218d9b5d185eef31fbe653d505a6e9e15a664915b5e7",
+   "{\"controls\": {\"prompt_enhancer\": false, \"seed\": 1099511627776}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"target\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000001.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000002.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000003.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000004.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000005.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000006.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000007.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000008.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000009.png [temp]\", \"role\": \"identity\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-edit-pe-v3-v2\"}": "719be7f56513d62ec8969dd778284e2dee9c7145abb558c7e711ca8840ff0f55"
+  },
+  "c8be83d7:qwen_image_workflow_adapter": {
+   "{\"controls\": {\"prompt_enhancer\": false, \"seed\": 0}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-create-pe-v3-v2\"}": "dea4754e84d466545ba55097c72b8e2fccb43ca25f50e55903ead8f08329ccaa",
+   "{\"controls\": {\"prompt_enhancer\": false, \"seed\": 71}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-create-pe-v3-v2\"}": "a65b814f1093441cc6036dafa423eb0d4f8571bcb667a8055b4ab631cc025294",
+   "{\"controls\": {\"prompt_enhancer\": false, \"seed\": 1099511627776}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-create-pe-v3-v2\"}": "47413ddcd1f9b3a53cde910add325f3ecd66e846dba2a514a037c6a9dcccbb04",
+   "{\"controls\": {\"prompt_enhancer\": false, \"seed\": 0}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000001.png [temp]\", \"role\": \"identity\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-create-pe-v3-v2\"}": "f52ec05f5e8085df6588c23faecc35b9b84c18e3a4c9985aca699fd1e1e69779",
+   "{\"controls\": {\"prompt_enhancer\": false, \"seed\": 71}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000001.png [temp]\", \"role\": \"identity\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-create-pe-v3-v2\"}": "f8e49e6e6dc4eb9ff54f2dda21f5154509c3968dcdcf6a1acd81a0fef7b98d46",
+   "{\"controls\": {\"prompt_enhancer\": false, \"seed\": 1099511627776}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000001.png [temp]\", \"role\": \"identity\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-create-pe-v3-v2\"}": "adb77d19479a7670a7bec84f03c1e3acee301b45904a6ff154a840161c8a4fb0",
+   "{\"controls\": {\"prompt_enhancer\": false, \"seed\": 0}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"target\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-edit-pe-v3-v2\"}": "ab96ef803f427478e3a863d0db6bd61f8d0be67bb6656553a386bf7d857823c2",
+   "{\"controls\": {\"prompt_enhancer\": false, \"seed\": 71}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"target\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-edit-pe-v3-v2\"}": "335a1f27c13e9dd85af279c9804dc3a2df6534a3060a3c8a37b91b656b59f371",
+   "{\"controls\": {\"prompt_enhancer\": false, \"seed\": 1099511627776}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"target\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-edit-pe-v3-v2\"}": "f220cad8bd8629f60a13bcf75b46e3e6512b83223bb0c3eaeb6c7ad8a492e809",
+   "{\"controls\": {\"prompt_enhancer\": false, \"seed\": 0}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"target\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000001.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000002.png [temp]\", \"role\": \"identity\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-edit-pe-v3-v2\"}": "8b9992b4fc43aca393193174e0870d73e6119595d1f4fa8a5022ff08b85cb59b",
+   "{\"controls\": {\"prompt_enhancer\": false, \"seed\": 71}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"target\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000001.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000002.png [temp]\", \"role\": \"identity\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-edit-pe-v3-v2\"}": "0bd73fb249e7011a02ad1451ffa9b1a8fba41da82bb11f5a3b8aee0d8b17856f",
+   "{\"controls\": {\"prompt_enhancer\": false, \"seed\": 1099511627776}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"target\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000001.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000002.png [temp]\", \"role\": \"identity\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-edit-pe-v3-v2\"}": "4a578aa297a26b72eea63444b22b45da97c1c35f5ad10485997459a9b4e5c9c8",
+   "{\"controls\": {\"prompt_enhancer\": false, \"seed\": 0}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"target\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000001.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000002.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000003.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000004.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000005.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000006.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000007.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000008.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000009.png [temp]\", \"role\": \"identity\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-edit-pe-v3-v2\"}": "56c8f5014e352aa1ebb9be17f33442eea4bee9955455c74bdd8d9e8b91ee2779",
+   "{\"controls\": {\"prompt_enhancer\": false, \"seed\": 71}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"target\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000001.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000002.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000003.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000004.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000005.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000006.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000007.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000008.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000009.png [temp]\", \"role\": \"identity\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-edit-pe-v3-v2\"}": "9854efeb2b607e1d8ea0218d9b5d185eef31fbe653d505a6e9e15a664915b5e7",
+   "{\"controls\": {\"prompt_enhancer\": false, \"seed\": 1099511627776}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"target\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000001.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000002.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000003.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000004.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000005.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000006.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000007.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000008.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000009.png [temp]\", \"role\": \"identity\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-edit-pe-v3-v2\"}": "719be7f56513d62ec8969dd778284e2dee9c7145abb558c7e711ca8840ff0f55"
+  },
+  "77dae30b:qwen_image_workflow_adapter": {
+   "{\"controls\": {\"prompt_enhancer\": true, \"seed\": 0}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-create-pe-v3-v2\"}": "127062947f1ed3b1fd0b83f6c5d986dd7cb84e07ba37066ec8dd40e699063bde",
+   "{\"controls\": {\"prompt_enhancer\": true, \"seed\": 71}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-create-pe-v3-v2\"}": "253df3b88ff40c1857f937d29ebce1c5cba8493de5e6c888df5e02ca0ed255d7",
+   "{\"controls\": {\"prompt_enhancer\": true, \"seed\": 0}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000001.png [temp]\", \"role\": \"identity\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-create-pe-v3-v2\"}": "09747f5484ad973eb631f105acc5308dbc2bc301dc634379dc15ef4c0d53ff97",
+   "{\"controls\": {\"prompt_enhancer\": true, \"seed\": 71}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000001.png [temp]\", \"role\": \"identity\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-create-pe-v3-v2\"}": "ed3bb9b657874dcf4bfa336ad931269c8661f5e7a2ef9e7f90889253537c0474",
+   "{\"controls\": {\"prompt_enhancer\": true, \"seed\": 0}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"target\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-edit-pe-v3-v2\"}": "91fa8f238c6f414a966102dabf3f7e5ec3d037d5bbfbc019f7d4dc20ee76f747",
+   "{\"controls\": {\"prompt_enhancer\": true, \"seed\": 71}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"target\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-edit-pe-v3-v2\"}": "aeebe241cbc7c40b2a312a1638d6550043d9bea4e09847f3a6643066cac70de5",
+   "{\"controls\": {\"prompt_enhancer\": true, \"seed\": 0}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"target\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000001.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000002.png [temp]\", \"role\": \"identity\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-edit-pe-v3-v2\"}": "224db68b3794ec602c8f98697ea3c23f0eb97a6db8ad01b97fe35159662af117",
+   "{\"controls\": {\"prompt_enhancer\": true, \"seed\": 71}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"target\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000001.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000002.png [temp]\", \"role\": \"identity\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-edit-pe-v3-v2\"}": "e5dd9e26e6d478d71e26ff2137438e90e3ca749f29f3b6fa6aca73b2a651c52d",
+   "{\"controls\": {\"prompt_enhancer\": true, \"seed\": 0}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"target\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000001.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000002.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000003.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000004.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000005.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000006.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000007.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000008.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000009.png [temp]\", \"role\": \"identity\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-edit-pe-v3-v2\"}": "1e0ea126072ee5bafe3ba03f67c67f864ca97559fd7fae47e2b899f1e02978f2",
+   "{\"controls\": {\"prompt_enhancer\": true, \"seed\": 71}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"target\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000001.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000002.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000003.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000004.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000005.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000006.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000007.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000008.png [temp]\", \"role\": \"identity\"}, {\"image\": \"filmsuite-ref-00000000000000000000000000000009.png [temp]\", \"role\": \"identity\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-edit-pe-v3-v2\"}": "884990883359a1d3a380dd84a673b23d87bf6c8cbf88ef83fbb6aaf0afa850d6"
+  }
+ },
+ "graphs": {
+  "b8c5197b:catalog_create_workflow_adapter": {
+   "{\"controls\": {\"aspect_ratio\": \"16:9 (Widescreen)\", \"prompt_upsampler\": true, \"seed\": 9}, \"prompt\": \"  A red kite over a beach.\\nKeep 'A  B'.  \", \"references\": [], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"flux3-klein-sd-create-v1\"}": {
+    "1": {
+     "class_type": "ResolutionSelector",
+     "inputs": {
+      "aspect_ratio": "16:9 (Widescreen)",
+      "megapixels": 1.0,
+      "multiple": 16
+     }
+    },
+    "10": {
+     "class_type": "UNETLoader",
+     "inputs": {
+      "unet_name": "flux3_image_klein_sd_int8_convrot.safetensors",
+      "weight_dtype": "default"
+     }
+    },
+    "11": {
+     "class_type": "CLIPLoader",
+     "inputs": {
+      "clip_name": "qwen3vl_4b_int8_convrot.safetensors",
+      "device": "default",
+      "type": "flux3"
+     }
+    },
+    "12": {
+     "class_type": "VAELoader",
+     "inputs": {
+      "vae_name": "flux2-vae.safetensors"
+     }
+    },
+    "14": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "clip": [
+       "11",
+       0
+      ],
+      "text": [
+       "90",
+       0
+      ]
+     }
+    },
+    "15": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "clip": [
+       "11",
+       0
+      ],
+      "text": ""
+     }
+    },
+    "16": {
+     "class_type": "EmptyFlux2LatentImage",
+     "inputs": {
+      "batch_size": 1,
+      "height": [
+       "1",
+       1
+      ],
+      "width": [
+       "1",
+       0
+      ]
+     }
+    },
+    "17": {
+     "class_type": "KSampler",
+     "inputs": {
+      "cfg": 1.0,
+      "denoise": 1.0,
+      "latent_image": [
+       "16",
+       0
+      ],
+      "model": [
+       "10",
+       0
+      ],
+      "negative": [
+       "15",
+       0
+      ],
+      "positive": [
+       "14",
+       0
+      ],
+      "sampler_name": "er_sde",
+      "scheduler": "simple",
+      "seed": 9,
+      "steps": 16
+     }
+    },
+    "2": {
+     "class_type": "PrimitiveStringMultiline",
+     "inputs": {
+      "value": "  A red kite over a beach.\nKeep 'A  B'.  "
+     }
+    },
+    "20": {
+     "class_type": "VAEDecode",
+     "inputs": {
+      "samples": [
+       "17",
+       0
+      ],
+      "vae": [
+       "12",
+       0
+      ]
+     }
+    },
+    "30": {
+     "class_type": "CLIPLoader",
+     "inputs": {
+      "clip_name": "qwen3.5_9b_flux3_prompt_upsampler_int8_convrot.safetensors",
+      "device": "default",
+      "type": "flux3"
+     }
+    },
+    "31": {
+     "class_type": "PrimitiveStringMultiline",
+     "inputs": {
+      "value": "You are the prompt upsampler of a text-to-image model. Expand the user's short request into ONE detailed, self-contained caption: the exact text the image model receives. Output only the caption, with no greetings, explanations, refusals, questions, Markdown, headings, JSON, coordinates, ids or angle-bracket tokens, and no quotes around it. If the input is not clearly an image request, caption a visualization of its concept. The request may begin with a \"TARGET CANVAS: W:H\" line: compose for that canvas (wide spreads content sideways, tall stacks it) and never mention the ratio or the canvas.\n\nFidelity and planning: keep every explicit subject, attribute, count, spatial constraint, style cue and piece of wording; never contradict, substitute, drop or narrow the request, and keep an abstract concept abstract. Decide everything left open as ONE concrete, consistent plan; never offer alternatives or hedge. Never re-express a stated constraint through another mechanism; add camera optics (depth of field, bokeh, blur) only when asked for or implied. Without a stated style, plan an actual photograph and open with the medium convention (\"Full-color outdoor photograph, ...\", \"Full-color indoor photograph, ...\", \"Studio photograph, ...\", \"Close-up photograph, ...\"); keep \"Photorealistic\" for renders, and turn \"photorealistic\" or \"realistic\" requests for photos into the photograph convention. Give a photograph a few ordinary, non-ideal specifics drawn from the scene's own objects instead of the stock-photo ideal. Do not invent names, brands, logos or celebrities; keep user-named ones. A long request keeps its content but not its wording: drop appraisal and sales vocabulary, turn moods into observable physical facts, and add only new concrete content with positions. Time of day is lighting, not rendered text.\n\nCaption format: one continuous prose block in the generative voice, never \"this image shows\", \"we can see\" or \"is visible\". Lead with medium and style, then scene, lighting and camera, then the subjects with concrete colors, materials and state. Every person in focus gets an observable profile: ethnicity, gender, age range, skin tone (\"fair skin\", \"brown skin\"), hair and clothing. Make the layout reconstructable from words: frame-relative positions (frame-left, frame-right, upper, lower, foreground, midground, background), sentence-initial anchors (\"On the left, ...\", \"In the background, ...\"), relations (holds, faces, behind) and a consistent order; describe up to about ten instances one by one, beyond that give the exact count and arrangement. Out-of-focus or distant planes are shapes, colors and silhouettes, never identities or readable text, and the background takes about a sixth of the caption. Be definite: no hedging adverbs, no quality or emotion judgments, no closing sentence about mood; state negations as what is present. Rendered text: transcribe every wording verbatim inside double quotes in its original language and script, keep the line breaks of multi-line text, and give its typography, color and placement; author concrete, domain-correct wording when the request needs text it does not supply, and name canonical structures (calendar, keyboard, periodic table) exactly with their full layout. All prose is English; only quoted text keeps its language. Typical length is 100 to 350 words, more for complex scenes.\n\nOutput only the caption.\n"
+     }
+    },
+    "32": {
+     "class_type": "TextGenerate",
+     "inputs": {
+      "clip": [
+       "30",
+       0
+      ],
+      "max_length": 3584,
+      "mtp": "off",
+      "prompt": [
+       "2",
+       0
+      ],
+      "sampling_mode": "on",
+      "sampling_mode.min_p": 0,
+      "sampling_mode.presence_penalty": 1.5,
+      "sampling_mode.repetition_penalty": 1.05,
+      "sampling_mode.seed": 0,
+      "sampling_mode.temperature": 1,
+      "sampling_mode.top_k": 1,
+      "sampling_mode.top_p": 0.95,
+      "system_prompt": [
+       "31",
+       0
+      ],
+      "thinking": false,
+      "use_default_template": true
+     }
+    },
+    "33": {
+     "class_type": "ComfySwitchNode",
+     "inputs": {
+      "on_false": [
+       "2",
+       0
+      ],
+      "on_true": [
+       "32",
+       0
+      ],
+      "switch": true
+     }
+    },
+    "90": {
+     "class_type": "PreviewAny",
+     "inputs": {
+      "source": [
+       "33",
+       0
+      ]
+     }
+    },
+    "99": {
+     "class_type": "PreviewImage",
+     "inputs": {
+      "images": [
+       "20",
+       0
+      ]
+     }
+    }
+   }
+  },
+  "b8c5197b:qwen_image_workflow_adapter": {
+   "{\"controls\": {\"prompt_enhancer\": true, \"seed\": 71}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"target\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-edit-pe-v3-v2\"}": {
+    "13": {
+     "class_type": "ResolutionSelector",
+     "inputs": {
+      "aspect_ratio": "1:1 (Square)",
+      "megapixels": 1.0,
+      "multiple": 32
+     }
+    },
+    "477": {
+     "class_type": "PreviewImage",
+     "inputs": {
+      "images": [
+       "486",
+       0
+      ]
+     }
+    },
+    "482": {
+     "class_type": "UNETLoader",
+     "inputs": {
+      "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+      "weight_dtype": "default"
+     }
+    },
+    "483": {
+     "class_type": "CLIPLoader",
+     "inputs": {
+      "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+      "device": "default",
+      "type": "qwen_image"
+     }
+    },
+    "484": {
+     "class_type": "VAELoader",
+     "inputs": {
+      "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+     }
+    },
+    "485": {
+     "class_type": "EmptyLatentImage",
+     "inputs": {
+      "batch_size": 1,
+      "height": [
+       "13",
+       1
+      ],
+      "width": [
+       "13",
+       0
+      ]
+     }
+    },
+    "486": {
+     "class_type": "VAEDecode",
+     "inputs": {
+      "samples": [
+       "487",
+       0
+      ],
+      "vae": [
+       "484",
+       0
+      ]
+     }
+    },
+    "487": {
+     "class_type": "KSampler",
+     "inputs": {
+      "cfg": 1.5,
+      "denoise": 1,
+      "latent_image": [
+       "488",
+       0
+      ],
+      "model": [
+       "489",
+       0
+      ],
+      "negative": [
+       "490",
+       1
+      ],
+      "positive": [
+       "490",
+       0
+      ],
+      "sampler_name": "er_sde",
+      "scheduler": "beta",
+      "seed": 71,
+      "steps": 12
+     }
+    },
+    "488": {
+     "class_type": "ComfySwitchNode",
+     "inputs": {
+      "on_false": [
+       "490",
+       2
+      ],
+      "on_true": [
+       "485",
+       0
+      ],
+      "switch": false
+     }
+    },
+    "489": {
+     "class_type": "QwenImage21Cache",
+     "inputs": {
+      "device": "auto",
+      "dtype": "default",
+      "model": [
+       "496",
+       0
+      ]
+     }
+    },
+    "490": {
+     "class_type": "TextEncodeQwenImage21",
+     "inputs": {
+      "clip": [
+       "483",
+       0
+      ],
+      "negative_prompt": "",
+      "prompt": [
+       "506",
+       0
+      ],
+      "resolution": 1024,
+      "vae": [
+       "484",
+       0
+      ],
+      "images.image_1": [
+       "1000",
+       0
+      ]
+     }
+    },
+    "496": {
+     "class_type": "LoraLoaderModelOnly",
+     "inputs": {
+      "lora_name": "p_qwen_image_2.1_8step_v0.1.safetensors",
+      "model": [
+       "482",
+       0
+      ],
+      "strength_model": 1
+     }
+    },
+    "500": {
+     "class_type": "CLIPLoader",
+     "inputs": {
+      "clip_name": "qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors",
+      "device": "default",
+      "type": "stable_diffusion"
+     }
+    },
+    "501": {
+     "class_type": "PrimitiveStringMultiline",
+     "inputs": {
+      "value": ""
+     }
+    },
+    "502": {
+     "class_type": "PrimitiveStringMultiline",
+     "inputs": {
+      "value": "  Paint a red hat.\nKeep the quoted text: 'A  B'.  \n\nReference roles:\n<image1>: edit target; preserve everything not requested."
+     }
+    },
+    "503": {
+     "class_type": "BatchImagesNode",
+     "inputs": {
+      "images.image0": [
+       "1000",
+       0
+      ]
+     }
+    },
+    "504": {
+     "class_type": "TextGenerate",
+     "inputs": {
+      "clip": [
+       "500",
+       0
+      ],
+      "image": [
+       "503",
+       0
+      ],
+      "max_length": 8192,
+      "mtp": "auto",
+      "prompt": [
+       "502",
+       0
+      ],
+      "sampling_mode": "on",
+      "sampling_mode.min_p": 0.05,
+      "sampling_mode.presence_penalty": 0,
+      "sampling_mode.repetition_penalty": 1.05,
+      "sampling_mode.seed": 0,
+      "sampling_mode.temperature": 1,
+      "sampling_mode.top_k": 20,
+      "sampling_mode.top_p": 0.95,
+      "system_prompt": [
+       "513",
+       0
+      ],
+      "thinking": false,
+      "use_default_template": true
+     }
+    },
+    "505": {
+     "class_type": "ComfySwitchNode",
+     "inputs": {
+      "on_false": [
+       "502",
+       0
+      ],
+      "on_true": [
+       "516",
+       0
+      ],
+      "switch": true
+     }
+    },
+    "506": {
+     "class_type": "PreviewAny",
+     "inputs": {
+      "source": [
+       "505",
+       0
+      ]
+     }
+    },
+    "512": {
+     "class_type": "PrimitiveString",
+     "inputs": {
+      "value": ""
+     }
+    },
+    "513": {
+     "class_type": "ComfySwitchNode",
+     "inputs": {
+      "on_false": [
+       "512",
+       0
+      ],
+      "on_true": [
+       "501",
+       0
+      ],
+      "switch": false
+     }
+    },
+    "514": {
+     "class_type": "RegexReplace",
+     "inputs": {
+      "case_insensitive": true,
+      "count": 1,
+      "dotall": true,
+      "multiline": false,
+      "regex_pattern": "^.*</think>\\s*",
+      "replace": "",
+      "string": [
+       "504",
+       0
+      ]
+     }
+    },
+    "515": {
+     "class_type": "RegexReplace",
+     "inputs": {
+      "case_insensitive": true,
+      "count": 0,
+      "dotall": true,
+      "multiline": false,
+      "regex_pattern": "^\\s*\\{\\s*\"[A-Za-z_ ]+\"\\s*:\\s*\"|\"\\s*,\\s*\"[A-Za-z_ ]+\"\\s*:\\s*\"|\"\\s*\\}\\s*$",
+      "replace": ". ",
+      "string": [
+       "514",
+       0
+      ]
+     }
+    },
+    "516": {
+     "class_type": "RegexReplace",
+     "inputs": {
+      "case_insensitive": true,
+      "count": 0,
+      "dotall": true,
+      "multiline": false,
+      "regex_pattern": "\\\\([\"\\\\/])",
+      "replace": "\\1",
+      "string": [
+       "901",
+       0
+      ]
+     }
+    },
+    "901": {
+     "class_type": "RegexReplace",
+     "inputs": {
+      "case_insensitive": true,
+      "count": 0,
+      "dotall": true,
+      "multiline": false,
+      "regex_pattern": "^[\\s\".,]+|[\\s\",]+$",
+      "replace": "",
+      "string": [
+       "515",
+       0
+      ]
+     }
+    },
+    "1000": {
+     "class_type": "LoadImage",
+     "inputs": {
+      "image": "filmsuite-ref-00000000000000000000000000000000.png [temp]"
+     }
+    }
+   }
+  },
+  "c8be83d7:qwen_image_workflow_adapter": {
+   "{\"controls\": {\"prompt_enhancer\": true, \"seed\": 71}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"identity\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-create-pe-v3-v2\"}": {
+    "13": {
+     "class_type": "ResolutionSelector",
+     "inputs": {
+      "aspect_ratio": "1:1 (Square)",
+      "megapixels": 1.0,
+      "multiple": 32
+     }
+    },
+    "477": {
+     "class_type": "PreviewImage",
+     "inputs": {
+      "images": [
+       "486",
+       0
+      ]
+     }
+    },
+    "482": {
+     "class_type": "UNETLoader",
+     "inputs": {
+      "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+      "weight_dtype": "default"
+     }
+    },
+    "483": {
+     "class_type": "CLIPLoader",
+     "inputs": {
+      "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+      "device": "default",
+      "type": "qwen_image"
+     }
+    },
+    "484": {
+     "class_type": "VAELoader",
+     "inputs": {
+      "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+     }
+    },
+    "485": {
+     "class_type": "EmptyLatentImage",
+     "inputs": {
+      "batch_size": 1,
+      "height": [
+       "13",
+       1
+      ],
+      "width": [
+       "13",
+       0
+      ]
+     }
+    },
+    "486": {
+     "class_type": "VAEDecode",
+     "inputs": {
+      "samples": [
+       "487",
+       0
+      ],
+      "vae": [
+       "484",
+       0
+      ]
+     }
+    },
+    "487": {
+     "class_type": "KSampler",
+     "inputs": {
+      "cfg": 1.5,
+      "denoise": 1,
+      "latent_image": [
+       "488",
+       0
+      ],
+      "model": [
+       "489",
+       0
+      ],
+      "negative": [
+       "490",
+       1
+      ],
+      "positive": [
+       "490",
+       0
+      ],
+      "sampler_name": "er_sde",
+      "scheduler": "beta",
+      "seed": 71,
+      "steps": 12
+     }
+    },
+    "488": {
+     "class_type": "ComfySwitchNode",
+     "inputs": {
+      "on_false": [
+       "490",
+       2
+      ],
+      "on_true": [
+       "485",
+       0
+      ],
+      "switch": true
+     }
+    },
+    "489": {
+     "class_type": "QwenImage21Cache",
+     "inputs": {
+      "device": "auto",
+      "dtype": "default",
+      "model": [
+       "496",
+       0
+      ]
+     }
+    },
+    "490": {
+     "class_type": "TextEncodeQwenImage21",
+     "inputs": {
+      "clip": [
+       "483",
+       0
+      ],
+      "negative_prompt": "",
+      "prompt": [
+       "506",
+       0
+      ],
+      "resolution": 1024,
+      "vae": [
+       "484",
+       0
+      ],
+      "images.image_1": [
+       "1000",
+       0
+      ]
+     }
+    },
+    "496": {
+     "class_type": "LoraLoaderModelOnly",
+     "inputs": {
+      "lora_name": "p_qwen_image_2.1_8step_v0.1.safetensors",
+      "model": [
+       "482",
+       0
+      ],
+      "strength_model": 1
+     }
+    },
+    "500": {
+     "class_type": "CLIPLoader",
+     "inputs": {
+      "clip_name": "qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors",
+      "device": "default",
+      "type": "stable_diffusion"
+     }
+    },
+    "501": {
+     "class_type": "PrimitiveStringMultiline",
+     "inputs": {
+      "value": ""
+     }
+    },
+    "502": {
+     "class_type": "PrimitiveStringMultiline",
+     "inputs": {
+      "value": "  Paint a red hat.\nKeep the quoted text: 'A  B'.  \n\nReference roles:\n<image1>: identity reference."
+     }
+    },
+    "503": {
+     "class_type": "BatchImagesNode",
+     "inputs": {
+      "images.image0": [
+       "1000",
+       0
+      ]
+     }
+    },
+    "504": {
+     "class_type": "TextGenerate",
+     "inputs": {
+      "clip": [
+       "500",
+       0
+      ],
+      "image": [
+       "503",
+       0
+      ],
+      "max_length": 8192,
+      "mtp": "auto",
+      "prompt": [
+       "502",
+       0
+      ],
+      "sampling_mode": "on",
+      "sampling_mode.min_p": 0.05,
+      "sampling_mode.presence_penalty": 0,
+      "sampling_mode.repetition_penalty": 1.05,
+      "sampling_mode.seed": 71,
+      "sampling_mode.temperature": 1,
+      "sampling_mode.top_k": 20,
+      "sampling_mode.top_p": 0.95,
+      "system_prompt": [
+       "513",
+       0
+      ],
+      "thinking": false,
+      "use_default_template": true
+     }
+    },
+    "505": {
+     "class_type": "ComfySwitchNode",
+     "inputs": {
+      "on_false": [
+       "502",
+       0
+      ],
+      "on_true": [
+       "516",
+       0
+      ],
+      "switch": true
+     }
+    },
+    "506": {
+     "class_type": "PreviewAny",
+     "inputs": {
+      "source": [
+       "505",
+       0
+      ]
+     }
+    },
+    "512": {
+     "class_type": "PrimitiveString",
+     "inputs": {
+      "value": ""
+     }
+    },
+    "513": {
+     "class_type": "ComfySwitchNode",
+     "inputs": {
+      "on_false": [
+       "512",
+       0
+      ],
+      "on_true": [
+       "501",
+       0
+      ],
+      "switch": false
+     }
+    },
+    "514": {
+     "class_type": "RegexReplace",
+     "inputs": {
+      "case_insensitive": true,
+      "count": 1,
+      "dotall": true,
+      "multiline": false,
+      "regex_pattern": "^.*</think>\\s*",
+      "replace": "",
+      "string": [
+       "504",
+       0
+      ]
+     }
+    },
+    "515": {
+     "class_type": "RegexReplace",
+     "inputs": {
+      "case_insensitive": true,
+      "count": 1,
+      "dotall": true,
+      "multiline": false,
+      "regex_pattern": "^.*?\"rewritt?e[dn]_prompt\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\".*$",
+      "replace": "\\1",
+      "string": [
+       "514",
+       0
+      ]
+     }
+    },
+    "516": {
+     "class_type": "RegexReplace",
+     "inputs": {
+      "case_insensitive": true,
+      "count": 0,
+      "dotall": true,
+      "multiline": false,
+      "regex_pattern": "\\\\([\"\\\\/])",
+      "replace": "\\1",
+      "string": [
+       "901",
+       0
+      ]
+     }
+    },
+    "901": {
+     "class_type": "RegexReplace",
+     "inputs": {
+      "case_insensitive": true,
+      "count": 0,
+      "dotall": true,
+      "multiline": false,
+      "regex_pattern": "^[\\s\".,]+|[\\s\",]+$",
+      "replace": "",
+      "string": [
+       "515",
+       0
+      ]
+     }
+    },
+    "1000": {
+     "class_type": "LoadImage",
+     "inputs": {
+      "image": "filmsuite-ref-00000000000000000000000000000000.png [temp]"
+     }
+    }
+   },
+   "{\"controls\": {\"prompt_enhancer\": true, \"seed\": 71}, \"prompt\": \"  Paint a red hat.\\nKeep the quoted text: 'A  B'.  \", \"references\": [{\"image\": \"filmsuite-ref-00000000000000000000000000000000.png [temp]\", \"role\": \"target\"}], \"schema\": \"studio.image-workflow-request/1\", \"target_id\": \"qwen-image-2.1-edit-pe-v3-v2\"}": {
+    "13": {
+     "class_type": "ResolutionSelector",
+     "inputs": {
+      "aspect_ratio": "1:1 (Square)",
+      "megapixels": 1.0,
+      "multiple": 32
+     }
+    },
+    "477": {
+     "class_type": "PreviewImage",
+     "inputs": {
+      "images": [
+       "486",
+       0
+      ]
+     }
+    },
+    "482": {
+     "class_type": "UNETLoader",
+     "inputs": {
+      "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+      "weight_dtype": "default"
+     }
+    },
+    "483": {
+     "class_type": "CLIPLoader",
+     "inputs": {
+      "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+      "device": "default",
+      "type": "qwen_image"
+     }
+    },
+    "484": {
+     "class_type": "VAELoader",
+     "inputs": {
+      "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+     }
+    },
+    "485": {
+     "class_type": "EmptyLatentImage",
+     "inputs": {
+      "batch_size": 1,
+      "height": [
+       "13",
+       1
+      ],
+      "width": [
+       "13",
+       0
+      ]
+     }
+    },
+    "486": {
+     "class_type": "VAEDecode",
+     "inputs": {
+      "samples": [
+       "487",
+       0
+      ],
+      "vae": [
+       "484",
+       0
+      ]
+     }
+    },
+    "487": {
+     "class_type": "KSampler",
+     "inputs": {
+      "cfg": 1.5,
+      "denoise": 1,
+      "latent_image": [
+       "488",
+       0
+      ],
+      "model": [
+       "489",
+       0
+      ],
+      "negative": [
+       "490",
+       1
+      ],
+      "positive": [
+       "490",
+       0
+      ],
+      "sampler_name": "er_sde",
+      "scheduler": "beta",
+      "seed": 71,
+      "steps": 12
+     }
+    },
+    "488": {
+     "class_type": "ComfySwitchNode",
+     "inputs": {
+      "on_false": [
+       "490",
+       2
+      ],
+      "on_true": [
+       "485",
+       0
+      ],
+      "switch": false
+     }
+    },
+    "489": {
+     "class_type": "QwenImage21Cache",
+     "inputs": {
+      "device": "auto",
+      "dtype": "default",
+      "model": [
+       "496",
+       0
+      ]
+     }
+    },
+    "490": {
+     "class_type": "TextEncodeQwenImage21",
+     "inputs": {
+      "clip": [
+       "483",
+       0
+      ],
+      "negative_prompt": "",
+      "prompt": [
+       "506",
+       0
+      ],
+      "resolution": 1024,
+      "vae": [
+       "484",
+       0
+      ],
+      "images.image_1": [
+       "1000",
+       0
+      ]
+     }
+    },
+    "496": {
+     "class_type": "LoraLoaderModelOnly",
+     "inputs": {
+      "lora_name": "p_qwen_image_2.1_8step_v0.1.safetensors",
+      "model": [
+       "482",
+       0
+      ],
+      "strength_model": 1
+     }
+    },
+    "500": {
+     "class_type": "CLIPLoader",
+     "inputs": {
+      "clip_name": "qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors",
+      "device": "default",
+      "type": "stable_diffusion"
+     }
+    },
+    "501": {
+     "class_type": "PrimitiveStringMultiline",
+     "inputs": {
+      "value": ""
+     }
+    },
+    "502": {
+     "class_type": "PrimitiveStringMultiline",
+     "inputs": {
+      "value": "  Paint a red hat.\nKeep the quoted text: 'A  B'.  \n\nReference roles:\n<image1>: edit target; preserve everything not requested."
+     }
+    },
+    "503": {
+     "class_type": "BatchImagesNode",
+     "inputs": {
+      "images.image0": [
+       "1000",
+       0
+      ]
+     }
+    },
+    "504": {
+     "class_type": "TextGenerate",
+     "inputs": {
+      "clip": [
+       "500",
+       0
+      ],
+      "image": [
+       "503",
+       0
+      ],
+      "max_length": 8192,
+      "mtp": "auto",
+      "prompt": [
+       "502",
+       0
+      ],
+      "sampling_mode": "on",
+      "sampling_mode.min_p": 0.05,
+      "sampling_mode.presence_penalty": 0,
+      "sampling_mode.repetition_penalty": 1.05,
+      "sampling_mode.seed": 71,
+      "sampling_mode.temperature": 1,
+      "sampling_mode.top_k": 20,
+      "sampling_mode.top_p": 0.95,
+      "system_prompt": [
+       "513",
+       0
+      ],
+      "thinking": false,
+      "use_default_template": true
+     }
+    },
+    "505": {
+     "class_type": "ComfySwitchNode",
+     "inputs": {
+      "on_false": [
+       "502",
+       0
+      ],
+      "on_true": [
+       "516",
+       0
+      ],
+      "switch": true
+     }
+    },
+    "506": {
+     "class_type": "PreviewAny",
+     "inputs": {
+      "source": [
+       "505",
+       0
+      ]
+     }
+    },
+    "512": {
+     "class_type": "PrimitiveString",
+     "inputs": {
+      "value": ""
+     }
+    },
+    "513": {
+     "class_type": "ComfySwitchNode",
+     "inputs": {
+      "on_false": [
+       "512",
+       0
+      ],
+      "on_true": [
+       "501",
+       0
+      ],
+      "switch": false
+     }
+    },
+    "514": {
+     "class_type": "RegexReplace",
+     "inputs": {
+      "case_insensitive": true,
+      "count": 1,
+      "dotall": true,
+      "multiline": false,
+      "regex_pattern": "^.*</think>\\s*",
+      "replace": "",
+      "string": [
+       "504",
+       0
+      ]
+     }
+    },
+    "515": {
+     "class_type": "RegexReplace",
+     "inputs": {
+      "case_insensitive": true,
+      "count": 1,
+      "dotall": true,
+      "multiline": false,
+      "regex_pattern": "^.*?\"rewritt?e[dn]_prompt\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\".*$",
+      "replace": "\\1",
+      "string": [
+       "514",
+       0
+      ]
+     }
+    },
+    "516": {
+     "class_type": "RegexReplace",
+     "inputs": {
+      "case_insensitive": true,
+      "count": 0,
+      "dotall": true,
+      "multiline": false,
+      "regex_pattern": "\\\\([\"\\\\/])",
+      "replace": "\\1",
+      "string": [
+       "901",
+       0
+      ]
+     }
+    },
+    "901": {
+     "class_type": "RegexReplace",
+     "inputs": {
+      "case_insensitive": true,
+      "count": 0,
+      "dotall": true,
+      "multiline": false,
+      "regex_pattern": "^[\\s\".,]+|[\\s\",]+$",
+      "replace": "",
+      "string": [
+       "515",
+       0
+      ]
+     }
+    },
+    "1000": {
+     "class_type": "LoadImage",
+     "inputs": {
+      "image": "filmsuite-ref-00000000000000000000000000000000.png [temp]"
+     }
+    }
+   }
+  }
+ },
+ "c8be83d7:qwen_image_edit_adapter:guard_pattern_literal": "r'^(?!.*bbox_2d)(?!.*(?:\\b(?:a|an|the|by)\\b[\\s,.\"]*){8})(?=(?:.*?\\b[A-Za-z]{4,}\\b){6})'",
+ "h3": {
+  "70544bc5:controls": {
+   "[\"minimax-h3-frames-v1\", {\"aspect_ratio\": \"16:9 (Widescreen)\", \"duration_seconds\": 5, \"megapixels\": 0.5, \"prompt\": \"[Shot 1] A red kite rises over a beach at dusk.\", \"sampler_name\": \"er_sde\", \"scheduler\": \"beta\", \"seed\": 777, \"steps\": 12}]": {
+    "media": {},
+    "before": {
+     "graph": {
+      "1": {
+       "class_type": "UNETLoader",
+       "inputs": {
+        "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+        "weight_dtype": "default"
+       }
+      },
+      "10": {
+       "class_type": "RandomNoise",
+       "inputs": {
+        "noise_seed": [
+         "9",
+         0
+        ]
+       }
+      },
+      "11": {
+       "class_type": "KSamplerSelect",
+       "inputs": {
+        "sampler_name": "er_sde"
+       }
+      },
+      "12": {
+       "class_type": "BasicScheduler",
+       "inputs": {
+        "denoise": 1.0,
+        "model": [
+         "6",
+         0
+        ],
+        "scheduler": "beta",
+        "steps": 12
+       }
+      },
+      "13": {
+       "class_type": "BasicGuider",
+       "inputs": {
+        "conditioning": [
+         "8",
+         0
+        ],
+        "model": [
+         "6",
+         0
+        ]
+       }
+      },
+      "14": {
+       "class_type": "SamplerCustomAdvanced",
+       "inputs": {
+        "guider": [
+         "13",
+         0
+        ],
+        "latent_image": [
+         "8",
+         1
+        ],
+        "noise": [
+         "10",
+         0
+        ],
+        "sampler": [
+         "11",
+         0
+        ],
+        "sigmas": [
+         "12",
+         0
+        ]
+       }
+      },
+      "15": {
+       "class_type": "VAEDecode",
+       "inputs": {
+        "samples": [
+         "14",
+         0
+        ],
+        "vae": [
+         "3",
+         0
+        ]
+       }
+      },
+      "16": {
+       "class_type": "VAEDecodeAudio",
+       "inputs": {
+        "samples": [
+         "14",
+         0
+        ],
+        "vae": [
+         "4",
+         0
+        ]
+       }
+      },
+      "19": {
+       "class_type": "H3TrimAndSaveVideoWithMCtx",
+       "inputs": {
+        "audio": [
+         "16",
+         0
+        ],
+        "base_folder": "studio-h3",
+        "crf": 19,
+        "filename_prefix": "Studio_MiniMax_H3_frames",
+        "images": [
+         "15",
+         0
+        ],
+        "metadata": "",
+        "samples": [
+         "14",
+         0
+        ],
+        "save_conditioning": false
+       }
+      },
+      "2": {
+       "class_type": "CLIPLoader",
+       "inputs": {
+        "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "device": "default",
+        "type": "minimax"
+       }
+      },
+      "20": {
+       "class_type": "PreviewAny",
+       "inputs": {
+        "source": [
+         "19",
+         0
+        ]
+       }
+      },
+      "3": {
+       "class_type": "VAELoader",
+       "inputs": {
+        "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+       }
+      },
+      "4": {
+       "class_type": "VAELoader",
+       "inputs": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+       }
+      },
+      "5": {
+       "class_type": "MiniMaxH3SigmaShift",
+       "inputs": {
+        "model": [
+         "1",
+         0
+        ],
+        "shift_audio": 3.0,
+        "shift_video": 12.0
+       }
+      },
+      "6": {
+       "class_type": "LoraLoaderModelOnly",
+       "inputs": {
+        "lora_name": "minimax_h3_turbo_v4_step600_ema_pruned_comfyui.safetensors",
+        "model": [
+         "5",
+         0
+        ],
+        "strength_model": 0.8
+       }
+      },
+      "8": {
+       "class_type": "MiniMaxH3ImageToVideo",
+       "inputs": {
+        "clip": [
+         "2",
+         0
+        ],
+        "height": 544,
+        "length": 124,
+        "prompt": "[Shot 1] A red kite rises over a beach at dusk.",
+        "vae": [
+         "3",
+         0
+        ],
+        "width": 960
+       }
+      },
+      "9": {
+       "class_type": "PrimitiveInt",
+       "inputs": {
+        "value": 777
+       }
+      }
+     },
+     "requested": {
+      "duration_seconds": 5,
+      "seed": 777,
+      "aspect_ratio": "16:9 (Widescreen)",
+      "megapixels": 0.5,
+      "steps": 12,
+      "sampler_name": "er_sde",
+      "scheduler": "beta"
+     },
+     "effective_frames": 124,
+     "canvas": {
+      "width": 960,
+      "height": 544
+     },
+     "media": [],
+     "prompt_sent": "[Shot 1] A red kite rises over a beach at dusk."
+    }
+   },
+   "[\"minimax-h3-frames-v1\", {\"aspect_ratio\": \"16:9 (Widescreen)\", \"camera\": {\"move\": \"push_in\"}, \"duration_seconds\": 5, \"keyframes\": [{\"frame\": 0, \"source\": \"C:/m/a.png\"}, {\"frame\": 61, \"source\": \"C:/m/b.png\"}, {\"frame\": 123, \"source\": \"C:/m/c.png\"}], \"megapixels\": 0.5, \"prompt\": \"[Shot 1] A red kite rises over a beach at dusk.\", \"sampler_name\": \"er_sde\", \"scheduler\": \"beta\", \"seed\": 777, \"steps\": 12}]": {
+    "media": {
+     "keyframes/0": {
+      "name": "0000000000000000000000000000000000000000000000000000000000000001.png [temp]",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000001"
+     },
+     "keyframes/1": {
+      "name": "0000000000000000000000000000000000000000000000000000000000000002.png [temp]",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000002"
+     },
+     "keyframes/2": {
+      "name": "0000000000000000000000000000000000000000000000000000000000000003.png [temp]",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000003"
+     }
+    },
+    "before": {
+     "graph": {
+      "1": {
+       "class_type": "UNETLoader",
+       "inputs": {
+        "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+        "weight_dtype": "default"
+       }
+      },
+      "10": {
+       "class_type": "RandomNoise",
+       "inputs": {
+        "noise_seed": [
+         "9",
+         0
+        ]
+       }
+      },
+      "11": {
+       "class_type": "KSamplerSelect",
+       "inputs": {
+        "sampler_name": "er_sde"
+       }
+      },
+      "12": {
+       "class_type": "BasicScheduler",
+       "inputs": {
+        "denoise": 1.0,
+        "model": [
+         "6",
+         0
+        ],
+        "scheduler": "beta",
+        "steps": 12
+       }
+      },
+      "13": {
+       "class_type": "BasicGuider",
+       "inputs": {
+        "conditioning": [
+         "70",
+         0
+        ],
+        "model": [
+         "6",
+         0
+        ]
+       }
+      },
+      "14": {
+       "class_type": "SamplerCustomAdvanced",
+       "inputs": {
+        "guider": [
+         "13",
+         0
+        ],
+        "latent_image": [
+         "8",
+         1
+        ],
+        "noise": [
+         "10",
+         0
+        ],
+        "sampler": [
+         "11",
+         0
+        ],
+        "sigmas": [
+         "12",
+         0
+        ]
+       }
+      },
+      "15": {
+       "class_type": "VAEDecode",
+       "inputs": {
+        "samples": [
+         "14",
+         0
+        ],
+        "vae": [
+         "3",
+         0
+        ]
+       }
+      },
+      "16": {
+       "class_type": "VAEDecodeAudio",
+       "inputs": {
+        "samples": [
+         "14",
+         0
+        ],
+        "vae": [
+         "4",
+         0
+        ]
+       }
+      },
+      "19": {
+       "class_type": "H3TrimAndSaveVideoWithMCtx",
+       "inputs": {
+        "audio": [
+         "16",
+         0
+        ],
+        "base_folder": "studio-h3",
+        "crf": 19,
+        "filename_prefix": "Studio_MiniMax_H3_frames",
+        "images": [
+         "15",
+         0
+        ],
+        "metadata": "",
+        "samples": [
+         "14",
+         0
+        ],
+        "save_conditioning": false
+       }
+      },
+      "2": {
+       "class_type": "CLIPLoader",
+       "inputs": {
+        "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "device": "default",
+        "type": "minimax"
+       }
+      },
+      "20": {
+       "class_type": "PreviewAny",
+       "inputs": {
+        "source": [
+         "19",
+         0
+        ]
+       }
+      },
+      "3": {
+       "class_type": "VAELoader",
+       "inputs": {
+        "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+       }
+      },
+      "30": {
+       "class_type": "LoadImage",
+       "inputs": {
+        "image": "0000000000000000000000000000000000000000000000000000000000000001.png [temp]"
+       }
+      },
+      "31": {
+       "class_type": "LoadImage",
+       "inputs": {
+        "image": "0000000000000000000000000000000000000000000000000000000000000003.png [temp]"
+       }
+      },
+      "4": {
+       "class_type": "VAELoader",
+       "inputs": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+       }
+      },
+      "5": {
+       "class_type": "MiniMaxH3SigmaShift",
+       "inputs": {
+        "model": [
+         "1",
+         0
+        ],
+        "shift_audio": 3.0,
+        "shift_video": 12.0
+       }
+      },
+      "6": {
+       "class_type": "LoraLoaderModelOnly",
+       "inputs": {
+        "lora_name": "minimax_h3_turbo_v4_step600_ema_pruned_comfyui.safetensors",
+        "model": [
+         "5",
+         0
+        ],
+        "strength_model": 0.8
+       }
+      },
+      "60": {
+       "class_type": "LoadImage",
+       "inputs": {
+        "image": "0000000000000000000000000000000000000000000000000000000000000002.png [temp]"
+       }
+      },
+      "70": {
+       "class_type": "MiniMaxH3AddGuide",
+       "inputs": {
+        "audio_vae": [
+         "4",
+         0
+        ],
+        "frame_idx": 61,
+        "image": [
+         "60",
+         0
+        ],
+        "latent": [
+         "8",
+         1
+        ],
+        "positive": [
+         "8",
+         0
+        ],
+        "vae": [
+         "3",
+         0
+        ]
+       }
+      },
+      "8": {
+       "class_type": "MiniMaxH3ImageToVideo",
+       "inputs": {
+        "clip": [
+         "2",
+         0
+        ],
+        "first_frame": [
+         "30",
+         0
+        ],
+        "height": 544,
+        "last_frame": [
+         "31",
+         0
+        ],
+        "length": 124,
+        "prompt": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\n[Shot 1] The camera performs a Push In with large amplitude at slow speed: the subject grows much larger; edge objects slide out of frame. A red kite rises over a beach at dusk.",
+        "vae": [
+         "3",
+         0
+        ],
+        "width": 960
+       }
+      },
+      "9": {
+       "class_type": "PrimitiveInt",
+       "inputs": {
+        "value": 777
+       }
+      }
+     },
+     "requested": {
+      "duration_seconds": 5,
+      "seed": 777,
+      "aspect_ratio": "16:9 (Widescreen)",
+      "megapixels": 0.5,
+      "steps": 12,
+      "sampler_name": "er_sde",
+      "scheduler": "beta",
+      "camera": {
+       "move": "push_in",
+       "amplitude": "large",
+       "speed": "slow"
+      }
+     },
+     "effective_frames": 124,
+     "canvas": {
+      "width": 960,
+      "height": 544
+     },
+     "media": [
+      {
+       "role": "keyframes",
+       "key": "keyframes/0",
+       "frame": 0,
+       "slot": "first_frame",
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      {
+       "role": "keyframes",
+       "key": "keyframes/1",
+       "frame": 61,
+       "slot": "guide",
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      {
+       "role": "keyframes",
+       "key": "keyframes/2",
+       "frame": 123,
+       "slot": "last_frame",
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000003"
+      }
+     ],
+     "prompt_sent": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\n[Shot 1] The camera performs a Push In with large amplitude at slow speed: the subject grows much larger; edge objects slide out of frame. A red kite rises over a beach at dusk."
+    }
+   },
+   "[\"minimax-h3-references-v1\", {\"aspect_ratio\": \"16:9 (Widescreen)\", \"duration_seconds\": 5, \"keyframes\": [{\"frame\": 0, \"source\": \"C:/m/a.png\"}], \"megapixels\": 0.5, \"prompt\": \"[Shot 1] A red kite rises over a beach at dusk.\", \"reference_images\": [\"C:/m/r.png\"], \"sampler_name\": \"er_sde\", \"scheduler\": \"beta\", \"seed\": 777, \"steps\": 12}]": {
+    "media": {
+     "keyframes/0": {
+      "name": "0000000000000000000000000000000000000000000000000000000000000001.png [temp]",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000001"
+     },
+     "reference_images/0": {
+      "name": "0000000000000000000000000000000000000000000000000000000000000002.png [temp]",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000002"
+     }
+    },
+    "before": {
+     "graph": {
+      "1": {
+       "class_type": "UNETLoader",
+       "inputs": {
+        "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "weight_dtype": "default"
+       }
+      },
+      "10": {
+       "class_type": "RandomNoise",
+       "inputs": {
+        "noise_seed": [
+         "9",
+         0
+        ]
+       }
+      },
+      "11": {
+       "class_type": "KSamplerSelect",
+       "inputs": {
+        "sampler_name": "er_sde"
+       }
+      },
+      "12": {
+       "class_type": "BasicScheduler",
+       "inputs": {
+        "denoise": 1.0,
+        "model": [
+         "6",
+         0
+        ],
+        "scheduler": "beta",
+        "steps": 12
+       }
+      },
+      "13": {
+       "class_type": "BasicGuider",
+       "inputs": {
+        "conditioning": [
+         "70",
+         0
+        ],
+        "model": [
+         "6",
+         0
+        ]
+       }
+      },
+      "14": {
+       "class_type": "SamplerCustomAdvanced",
+       "inputs": {
+        "guider": [
+         "13",
+         0
+        ],
+        "latent_image": [
+         "8",
+         1
+        ],
+        "noise": [
+         "10",
+         0
+        ],
+        "sampler": [
+         "11",
+         0
+        ],
+        "sigmas": [
+         "12",
+         0
+        ]
+       }
+      },
+      "15": {
+       "class_type": "VAEDecode",
+       "inputs": {
+        "samples": [
+         "14",
+         0
+        ],
+        "vae": [
+         "3",
+         0
+        ]
+       }
+      },
+      "16": {
+       "class_type": "VAEDecodeAudio",
+       "inputs": {
+        "samples": [
+         "14",
+         0
+        ],
+        "vae": [
+         "4",
+         0
+        ]
+       }
+      },
+      "19": {
+       "class_type": "H3TrimAndSaveVideoWithMCtx",
+       "inputs": {
+        "audio": [
+         "16",
+         0
+        ],
+        "base_folder": "studio-h3",
+        "crf": 19,
+        "filename_prefix": "Studio_MiniMax_H3_references",
+        "images": [
+         "15",
+         0
+        ],
+        "metadata": "",
+        "samples": [
+         "14",
+         0
+        ],
+        "save_conditioning": false
+       }
+      },
+      "2": {
+       "class_type": "CLIPLoader",
+       "inputs": {
+        "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "device": "default",
+        "type": "minimax"
+       }
+      },
+      "20": {
+       "class_type": "PreviewAny",
+       "inputs": {
+        "source": [
+         "19",
+         0
+        ]
+       }
+      },
+      "3": {
+       "class_type": "VAELoader",
+       "inputs": {
+        "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+       }
+      },
+      "4": {
+       "class_type": "VAELoader",
+       "inputs": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+       }
+      },
+      "40": {
+       "class_type": "LoadImage",
+       "inputs": {
+        "image": "0000000000000000000000000000000000000000000000000000000000000002.png [temp]"
+       }
+      },
+      "5": {
+       "class_type": "MiniMaxH3SigmaShift",
+       "inputs": {
+        "model": [
+         "1",
+         0
+        ],
+        "shift_audio": 3.0,
+        "shift_video": 12.0
+       }
+      },
+      "6": {
+       "class_type": "LoraLoaderModelOnly",
+       "inputs": {
+        "lora_name": "minimax_h3_turbo_v4_step600_ema_pruned_comfyui.safetensors",
+        "model": [
+         "5",
+         0
+        ],
+        "strength_model": 0.8
+       }
+      },
+      "60": {
+       "class_type": "LoadImage",
+       "inputs": {
+        "image": "0000000000000000000000000000000000000000000000000000000000000001.png [temp]"
+       }
+      },
+      "70": {
+       "class_type": "MiniMaxH3AddGuide",
+       "inputs": {
+        "audio_vae": [
+         "4",
+         0
+        ],
+        "frame_idx": 0,
+        "image": [
+         "60",
+         0
+        ],
+        "latent": [
+         "8",
+         1
+        ],
+        "positive": [
+         "8",
+         0
+        ],
+        "vae": [
+         "3",
+         0
+        ]
+       }
+      },
+      "8": {
+       "class_type": "MiniMaxH3ReferenceToVideo",
+       "inputs": {
+        "audio_vae": [
+         "4",
+         0
+        ],
+        "clip": [
+         "2",
+         0
+        ],
+        "height": 544,
+        "length": 124,
+        "prompt": "[Shot 1] A red kite rises over a beach at dusk.",
+        "ref_image_size": "match",
+        "ref_images.ref_image_0": [
+         "40",
+         0
+        ],
+        "vae": [
+         "3",
+         0
+        ],
+        "width": 960
+       }
+      },
+      "9": {
+       "class_type": "PrimitiveInt",
+       "inputs": {
+        "value": 777
+       }
+      }
+     },
+     "requested": {
+      "duration_seconds": 5,
+      "seed": 777,
+      "aspect_ratio": "16:9 (Widescreen)",
+      "megapixels": 0.5,
+      "steps": 12,
+      "sampler_name": "er_sde",
+      "scheduler": "beta"
+     },
+     "effective_frames": 124,
+     "canvas": {
+      "width": 960,
+      "height": 544
+     },
+     "media": [
+      {
+       "role": "keyframes",
+       "key": "keyframes/0",
+       "frame": 0,
+       "slot": "guide",
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      {
+       "role": "reference_images",
+       "key": "reference_images/0",
+       "frame": null,
+       "slot": null,
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000002"
+      }
+     ],
+     "prompt_sent": "[Shot 1] A red kite rises over a beach at dusk."
+    }
+   },
+   "[\"minimax-h3-references-v1\", {\"aspect_ratio\": \"16:9 (Widescreen)\", \"control_video\": \"C:/m/pose.mp4\", \"duration_seconds\": 5, \"keyframes\": [{\"frame\": 123, \"source\": \"C:/m/k.png\"}], \"megapixels\": 0.5, \"prompt\": \"[Shot 1] A red kite rises over a beach at dusk.\", \"reference_images\": [\"C:/m/0.png\", \"C:/m/1.png\", \"C:/m/2.png\", \"C:/m/3.png\", \"C:/m/4.png\", \"C:/m/5.png\", \"C:/m/6.png\", \"C:/m/7.png\", \"C:/m/8.png\"], \"reference_videos\": [\"C:/m/0.mp4\", \"C:/m/1.mp4\", \"C:/m/2.mp4\"], \"sampler_name\": \"er_sde\", \"scheduler\": \"beta\", \"seed\": 777, \"steps\": 12}]": {
+    "media": {
+     "keyframes/0": {
+      "name": "0000000000000000000000000000000000000000000000000000000000000001.png [temp]",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000001"
+     },
+     "reference_images/0": {
+      "name": "0000000000000000000000000000000000000000000000000000000000000002.png [temp]",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000002"
+     },
+     "reference_images/1": {
+      "name": "0000000000000000000000000000000000000000000000000000000000000003.png [temp]",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000003"
+     },
+     "reference_images/2": {
+      "name": "0000000000000000000000000000000000000000000000000000000000000004.png [temp]",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000004"
+     },
+     "reference_images/3": {
+      "name": "0000000000000000000000000000000000000000000000000000000000000005.png [temp]",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000005"
+     },
+     "reference_images/4": {
+      "name": "0000000000000000000000000000000000000000000000000000000000000006.png [temp]",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000006"
+     },
+     "reference_images/5": {
+      "name": "0000000000000000000000000000000000000000000000000000000000000007.png [temp]",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000007"
+     },
+     "reference_images/6": {
+      "name": "0000000000000000000000000000000000000000000000000000000000000008.png [temp]",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000008"
+     },
+     "reference_images/7": {
+      "name": "0000000000000000000000000000000000000000000000000000000000000009.png [temp]",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000009"
+     },
+     "reference_images/8": {
+      "name": "000000000000000000000000000000000000000000000000000000000000000a.png [temp]",
+      "sha256": "000000000000000000000000000000000000000000000000000000000000000a"
+     },
+     "reference_videos/0": {
+      "name": "000000000000000000000000000000000000000000000000000000000000000b.mp4 [temp]",
+      "sha256": "000000000000000000000000000000000000000000000000000000000000000b"
+     },
+     "reference_videos/1": {
+      "name": "000000000000000000000000000000000000000000000000000000000000000c.mp4 [temp]",
+      "sha256": "000000000000000000000000000000000000000000000000000000000000000c"
+     },
+     "reference_videos/2": {
+      "name": "000000000000000000000000000000000000000000000000000000000000000d.mp4 [temp]",
+      "sha256": "000000000000000000000000000000000000000000000000000000000000000d"
+     },
+     "control_video/0": {
+      "name": "000000000000000000000000000000000000000000000000000000000000000e.mp4 [temp]",
+      "sha256": "000000000000000000000000000000000000000000000000000000000000000e"
+     }
+    },
+    "before": {
+     "graph": {
+      "1": {
+       "class_type": "UNETLoader",
+       "inputs": {
+        "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "weight_dtype": "default"
+       }
+      },
+      "10": {
+       "class_type": "RandomNoise",
+       "inputs": {
+        "noise_seed": [
+         "9",
+         0
+        ]
+       }
+      },
+      "11": {
+       "class_type": "KSamplerSelect",
+       "inputs": {
+        "sampler_name": "er_sde"
+       }
+      },
+      "12": {
+       "class_type": "BasicScheduler",
+       "inputs": {
+        "denoise": 1.0,
+        "model": [
+         "82",
+         0
+        ],
+        "scheduler": "beta",
+        "steps": 12
+       }
+      },
+      "13": {
+       "class_type": "BasicGuider",
+       "inputs": {
+        "conditioning": [
+         "70",
+         0
+        ],
+        "model": [
+         "82",
+         0
+        ]
+       }
+      },
+      "14": {
+       "class_type": "SamplerCustomAdvanced",
+       "inputs": {
+        "guider": [
+         "13",
+         0
+        ],
+        "latent_image": [
+         "8",
+         1
+        ],
+        "noise": [
+         "10",
+         0
+        ],
+        "sampler": [
+         "11",
+         0
+        ],
+        "sigmas": [
+         "12",
+         0
+        ]
+       }
+      },
+      "15": {
+       "class_type": "VAEDecode",
+       "inputs": {
+        "samples": [
+         "14",
+         0
+        ],
+        "vae": [
+         "3",
+         0
+        ]
+       }
+      },
+      "16": {
+       "class_type": "VAEDecodeAudio",
+       "inputs": {
+        "samples": [
+         "14",
+         0
+        ],
+        "vae": [
+         "4",
+         0
+        ]
+       }
+      },
+      "19": {
+       "class_type": "H3TrimAndSaveVideoWithMCtx",
+       "inputs": {
+        "audio": [
+         "16",
+         0
+        ],
+        "base_folder": "studio-h3",
+        "crf": 19,
+        "filename_prefix": "Studio_MiniMax_H3_references",
+        "images": [
+         "15",
+         0
+        ],
+        "metadata": "",
+        "samples": [
+         "14",
+         0
+        ],
+        "save_conditioning": false
+       }
+      },
+      "2": {
+       "class_type": "CLIPLoader",
+       "inputs": {
+        "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "device": "default",
+        "type": "minimax"
+       }
+      },
+      "20": {
+       "class_type": "PreviewAny",
+       "inputs": {
+        "source": [
+         "19",
+         0
+        ]
+       }
+      },
+      "3": {
+       "class_type": "VAELoader",
+       "inputs": {
+        "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+       }
+      },
+      "4": {
+       "class_type": "VAELoader",
+       "inputs": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+       }
+      },
+      "40": {
+       "class_type": "LoadImage",
+       "inputs": {
+        "image": "0000000000000000000000000000000000000000000000000000000000000002.png [temp]"
+       }
+      },
+      "41": {
+       "class_type": "LoadImage",
+       "inputs": {
+        "image": "0000000000000000000000000000000000000000000000000000000000000003.png [temp]"
+       }
+      },
+      "42": {
+       "class_type": "LoadImage",
+       "inputs": {
+        "image": "0000000000000000000000000000000000000000000000000000000000000004.png [temp]"
+       }
+      },
+      "43": {
+       "class_type": "LoadImage",
+       "inputs": {
+        "image": "0000000000000000000000000000000000000000000000000000000000000005.png [temp]"
+       }
+      },
+      "44": {
+       "class_type": "LoadImage",
+       "inputs": {
+        "image": "0000000000000000000000000000000000000000000000000000000000000006.png [temp]"
+       }
+      },
+      "45": {
+       "class_type": "LoadImage",
+       "inputs": {
+        "image": "0000000000000000000000000000000000000000000000000000000000000007.png [temp]"
+       }
+      },
+      "46": {
+       "class_type": "LoadImage",
+       "inputs": {
+        "image": "0000000000000000000000000000000000000000000000000000000000000008.png [temp]"
+       }
+      },
+      "47": {
+       "class_type": "LoadImage",
+       "inputs": {
+        "image": "0000000000000000000000000000000000000000000000000000000000000009.png [temp]"
+       }
+      },
+      "48": {
+       "class_type": "LoadImage",
+       "inputs": {
+        "image": "000000000000000000000000000000000000000000000000000000000000000a.png [temp]"
+       }
+      },
+      "5": {
+       "class_type": "MiniMaxH3SigmaShift",
+       "inputs": {
+        "model": [
+         "1",
+         0
+        ],
+        "shift_audio": 3.0,
+        "shift_video": 12.0
+       }
+      },
+      "50": {
+       "class_type": "LoadVideo",
+       "inputs": {
+        "file": "000000000000000000000000000000000000000000000000000000000000000b.mp4 [temp]"
+       }
+      },
+      "51": {
+       "class_type": "LoadVideo",
+       "inputs": {
+        "file": "000000000000000000000000000000000000000000000000000000000000000c.mp4 [temp]"
+       }
+      },
+      "52": {
+       "class_type": "LoadVideo",
+       "inputs": {
+        "file": "000000000000000000000000000000000000000000000000000000000000000d.mp4 [temp]"
+       }
+      },
+      "53": {
+       "class_type": "GetVideoComponents",
+       "inputs": {
+        "video": [
+         "50",
+         0
+        ]
+       }
+      },
+      "54": {
+       "class_type": "GetVideoComponents",
+       "inputs": {
+        "video": [
+         "51",
+         0
+        ]
+       }
+      },
+      "55": {
+       "class_type": "GetVideoComponents",
+       "inputs": {
+        "video": [
+         "52",
+         0
+        ]
+       }
+      },
+      "6": {
+       "class_type": "LoraLoaderModelOnly",
+       "inputs": {
+        "lora_name": "minimax_h3_turbo_v4_step600_ema_pruned_comfyui.safetensors",
+        "model": [
+         "5",
+         0
+        ],
+        "strength_model": 0.8
+       }
+      },
+      "60": {
+       "class_type": "LoadImage",
+       "inputs": {
+        "image": "0000000000000000000000000000000000000000000000000000000000000001.png [temp]"
+       }
+      },
+      "70": {
+       "class_type": "MiniMaxH3AddGuide",
+       "inputs": {
+        "audio_vae": [
+         "4",
+         0
+        ],
+        "frame_idx": 123,
+        "image": [
+         "60",
+         0
+        ],
+        "latent": [
+         "8",
+         1
+        ],
+        "positive": [
+         "8",
+         0
+        ],
+        "vae": [
+         "3",
+         0
+        ]
+       }
+      },
+      "8": {
+       "class_type": "MiniMaxH3ReferenceToVideo",
+       "inputs": {
+        "audio_vae": [
+         "4",
+         0
+        ],
+        "clip": [
+         "2",
+         0
+        ],
+        "height": 544,
+        "length": 124,
+        "prompt": "[Shot 1] A red kite rises over a beach at dusk.",
+        "ref_image_size": "match",
+        "ref_images.ref_image_0": [
+         "40",
+         0
+        ],
+        "ref_images.ref_image_1": [
+         "41",
+         0
+        ],
+        "ref_images.ref_image_2": [
+         "42",
+         0
+        ],
+        "ref_images.ref_image_3": [
+         "43",
+         0
+        ],
+        "ref_images.ref_image_4": [
+         "44",
+         0
+        ],
+        "ref_images.ref_image_5": [
+         "45",
+         0
+        ],
+        "ref_images.ref_image_6": [
+         "46",
+         0
+        ],
+        "ref_images.ref_image_7": [
+         "47",
+         0
+        ],
+        "ref_images.ref_image_8": [
+         "48",
+         0
+        ],
+        "ref_videos.ref_video_0": [
+         "53",
+         0
+        ],
+        "ref_videos.ref_video_1": [
+         "54",
+         0
+        ],
+        "ref_videos.ref_video_2": [
+         "55",
+         0
+        ],
+        "vae": [
+         "3",
+         0
+        ],
+        "width": 960
+       }
+      },
+      "80": {
+       "class_type": "ModelPatchLoader",
+       "inputs": {
+        "name": "minimax_h3_fun_controlnet_union_2.0_pruned_int8_convrot.safetensors"
+       }
+      },
+      "81": {
+       "class_type": "LoadVideo",
+       "inputs": {
+        "file": "000000000000000000000000000000000000000000000000000000000000000e.mp4 [temp]"
+       }
+      },
+      "82": {
+       "class_type": "MiniMaxH3FunControlNetApply",
+       "inputs": {
+        "control_video": [
+         "83",
+         0
+        ],
+        "end_percent": 1.0,
+        "model": [
+         "6",
+         0
+        ],
+        "model_patch": [
+         "80",
+         0
+        ],
+        "start_percent": 0.0,
+        "strength": 1.0,
+        "vae": [
+         "3",
+         0
+        ]
+       }
+      },
+      "83": {
+       "class_type": "GetVideoComponents",
+       "inputs": {
+        "video": [
+         "81",
+         0
+        ]
+       }
+      },
+      "9": {
+       "class_type": "PrimitiveInt",
+       "inputs": {
+        "value": 777
+       }
+      }
+     },
+     "requested": {
+      "duration_seconds": 5,
+      "seed": 777,
+      "aspect_ratio": "16:9 (Widescreen)",
+      "megapixels": 0.5,
+      "steps": 12,
+      "sampler_name": "er_sde",
+      "scheduler": "beta"
+     },
+     "effective_frames": 124,
+     "canvas": {
+      "width": 960,
+      "height": 544
+     },
+     "media": [
+      {
+       "role": "keyframes",
+       "key": "keyframes/0",
+       "frame": 123,
+       "slot": "guide",
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      {
+       "role": "reference_images",
+       "key": "reference_images/0",
+       "frame": null,
+       "slot": null,
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      {
+       "role": "reference_images",
+       "key": "reference_images/1",
+       "frame": null,
+       "slot": null,
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000003"
+      },
+      {
+       "role": "reference_images",
+       "key": "reference_images/2",
+       "frame": null,
+       "slot": null,
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000004"
+      },
+      {
+       "role": "reference_images",
+       "key": "reference_images/3",
+       "frame": null,
+       "slot": null,
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000005"
+      },
+      {
+       "role": "reference_images",
+       "key": "reference_images/4",
+       "frame": null,
+       "slot": null,
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000006"
+      },
+      {
+       "role": "reference_images",
+       "key": "reference_images/5",
+       "frame": null,
+       "slot": null,
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000007"
+      },
+      {
+       "role": "reference_images",
+       "key": "reference_images/6",
+       "frame": null,
+       "slot": null,
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000008"
+      },
+      {
+       "role": "reference_images",
+       "key": "reference_images/7",
+       "frame": null,
+       "slot": null,
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000009"
+      },
+      {
+       "role": "reference_images",
+       "key": "reference_images/8",
+       "frame": null,
+       "slot": null,
+       "sha256": "000000000000000000000000000000000000000000000000000000000000000a"
+      },
+      {
+       "role": "reference_videos",
+       "key": "reference_videos/0",
+       "frame": null,
+       "slot": null,
+       "sha256": "000000000000000000000000000000000000000000000000000000000000000b"
+      },
+      {
+       "role": "reference_videos",
+       "key": "reference_videos/1",
+       "frame": null,
+       "slot": null,
+       "sha256": "000000000000000000000000000000000000000000000000000000000000000c"
+      },
+      {
+       "role": "reference_videos",
+       "key": "reference_videos/2",
+       "frame": null,
+       "slot": null,
+       "sha256": "000000000000000000000000000000000000000000000000000000000000000d"
+      },
+      {
+       "role": "control_video",
+       "key": "control_video/0",
+       "frame": null,
+       "slot": null,
+       "sha256": "000000000000000000000000000000000000000000000000000000000000000e"
+      }
+     ],
+     "prompt_sent": "[Shot 1] A red kite rises over a beach at dusk."
+    }
+   }
+  },
+  "d99f234b:sound": {
+   "[\"minimax-h3-frames-v1\", {\"aspect_ratio\": \"16:9 (Widescreen)\", \"duration_seconds\": 5, \"megapixels\": 0.5, \"prompt\": \"[Shot 1] A red kite rises over a beach at dusk.\", \"sampler_name\": \"er_sde\", \"scheduler\": \"beta\", \"seed\": 777, \"steps\": 12}]": {
+    "media": {},
+    "before": {
+     "graph": {
+      "1": {
+       "class_type": "UNETLoader",
+       "inputs": {
+        "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+        "weight_dtype": "default"
+       }
+      },
+      "10": {
+       "class_type": "RandomNoise",
+       "inputs": {
+        "noise_seed": [
+         "9",
+         0
+        ]
+       }
+      },
+      "11": {
+       "class_type": "KSamplerSelect",
+       "inputs": {
+        "sampler_name": "er_sde"
+       }
+      },
+      "12": {
+       "class_type": "BasicScheduler",
+       "inputs": {
+        "denoise": 1.0,
+        "model": [
+         "6",
+         0
+        ],
+        "scheduler": "beta",
+        "steps": 12
+       }
+      },
+      "13": {
+       "class_type": "BasicGuider",
+       "inputs": {
+        "conditioning": [
+         "8",
+         0
+        ],
+        "model": [
+         "6",
+         0
+        ]
+       }
+      },
+      "14": {
+       "class_type": "SamplerCustomAdvanced",
+       "inputs": {
+        "guider": [
+         "13",
+         0
+        ],
+        "latent_image": [
+         "8",
+         1
+        ],
+        "noise": [
+         "10",
+         0
+        ],
+        "sampler": [
+         "11",
+         0
+        ],
+        "sigmas": [
+         "12",
+         0
+        ]
+       }
+      },
+      "15": {
+       "class_type": "VAEDecode",
+       "inputs": {
+        "samples": [
+         "14",
+         0
+        ],
+        "vae": [
+         "3",
+         0
+        ]
+       }
+      },
+      "16": {
+       "class_type": "VAEDecodeAudio",
+       "inputs": {
+        "samples": [
+         "14",
+         0
+        ],
+        "vae": [
+         "4",
+         0
+        ]
+       }
+      },
+      "18": {
+       "class_type": "CreateVideo",
+       "inputs": {
+        "audio": [
+         "16",
+         0
+        ],
+        "bit_depth": 8,
+        "fps": 24.0,
+        "images": [
+         "15",
+         0
+        ]
+       }
+      },
+      "19": {
+       "class_type": "SaveVideo",
+       "inputs": {
+        "codec": "auto",
+        "filename_prefix": "video/Studio_MiniMax_H3_frames",
+        "format": "auto",
+        "video": [
+         "18",
+         0
+        ]
+       }
+      },
+      "2": {
+       "class_type": "CLIPLoader",
+       "inputs": {
+        "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "device": "default",
+        "type": "minimax"
+       }
+      },
+      "3": {
+       "class_type": "VAELoader",
+       "inputs": {
+        "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+       }
+      },
+      "4": {
+       "class_type": "VAELoader",
+       "inputs": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+       }
+      },
+      "5": {
+       "class_type": "MiniMaxH3SigmaShift",
+       "inputs": {
+        "model": [
+         "1",
+         0
+        ],
+        "shift_audio": 3.0,
+        "shift_video": 12.0
+       }
+      },
+      "6": {
+       "class_type": "LoraLoaderModelOnly",
+       "inputs": {
+        "lora_name": "minimax_h3_turbo_v4_step600_ema_pruned_comfyui.safetensors",
+        "model": [
+         "5",
+         0
+        ],
+        "strength_model": 0.8
+       }
+      },
+      "8": {
+       "class_type": "MiniMaxH3ImageToVideo",
+       "inputs": {
+        "clip": [
+         "2",
+         0
+        ],
+        "height": 544,
+        "length": 124,
+        "prompt": "[Shot 1] A red kite rises over a beach at dusk.",
+        "vae": [
+         "3",
+         0
+        ],
+        "width": 960
+       }
+      },
+      "9": {
+       "class_type": "PrimitiveInt",
+       "inputs": {
+        "value": 777
+       }
+      }
+     },
+     "requested": {
+      "duration_seconds": 5,
+      "seed": 777,
+      "aspect_ratio": "16:9 (Widescreen)",
+      "megapixels": 0.5,
+      "steps": 12,
+      "sampler_name": "er_sde",
+      "scheduler": "beta"
+     },
+     "effective_frames": 124,
+     "canvas": {
+      "width": 960,
+      "height": 544
+     },
+     "media": []
+    }
+   },
+   "[\"minimax-h3-frames-v1\", {\"aspect_ratio\": \"16:9 (Widescreen)\", \"duration_seconds\": 5, \"keyframes\": [{\"frame\": 0, \"source\": \"C:/m/a.png\"}, {\"frame\": 61, \"source\": \"C:/m/b.png\"}, {\"frame\": 123, \"source\": \"C:/m/c.png\"}], \"megapixels\": 0.5, \"prompt\": \"[Shot 1] A red kite rises over a beach at dusk.\", \"sampler_name\": \"er_sde\", \"scheduler\": \"beta\", \"seed\": 777, \"steps\": 12}]": {
+    "media": {
+     "keyframes/0": {
+      "name": "0000000000000000000000000000000000000000000000000000000000000001.png [temp]",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000001"
+     },
+     "keyframes/1": {
+      "name": "0000000000000000000000000000000000000000000000000000000000000002.png [temp]",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000002"
+     },
+     "keyframes/2": {
+      "name": "0000000000000000000000000000000000000000000000000000000000000003.png [temp]",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000003"
+     }
+    },
+    "before": {
+     "graph": {
+      "1": {
+       "class_type": "UNETLoader",
+       "inputs": {
+        "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+        "weight_dtype": "default"
+       }
+      },
+      "10": {
+       "class_type": "RandomNoise",
+       "inputs": {
+        "noise_seed": [
+         "9",
+         0
+        ]
+       }
+      },
+      "11": {
+       "class_type": "KSamplerSelect",
+       "inputs": {
+        "sampler_name": "er_sde"
+       }
+      },
+      "12": {
+       "class_type": "BasicScheduler",
+       "inputs": {
+        "denoise": 1.0,
+        "model": [
+         "6",
+         0
+        ],
+        "scheduler": "beta",
+        "steps": 12
+       }
+      },
+      "13": {
+       "class_type": "BasicGuider",
+       "inputs": {
+        "conditioning": [
+         "70",
+         0
+        ],
+        "model": [
+         "6",
+         0
+        ]
+       }
+      },
+      "14": {
+       "class_type": "SamplerCustomAdvanced",
+       "inputs": {
+        "guider": [
+         "13",
+         0
+        ],
+        "latent_image": [
+         "8",
+         1
+        ],
+        "noise": [
+         "10",
+         0
+        ],
+        "sampler": [
+         "11",
+         0
+        ],
+        "sigmas": [
+         "12",
+         0
+        ]
+       }
+      },
+      "15": {
+       "class_type": "VAEDecode",
+       "inputs": {
+        "samples": [
+         "14",
+         0
+        ],
+        "vae": [
+         "3",
+         0
+        ]
+       }
+      },
+      "16": {
+       "class_type": "VAEDecodeAudio",
+       "inputs": {
+        "samples": [
+         "14",
+         0
+        ],
+        "vae": [
+         "4",
+         0
+        ]
+       }
+      },
+      "18": {
+       "class_type": "CreateVideo",
+       "inputs": {
+        "audio": [
+         "16",
+         0
+        ],
+        "bit_depth": 8,
+        "fps": 24.0,
+        "images": [
+         "15",
+         0
+        ]
+       }
+      },
+      "19": {
+       "class_type": "SaveVideo",
+       "inputs": {
+        "codec": "auto",
+        "filename_prefix": "video/Studio_MiniMax_H3_frames",
+        "format": "auto",
+        "video": [
+         "18",
+         0
+        ]
+       }
+      },
+      "2": {
+       "class_type": "CLIPLoader",
+       "inputs": {
+        "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "device": "default",
+        "type": "minimax"
+       }
+      },
+      "3": {
+       "class_type": "VAELoader",
+       "inputs": {
+        "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+       }
+      },
+      "30": {
+       "class_type": "LoadImage",
+       "inputs": {
+        "image": "0000000000000000000000000000000000000000000000000000000000000001.png [temp]"
+       }
+      },
+      "31": {
+       "class_type": "LoadImage",
+       "inputs": {
+        "image": "0000000000000000000000000000000000000000000000000000000000000003.png [temp]"
+       }
+      },
+      "4": {
+       "class_type": "VAELoader",
+       "inputs": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+       }
+      },
+      "5": {
+       "class_type": "MiniMaxH3SigmaShift",
+       "inputs": {
+        "model": [
+         "1",
+         0
+        ],
+        "shift_audio": 3.0,
+        "shift_video": 12.0
+       }
+      },
+      "6": {
+       "class_type": "LoraLoaderModelOnly",
+       "inputs": {
+        "lora_name": "minimax_h3_turbo_v4_step600_ema_pruned_comfyui.safetensors",
+        "model": [
+         "5",
+         0
+        ],
+        "strength_model": 0.8
+       }
+      },
+      "60": {
+       "class_type": "LoadImage",
+       "inputs": {
+        "image": "0000000000000000000000000000000000000000000000000000000000000002.png [temp]"
+       }
+      },
+      "70": {
+       "class_type": "MiniMaxH3AddGuide",
+       "inputs": {
+        "audio_vae": [
+         "4",
+         0
+        ],
+        "frame_idx": 61,
+        "image": [
+         "60",
+         0
+        ],
+        "latent": [
+         "8",
+         1
+        ],
+        "positive": [
+         "8",
+         0
+        ],
+        "vae": [
+         "3",
+         0
+        ]
+       }
+      },
+      "8": {
+       "class_type": "MiniMaxH3ImageToVideo",
+       "inputs": {
+        "clip": [
+         "2",
+         0
+        ],
+        "first_frame": [
+         "30",
+         0
+        ],
+        "height": 544,
+        "last_frame": [
+         "31",
+         0
+        ],
+        "length": 124,
+        "prompt": "[Shot 1] A red kite rises over a beach at dusk.",
+        "vae": [
+         "3",
+         0
+        ],
+        "width": 960
+       }
+      },
+      "9": {
+       "class_type": "PrimitiveInt",
+       "inputs": {
+        "value": 777
+       }
+      }
+     },
+     "requested": {
+      "duration_seconds": 5,
+      "seed": 777,
+      "aspect_ratio": "16:9 (Widescreen)",
+      "megapixels": 0.5,
+      "steps": 12,
+      "sampler_name": "er_sde",
+      "scheduler": "beta"
+     },
+     "effective_frames": 124,
+     "canvas": {
+      "width": 960,
+      "height": 544
+     },
+     "media": [
+      {
+       "role": "keyframes",
+       "key": "keyframes/0",
+       "frame": 0,
+       "slot": "first_frame",
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      {
+       "role": "keyframes",
+       "key": "keyframes/1",
+       "frame": 61,
+       "slot": "guide",
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      {
+       "role": "keyframes",
+       "key": "keyframes/2",
+       "frame": 123,
+       "slot": "last_frame",
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000003"
+      }
+     ]
+    }
+   },
+   "[\"minimax-h3-references-v1\", {\"aspect_ratio\": \"16:9 (Widescreen)\", \"duration_seconds\": 5, \"keyframes\": [{\"frame\": 0, \"source\": \"C:/m/a.png\"}], \"megapixels\": 0.5, \"prompt\": \"[Shot 1] A red kite rises over a beach at dusk.\", \"reference_images\": [\"C:/m/r.png\"], \"sampler_name\": \"er_sde\", \"scheduler\": \"beta\", \"seed\": 777, \"steps\": 12}]": {
+    "media": {
+     "keyframes/0": {
+      "name": "0000000000000000000000000000000000000000000000000000000000000001.png [temp]",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000001"
+     },
+     "reference_images/0": {
+      "name": "0000000000000000000000000000000000000000000000000000000000000002.png [temp]",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000002"
+     }
+    },
+    "before": {
+     "graph": {
+      "1": {
+       "class_type": "UNETLoader",
+       "inputs": {
+        "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "weight_dtype": "default"
+       }
+      },
+      "10": {
+       "class_type": "RandomNoise",
+       "inputs": {
+        "noise_seed": [
+         "9",
+         0
+        ]
+       }
+      },
+      "11": {
+       "class_type": "KSamplerSelect",
+       "inputs": {
+        "sampler_name": "er_sde"
+       }
+      },
+      "12": {
+       "class_type": "BasicScheduler",
+       "inputs": {
+        "denoise": 1.0,
+        "model": [
+         "6",
+         0
+        ],
+        "scheduler": "beta",
+        "steps": 12
+       }
+      },
+      "13": {
+       "class_type": "BasicGuider",
+       "inputs": {
+        "conditioning": [
+         "70",
+         0
+        ],
+        "model": [
+         "6",
+         0
+        ]
+       }
+      },
+      "14": {
+       "class_type": "SamplerCustomAdvanced",
+       "inputs": {
+        "guider": [
+         "13",
+         0
+        ],
+        "latent_image": [
+         "8",
+         1
+        ],
+        "noise": [
+         "10",
+         0
+        ],
+        "sampler": [
+         "11",
+         0
+        ],
+        "sigmas": [
+         "12",
+         0
+        ]
+       }
+      },
+      "15": {
+       "class_type": "VAEDecode",
+       "inputs": {
+        "samples": [
+         "14",
+         0
+        ],
+        "vae": [
+         "3",
+         0
+        ]
+       }
+      },
+      "16": {
+       "class_type": "VAEDecodeAudio",
+       "inputs": {
+        "samples": [
+         "14",
+         0
+        ],
+        "vae": [
+         "4",
+         0
+        ]
+       }
+      },
+      "18": {
+       "class_type": "CreateVideo",
+       "inputs": {
+        "audio": [
+         "16",
+         0
+        ],
+        "bit_depth": 8,
+        "fps": 24.0,
+        "images": [
+         "15",
+         0
+        ]
+       }
+      },
+      "19": {
+       "class_type": "SaveVideo",
+       "inputs": {
+        "codec": "auto",
+        "filename_prefix": "video/Studio_MiniMax_H3_references",
+        "format": "auto",
+        "video": [
+         "18",
+         0
+        ]
+       }
+      },
+      "2": {
+       "class_type": "CLIPLoader",
+       "inputs": {
+        "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "device": "default",
+        "type": "minimax"
+       }
+      },
+      "3": {
+       "class_type": "VAELoader",
+       "inputs": {
+        "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+       }
+      },
+      "4": {
+       "class_type": "VAELoader",
+       "inputs": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+       }
+      },
+      "40": {
+       "class_type": "LoadImage",
+       "inputs": {
+        "image": "0000000000000000000000000000000000000000000000000000000000000002.png [temp]"
+       }
+      },
+      "5": {
+       "class_type": "MiniMaxH3SigmaShift",
+       "inputs": {
+        "model": [
+         "1",
+         0
+        ],
+        "shift_audio": 3.0,
+        "shift_video": 12.0
+       }
+      },
+      "6": {
+       "class_type": "LoraLoaderModelOnly",
+       "inputs": {
+        "lora_name": "minimax_h3_turbo_v4_step600_ema_pruned_comfyui.safetensors",
+        "model": [
+         "5",
+         0
+        ],
+        "strength_model": 0.8
+       }
+      },
+      "60": {
+       "class_type": "LoadImage",
+       "inputs": {
+        "image": "0000000000000000000000000000000000000000000000000000000000000001.png [temp]"
+       }
+      },
+      "70": {
+       "class_type": "MiniMaxH3AddGuide",
+       "inputs": {
+        "audio_vae": [
+         "4",
+         0
+        ],
+        "frame_idx": 0,
+        "image": [
+         "60",
+         0
+        ],
+        "latent": [
+         "8",
+         1
+        ],
+        "positive": [
+         "8",
+         0
+        ],
+        "vae": [
+         "3",
+         0
+        ]
+       }
+      },
+      "8": {
+       "class_type": "MiniMaxH3ReferenceToVideo",
+       "inputs": {
+        "audio_vae": [
+         "4",
+         0
+        ],
+        "clip": [
+         "2",
+         0
+        ],
+        "height": 544,
+        "length": 124,
+        "prompt": "[Shot 1] A red kite rises over a beach at dusk.",
+        "ref_image_size": "match",
+        "ref_images.ref_image_0": [
+         "40",
+         0
+        ],
+        "vae": [
+         "3",
+         0
+        ],
+        "width": 960
+       }
+      },
+      "9": {
+       "class_type": "PrimitiveInt",
+       "inputs": {
+        "value": 777
+       }
+      }
+     },
+     "requested": {
+      "duration_seconds": 5,
+      "seed": 777,
+      "aspect_ratio": "16:9 (Widescreen)",
+      "megapixels": 0.5,
+      "steps": 12,
+      "sampler_name": "er_sde",
+      "scheduler": "beta"
+     },
+     "effective_frames": 124,
+     "canvas": {
+      "width": 960,
+      "height": 544
+     },
+     "media": [
+      {
+       "role": "keyframes",
+       "key": "keyframes/0",
+       "frame": 0,
+       "slot": "guide",
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      {
+       "role": "reference_images",
+       "key": "reference_images/0",
+       "frame": null,
+       "slot": null,
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000002"
+      }
+     ]
+    }
+   },
+   "[\"minimax-h3-references-v1\", {\"aspect_ratio\": \"16:9 (Widescreen)\", \"control_video\": \"C:/m/pose.mp4\", \"duration_seconds\": 5, \"keyframes\": [{\"frame\": 123, \"source\": \"C:/m/k.png\"}], \"megapixels\": 0.5, \"prompt\": \"[Shot 1] A red kite rises over a beach at dusk.\", \"reference_images\": [\"C:/m/0.png\", \"C:/m/1.png\", \"C:/m/2.png\", \"C:/m/3.png\", \"C:/m/4.png\", \"C:/m/5.png\", \"C:/m/6.png\", \"C:/m/7.png\", \"C:/m/8.png\"], \"reference_videos\": [\"C:/m/0.mp4\", \"C:/m/1.mp4\", \"C:/m/2.mp4\"], \"sampler_name\": \"er_sde\", \"scheduler\": \"beta\", \"seed\": 777, \"steps\": 12}]": {
+    "media": {
+     "keyframes/0": {
+      "name": "0000000000000000000000000000000000000000000000000000000000000001.png [temp]",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000001"
+     },
+     "reference_images/0": {
+      "name": "0000000000000000000000000000000000000000000000000000000000000002.png [temp]",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000002"
+     },
+     "reference_images/1": {
+      "name": "0000000000000000000000000000000000000000000000000000000000000003.png [temp]",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000003"
+     },
+     "reference_images/2": {
+      "name": "0000000000000000000000000000000000000000000000000000000000000004.png [temp]",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000004"
+     },
+     "reference_images/3": {
+      "name": "0000000000000000000000000000000000000000000000000000000000000005.png [temp]",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000005"
+     },
+     "reference_images/4": {
+      "name": "0000000000000000000000000000000000000000000000000000000000000006.png [temp]",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000006"
+     },
+     "reference_images/5": {
+      "name": "0000000000000000000000000000000000000000000000000000000000000007.png [temp]",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000007"
+     },
+     "reference_images/6": {
+      "name": "0000000000000000000000000000000000000000000000000000000000000008.png [temp]",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000008"
+     },
+     "reference_images/7": {
+      "name": "0000000000000000000000000000000000000000000000000000000000000009.png [temp]",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000009"
+     },
+     "reference_images/8": {
+      "name": "000000000000000000000000000000000000000000000000000000000000000a.png [temp]",
+      "sha256": "000000000000000000000000000000000000000000000000000000000000000a"
+     },
+     "reference_videos/0": {
+      "name": "000000000000000000000000000000000000000000000000000000000000000b.mp4 [temp]",
+      "sha256": "000000000000000000000000000000000000000000000000000000000000000b"
+     },
+     "reference_videos/1": {
+      "name": "000000000000000000000000000000000000000000000000000000000000000c.mp4 [temp]",
+      "sha256": "000000000000000000000000000000000000000000000000000000000000000c"
+     },
+     "reference_videos/2": {
+      "name": "000000000000000000000000000000000000000000000000000000000000000d.mp4 [temp]",
+      "sha256": "000000000000000000000000000000000000000000000000000000000000000d"
+     },
+     "control_video/0": {
+      "name": "000000000000000000000000000000000000000000000000000000000000000e.mp4 [temp]",
+      "sha256": "000000000000000000000000000000000000000000000000000000000000000e"
+     }
+    },
+    "before": {
+     "graph": {
+      "1": {
+       "class_type": "UNETLoader",
+       "inputs": {
+        "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "weight_dtype": "default"
+       }
+      },
+      "10": {
+       "class_type": "RandomNoise",
+       "inputs": {
+        "noise_seed": [
+         "9",
+         0
+        ]
+       }
+      },
+      "11": {
+       "class_type": "KSamplerSelect",
+       "inputs": {
+        "sampler_name": "er_sde"
+       }
+      },
+      "12": {
+       "class_type": "BasicScheduler",
+       "inputs": {
+        "denoise": 1.0,
+        "model": [
+         "82",
+         0
+        ],
+        "scheduler": "beta",
+        "steps": 12
+       }
+      },
+      "13": {
+       "class_type": "BasicGuider",
+       "inputs": {
+        "conditioning": [
+         "70",
+         0
+        ],
+        "model": [
+         "82",
+         0
+        ]
+       }
+      },
+      "14": {
+       "class_type": "SamplerCustomAdvanced",
+       "inputs": {
+        "guider": [
+         "13",
+         0
+        ],
+        "latent_image": [
+         "8",
+         1
+        ],
+        "noise": [
+         "10",
+         0
+        ],
+        "sampler": [
+         "11",
+         0
+        ],
+        "sigmas": [
+         "12",
+         0
+        ]
+       }
+      },
+      "15": {
+       "class_type": "VAEDecode",
+       "inputs": {
+        "samples": [
+         "14",
+         0
+        ],
+        "vae": [
+         "3",
+         0
+        ]
+       }
+      },
+      "16": {
+       "class_type": "VAEDecodeAudio",
+       "inputs": {
+        "samples": [
+         "14",
+         0
+        ],
+        "vae": [
+         "4",
+         0
+        ]
+       }
+      },
+      "18": {
+       "class_type": "CreateVideo",
+       "inputs": {
+        "audio": [
+         "16",
+         0
+        ],
+        "bit_depth": 8,
+        "fps": 24.0,
+        "images": [
+         "15",
+         0
+        ]
+       }
+      },
+      "19": {
+       "class_type": "SaveVideo",
+       "inputs": {
+        "codec": "auto",
+        "filename_prefix": "video/Studio_MiniMax_H3_references",
+        "format": "auto",
+        "video": [
+         "18",
+         0
+        ]
+       }
+      },
+      "2": {
+       "class_type": "CLIPLoader",
+       "inputs": {
+        "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "device": "default",
+        "type": "minimax"
+       }
+      },
+      "3": {
+       "class_type": "VAELoader",
+       "inputs": {
+        "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+       }
+      },
+      "4": {
+       "class_type": "VAELoader",
+       "inputs": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+       }
+      },
+      "40": {
+       "class_type": "LoadImage",
+       "inputs": {
+        "image": "0000000000000000000000000000000000000000000000000000000000000002.png [temp]"
+       }
+      },
+      "41": {
+       "class_type": "LoadImage",
+       "inputs": {
+        "image": "0000000000000000000000000000000000000000000000000000000000000003.png [temp]"
+       }
+      },
+      "42": {
+       "class_type": "LoadImage",
+       "inputs": {
+        "image": "0000000000000000000000000000000000000000000000000000000000000004.png [temp]"
+       }
+      },
+      "43": {
+       "class_type": "LoadImage",
+       "inputs": {
+        "image": "0000000000000000000000000000000000000000000000000000000000000005.png [temp]"
+       }
+      },
+      "44": {
+       "class_type": "LoadImage",
+       "inputs": {
+        "image": "0000000000000000000000000000000000000000000000000000000000000006.png [temp]"
+       }
+      },
+      "45": {
+       "class_type": "LoadImage",
+       "inputs": {
+        "image": "0000000000000000000000000000000000000000000000000000000000000007.png [temp]"
+       }
+      },
+      "46": {
+       "class_type": "LoadImage",
+       "inputs": {
+        "image": "0000000000000000000000000000000000000000000000000000000000000008.png [temp]"
+       }
+      },
+      "47": {
+       "class_type": "LoadImage",
+       "inputs": {
+        "image": "0000000000000000000000000000000000000000000000000000000000000009.png [temp]"
+       }
+      },
+      "48": {
+       "class_type": "LoadImage",
+       "inputs": {
+        "image": "000000000000000000000000000000000000000000000000000000000000000a.png [temp]"
+       }
+      },
+      "5": {
+       "class_type": "MiniMaxH3SigmaShift",
+       "inputs": {
+        "model": [
+         "1",
+         0
+        ],
+        "shift_audio": 3.0,
+        "shift_video": 12.0
+       }
+      },
+      "50": {
+       "class_type": "LoadVideo",
+       "inputs": {
+        "file": "000000000000000000000000000000000000000000000000000000000000000b.mp4 [temp]"
+       }
+      },
+      "51": {
+       "class_type": "LoadVideo",
+       "inputs": {
+        "file": "000000000000000000000000000000000000000000000000000000000000000c.mp4 [temp]"
+       }
+      },
+      "52": {
+       "class_type": "LoadVideo",
+       "inputs": {
+        "file": "000000000000000000000000000000000000000000000000000000000000000d.mp4 [temp]"
+       }
+      },
+      "53": {
+       "class_type": "GetVideoComponents",
+       "inputs": {
+        "video": [
+         "50",
+         0
+        ]
+       }
+      },
+      "54": {
+       "class_type": "GetVideoComponents",
+       "inputs": {
+        "video": [
+         "51",
+         0
+        ]
+       }
+      },
+      "55": {
+       "class_type": "GetVideoComponents",
+       "inputs": {
+        "video": [
+         "52",
+         0
+        ]
+       }
+      },
+      "6": {
+       "class_type": "LoraLoaderModelOnly",
+       "inputs": {
+        "lora_name": "minimax_h3_turbo_v4_step600_ema_pruned_comfyui.safetensors",
+        "model": [
+         "5",
+         0
+        ],
+        "strength_model": 0.8
+       }
+      },
+      "60": {
+       "class_type": "LoadImage",
+       "inputs": {
+        "image": "0000000000000000000000000000000000000000000000000000000000000001.png [temp]"
+       }
+      },
+      "70": {
+       "class_type": "MiniMaxH3AddGuide",
+       "inputs": {
+        "audio_vae": [
+         "4",
+         0
+        ],
+        "frame_idx": 123,
+        "image": [
+         "60",
+         0
+        ],
+        "latent": [
+         "8",
+         1
+        ],
+        "positive": [
+         "8",
+         0
+        ],
+        "vae": [
+         "3",
+         0
+        ]
+       }
+      },
+      "8": {
+       "class_type": "MiniMaxH3ReferenceToVideo",
+       "inputs": {
+        "audio_vae": [
+         "4",
+         0
+        ],
+        "clip": [
+         "2",
+         0
+        ],
+        "height": 544,
+        "length": 124,
+        "prompt": "[Shot 1] A red kite rises over a beach at dusk.",
+        "ref_image_size": "match",
+        "ref_images.ref_image_0": [
+         "40",
+         0
+        ],
+        "ref_images.ref_image_1": [
+         "41",
+         0
+        ],
+        "ref_images.ref_image_2": [
+         "42",
+         0
+        ],
+        "ref_images.ref_image_3": [
+         "43",
+         0
+        ],
+        "ref_images.ref_image_4": [
+         "44",
+         0
+        ],
+        "ref_images.ref_image_5": [
+         "45",
+         0
+        ],
+        "ref_images.ref_image_6": [
+         "46",
+         0
+        ],
+        "ref_images.ref_image_7": [
+         "47",
+         0
+        ],
+        "ref_images.ref_image_8": [
+         "48",
+         0
+        ],
+        "ref_videos.ref_video_0": [
+         "53",
+         0
+        ],
+        "ref_videos.ref_video_1": [
+         "54",
+         0
+        ],
+        "ref_videos.ref_video_2": [
+         "55",
+         0
+        ],
+        "vae": [
+         "3",
+         0
+        ],
+        "width": 960
+       }
+      },
+      "80": {
+       "class_type": "ModelPatchLoader",
+       "inputs": {
+        "name": "minimax_h3_fun_controlnet_union_2.0_pruned_int8_convrot.safetensors"
+       }
+      },
+      "81": {
+       "class_type": "LoadVideo",
+       "inputs": {
+        "file": "000000000000000000000000000000000000000000000000000000000000000e.mp4 [temp]"
+       }
+      },
+      "82": {
+       "class_type": "MiniMaxH3FunControlNetApply",
+       "inputs": {
+        "control_video": [
+         "83",
+         0
+        ],
+        "end_percent": 1.0,
+        "model": [
+         "6",
+         0
+        ],
+        "model_patch": [
+         "80",
+         0
+        ],
+        "start_percent": 0.0,
+        "strength": 1.0,
+        "vae": [
+         "3",
+         0
+        ]
+       }
+      },
+      "83": {
+       "class_type": "GetVideoComponents",
+       "inputs": {
+        "video": [
+         "81",
+         0
+        ]
+       }
+      },
+      "9": {
+       "class_type": "PrimitiveInt",
+       "inputs": {
+        "value": 777
+       }
+      }
+     },
+     "requested": {
+      "duration_seconds": 5,
+      "seed": 777,
+      "aspect_ratio": "16:9 (Widescreen)",
+      "megapixels": 0.5,
+      "steps": 12,
+      "sampler_name": "er_sde",
+      "scheduler": "beta"
+     },
+     "effective_frames": 124,
+     "canvas": {
+      "width": 960,
+      "height": 544
+     },
+     "media": [
+      {
+       "role": "keyframes",
+       "key": "keyframes/0",
+       "frame": 123,
+       "slot": "guide",
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      {
+       "role": "reference_images",
+       "key": "reference_images/0",
+       "frame": null,
+       "slot": null,
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      {
+       "role": "reference_images",
+       "key": "reference_images/1",
+       "frame": null,
+       "slot": null,
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000003"
+      },
+      {
+       "role": "reference_images",
+       "key": "reference_images/2",
+       "frame": null,
+       "slot": null,
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000004"
+      },
+      {
+       "role": "reference_images",
+       "key": "reference_images/3",
+       "frame": null,
+       "slot": null,
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000005"
+      },
+      {
+       "role": "reference_images",
+       "key": "reference_images/4",
+       "frame": null,
+       "slot": null,
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000006"
+      },
+      {
+       "role": "reference_images",
+       "key": "reference_images/5",
+       "frame": null,
+       "slot": null,
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000007"
+      },
+      {
+       "role": "reference_images",
+       "key": "reference_images/6",
+       "frame": null,
+       "slot": null,
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000008"
+      },
+      {
+       "role": "reference_images",
+       "key": "reference_images/7",
+       "frame": null,
+       "slot": null,
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000009"
+      },
+      {
+       "role": "reference_images",
+       "key": "reference_images/8",
+       "frame": null,
+       "slot": null,
+       "sha256": "000000000000000000000000000000000000000000000000000000000000000a"
+      },
+      {
+       "role": "reference_videos",
+       "key": "reference_videos/0",
+       "frame": null,
+       "slot": null,
+       "sha256": "000000000000000000000000000000000000000000000000000000000000000b"
+      },
+      {
+       "role": "reference_videos",
+       "key": "reference_videos/1",
+       "frame": null,
+       "slot": null,
+       "sha256": "000000000000000000000000000000000000000000000000000000000000000c"
+      },
+      {
+       "role": "reference_videos",
+       "key": "reference_videos/2",
+       "frame": null,
+       "slot": null,
+       "sha256": "000000000000000000000000000000000000000000000000000000000000000d"
+      },
+      {
+       "role": "control_video",
+       "key": "control_video/0",
+       "frame": null,
+       "slot": null,
+       "sha256": "000000000000000000000000000000000000000000000000000000000000000e"
+      }
+     ]
+    }
+   }
+  },
+  "70544bc5:workflows": [
+   "anima-turbo-create-v1",
+   "drama3-clone-v1",
+   "flux2-klein-9b-kv-edit-v1",
+   "flux2-klein-9b-t2i-v1",
+   "flux3-klein-sd-create-v1",
+   "flux3-klein-sd-edit-v1",
+   "ideogram4-create-v1",
+   "krea2-general-edit-v2",
+   "krea2-identity-edit-v2",
+   "krea2-raw-t2i-create",
+   "krea2-turbo-t2i-create",
+   "minimax-h3-bridge-mctx-v1",
+   "minimax-h3-extend-mctx-v1",
+   "minimax-h3-finish-v1",
+   "minimax-h3-frames-v1",
+   "minimax-h3-prepend-mctx-v1",
+   "minimax-h3-references-v1",
+   "minimax-h3-t2v",
+   "moss-image-sft-create-v1",
+   "omnivoice-clone-v1",
+   "omnivoice-design-v1",
+   "qwen-image-2.1-create-pe-v3-v2",
+   "qwen-image-2.1-edit-pe-v3",
+   "qwen-image-2.1-edit-pe-v3-v2"
+  ],
+  "70544bc5:file_sha256": {
+   "minimax-h3-frames-v1/workflow-api.json": "61e89c5862f3f40b9ea1a587ce2a51eec9a35ac8c6168a8a2c1aa74da329c33d",
+   "minimax-h3-frames-v1/manifest.json": "78559d7f44539c72131c34631896136a4ff637233227538047dc640d9a069089",
+   "minimax-h3-references-v1/workflow-api.json": "fec5023410ca37bc8c2df39baabafd7f76c1b3afaeee3ff51b27b24900ce7947",
+   "minimax-h3-references-v1/manifest.json": "fed9f6658fc75713eb9ad72762346b82ad5680d2506815e768388bacf7772893"
+  }
+ }
+}

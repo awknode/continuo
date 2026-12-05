@@ -1,0 +1,32 @@
+{
+  "schema": "studio.image-locator/1",
+  "locator_id": "imgloc_16161616161616161616161616161616",
+  "context_id": "imgctx_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "material_id": "imgmat_dddddddddddddddddddddddddddddddd",
+  "locator_kind": "local_file",
+  "path": "C:\\Users\\artist\\Pictures\\cobalt-scarf-reference.png",
+  "identity": {
+    "volume_serial": 12345,
+    "file_id": 67890,
+    "size": 2048,
+    "is_directory": false
+  },
+  "image": {
+    "format": "png",
+    "mime_type": "image/png",
+    "byte_size": 2048,
+    "width": 640,
+    "height": 480,
+    "pixel_count": 307200
+  },
+  "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+  "authority": {
+    "kind": "picker_grant",
+    "grant_id": "imggrant_17171717171717171717171717171717",
+    "picker_handle_id": "imgpick_18181818181818181818181818181818",
+    "granted_at": "2026-09-08T09:50:00Z",
+    "expires_at": "2026-09-08T10:50:00Z",
+    "scope": "read_once"
+  },
+  "status": "active"
+}

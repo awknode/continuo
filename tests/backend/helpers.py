@@ -1,0 +1,182 @@
+from __future__ import annotations
+
+import asyncio
+import hashlib
+import importlib.util
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from types import ModuleType
+
+
+REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
+_PLUGIN_API_MODULE_NAME = "artist_agent_studio_repository_plugin_api"
+_AGENT_ROOT_ON_PATH: Path | None = None
+
+
+def repository_root() -> Path:
+    """Return the repository root without depending on the current directory."""
+    return REPOSITORY_ROOT
+
+
+def hermes_agent_root() -> Path:
+    """Return the installed Hermes Agent root used for runtime imports."""
+    configured = os.environ.get("HERMES_AGENT_ROOT")
+    if configured and configured.strip():
+        return Path(configured).expanduser().resolve()
+    local_app_data = os.environ.get("LOCALAPPDATA")
+    base = Path(local_app_data) if local_app_data else Path.home() / "AppData" / "Local"
+    return (base / "hermes" / "hermes-agent").resolve()
+
+
+def node_executable() -> str | None:
+    """Node for tests that run JS: NODE_EXE, else node on PATH, else the newest Node Hermes keeps under
+    <LOCALAPPDATA>/hermes/tools/node-<version>-win32-x64 (the installer's rule, scripts/install-local.py)."""
+    configured = os.environ.get("NODE_EXE")
+    if configured and configured.strip():
+        return configured.strip()
+    on_path = shutil.which("node")
+    if on_path:
+        return on_path
+    local_app_data = os.environ.get("LOCALAPPDATA")
+    tools = (Path(local_app_data) if local_app_data else Path.home() / "AppData" / "Local") / "hermes" / "tools"
+    found = sorted(
+        (p for p in tools.glob("node-*-win32-x64/node.exe") if p.is_file()),
+        key=lambda p: tuple(int(x) for x in "".join(c if c.isdigit() else " " for c in p.parent.name.split("-")[1]).split()),
+    ) if tools.is_dir() else []
+    return str(found[-1]) if found else None
+
+
+def node_modules(*packages: str) -> Path:
+    """The Node packages folder by the one lookup of build, checks and installer (tools/node-packages.cjs).
+
+    Raises ``AssertionError`` with the lookup's own refusal (missing packages, every folder looked in)."""
+    node = node_executable()
+    assert node, "Node is required: NODE_EXE, node on PATH, or a Hermes-managed Node under hermes/tools"
+    result = subprocess.run(
+        [node, str(REPOSITORY_ROOT / "tools" / "node-packages.cjs"), *packages],
+        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60,
+    )
+    assert result.returncode == 0, result.stderr.strip() or result.stdout.strip()
+    return Path(result.stdout.strip())
+
+
+def add_hermes_agent_to_sys_path() -> Path:
+    """Expose only the installed Hermes Agent root needed by plugin_api imports.
+
+    Appended, never prepended: Hermes Agent ships its own top-level ``tests``
+    package, and multiprocessing ``spawn`` children inherit the parent's
+    ``sys.path``.  Prepending made those children resolve ``tests`` to the
+    Hermes copy and fail with ``No module named 'tests.backend'``.  Hermes'
+    own top-level modules (``tools``, ``utils``, ``hermes_yaml`` ...) stay
+    importable; this repository has no regular package that shadows them.
+    """
+    # One root per process: the first call decides (conftest makes it before any test runs). A test that
+    # points LOCALAPPDATA or HERMES_AGENT_ROOT at its tmp_path and then loads the plugin API used to append
+    # a second, non-existent "<tmp>/hermes/hermes-agent" here, one per test, left on sys.path for the rest
+    # of the run (test_w39_agent_root_once).
+    global _AGENT_ROOT_ON_PATH
+    if _AGENT_ROOT_ON_PATH is None:
+        _AGENT_ROOT_ON_PATH = hermes_agent_root()
+    root_text = str(_AGENT_ROOT_ON_PATH)
+    if root_text not in sys.path:
+        sys.path.append(root_text)
+    return _AGENT_ROOT_ON_PATH
+
+
+def load_repository_plugin_api() -> ModuleType:
+    """Load the backend plugin API from this checkout, not from live installation."""
+    add_hermes_agent_to_sys_path()
+    path = repository_root() / "backend" / "film-suite" / "dashboard" / "plugin_api.py"
+    spec = importlib.util.spec_from_file_location(_PLUGIN_API_MODULE_NAME, path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Could not load repository plugin API: {path}")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def run_async(awaitable):
+    return asyncio.run(awaitable)
+
+
+def sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+PRIVATE_OVERLAY_ENV = "CONTINUO_PRIVATE_OVERLAY"
+BUILDER_CATALOG_NAME = "krea2-builder-catalog.v1.json"
+
+
+def private_builder_dir() -> Path | None:
+    """The private overlay's Image Builder folder (full preset catalog + thumbnails), or None.
+
+    The public source ships the builder catalog without presets; tests about the maintainer's presets read the
+    overlay named by CONTINUO_PRIVATE_OVERLAY (the folder scripts/install-local.py --overlay copies) and skip
+    without it."""
+    # tests/conftest.py takes the variable out of os.environ (opt-in input) so fake repositories never install it.
+    try:
+        from tests.conftest import OPT_IN
+    except ImportError:  # helpers imported outside a pytest session
+        OPT_IN = {}
+    raw = OPT_IN.get(PRIVATE_OVERLAY_ENV) or os.environ.get(PRIVATE_OVERLAY_ENV)
+    if not raw or not raw.strip():
+        return None
+    folder = Path(raw) / "dashboard" / "image_builder"
+    return folder if (folder / BUILDER_CATALOG_NAME).is_file() else None
+
+
+def private_builder_catalog_or_skip() -> tuple[dict, Path]:
+    import json
+
+    import pytest
+
+    folder = private_builder_dir()
+    if folder is None:
+        pytest.skip(f"needs the private Image Builder presets: set {PRIVATE_OVERLAY_ENV} to the private overlay folder")
+    return json.loads((folder / BUILDER_CATALOG_NAME).read_text(encoding="utf-8")), folder
+
+
+def ffmpeg_path() -> Path:
+    configured = os.environ.get("FFMPEG_PATH")
+    if configured and configured.strip():
+        return Path(configured)
+    discovered = shutil.which("ffmpeg")
+    return Path(discovered) if discovered else Path(r"C:\ffmpeg\bin\ffmpeg.exe")
+
+
+def make_clip(path: Path, duration: float = 1, fps: int = 25) -> None:
+    subprocess.run(
+        [
+            str(ffmpeg_path()),
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-y",
+            "-f",
+            "lavfi",
+            "-i",
+            f"color=c=blue:s=32x32:d={duration}",
+            "-r",
+            str(fps),
+            "-c:v",
+            "libx264",
+            "-g",
+            str(fps * 3),
+            "-pix_fmt",
+            "yuv420p",
+            "-an",
+            str(path),
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    )

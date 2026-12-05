@@ -1,0 +1,80 @@
+{
+ "assets": [
+  {
+   "path": "D:/sound/broken.wav",
+   "name": "broken.wav",
+   "kind": "audio",
+   "bytes": 15,
+   "modified": -60.0,
+   "probe_error": "No sound could be read from this file."
+  },
+  {
+   "path": "D:/sound/door slam.flac",
+   "name": "door slam.flac",
+   "kind": "audio",
+   "bytes": 41091,
+   "modified": -120.0,
+   "duration": 0.8,
+   "samples": 38400,
+   "sample_rate": 48000,
+   "channels": 1,
+   "codec": "flac",
+   "item_id": "file:bcc5ec63f04dd2e3262289ebe8851ab5ec12d4f712a97834ae5d55d4cc055b35"
+  },
+  {
+   "path": "D:/sound/line 3 take 2.wav",
+   "name": "line 3 take 2.wav",
+   "kind": "audio",
+   "bytes": 240078,
+   "modified": -180.0,
+   "duration": 2.5,
+   "samples": 120000,
+   "sample_rate": 48000,
+   "channels": 1,
+   "codec": "pcm_s16le",
+   "item_id": "file:bb87edd018caa7496160144dd6a464068e3ee3a108d3adc28adc9bab2e5c777b"
+  },
+  {
+   "path": "D:/sound/long-song night drive with a much longer name than fits.mp3",
+   "name": "long-song night drive with a much longer name than fits.mp3",
+   "kind": "audio",
+   "bytes": 26722,
+   "modified": -240.0,
+   "duration": 6.0343,
+   "samples": 266112,
+   "sample_rate": 44100,
+   "channels": 1,
+   "codec": "mp3",
+   "item_id": "file:5002b9b75a908d98ce67f583ebae476bd45e8bf94a431dd54f7c5206359d6f14"
+  },
+  {
+   "path": "D:/sound/rain bed.wav",
+   "name": "rain bed.wav",
+   "kind": "audio",
+   "bytes": 768078,
+   "modified": -300.0,
+   "duration": 4.0,
+   "samples": 192000,
+   "sample_rate": 48000,
+   "channels": 2,
+   "codec": "pcm_s16le",
+   "item_id": "file:b6aed6a5307ae48e341702698be7059f2f4ca45e9980fe12dbd886043b5ec014"
+  }
+ ],
+ "errors": [],
+ "summary": {
+  "files_found": 5,
+  "files_returned": 5,
+  "truncated": false,
+  "truncated_reason": null,
+  "max_depth": 2,
+  "per_root": [
+   {
+    "root": "D:/sound",
+    "files_found": 5,
+    "dirs_skipped": 0
+   }
+  ],
+  "sounds_unread": 0
+ }
+}

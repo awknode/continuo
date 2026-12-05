@@ -1,0 +1,227 @@
+{
+ "name": "add-track",
+ "before_state": {
+  "active": "tl_1",
+  "slots": [],
+  "timelines": [
+   {
+    "id": "tl_1",
+    "name": "Cut 1",
+    "rate": {
+     "num": 24,
+     "den": 1
+    },
+    "format": {
+     "width": 1280,
+     "height": 704,
+     "fit": "fit"
+    },
+    "start_tc_frame": 86400,
+    "transitions": [],
+    "markers": [],
+    "tracks": [
+     {
+      "id": "V1",
+      "kind": "video",
+      "role": "storyline",
+      "enabled": true,
+      "locked": false,
+      "items": [
+       {
+        "id": "c_1",
+        "type": "clip",
+        "duration_frames": 48,
+        "source": {
+         "kind": "take",
+         "ref": "studio:5eed5eed5eed5eed5eed5eed5eed5eed"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 480,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Night bus",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c_2",
+        "type": "clip",
+        "duration_frames": 48,
+        "source": {
+         "kind": "take",
+         "ref": "studio:5eed5eed5eed5eed5eed5eed5eed5eed"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 480,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Rain",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       }
+      ]
+     },
+     {
+      "id": "V2",
+      "kind": "video",
+      "role": "overlay",
+      "enabled": true,
+      "locked": false,
+      "items": []
+     },
+     {
+      "id": "M1",
+      "kind": "music",
+      "enabled": true,
+      "locked": false,
+      "music": null
+     }
+    ]
+   }
+  ]
+ },
+ "ops": [
+  {
+   "op": "add_audio_track",
+   "role": "music"
+  }
+ ],
+ "after": {
+  "active": "tl_1",
+  "slots": [],
+  "timelines": [
+   {
+    "id": "tl_1",
+    "name": "Cut 1",
+    "rate": {
+     "num": 24,
+     "den": 1
+    },
+    "format": {
+     "width": 1280,
+     "height": 704,
+     "fit": "fit"
+    },
+    "start_tc_frame": 86400,
+    "transitions": [],
+    "markers": [],
+    "tracks": [
+     {
+      "id": "V1",
+      "kind": "video",
+      "role": "storyline",
+      "enabled": true,
+      "locked": false,
+      "items": [
+       {
+        "id": "c_1",
+        "type": "clip",
+        "duration_frames": 48,
+        "source": {
+         "kind": "take",
+         "ref": "studio:5eed5eed5eed5eed5eed5eed5eed5eed"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 480,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Night bus",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c_2",
+        "type": "clip",
+        "duration_frames": 48,
+        "source": {
+         "kind": "take",
+         "ref": "studio:5eed5eed5eed5eed5eed5eed5eed5eed"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 480,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Rain",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       }
+      ]
+     },
+     {
+      "id": "V2",
+      "kind": "video",
+      "role": "overlay",
+      "enabled": true,
+      "locked": false,
+      "items": []
+     },
+     {
+      "id": "M1",
+      "kind": "music",
+      "enabled": true,
+      "locked": false,
+      "music": null
+     },
+     {
+      "id": "A1",
+      "kind": "audio",
+      "role": "music",
+      "gain_db": 0,
+      "mute": false,
+      "solo": false,
+      "locked": false,
+      "items": []
+     }
+    ]
+   }
+  ]
+ }
+}

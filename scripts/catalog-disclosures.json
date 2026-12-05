@@ -1,0 +1,130 @@
+{
+  "schema": "film-suite.catalog-disclosures/1",
+  "note": "Rule 13 disclosures of the catalog tree; the catalog release notes states each one. check-catalog.py fails on a host in runtime code that is not listed here. w21-pkg (BCK-206): build-catalog.py renders every list here into the catalog README section \"What this plugin does on your machine\".",
+  "network_hosts": {
+    "127.0.0.1": "local ComfyUI (HTTP + websocket) and the plugin's own loopback routes",
+    "civitai.com": "LoRA lookup by file sha256, on the user's request",
+    "image.civitai.com": "LoRA preview images of that lookup",
+    "imagecache.civitai.com": "LoRA preview images of that lookup",
+    "optim-images.krea.ai": "style-browser thumbnails of an uncached board",
+    "cloud.cp.jku.at": "Beat This! checkpoint download when the optional beat installer is run",
+    "huggingface.co": "model files of an optional engine when you run its installer (song, scene, LaMa: each file at one pinned revision, accepted only with its pinned sha256), and the Beat This! checkpoint's second source when cloud.cp.jku.at fails. Downloads are redirected to Hugging Face's own file hosts (*.hf.co)",
+    "download.pytorch.org": "PyTorch wheels when optional hash-locked engine installers are run (the files come from download-r2.pytorch.org)",
+    "pypi.org": "Python packages when optional hash-locked engine installers are run (the files come from files.pythonhosted.org)",
+    "releases.astral.sh": "Python 3.10 (22 MB) for an engine's own environment, fetched by uv when an optional beat, song or scene installer is run and uv finds no Python 3.10.20 on the machine",
+    "raw.githubusercontent.com": "pinned Silero VAD model and the ADTOF drum model (3.6 MB) when their optional installers are run",
+    "github.com": "the LaMa model (206 MB, a release file, redirected to release-assets.githubusercontent.com) and pinned model code of the song and scene engines (git) when their optional installers are run"
+  },
+  "documentation_hosts": [
+    "hermes-agent.nousresearch.com",
+    "fountain.io",
+    "www.w3.org",
+    "ns.adobe.com",
+    "docs.comfy.org",
+    "www.minimax.io",
+    "ffmpeg.org"
+  ],
+  "hermes_internals": [],
+  "subprocesses": [
+    "ffmpeg",
+    "ffprobe",
+    "engine venv pythons",
+    "explorer/open/xdg-open"
+  ],
+  "citation_hosts": {
+    "note": "source citations in dashboard/known-recordings.v1.json (validated as strings by music_core/contracts.py:827, never fetched)",
+    "hosts": [
+      "blogs.loc.gov",
+      "downloads.bbc.co.uk",
+      "imslp.org",
+      "mtosmt.org",
+      "songdata.io",
+      "www.musicnotes.com"
+    ]
+  },
+  "subprocess_purposes": {
+    "ffmpeg": "decode, render and export pictures, clips and sound (Cut, Deliver, Audio)",
+    "ffprobe": "read the length, size and streams of media you add",
+    "engine venv pythons": "optional analysis engines (beat tracking, song map, scene analysis, speech detection, inpainting), each in its own Python environment, only when you start that analysis and only if the engine is installed",
+    "explorer/open/xdg-open": "\"Show in folder\" for a file you asked to reveal"
+  },
+  "background_workers": [
+    "export jobs (one thread per Deliver export; cancellable from Deliver)",
+    "control-map extraction jobs (Video controls)",
+    "voice-take jobs (Audio voice)",
+    "music-take jobs (Audio music)",
+    "ComfyUI job watchers (websocket to 127.0.0.1 while a generation you submitted runs)",
+    "picture-mask jobs (asyncio tasks for a mask you asked for)",
+    "style-board thumbnail downloads (a small thread pool while a style board you opened has no cached thumbnails)",
+    "image readiness check (one short thread while the model list is read: it asks ComfyUI which nodes and files it has and waits at most 60 seconds)",
+    "graphics memory release (one thread, started when Continuo sends work to ComfyUI: every 30 seconds it reads ComfyUI's queue and its newest history entry at the ComfyUI address in use; when nothing has run there for the minutes set under Free graphics memory after, default 10, it asks ComfyUI once to unload its models and free graphics memory, then ends; 0 minutes turns it off)",
+    "The Hermes mark follows the exact operations Hermes asked for; the page is trusted to use them only for that action, and when the record cannot be read the work is shown as the artist's.",
+    "picture bring-home: there is no background service. A Jobs list or status call that finds a finished picture fetches it from ComfyUI and publishes it into Media, and normally waits for it. At most 4 fetches or publications run at once in the whole process, and one Jobs call selects at most 4 pictures, oldest eligible owned job first, at most 2 runs per call; jobs already publishing or waiting to retry are skipped, and work over the limit is left for a later look. A run of 200 or more older pending jobs that cannot be read or checked can still hold back later ones. A Jobs list fetch still waiting after 20 seconds is stopped and reported on its Jobs API row as TimeoutError with code collect-deadline; the page shows \"Slow to arrive; tried again on the next look\" on that job. A status fetch has no deadline. Publication runs on a thread of its own: closing or cancelling the request does not stop a publication already running, it continues and finishes unless it gets stuck. A publication still running after 20 seconds is reported as TimeoutError with code publication-overdue on its Jobs API row when that job is in the listed rows, and the page shows \"Still saving into Media\" on that job; a stuck publication keeps its slot until Hermes is closed. If Hermes stops after the picture is recorded as ingested, a later Jobs look can finish it without fetching again. If it stops before the ingested ledger record, it may need to be fetched again; if provider output is missing by then, the job is marked failed and the picture is not recovered from the stage; the artist can submit a new run with the same settings",
+    "video-take line (one thread while video takes wait, a waiting take's predecessor runs or a take's cancel is not yet carried out: starts the next take when ComfyUI is free and follows it until it ends; a thread silent past the deadline is replaced by the next request, and every poll, cancel or Jobs list also recovers stalled takes; ends when nothing is left). Timers only decide when Hermes looks: what happened to a take is decided by what ComfyUI lists under the take's marker. Cleaning up late copies is best effort. A submit whose engine ID was lost is checked while Hermes is running and ComfyUI answers; that can take longer than five minutes. A late submission may start before Hermes sees it; Hermes then tries to stop it. A copy that already finished cannot be undone, and its output stays in ComfyUI. Hermes remembers a given-up take for 24 hours and looks in ComfyUI's queue and its last 100 history entries; a copy outside that can be missed. A later take can reach ComfyUI before an earlier delayed one. While a given-up take is remembered, one more thread looks every 15 seconds, also with no page open, and ends when none is left. Media already uploaded to ComfyUI are not deleted. A synchronous operation that hangs cannot be forcibly stopped in Python; its helper thread can remain until it returns or the process exits, and a cancel it was carrying out is taken over by the next recovery check after one minute. A Stop that got no answer may or may not have been kept: check the take and press Stop again if it still runs. A Hermes process that stops responding entirely needs a restart; the line then continues from where it was."
+  ],
+  "state_locations": [
+    "your project folders: project.json, script/, state/, pictures/, clips/, sound/, output/ (Deliver) and exports/ (script, picture and previz exports) inside the folder you chose",
+    "<HERMES_HOME>/plugin-data/film-suite/: recent projects, job databases with a small owner note per running music or voice take, image edits, LoRA cache, style thumbnails",
+    "<HERMES_HOME>/cache/film-suite/: staging copies of results before they are published to a project",
+    "%LOCALAPPDATA%\\hermes\\film-suite\\: this machine's own records (approved folders, who started a job, review decisions, analysis caches, posters); without LOCALAPPDATA on macOS ~/Library/Application Support/hermes/film-suite/, on Linux the temp folder",
+    "%LOCALAPPDATA%\\hermes\\film-suite\\engines\\ (without LOCALAPPDATA on macOS ~/Library/Application Support/hermes/film-suite/engines/, on Linux ~/AppData/Local/hermes/film-suite/engines/): optional analysis engines, only if you install them",
+    "a per-profile receipt key inside the Hermes home, protected with a user+SYSTEM-only ACL on Windows (0600 on POSIX)"
+  ],
+  "external_parts": {
+    "ffmpeg": "required for Cut, Deliver and Audio; found through FFMPEG_PATH, then PATH, then C:\\ffmpeg\\bin. Tested with ffmpeg 7.1.1 (gyan.dev full build, 0.44 GB measured).",
+    "ComfyUI": "optional; only for generating images, video, music and voice. Root: FILM_SUITE_COMFY_ROOT when set, else the plugin setting comfy_root (Hermes Settings > Plugins > Continuo; an existing absolute local folder), otherwise the usual install (Documents\\ComfyUI-Easy-Install\\ComfyUI on Windows); models elsewhere: FILM_SUITE_COMFY_MODELS when set, else the plugin setting comfy_models; both folders are set by the artist only. Server: FILM_SUITE_COMFY_URL when set, else the plugin setting comfy_url (Hermes Settings > Plugins > Continuo; origin only: no credentials, path or query; another machine receives the prompts and pictures), otherwise this machine only, http://127.0.0.1:8188 then http://127.0.0.1:8000 (the first that answers). The ComfyUI folder without models, custom nodes and outputs measured 0.27 GB; its Python environment, custom nodes and models need extra space (model sizes above).",
+    "optional engines": "beat tracking, song map, scene analysis, object removal (LaMa) and speech detection. Not installed with this plugin: each has its own installer, which downloads its Python environment and model files when you run it (sizes under Optional analysis engines). Features that need one show it as not installed."
+  },
+  "dependency_environment_bytes_measured": {
+    "bytes": 510885833,
+    "where": "cold hermes plugins validate --install-deps on a fresh Windows 11 home (w21-pkg item 7): the selected dependency environment with numpy, librosa, soundfile, httpx; it also holds Hermes' own packages"
+  },
+  "engine_environment_bytes_measured": {
+    "note": "Size of each optional engine's own Python environment (its venv folder) on Windows 11, measured 15 Nov 2026: the CUDA lock on the author's machine, and under cpu_only the --cpu-only lock installed from the built package on an empty stand. Beat with --cpu-only and the macOS locks are not measured.",
+    "beat-this": 4483574999,
+    "song-analysis": 5008549397,
+    "scene-analysis": 5123631614,
+    "cpu_only": {
+      "song-analysis": 1037554525,
+      "scene-analysis": 1164791511
+    }
+  },
+  "workflow_purposes": {
+    "note": "What each workflow of workflows/model-sources.json is for, as the catalog README's model table says it; build-catalog.py fails when a workflow has no entry. 'in progress' = not yet proven in the app.",
+    "anima-turbo-create-v1": "Image › Create (Anima Turbo)",
+    "audio-stems-v1": "Audio: split a song into stems",
+    "drama3-clone-v1": "Audio: a voice from a reference recording (in progress)",
+    "flux2-klein-9b-kv-edit-v1": "Image › Edit (FLUX.2 Klein 9B)",
+    "flux2-klein-9b-t2i-v1": "Image › Create (FLUX.2 Klein 9B)",
+    "flux3-klein-box-edit-v1": "Image › Edit: the Box tool",
+    "flux3-klein-sd-create-v1": "Image › Create",
+    "flux3-klein-sd-edit-v1": "Image › Edit",
+    "foundation1-loop-v1": "Audio: loops and keybeds (in progress)",
+    "ideogram4-create-v1": "Image › Create (Ideogram 4)",
+    "krea2-edit-kroma-v1": "Image › Edit (Krea 2, Kroma)",
+    "krea2-edit-turbo-v1": "Image › Edit (Krea 2 Turbo)",
+    "krea2-general-edit-v2": "Image › Edit (Krea 2 with the general edit LoRA)",
+    "krea2-identity-edit-v2": "Image › Edit that keeps a person's identity (Krea 2 with the identity edit LoRA)",
+    "krea2-raw-t2i-create": "Image › Create (Krea 2 Raw)",
+    "krea2-turbo-t2i-create": "Image › Create (Krea 2 Turbo)",
+    "minimax-h3-bridge-mctx-v1": "Video: fill the gap between two takes",
+    "minimax-h3-extend-mctx-v1": "Video: continue a take",
+    "minimax-h3-finish-v1": "Video: finishing pass (latent upscale, frame interpolation)",
+    "minimax-h3-frames-v1": "Video: a take from keyframes",
+    "minimax-h3-prepend-mctx-v1": "Video: lead into a take",
+    "minimax-h3-references-v1": "Video: a take from reference pictures, clips and sound",
+    "minimax-h3-t2v": "Video: a take from a prompt",
+    "minimax-h3-image-create-v1": "Image › Create (MiniMax-H3-Image)",
+    "moss-image-sft-create-v1": "Image › Create (MOSS-Image)",
+    "omnivoice-clone-v1": "Audio: a voice from a reference recording (in progress)",
+    "omnivoice-design-v1": "Audio: a voice from a description (in progress)",
+    "p-h3-image-lora-edit-v1": "Image › Edit (P-H3-Image)",
+    "p-h3-image-lora-t2i-v1": "Image › Create (P-H3-Image)",
+    "qwen-image-2.1-create-pe-v3-v2": "Image › Create (Qwen-Image 2.1)",
+    "qwen-image-2.1-edit-pe-v3": "Image › Edit (Qwen-Image 2.1, earlier pin)",
+    "qwen-image-2.1-edit-pe-v3-v2": "Image › Edit (Qwen-Image 2.1)",
+    "relayvsr-video-upscale-v1": "Video: upscale ×2 or ×4 (RelayVSR)",
+    "sa3-small-music-v1": "Audio: music from a prompt (Stable Audio 3 Small)",
+    "yue2-song-v1": "Audio: a song with lyrics (in progress)"
+  }
+}

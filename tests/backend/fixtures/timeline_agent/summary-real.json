@@ -1,0 +1,220 @@
+{
+ "note": "Path-stripped copy of a real timeline document (the 'Own footage proof' cut written through continuo_timeline_apply, scratch fs/t4/export-proof, revision 1). The project named in the w8-agent task (prj_534489e9...) has no state/timeline.json. Used by tests/backend/test_timeline_agent_summary.py for the summary budget (<= 1/5 of full).",
+ "stripped_paths": [],
+ "state": {
+  "active": "tl_1",
+  "timelines": [
+   {
+    "id": "tl_1",
+    "name": "Cut 1",
+    "rate": {
+     "num": 24,
+     "den": 1
+    },
+    "format": {
+     "width": 1280,
+     "height": 704,
+     "fit": "fit"
+    },
+    "start_tc_frame": 86400,
+    "tracks": [
+     {
+      "id": "V1",
+      "kind": "video",
+      "role": "storyline",
+      "enabled": true,
+      "locked": false,
+      "items": [
+       {
+        "id": "c1",
+        "type": "clip",
+        "duration_frames": 48,
+        "source": {
+         "kind": "media",
+         "ref": "file:fd90c7aac6223248a1680a9d31ad3ca39a544fe04d4bc984caf872d32386d491"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "den": 1001,
+         "num": 24000
+        },
+        "media_info": {
+         "frames": 48,
+         "width": 640,
+         "height": 360,
+         "has_audio": false
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Street 23.976",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c2",
+        "type": "clip",
+        "duration_frames": 48,
+        "source": {
+         "kind": "take",
+         "ref": "studio:c0ffee00c0ffee00c0ffee00c0ffee00"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 48,
+         "width": 640,
+         "height": 360,
+         "has_audio": false
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Shoot take",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c3",
+        "type": "clip",
+        "duration_frames": 30,
+        "source": {
+         "kind": "media",
+         "ref": "file:86417102f48f1164d2a6ba94fb9997947519778679098e7471bb4792503d8197"
+        },
+        "source_in_frame": 12,
+        "source_rate": {
+         "den": 1,
+         "num": 48
+        },
+        "media_info": {
+         "frames": 96,
+         "width": 640,
+         "height": 360,
+         "has_audio": false
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Fast 48",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c4",
+        "type": "clip",
+        "duration_frames": 48,
+        "source": {
+         "kind": "media",
+         "ref": "file:c6680884df2917a0d49e6ab0d4f75b3ff2e4d4783d6aef5c5a48b13bb8e7cd48"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "den": 1,
+         "num": 50
+        },
+        "media_info": {
+         "frames": 100,
+         "width": 640,
+         "height": 360,
+         "has_audio": true
+        },
+        "audio": "on",
+        "enabled": true,
+        "label": "Pan 50 sound",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c5",
+        "type": "clip",
+        "duration_frames": 45,
+        "source": {
+         "kind": "media",
+         "ref": "file:f6276279edec85bdbcea750aa4d3ec25b0494e48f35dadb401658c2aec40c597"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "den": 1001,
+         "num": 24000
+        },
+        "media_info": {
+         "frames": 45,
+         "width": 640,
+         "height": 360,
+         "has_audio": false
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Phone VFR",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c6",
+        "type": "clip",
+        "duration_frames": 72,
+        "source": {
+         "kind": "media",
+         "ref": "file:09ca8f01d4d7a3bf6bf1d2196a98d2a44789cafebfe5c452a93a4de9e6bce8d8"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": null,
+         "width": 800,
+         "height": 600,
+         "has_audio": false
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Title card",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       }
+      ]
+     },
+     {
+      "id": "V2",
+      "kind": "video",
+      "role": "overlay",
+      "enabled": true,
+      "locked": false,
+      "items": []
+     },
+     {
+      "id": "M1",
+      "kind": "music",
+      "enabled": true,
+      "locked": false,
+      "music": null
+     }
+    ],
+    "transitions": [],
+    "markers": []
+   }
+  ],
+  "slots": []
+ }
+}

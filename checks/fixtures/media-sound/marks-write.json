@@ -1,0 +1,37 @@
+{
+ "owner_scope": "film_owner:scratch",
+ "writes": [
+  {
+   "scope": "film_owner:scratch",
+   "rev": 0,
+   "changes": [
+    {
+     "item_id": "file:b6aed6a5307ae48e341702698be7059f2f4ca45e9980fe12dbd886043b5ec014",
+     "rating": 4
+    }
+   ]
+  },
+  {
+   "scope": "film_owner:scratch",
+   "rev": 1,
+   "changes": [
+    {
+     "item_id": "file:b6aed6a5307ae48e341702698be7059f2f4ca45e9980fe12dbd886043b5ec014",
+     "kept": true
+    }
+   ]
+  },
+  {
+   "scope": "film_owner:scratch",
+   "rev": 2,
+   "changes": [
+    {
+     "item_id": "file:b6aed6a5307ae48e341702698be7059f2f4ca45e9980fe12dbd886043b5ec014",
+     "tags": [
+      "rain"
+     ]
+    }
+   ]
+  }
+ ]
+}

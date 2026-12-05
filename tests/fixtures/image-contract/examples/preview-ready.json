@@ -1,0 +1,18 @@
+{
+  "schema": "studio.image-operation/1",
+  "kind": "film_image_preview_ready",
+  "expected_revision": 1,
+  "target_scope": {
+    "scope_kind": "film_binding",
+    "project_id": "prj_99999999999999999999999999999999",
+    "binding_id": "imgbind_12121212121212121212121212121212",
+    "film_reference_id": "filmref_13131313131313131313131313131313"
+  },
+  "preview_token": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "expires_at": "2026-09-08T10:12:00Z",
+  "label": "Dawn portrait reference",
+  "source_context_id": "imgctx_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "source_work_id": "imgwork_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "source_revision_id": "imgrev_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+  "snapshot_sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+}

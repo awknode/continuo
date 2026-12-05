@@ -1,0 +1,1987 @@
+{
+ "schema": "studio.submit-equivalence-history/1",
+ "note": "What the historical renderers sent, recorded once by running each historical bundle (git history) through the same mount, seeds and drafts as the check: submit-equivalence (fdf12bc7, its own catalog) per case {body, features, soundCheck}; image-submit-equivalence f5f2732 (plain) and 97f40e3 (styled) per profile. The checks compare today's renderer with these, so they hold in any history. Re-record only from the history, never by hand.",
+ "submit-equivalence": {
+  "revision": "fdf12bc73c8c1a133a67dda2afc182ec063e5a5a",
+  "previous": {
+   "FLUX text": {
+    "body": "{\"mode\":\"text_to_video\",\"args\":{\"prompt\":\"A measured cinematic shot\",\"aspect_ratio\":\"16:9\",\"duration\":7,\"resolution\":\"720p\",\"generate_audio\":true,\"grounding\":false,\"seed\":123,\"version\":\"previous\"}}",
+    "features": {
+     "presence": {
+      "fsh-work": 0,
+      "fsh-kf-line": 0,
+      "fsh-cont-src": 0,
+      "fsh-more-version": 1,
+      "fsh-more-recipe": 1,
+      "fsh-flux-settings": 1,
+      "fsh-cancel": 0,
+      "fsh-no-cancel": 0
+     },
+     "controls": [
+      {
+       "id": "fsh-provider",
+       "type": "select-one",
+       "value": "flux3-managed",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "flux3-managed",
+         "Nous"
+        ],
+        [
+         "comfyui-local",
+         "This PC"
+        ],
+        [
+         "gmi-cloud",
+         "GMI Cloud"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-prompt-input",
+       "type": "textarea",
+       "value": "A measured cinematic shot",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "Aspect",
+       "type": "select-one",
+       "value": "16:9",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "auto",
+         "Auto"
+        ],
+        [
+         "21:9",
+         "21:9"
+        ],
+        [
+         "16:9",
+         "16:9"
+        ],
+        [
+         "4:3",
+         "4:3"
+        ],
+        [
+         "1:1",
+         "1:1"
+        ],
+        [
+         "3:4",
+         "3:4"
+        ],
+        [
+         "9:16",
+         "9:16"
+        ],
+        [
+         "9:21",
+         "9:21"
+        ]
+       ]
+      },
+      {
+       "id": "Length",
+       "type": "select-one",
+       "value": "7",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "auto",
+         "Auto"
+        ],
+        [
+         "5",
+         "5 s"
+        ],
+        [
+         "6",
+         "6 s"
+        ],
+        [
+         "7",
+         "7 s"
+        ],
+        [
+         "8",
+         "8 s"
+        ],
+        [
+         "9",
+         "9 s"
+        ],
+        [
+         "10",
+         "10 s"
+        ],
+        [
+         "11",
+         "11 s"
+        ],
+        [
+         "12",
+         "12 s"
+        ],
+        [
+         "13",
+         "13 s"
+        ],
+        [
+         "14",
+         "14 s"
+        ],
+        [
+         "15",
+         "15 s"
+        ],
+        [
+         "16",
+         "16 s"
+        ],
+        [
+         "17",
+         "17 s"
+        ],
+        [
+         "18",
+         "18 s"
+        ],
+        [
+         "19",
+         "19 s"
+        ],
+        [
+         "20",
+         "20 s"
+        ]
+       ]
+      },
+      {
+       "id": "Seed",
+       "type": "text",
+       "value": "123",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "Audio",
+       "type": "checkbox",
+       "value": "on",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "Grounding",
+       "type": "checkbox",
+       "value": "on",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "fsh-output-folder",
+       "type": "text",
+       "value": "D:/takes",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "fsh-output-name",
+       "type": "text",
+       "value": "representative",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "fsh-version",
+       "type": "text",
+       "value": "previous",
+       "min": null,
+       "max": null,
+       "step": null
+      }
+     ],
+     "roles": [],
+     "switches": [
+      "AudioGrounding"
+     ],
+     "fixed": []
+    },
+    "soundCheck": null
+   },
+   "FLUX opening frame": {
+    "body": "{\"mode\":\"image_to_video\",\"args\":{\"prompt\":\"The camera moves\",\"aspect_ratio\":\"9:16\",\"duration\":6,\"resolution\":\"720p\",\"generate_audio\":false,\"grounding\":true,\"input_image\":\"https://example.test/opening.png\"}}",
+    "features": {
+     "presence": {
+      "fsh-work": 0,
+      "fsh-kf-line": 0,
+      "fsh-cont-src": 0,
+      "fsh-more-version": 1,
+      "fsh-more-recipe": 1,
+      "fsh-flux-settings": 1,
+      "fsh-cancel": 0,
+      "fsh-no-cancel": 0
+     },
+     "controls": [
+      {
+       "id": "fsh-provider",
+       "type": "select-one",
+       "value": "flux3-managed",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "flux3-managed",
+         "Nous"
+        ],
+        [
+         "comfyui-local",
+         "This PC"
+        ],
+        [
+         "gmi-cloud",
+         "GMI Cloud"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-prompt-input",
+       "type": "textarea",
+       "value": "The camera moves",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "Aspect",
+       "type": "select-one",
+       "value": "9:16",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "auto",
+         "Auto"
+        ],
+        [
+         "21:9",
+         "21:9"
+        ],
+        [
+         "16:9",
+         "16:9"
+        ],
+        [
+         "4:3",
+         "4:3"
+        ],
+        [
+         "1:1",
+         "1:1"
+        ],
+        [
+         "3:4",
+         "3:4"
+        ],
+        [
+         "9:16",
+         "9:16"
+        ],
+        [
+         "9:21",
+         "9:21"
+        ]
+       ]
+      },
+      {
+       "id": "Length",
+       "type": "select-one",
+       "value": "6",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "auto",
+         "Auto"
+        ],
+        [
+         "5",
+         "5 s"
+        ],
+        [
+         "6",
+         "6 s"
+        ],
+        [
+         "7",
+         "7 s"
+        ],
+        [
+         "8",
+         "8 s"
+        ],
+        [
+         "9",
+         "9 s"
+        ],
+        [
+         "10",
+         "10 s"
+        ],
+        [
+         "11",
+         "11 s"
+        ],
+        [
+         "12",
+         "12 s"
+        ],
+        [
+         "13",
+         "13 s"
+        ],
+        [
+         "14",
+         "14 s"
+        ],
+        [
+         "15",
+         "15 s"
+        ],
+        [
+         "16",
+         "16 s"
+        ],
+        [
+         "17",
+         "17 s"
+        ],
+        [
+         "18",
+         "18 s"
+        ],
+        [
+         "19",
+         "19 s"
+        ],
+        [
+         "20",
+         "20 s"
+        ]
+       ]
+      },
+      {
+       "id": "Seed",
+       "type": "text",
+       "value": "",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "Audio",
+       "type": "checkbox",
+       "value": "on",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "Grounding",
+       "type": "checkbox",
+       "value": "on",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "Opening frame",
+       "type": "text",
+       "value": "https://example.test/opening.png",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "fsh-output-folder",
+       "type": "text",
+       "value": "D:/takes",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "fsh-output-name",
+       "type": "text",
+       "value": "representative",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "fsh-version",
+       "type": "text",
+       "value": "",
+       "min": null,
+       "max": null,
+       "step": null
+      }
+     ],
+     "roles": [],
+     "switches": [
+      "AudioGrounding"
+     ],
+     "fixed": []
+    },
+    "soundCheck": null
+   },
+   "FLUX keyframes": {
+    "body": "{\"mode\":\"keyframes_to_video\",\"args\":{\"prompt\":\"Transition between anchors\",\"aspect_ratio\":\"16:9\",\"duration\":5,\"resolution\":\"720p\",\"generate_audio\":true,\"grounding\":true,\"input_images\":[\"https://example.test/a.png\",\"https://example.test/b.png\"],\"keyframe_indices\":[0,96]}}",
+    "features": {
+     "presence": {
+      "fsh-work": 1,
+      "fsh-kf-line": 1,
+      "fsh-cont-src": 0,
+      "fsh-more-version": 1,
+      "fsh-more-recipe": 1,
+      "fsh-flux-settings": 1,
+      "fsh-cancel": 0,
+      "fsh-no-cancel": 0
+     },
+     "controls": [
+      {
+       "id": "fsh-provider",
+       "type": "select-one",
+       "value": "flux3-managed",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "flux3-managed",
+         "Nous"
+        ],
+        [
+         "comfyui-local",
+         "This PC"
+        ],
+        [
+         "gmi-cloud",
+         "GMI Cloud"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-prompt-input",
+       "type": "textarea",
+       "value": "Transition between anchors",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "Aspect",
+       "type": "select-one",
+       "value": "16:9",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "auto",
+         "Auto"
+        ],
+        [
+         "21:9",
+         "21:9"
+        ],
+        [
+         "16:9",
+         "16:9"
+        ],
+        [
+         "4:3",
+         "4:3"
+        ],
+        [
+         "1:1",
+         "1:1"
+        ],
+        [
+         "3:4",
+         "3:4"
+        ],
+        [
+         "9:16",
+         "9:16"
+        ],
+        [
+         "9:21",
+         "9:21"
+        ]
+       ]
+      },
+      {
+       "id": "Length",
+       "type": "select-one",
+       "value": "5",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "5",
+         "5 s"
+        ],
+        [
+         "6",
+         "6 s"
+        ],
+        [
+         "7",
+         "7 s"
+        ],
+        [
+         "8",
+         "8 s"
+        ],
+        [
+         "9",
+         "9 s"
+        ],
+        [
+         "10",
+         "10 s"
+        ],
+        [
+         "11",
+         "11 s"
+        ],
+        [
+         "12",
+         "12 s"
+        ],
+        [
+         "13",
+         "13 s"
+        ],
+        [
+         "14",
+         "14 s"
+        ],
+        [
+         "15",
+         "15 s"
+        ],
+        [
+         "16",
+         "16 s"
+        ],
+        [
+         "17",
+         "17 s"
+        ],
+        [
+         "18",
+         "18 s"
+        ],
+        [
+         "19",
+         "19 s"
+        ],
+        [
+         "20",
+         "20 s"
+        ]
+       ]
+      },
+      {
+       "id": "Seed",
+       "type": "text",
+       "value": "",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "Audio",
+       "type": "checkbox",
+       "value": "on",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "Grounding",
+       "type": "checkbox",
+       "value": "on",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "fsh-output-folder",
+       "type": "text",
+       "value": "D:/takes",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "fsh-output-name",
+       "type": "text",
+       "value": "representative",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "fsh-version",
+       "type": "text",
+       "value": "",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "Keyframe 1 image",
+       "type": "text",
+       "value": "https://example.test/a.png",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "Keyframe 1 position in frames",
+       "type": "number",
+       "value": "0",
+       "min": "0",
+       "max": "120",
+       "step": "1"
+      },
+      {
+       "id": "Keyframe 2 image",
+       "type": "text",
+       "value": "https://example.test/b.png",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "Keyframe 2 position in frames",
+       "type": "number",
+       "value": "96",
+       "min": "0",
+       "max": "120",
+       "step": "1"
+      }
+     ],
+     "roles": [],
+     "switches": [
+      "AudioGrounding"
+     ],
+     "fixed": []
+    },
+    "soundCheck": null
+   },
+   "FLUX continuation": {
+    "body": "{\"mode\":\"video_continuation\",\"args\":{\"prompt\":\"Continue the movement\",\"aspect_ratio\":\"16:9\",\"duration\":6,\"resolution\":\"720p\",\"generate_audio\":true,\"grounding\":true,\"input_video\":\"https://example.test/source.mp4\"}}",
+    "features": {
+     "presence": {
+      "fsh-work": 1,
+      "fsh-kf-line": 0,
+      "fsh-cont-src": 1,
+      "fsh-more-version": 1,
+      "fsh-more-recipe": 1,
+      "fsh-flux-settings": 1,
+      "fsh-cancel": 0,
+      "fsh-no-cancel": 0
+     },
+     "controls": [
+      {
+       "id": "fsh-provider",
+       "type": "select-one",
+       "value": "flux3-managed",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "flux3-managed",
+         "Nous"
+        ],
+        [
+         "comfyui-local",
+         "This PC"
+        ],
+        [
+         "gmi-cloud",
+         "GMI Cloud"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-prompt-input",
+       "type": "textarea",
+       "value": "Continue the movement",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "Aspect",
+       "type": "select-one",
+       "value": "16:9",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "auto",
+         "Auto"
+        ],
+        [
+         "21:9",
+         "21:9"
+        ],
+        [
+         "16:9",
+         "16:9"
+        ],
+        [
+         "4:3",
+         "4:3"
+        ],
+        [
+         "1:1",
+         "1:1"
+        ],
+        [
+         "3:4",
+         "3:4"
+        ],
+        [
+         "9:16",
+         "9:16"
+        ],
+        [
+         "9:21",
+         "9:21"
+        ]
+       ]
+      },
+      {
+       "id": "Length",
+       "type": "select-one",
+       "value": "6",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "auto",
+         "Auto"
+        ],
+        [
+         "5",
+         "5 s"
+        ],
+        [
+         "6",
+         "6 s"
+        ],
+        [
+         "7",
+         "7 s"
+        ],
+        [
+         "8",
+         "8 s"
+        ],
+        [
+         "9",
+         "9 s"
+        ],
+        [
+         "10",
+         "10 s"
+        ],
+        [
+         "11",
+         "11 s"
+        ],
+        [
+         "12",
+         "12 s"
+        ],
+        [
+         "13",
+         "13 s"
+        ],
+        [
+         "14",
+         "14 s"
+        ],
+        [
+         "15",
+         "15 s"
+        ]
+       ]
+      },
+      {
+       "id": "Seed",
+       "type": "text",
+       "value": "",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "Audio",
+       "type": "checkbox",
+       "value": "on",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "Grounding",
+       "type": "checkbox",
+       "value": "on",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "Source clip",
+       "type": "text",
+       "value": "https://example.test/source.mp4",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "fsh-output-folder",
+       "type": "text",
+       "value": "D:/takes",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "fsh-output-name",
+       "type": "text",
+       "value": "representative",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "fsh-version",
+       "type": "text",
+       "value": "",
+       "min": null,
+       "max": null,
+       "step": null
+      }
+     ],
+     "roles": [],
+     "switches": [
+      "AudioGrounding"
+     ],
+     "fixed": []
+    },
+    "soundCheck": null
+   },
+   "H3 sampling": {
+    "body": "{\"schema\":\"studio.generation-request/1\",\"provider_id\":\"comfyui-local\",\"target_id\":\"minimax-h3-t2v\",\"client_request_id\":\"12345678-1234-4234-8234-123456789abc\",\"args\":{\"prompt\":\"Literal sampling words\",\"duration_seconds\":8,\"seed\":456,\"aspect_ratio\":\"9:16 (Portrait Widescreen)\",\"megapixels\":1},\"save_to\":\"D:/takes\",\"requested_basename\":\"representative.mp4\",\"approved_roots\":[\"D:/takes\"]}",
+    "features": {
+     "presence": {
+      "fsh-work": 0,
+      "fsh-kf-line": 0,
+      "fsh-cont-src": 0,
+      "fsh-more-version": 0,
+      "fsh-more-recipe": 0,
+      "fsh-flux-settings": 0,
+      "fsh-cancel": 0,
+      "fsh-no-cancel": 0
+     },
+     "controls": [
+      {
+       "id": "fsh-target",
+       "type": "select-one",
+       "value": "minimax-h3-t2v",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "minimax-h3-t2v",
+         "MiniMax H3 · Text to Video"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-provider",
+       "type": "select-one",
+       "value": "comfyui-local",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "flux3-managed",
+         "Nous"
+        ],
+        [
+         "comfyui-local",
+         "This PC"
+        ],
+        [
+         "gmi-cloud",
+         "GMI Cloud"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-prompt-input",
+       "type": "textarea",
+       "value": "Literal sampling words",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "fsh-ctl-duration_seconds",
+       "type": "number",
+       "value": "8",
+       "min": "4",
+       "max": "15",
+       "step": "1"
+      },
+      {
+       "id": "fsh-ctl-aspect_ratio",
+       "type": "select-one",
+       "value": "9:16 (Portrait Widescreen)",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "21:9 (Ultrawide)",
+         "21:9 (Ultrawide)"
+        ],
+        [
+         "16:9 (Widescreen)",
+         "16:9 (Widescreen)"
+        ],
+        [
+         "4:3 (Standard)",
+         "4:3 (Standard)"
+        ],
+        [
+         "1:1 (Square)",
+         "1:1 (Square)"
+        ],
+        [
+         "3:4 (Portrait Standard)",
+         "3:4 (Portrait Standard)"
+        ],
+        [
+         "9:16 (Portrait Widescreen)",
+         "9:16 (Portrait Widescreen)"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-ctl-megapixels",
+       "type": "select-one",
+       "value": "1",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "1",
+         "1"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-ctl-seed",
+       "type": "number",
+       "value": "456",
+       "min": "0",
+       "max": "4294967295",
+       "step": "1"
+      },
+      {
+       "id": "fsh-output-folder",
+       "type": "text",
+       "value": "D:/takes",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "fsh-output-name",
+       "type": "text",
+       "value": "representative",
+       "min": null,
+       "max": null,
+       "step": null
+      }
+     ],
+     "roles": [],
+     "switches": [],
+     "fixed": []
+    },
+    "soundCheck": null
+   },
+   "H3 sampling v2": {
+    "body": "{\"schema\":\"studio.generation-request/1\",\"provider_id\":\"comfyui-local\",\"target_id\":\"minimax-h3-t2v\",\"client_request_id\":\"12345678-1234-4234-8234-123456789abc\",\"args\":{\"prompt\":\"Literal sampling words\",\"duration_seconds\":8,\"seed\":456,\"aspect_ratio\":\"9:16 (Portrait Widescreen)\",\"megapixels\":1},\"save_to\":\"D:/takes\",\"requested_basename\":\"representative.mp4\",\"approved_roots\":[\"D:/takes\"]}",
+    "features": {
+     "presence": {
+      "fsh-work": 0,
+      "fsh-kf-line": 0,
+      "fsh-cont-src": 0,
+      "fsh-more-version": 0,
+      "fsh-more-recipe": 0,
+      "fsh-flux-settings": 0,
+      "fsh-cancel": 0,
+      "fsh-no-cancel": 0
+     },
+     "controls": [
+      {
+       "id": "fsh-target",
+       "type": "select-one",
+       "value": "minimax-h3-t2v",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "minimax-h3-t2v",
+         "MiniMax H3 · Text to Video"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-provider",
+       "type": "select-one",
+       "value": "comfyui-local",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "flux3-managed",
+         "Nous"
+        ],
+        [
+         "comfyui-local",
+         "This PC"
+        ],
+        [
+         "gmi-cloud",
+         "GMI Cloud"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-prompt-input",
+       "type": "textarea",
+       "value": "Literal sampling words",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "fsh-ctl-duration_seconds",
+       "type": "number",
+       "value": "8",
+       "min": "4",
+       "max": "15",
+       "step": "1"
+      },
+      {
+       "id": "fsh-ctl-aspect_ratio",
+       "type": "select-one",
+       "value": "9:16 (Portrait Widescreen)",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "21:9 (Ultrawide)",
+         "21:9 (Ultrawide)"
+        ],
+        [
+         "16:9 (Widescreen)",
+         "16:9 (Widescreen)"
+        ],
+        [
+         "4:3 (Standard)",
+         "4:3 (Standard)"
+        ],
+        [
+         "1:1 (Square)",
+         "1:1 (Square)"
+        ],
+        [
+         "3:4 (Portrait Standard)",
+         "3:4 (Portrait Standard)"
+        ],
+        [
+         "9:16 (Portrait Widescreen)",
+         "9:16 (Portrait Widescreen)"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-ctl-megapixels",
+       "type": "select-one",
+       "value": "1",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "1",
+         "1"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-ctl-seed",
+       "type": "number",
+       "value": "456",
+       "min": "0",
+       "max": "4294967295",
+       "step": "1"
+      },
+      {
+       "id": "fsh-output-folder",
+       "type": "text",
+       "value": "D:/takes",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "fsh-output-name",
+       "type": "text",
+       "value": "representative",
+       "min": null,
+       "max": null,
+       "step": null
+      }
+     ],
+     "roles": [],
+     "switches": [],
+     "fixed": []
+    },
+    "soundCheck": null
+   },
+   "Wan references": {
+    "body": "{\"schema\":\"studio.generation-request/1\",\"provider_id\":\"gmi-cloud\",\"target_id\":\"wan3-video\",\"client_request_id\":\"12345678-1234-4234-8234-123456789abc\",\"args\":{\"prompt\":\"An exact cloud prompt\",\"negative_prompt\":\"Avoid artifacts\",\"first_frame\":\"https://example.test/a.png\",\"reference_images\":[\"https://example.test/b.png\"],\"audio\":\"https://example.test/music.wav\",\"duration_seconds\":9,\"resolution\":\"1080P\",\"ratio\":\"16:9\",\"seed\":789,\"prompt_extend\":true},\"save_to\":\"D:/takes\",\"requested_basename\":\"representative.mp4\",\"approved_roots\":[\"D:/takes\"]}",
+    "features": {
+     "presence": {
+      "fsh-work": 0,
+      "fsh-kf-line": 0,
+      "fsh-cont-src": 0,
+      "fsh-more-version": 0,
+      "fsh-more-recipe": 0,
+      "fsh-flux-settings": 0,
+      "fsh-cancel": 0,
+      "fsh-no-cancel": 1
+     },
+     "controls": [
+      {
+       "id": "fsh-target",
+       "type": "select-one",
+       "value": "wan3-video",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "wan3-video",
+         "Wan 3.0"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-provider",
+       "type": "select-one",
+       "value": "gmi-cloud",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "flux3-managed",
+         "Nous"
+        ],
+        [
+         "comfyui-local",
+         "This PC"
+        ],
+        [
+         "gmi-cloud",
+         "GMI Cloud"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-prompt-input",
+       "type": "textarea",
+       "value": "An exact cloud prompt",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "fsh-ctl-duration_seconds",
+       "type": "number",
+       "value": "9",
+       "min": "2",
+       "max": "30",
+       "step": "1"
+      },
+      {
+       "id": "fsh-ctl-resolution",
+       "type": "select-one",
+       "value": "1080P",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "480P",
+         "480P"
+        ],
+        [
+         "720P",
+         "720P"
+        ],
+        [
+         "1080P",
+         "1080P"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-ctl-ratio",
+       "type": "select-one",
+       "value": "16:9",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "adaptive",
+         "Adaptive"
+        ],
+        [
+         "16:9",
+         "16:9"
+        ],
+        [
+         "9:16",
+         "9:16"
+        ],
+        [
+         "1:1",
+         "1:1"
+        ],
+        [
+         "4:3",
+         "4:3"
+        ],
+        [
+         "3:4",
+         "3:4"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-ctl-seed",
+       "type": "number",
+       "value": "789",
+       "min": "0",
+       "max": "2147483647",
+       "step": "1"
+      },
+      {
+       "id": "fsh-ctl-prompt_extend",
+       "type": "checkbox",
+       "value": "on",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "fsh-ctl-negative_prompt",
+       "type": "textarea",
+       "value": "Avoid artifacts",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "fsh-output-folder",
+       "type": "text",
+       "value": "D:/takes",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "fsh-output-name",
+       "type": "text",
+       "value": "representative",
+       "min": null,
+       "max": null,
+       "step": null
+      }
+     ],
+     "roles": [
+      "first_frame",
+      "last_frame",
+      "reference_images",
+      "reference_videos",
+      "input_video",
+      "audio"
+     ],
+     "switches": [
+      "Rewrite prompt for the model"
+     ],
+     "fixed": []
+    },
+    "soundCheck": null
+   },
+   "H3 frames": {
+    "body": "{\"schema\":\"studio.generation-request/1\",\"provider_id\":\"comfyui-local\",\"target_id\":\"minimax-h3-t2v\",\"client_request_id\":\"12345678-1234-4234-8234-123456789abc\",\"args\":{\"prompt\":\"Literal sampling words\",\"duration_seconds\":8,\"seed\":456,\"aspect_ratio\":\"9:16 (Portrait Widescreen)\",\"megapixels\":1},\"save_to\":\"D:/takes\",\"requested_basename\":\"representative.mp4\",\"approved_roots\":[\"D:/takes\"]}",
+    "features": {
+     "presence": {
+      "fsh-work": 0,
+      "fsh-kf-line": 0,
+      "fsh-cont-src": 0,
+      "fsh-more-version": 0,
+      "fsh-more-recipe": 0,
+      "fsh-flux-settings": 0,
+      "fsh-cancel": 0,
+      "fsh-no-cancel": 0
+     },
+     "controls": [
+      {
+       "id": "fsh-target",
+       "type": "select-one",
+       "value": "minimax-h3-t2v",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "minimax-h3-t2v",
+         "MiniMax H3 · Text to Video"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-provider",
+       "type": "select-one",
+       "value": "comfyui-local",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "flux3-managed",
+         "Nous"
+        ],
+        [
+         "comfyui-local",
+         "This PC"
+        ],
+        [
+         "gmi-cloud",
+         "GMI Cloud"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-prompt-input",
+       "type": "textarea",
+       "value": "Literal sampling words",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "fsh-ctl-duration_seconds",
+       "type": "number",
+       "value": "8",
+       "min": "4",
+       "max": "15",
+       "step": "1"
+      },
+      {
+       "id": "fsh-ctl-aspect_ratio",
+       "type": "select-one",
+       "value": "9:16 (Portrait Widescreen)",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "21:9 (Ultrawide)",
+         "21:9 (Ultrawide)"
+        ],
+        [
+         "16:9 (Widescreen)",
+         "16:9 (Widescreen)"
+        ],
+        [
+         "4:3 (Standard)",
+         "4:3 (Standard)"
+        ],
+        [
+         "1:1 (Square)",
+         "1:1 (Square)"
+        ],
+        [
+         "3:4 (Portrait Standard)",
+         "3:4 (Portrait Standard)"
+        ],
+        [
+         "9:16 (Portrait Widescreen)",
+         "9:16 (Portrait Widescreen)"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-ctl-megapixels",
+       "type": "select-one",
+       "value": "1",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "1",
+         "1"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-ctl-seed",
+       "type": "number",
+       "value": "456",
+       "min": "0",
+       "max": "4294967295",
+       "step": "1"
+      },
+      {
+       "id": "fsh-output-folder",
+       "type": "text",
+       "value": "D:/takes",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "fsh-output-name",
+       "type": "text",
+       "value": "representative",
+       "min": null,
+       "max": null,
+       "step": null
+      }
+     ],
+     "roles": [],
+     "switches": [],
+     "fixed": []
+    },
+    "soundCheck": null
+   },
+   "H3 references": {
+    "body": "{\"schema\":\"studio.generation-request/1\",\"provider_id\":\"comfyui-local\",\"target_id\":\"minimax-h3-t2v\",\"client_request_id\":\"12345678-1234-4234-8234-123456789abc\",\"args\":{\"prompt\":\"Literal sampling words\",\"duration_seconds\":8,\"seed\":456,\"aspect_ratio\":\"9:16 (Portrait Widescreen)\",\"megapixels\":1},\"save_to\":\"D:/takes\",\"requested_basename\":\"representative.mp4\",\"approved_roots\":[\"D:/takes\"]}",
+    "features": {
+     "presence": {
+      "fsh-work": 0,
+      "fsh-kf-line": 0,
+      "fsh-cont-src": 0,
+      "fsh-more-version": 0,
+      "fsh-more-recipe": 0,
+      "fsh-flux-settings": 0,
+      "fsh-cancel": 0,
+      "fsh-no-cancel": 0
+     },
+     "controls": [
+      {
+       "id": "fsh-target",
+       "type": "select-one",
+       "value": "minimax-h3-t2v",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "minimax-h3-t2v",
+         "MiniMax H3 · Text to Video"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-provider",
+       "type": "select-one",
+       "value": "comfyui-local",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "flux3-managed",
+         "Nous"
+        ],
+        [
+         "comfyui-local",
+         "This PC"
+        ],
+        [
+         "gmi-cloud",
+         "GMI Cloud"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-prompt-input",
+       "type": "textarea",
+       "value": "Literal sampling words",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "fsh-ctl-duration_seconds",
+       "type": "number",
+       "value": "8",
+       "min": "4",
+       "max": "15",
+       "step": "1"
+      },
+      {
+       "id": "fsh-ctl-aspect_ratio",
+       "type": "select-one",
+       "value": "9:16 (Portrait Widescreen)",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "21:9 (Ultrawide)",
+         "21:9 (Ultrawide)"
+        ],
+        [
+         "16:9 (Widescreen)",
+         "16:9 (Widescreen)"
+        ],
+        [
+         "4:3 (Standard)",
+         "4:3 (Standard)"
+        ],
+        [
+         "1:1 (Square)",
+         "1:1 (Square)"
+        ],
+        [
+         "3:4 (Portrait Standard)",
+         "3:4 (Portrait Standard)"
+        ],
+        [
+         "9:16 (Portrait Widescreen)",
+         "9:16 (Portrait Widescreen)"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-ctl-megapixels",
+       "type": "select-one",
+       "value": "1",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "1",
+         "1"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-ctl-seed",
+       "type": "number",
+       "value": "456",
+       "min": "0",
+       "max": "4294967295",
+       "step": "1"
+      },
+      {
+       "id": "fsh-output-folder",
+       "type": "text",
+       "value": "D:/takes",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "fsh-output-name",
+       "type": "text",
+       "value": "representative",
+       "min": null,
+       "max": null,
+       "step": null
+      }
+     ],
+     "roles": [],
+     "switches": [],
+     "fixed": []
+    },
+    "soundCheck": null
+   },
+   "H3 frames sound": {
+    "body": "{\"schema\":\"studio.generation-request/1\",\"provider_id\":\"comfyui-local\",\"target_id\":\"minimax-h3-t2v\",\"client_request_id\":\"12345678-1234-4234-8234-123456789abc\",\"args\":{\"prompt\":\"Literal sampling words\",\"duration_seconds\":8,\"seed\":456,\"aspect_ratio\":\"9:16 (Portrait Widescreen)\",\"megapixels\":1},\"save_to\":\"D:/takes\",\"requested_basename\":\"representative.mp4\",\"approved_roots\":[\"D:/takes\"]}",
+    "features": {
+     "presence": {
+      "fsh-work": 0,
+      "fsh-kf-line": 0,
+      "fsh-cont-src": 0,
+      "fsh-more-version": 0,
+      "fsh-more-recipe": 0,
+      "fsh-flux-settings": 0,
+      "fsh-cancel": 0,
+      "fsh-no-cancel": 0
+     },
+     "controls": [
+      {
+       "id": "fsh-target",
+       "type": "select-one",
+       "value": "minimax-h3-t2v",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "minimax-h3-t2v",
+         "MiniMax H3 · Text to Video"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-provider",
+       "type": "select-one",
+       "value": "comfyui-local",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "flux3-managed",
+         "Nous"
+        ],
+        [
+         "comfyui-local",
+         "This PC"
+        ],
+        [
+         "gmi-cloud",
+         "GMI Cloud"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-prompt-input",
+       "type": "textarea",
+       "value": "Literal sampling words",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "fsh-ctl-duration_seconds",
+       "type": "number",
+       "value": "8",
+       "min": "4",
+       "max": "15",
+       "step": "1"
+      },
+      {
+       "id": "fsh-ctl-aspect_ratio",
+       "type": "select-one",
+       "value": "9:16 (Portrait Widescreen)",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "21:9 (Ultrawide)",
+         "21:9 (Ultrawide)"
+        ],
+        [
+         "16:9 (Widescreen)",
+         "16:9 (Widescreen)"
+        ],
+        [
+         "4:3 (Standard)",
+         "4:3 (Standard)"
+        ],
+        [
+         "1:1 (Square)",
+         "1:1 (Square)"
+        ],
+        [
+         "3:4 (Portrait Standard)",
+         "3:4 (Portrait Standard)"
+        ],
+        [
+         "9:16 (Portrait Widescreen)",
+         "9:16 (Portrait Widescreen)"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-ctl-megapixels",
+       "type": "select-one",
+       "value": "1",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "1",
+         "1"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-ctl-seed",
+       "type": "number",
+       "value": "456",
+       "min": "0",
+       "max": "4294967295",
+       "step": "1"
+      },
+      {
+       "id": "fsh-output-folder",
+       "type": "text",
+       "value": "D:/takes",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "fsh-output-name",
+       "type": "text",
+       "value": "representative",
+       "min": null,
+       "max": null,
+       "step": null
+      }
+     ],
+     "roles": [],
+     "switches": [],
+     "fixed": []
+    },
+    "soundCheck": null
+   },
+   "H3 references sound": {
+    "body": "{\"schema\":\"studio.generation-request/1\",\"provider_id\":\"comfyui-local\",\"target_id\":\"minimax-h3-t2v\",\"client_request_id\":\"12345678-1234-4234-8234-123456789abc\",\"args\":{\"prompt\":\"Literal sampling words\",\"duration_seconds\":8,\"seed\":456,\"aspect_ratio\":\"9:16 (Portrait Widescreen)\",\"megapixels\":1},\"save_to\":\"D:/takes\",\"requested_basename\":\"representative.mp4\",\"approved_roots\":[\"D:/takes\"]}",
+    "features": {
+     "presence": {
+      "fsh-work": 0,
+      "fsh-kf-line": 0,
+      "fsh-cont-src": 0,
+      "fsh-more-version": 0,
+      "fsh-more-recipe": 0,
+      "fsh-flux-settings": 0,
+      "fsh-cancel": 0,
+      "fsh-no-cancel": 0
+     },
+     "controls": [
+      {
+       "id": "fsh-target",
+       "type": "select-one",
+       "value": "minimax-h3-t2v",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "minimax-h3-t2v",
+         "MiniMax H3 · Text to Video"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-provider",
+       "type": "select-one",
+       "value": "comfyui-local",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "flux3-managed",
+         "Nous"
+        ],
+        [
+         "comfyui-local",
+         "This PC"
+        ],
+        [
+         "gmi-cloud",
+         "GMI Cloud"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-prompt-input",
+       "type": "textarea",
+       "value": "Literal sampling words",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "fsh-ctl-duration_seconds",
+       "type": "number",
+       "value": "8",
+       "min": "4",
+       "max": "15",
+       "step": "1"
+      },
+      {
+       "id": "fsh-ctl-aspect_ratio",
+       "type": "select-one",
+       "value": "9:16 (Portrait Widescreen)",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "21:9 (Ultrawide)",
+         "21:9 (Ultrawide)"
+        ],
+        [
+         "16:9 (Widescreen)",
+         "16:9 (Widescreen)"
+        ],
+        [
+         "4:3 (Standard)",
+         "4:3 (Standard)"
+        ],
+        [
+         "1:1 (Square)",
+         "1:1 (Square)"
+        ],
+        [
+         "3:4 (Portrait Standard)",
+         "3:4 (Portrait Standard)"
+        ],
+        [
+         "9:16 (Portrait Widescreen)",
+         "9:16 (Portrait Widescreen)"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-ctl-megapixels",
+       "type": "select-one",
+       "value": "1",
+       "min": null,
+       "max": null,
+       "step": null,
+       "options": [
+        [
+         "1",
+         "1"
+        ]
+       ]
+      },
+      {
+       "id": "fsh-ctl-seed",
+       "type": "number",
+       "value": "456",
+       "min": "0",
+       "max": "4294967295",
+       "step": "1"
+      },
+      {
+       "id": "fsh-output-folder",
+       "type": "text",
+       "value": "D:/takes",
+       "min": null,
+       "max": null,
+       "step": null
+      },
+      {
+       "id": "fsh-output-name",
+       "type": "text",
+       "value": "representative",
+       "min": null,
+       "max": null,
+       "step": null
+      }
+     ],
+     "roles": [],
+     "switches": [],
+     "fixed": []
+    },
+    "soundCheck": null
+   }
+  }
+ },
+ "image-submit-equivalence": {
+  "plain": {
+   "revision": "f5f2732",
+   "previous": {
+    "turbo": "{\"schema\":\"studio.image-producer-operation/1\",\"kind\":\"image_producer_submit\",\"owner_scope\":\"film_owner:scratch\",\"operation_id\":\"imgop_031425364758697a8b9cadbecfe0f102\",\"prompt\":\"A red pear. Keep \\\"literal text\\\".\",\"seed\":42,\"width\":1024,\"height\":1024,\"render_spec\":{\"schema\":\"studio.krea2-render-spec/1\",\"profile\":\"turbo\",\"steps\":8,\"cfg\":1,\"sampler\":\"euler\",\"scheduler\":\"simple\",\"negative\":\"\",\"seed\":42,\"width\":1024,\"height\":1024,\"batch_size\":1,\"loras\":[]}}",
+    "raw": "{\"schema\":\"studio.image-producer-operation/1\",\"kind\":\"image_producer_submit\",\"owner_scope\":\"film_owner:scratch\",\"operation_id\":\"imgop_031425364758697a8b9cadbecfe0f102\",\"prompt\":\"A red pear. Keep \\\"literal text\\\".\",\"seed\":42,\"width\":1024,\"height\":1024,\"render_spec\":{\"schema\":\"studio.krea2-render-spec/1\",\"profile\":\"raw\",\"steps\":40,\"cfg\":3.5,\"sampler\":\"euler\",\"scheduler\":\"simple\",\"negative\":\"\",\"seed\":42,\"width\":1024,\"height\":1024,\"batch_size\":1,\"loras\":[]}}"
+   }
+  },
+  "styled": {
+   "revision": "97f40e3",
+   "previous": {
+    "turbo": {
+     "field": "  A red pear. Keep \"literal text\".  ",
+     "body": "{\"schema\":\"studio.image-producer-operation/1\",\"kind\":\"image_producer_submit\",\"owner_scope\":\"film_owner:scratch\",\"operation_id\":\"imgop_031425364758697a8b9cadbecfe0f102\",\"prompt\":\"A red pear. Keep \\\"literal text\\\".\\n\\nPalette: amber and soot.\\nLighting: low key, hard rim.\",\"seed\":42,\"width\":1024,\"height\":1024,\"render_spec\":{\"schema\":\"studio.krea2-render-spec/1\",\"profile\":\"turbo\",\"steps\":8,\"cfg\":1,\"sampler\":\"euler\",\"scheduler\":\"simple\",\"negative\":\"\",\"seed\":42,\"width\":1024,\"height\":1024,\"batch_size\":1,\"loras\":[]}}"
+    },
+    "raw": {
+     "field": "  A red pear. Keep \"literal text\".  ",
+     "body": "{\"schema\":\"studio.image-producer-operation/1\",\"kind\":\"image_producer_submit\",\"owner_scope\":\"film_owner:scratch\",\"operation_id\":\"imgop_031425364758697a8b9cadbecfe0f102\",\"prompt\":\"A red pear. Keep \\\"literal text\\\".\\n\\nPalette: amber and soot.\\nLighting: low key, hard rim.\",\"seed\":42,\"width\":1024,\"height\":1024,\"render_spec\":{\"schema\":\"studio.krea2-render-spec/1\",\"profile\":\"raw\",\"steps\":40,\"cfg\":3.5,\"sampler\":\"euler\",\"scheduler\":\"simple\",\"negative\":\"\",\"seed\":42,\"width\":1024,\"height\":1024,\"batch_size\":1,\"loras\":[]}}"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "studio.image-operation/1",
+  "kind": "image_operation_prepared",
+  "context_id": "imgctx_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "target_kind": "image_update_draft",
+  "operation_id": "imgop_19191919191919191919191919191919",
+  "issued_at": "2026-09-08T10:03:00Z",
+  "expires_at": "2026-09-09T10:03:00Z",
+  "expected_revision": 2,
+  "target_scope": {
+    "scope_kind": "image_context",
+    "context_id": "imgctx_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "work_id": "imgwork_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "material_id": null
+  },
+  "payload_sha256": "5555555555555555555555555555555555555555555555555555555555555555"
+}

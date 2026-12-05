@@ -1,0 +1,706 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "studio.image-producer-job/1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "image_producer_job_id",
+    "idempotency_key",
+    "client_request_id",
+    "request_snapshot",
+    "request_snapshot_sha256",
+    "capability_manifest_sha256",
+    "api_graph_sha256",
+    "context_basis",
+    "attach_policy",
+    "provider",
+    "submit_intent",
+    "state",
+    "attempt",
+    "submission_count",
+    "artifact",
+    "revision_count",
+    "retry_keys",
+    "quarantine_record_ids"
+  ],
+  "properties": {
+    "schema": {
+      "const": "studio.image-producer-job/1"
+    },
+    "image_producer_job_id": {
+      "type": "string",
+      "pattern": "^imgjob_[0-9a-f]{32}$"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+    },
+    "client_request_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+    },
+    "request_snapshot": {
+      "$ref": "#/$defs/snapshot"
+    },
+    "request_snapshot_sha256": {
+      "$ref": "#/$defs/sha"
+    },
+    "capability_manifest_sha256": {
+      "$ref": "#/$defs/sha"
+    },
+    "api_graph_sha256": {
+      "$ref": "#/$defs/sha"
+    },
+    "context_basis": {
+      "$ref": "#/$defs/basis"
+    },
+    "attach_policy": {
+      "$ref": "#/$defs/policy"
+    },
+    "provider": {
+      "$ref": "#/$defs/provider"
+    },
+    "submit_intent": {
+      "$ref": "#/$defs/submitIntent"
+    },
+    "state": {
+      "enum": [
+        "accepted",
+        "submitting",
+        "queued",
+        "running",
+        "ready",
+        "ingested",
+        "published",
+        "failed",
+        "cancelled",
+        "quarantined"
+      ]
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16
+    },
+    "submission_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16
+    },
+    "artifact": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/artifact"
+        }
+      ]
+    },
+    "revision_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "retry_keys": {
+      "type": "array",
+      "maxItems": 15,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+      }
+    },
+    "quarantine_record_ids": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "string",
+        "pattern": "^imgq_[0-9a-f]{32}$"
+      }
+    },
+    "last_quarantine_record_id": {
+      "type": "string",
+      "pattern": "^imgq_[0-9a-f]{32}$"
+    },
+    "quarantine_reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "failure_reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "publication_path": {
+      "type": "string",
+      "pattern": "^materials/[0-9a-f]{64}\\.png$"
+    },
+    "attached_target": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "string",
+          "pattern": "^imgctx_[0-9a-f]{32}$"
+        },
+        {
+          "type": "string",
+          "pattern": "^imgwork_[0-9a-f]{32}$"
+        },
+        {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^imgrev_[0-9a-f]{32}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      ],
+      "items": false,
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "attached_revision_id": {
+      "type": "string",
+      "pattern": "^imgrev_[0-9a-f]{32}$"
+    },
+    "pending_bytes_sha256": {
+      "$ref": "#/$defs/sha"
+    },
+    "pending_output": {
+      "$ref": "#/$defs/output"
+    },
+    "result_evidence": {
+      "$ref": "#/$defs/evidence"
+    },
+    "submit_reconciliation": {
+      "$ref": "#/$defs/submitReconciliation"
+    }
+  },
+  "$defs": {
+    "sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "basis": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "context_id",
+            "work_id",
+            "basis_kind",
+            "revision_id",
+            "draft_generation",
+            "basis_content_sha256"
+          ],
+          "properties": {
+            "context_id": {
+              "type": "string",
+              "pattern": "^imgctx_[0-9a-f]{32}$"
+            },
+            "work_id": {
+              "type": "string",
+              "pattern": "^imgwork_[0-9a-f]{32}$"
+            },
+            "basis_kind": {
+              "const": "saved_revision"
+            },
+            "revision_id": {
+              "type": "string",
+              "pattern": "^imgrev_[0-9a-f]{32}$"
+            },
+            "draft_generation": {
+              "const": null
+            },
+            "basis_content_sha256": {
+              "$ref": "#/$defs/sha"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "context_id",
+            "work_id",
+            "basis_kind",
+            "revision_id",
+            "draft_generation",
+            "basis_content_sha256"
+          ],
+          "properties": {
+            "context_id": {
+              "type": "string",
+              "pattern": "^imgctx_[0-9a-f]{32}$"
+            },
+            "work_id": {
+              "type": "string",
+              "pattern": "^imgwork_[0-9a-f]{32}$"
+            },
+            "basis_kind": {
+              "const": "draft"
+            },
+            "revision_id": {
+              "const": null
+            },
+            "draft_generation": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "basis_content_sha256": {
+              "$ref": "#/$defs/sha"
+            }
+          }
+        }
+      ]
+    },
+    "policy": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "owner_token",
+            "expected_revision"
+          ],
+          "properties": {
+            "mode": {
+              "const": "current"
+            },
+            "owner_token": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+            },
+            "expected_revision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "owner_token",
+            "expected_revision",
+            "context_id",
+            "work_id",
+            "revision_id"
+          ],
+          "properties": {
+            "mode": {
+              "const": "specified"
+            },
+            "owner_token": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+            },
+            "expected_revision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "context_id": {
+              "type": "string",
+              "pattern": "^imgctx_[0-9a-f]{32}$"
+            },
+            "work_id": {
+              "type": "string",
+              "pattern": "^imgwork_[0-9a-f]{32}$"
+            },
+            "revision_id": {
+              "type": "string",
+              "pattern": "^imgrev_[0-9a-f]{32}$"
+            }
+          }
+        }
+      ]
+    },
+    "artist": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "prompt",
+        "seed",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 16384,
+          "multipleOf": 8
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 16384,
+          "multipleOf": 8
+        }
+      }
+    },
+    "effective": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "encoder",
+        "vae",
+        "steps",
+        "cfg",
+        "sampler",
+        "scheduler",
+        "denoise",
+        "batch"
+      ],
+      "properties": {
+        "model": {
+          "const": "krea2_turbo_int8_convrot.safetensors"
+        },
+        "encoder": {
+          "const": "qwen3vl_4b_fp8_scaled.safetensors"
+        },
+        "vae": {
+          "const": "qwen_image_vae.safetensors"
+        },
+        "steps": {
+          "const": 8
+        },
+        "cfg": {
+          "const": 1
+        },
+        "sampler": {
+          "const": "euler"
+        },
+        "scheduler": {
+          "const": "simple"
+        },
+        "denoise": {
+          "const": 1
+        },
+        "batch": {
+          "const": 1
+        }
+      }
+    },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operation",
+        "target_id",
+        "artist_input",
+        "effective_input",
+        "context_basis",
+        "attach_policy",
+        "capability_manifest_sha256",
+        "api_graph_sha256"
+      ],
+      "properties": {
+        "operation": {
+          "const": "create"
+        },
+        "target_id": {
+          "const": "krea2-turbo-t2i-create"
+        },
+        "artist_input": {
+          "$ref": "#/$defs/artist"
+        },
+        "effective_input": {
+          "$ref": "#/$defs/effective"
+        },
+        "context_basis": {
+          "$ref": "#/$defs/basis"
+        },
+        "attach_policy": {
+          "$ref": "#/$defs/policy"
+        },
+        "capability_manifest_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "api_graph_sha256": {
+          "$ref": "#/$defs/sha"
+        }
+      }
+    },
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider_id",
+        "target_id",
+        "client_request_id",
+        "prompt_id"
+      ],
+      "properties": {
+        "provider_id": {
+          "const": "local-comfyui"
+        },
+        "target_id": {
+          "const": "krea2-turbo-t2i-create"
+        },
+        "client_request_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+        },
+        "prompt_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 256,
+          "minLength": 1
+        }
+      }
+    },
+    "submitIntent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attempt",
+        "client_request_id",
+        "request_snapshot_sha256"
+      ],
+      "properties": {
+        "attempt": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "client_request_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+        },
+        "request_snapshot_sha256": {
+          "$ref": "#/$defs/sha"
+        }
+      }
+    },
+    "submitReconciliation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "attempt",
+            "client_request_id",
+            "request_snapshot_sha256"
+          ],
+          "properties": {
+            "status": {
+              "const": "unresolved"
+            },
+            "attempt": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16
+            },
+            "client_request_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+            },
+            "request_snapshot_sha256": {
+              "$ref": "#/$defs/sha"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "attempt",
+            "client_request_id",
+            "request_snapshot_sha256",
+            "provider_prompt_id"
+          ],
+          "properties": {
+            "status": {
+              "const": "bound"
+            },
+            "attempt": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16
+            },
+            "client_request_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+            },
+            "request_snapshot_sha256": {
+              "$ref": "#/$defs/sha"
+            },
+            "provider_prompt_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          }
+        }
+      ]
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "material_id",
+        "artifact_sha256",
+        "byte_size",
+        "width",
+        "height",
+        "format",
+        "mime_type",
+        "artifact_version"
+      ],
+      "properties": {
+        "material_id": {
+          "type": "string",
+          "pattern": "^imgmat_[0-9a-f]{32}$"
+        },
+        "artifact_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "byte_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 33554432
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+        },
+        "format": {
+          "const": "png"
+        },
+        "mime_type": {
+          "const": "image/png"
+        },
+        "artifact_version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "mime_type",
+        "byte_size",
+        "width",
+        "height",
+        "pixel_count",
+        "sha256",
+        "chunks"
+      ],
+      "properties": {
+        "format": {
+          "const": "png"
+        },
+        "mime_type": {
+          "const": "image/png"
+        },
+        "byte_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 33554432
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+        },
+        "pixel_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 67108864
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "chunks": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider_id",
+        "provider_prompt_id",
+        "target_id",
+        "capability_manifest_sha256",
+        "api_graph_sha256",
+        "request_snapshot_sha256",
+        "context_basis",
+        "result_sha256"
+      ],
+      "properties": {
+        "provider_id": {
+          "const": "local-comfyui"
+        },
+        "provider_prompt_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "target_id": {
+          "const": "krea2-turbo-t2i-create"
+        },
+        "capability_manifest_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "api_graph_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "request_snapshot_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "context_basis": {
+          "$ref": "#/$defs/basis"
+        },
+        "result_sha256": {
+          "$ref": "#/$defs/sha"
+        }
+      }
+    }
+  }
+}

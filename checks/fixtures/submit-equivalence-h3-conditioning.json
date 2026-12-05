@@ -1,0 +1,318 @@
+{
+ "H3 frames": {
+  "presence": {
+   "fsh-work": 1
+  },
+  "roles": [],
+  "unfix": [
+   "fsh-ctl-megapixels"
+  ],
+  "replace": {
+   "fsh-prompt-input": {
+    "id": "fsh-prompt-input",
+    "type": "textarea",
+    "value": "[Shot 1] She turns from the window to the door.",
+    "min": null,
+    "max": null,
+    "step": null
+   },
+   "fsh-ctl-duration_seconds": {
+    "id": "fsh-ctl-duration_seconds",
+    "type": "number",
+    "value": "5",
+    "min": "4",
+    "max": "15",
+    "step": "1"
+   },
+   "fsh-ctl-aspect_ratio": {
+    "id": "fsh-ctl-aspect_ratio",
+    "type": "select-one",
+    "value": "16:9 (Widescreen)",
+    "min": null,
+    "max": null,
+    "step": null,
+    "options": [
+     [
+      "21:9 (Ultrawide)",
+      "21:9 (Ultrawide)"
+     ],
+     [
+      "16:9 (Widescreen)",
+      "16:9 (Widescreen)"
+     ],
+     [
+      "4:3 (Standard)",
+      "4:3 (Standard)"
+     ],
+     [
+      "1:1 (Square)",
+      "1:1 (Square)"
+     ],
+     [
+      "3:4 (Portrait Standard)",
+      "3:4 (Portrait Standard)"
+     ],
+     [
+      "9:16 (Portrait Widescreen)",
+      "9:16 (Portrait Widescreen)"
+     ]
+    ]
+   },
+   "fsh-ctl-seed": {
+    "id": "fsh-ctl-seed",
+    "type": "number",
+    "value": "7",
+    "min": "0",
+    "max": "4294967295",
+    "step": "1"
+   }
+  },
+  "after": {
+   "fsh-ctl-aspect_ratio": [
+    {
+     "id": "fsh-ctl-megapixels",
+     "type": "select-one",
+     "value": "0.5",
+     "min": null,
+     "max": null,
+     "step": null,
+     "options": [
+      [
+       "0.5",
+       "0.5"
+      ],
+      [
+       "1",
+       "1"
+      ]
+     ]
+    },
+    {
+     "id": "fsh-ctl-steps",
+     "type": "number",
+     "value": "12",
+     "min": "1",
+     "max": "100",
+     "step": "1"
+    },
+    {
+     "id": "fsh-ctl-sampler_name",
+     "type": "select-one",
+     "value": "er_sde",
+     "min": null,
+     "max": null,
+     "step": null,
+     "options": [
+      [
+       "er_sde",
+       "er_sde"
+      ],
+      [
+       "res_multistep",
+       "res_multistep"
+      ],
+      [
+       "euler",
+       "euler"
+      ]
+     ]
+    },
+    {
+     "id": "fsh-ctl-scheduler",
+     "type": "select-one",
+     "value": "beta",
+     "min": null,
+     "max": null,
+     "step": null,
+     "options": [
+      [
+       "beta",
+       "beta"
+      ],
+      [
+       "simple",
+       "simple"
+      ]
+     ]
+    }
+   ],
+   "fsh-output-name": [
+    {
+     "id": "Keyframe 1 image",
+     "type": "text",
+     "value": "D:/takes/open.png",
+     "min": null,
+     "max": null,
+     "step": null
+    },
+    {
+     "id": "Keyframe 1 position in frames",
+     "type": "number",
+     "value": "0",
+     "min": "0",
+     "max": "123",
+     "step": "1"
+    },
+    {
+     "id": "Keyframe 2 image",
+     "type": "text",
+     "value": "D:/takes/mid.png",
+     "min": null,
+     "max": null,
+     "step": null
+    },
+    {
+     "id": "Keyframe 2 position in frames",
+     "type": "number",
+     "value": "60",
+     "min": "0",
+     "max": "123",
+     "step": "1"
+    },
+    {
+     "id": "Keyframe 3 image",
+     "type": "text",
+     "value": "D:/takes/close.png",
+     "min": null,
+     "max": null,
+     "step": null
+    },
+    {
+     "id": "Keyframe 3 position in frames",
+     "type": "number",
+     "value": "123",
+     "min": "0",
+     "max": "123",
+     "step": "1"
+    }
+   ]
+  }
+ },
+ "H3 references": {
+  "presence": {
+   "fsh-work": 1
+  },
+  "roles": [
+   "reference_images",
+   "reference_videos",
+   "control_video"
+  ],
+  "unfix": [
+   "fsh-ctl-megapixels"
+  ],
+  "replace": {
+   "fsh-prompt-input": {
+    "id": "fsh-prompt-input",
+    "type": "textarea",
+    "value": "<Picture 1> walks to <Video 1> like the guide.",
+    "min": null,
+    "max": null,
+    "step": null
+   },
+   "fsh-ctl-duration_seconds": {
+    "id": "fsh-ctl-duration_seconds",
+    "type": "number",
+    "value": "6",
+    "min": "4",
+    "max": "15",
+    "step": "1"
+   },
+   "fsh-ctl-seed": {
+    "id": "fsh-ctl-seed",
+    "type": "number",
+    "value": "11",
+    "min": "0",
+    "max": "4294967295",
+    "step": "1"
+   }
+  },
+  "after": {
+   "fsh-ctl-aspect_ratio": [
+    {
+     "id": "fsh-ctl-megapixels",
+     "type": "select-one",
+     "value": "1",
+     "min": null,
+     "max": null,
+     "step": null,
+     "options": [
+      [
+       "0.5",
+       "0.5"
+      ],
+      [
+       "1",
+       "1"
+      ]
+     ]
+    },
+    {
+     "id": "fsh-ctl-steps",
+     "type": "number",
+     "value": "20",
+     "min": "1",
+     "max": "100",
+     "step": "1"
+    },
+    {
+     "id": "fsh-ctl-sampler_name",
+     "type": "select-one",
+     "value": "euler",
+     "min": null,
+     "max": null,
+     "step": null,
+     "options": [
+      [
+       "er_sde",
+       "er_sde"
+      ],
+      [
+       "res_multistep",
+       "res_multistep"
+      ],
+      [
+       "euler",
+       "euler"
+      ]
+     ]
+    },
+    {
+     "id": "fsh-ctl-scheduler",
+     "type": "select-one",
+     "value": "simple",
+     "min": null,
+     "max": null,
+     "step": null,
+     "options": [
+      [
+       "beta",
+       "beta"
+      ],
+      [
+       "simple",
+       "simple"
+      ]
+     ]
+    }
+   ],
+   "fsh-output-name": [
+    {
+     "id": "Keyframe 1 image",
+     "type": "text",
+     "value": "D:/takes/open.png",
+     "min": null,
+     "max": null,
+     "step": null
+    },
+    {
+     "id": "Keyframe 1 position in frames",
+     "type": "number",
+     "value": "0",
+     "min": "0",
+     "max": "157",
+     "step": "1"
+    }
+   ]
+  }
+ }
+}

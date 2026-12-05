@@ -1,0 +1,11 @@
+{
+  "schema": "studio.image-operation/2",
+  "kind": "image_operation_status_result",
+  "branch_version": "new_reference/1",
+  "owner_scope": "film_owner:prj_99999999999999999999999999999999",
+  "operation_id": "imgop_18181818181818181818181818181818",
+  "operation_kind": "film_image_adopt_new_reference",
+  "status": "failed",
+  "reason_code": "image_source_unavailable",
+  "receipt": null
+}

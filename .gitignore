@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+node_modules/
+*.log
+*.tmp
+*.bak
+.env
+.env.*
+secrets/
+local-config.json
+artifacts/
+renders/

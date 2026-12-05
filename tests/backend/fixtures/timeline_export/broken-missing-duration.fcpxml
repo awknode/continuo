@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<!-- Broken on purpose: the moving asset r2 has no duration (Resolve would import it as a still). -->
+<fcpxml version="1.9">
+  <resources>
+    <format id="r1" name="FFVideoFormat704p24" frameDuration="1/24s" width="1280" height="704" colorSpace="1-1-1 (Rec. 709)"/>
+    <asset id="r2" name="moving" start="0s" hasVideo="1" hasAudio="0" format="r1">
+      <media-rep kind="original-media" src="{MOVING_URI}"/>
+    </asset>
+  </resources>
+  <library>
+    <event name="Broken">
+      <project name="Broken">
+        <sequence format="r1" duration="24/24s" tcStart="3600s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">
+          <spine>
+            <asset-clip ref="r2" name="moving" offset="3600s" start="0s" duration="1s"/>
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>

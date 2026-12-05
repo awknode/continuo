@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "studio.image-source-catalog-request/1",
+  "title": "Profile Image source catalog request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "kind"],
+  "properties": {
+    "schema": {"const": "studio.image-source-catalog-request/1"},
+    "kind": {"const": "image_source_catalog"}
+  }
+}

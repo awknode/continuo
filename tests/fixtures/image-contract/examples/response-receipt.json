@@ -1,0 +1,26 @@
+{
+  "schema": "studio.image-operation/1",
+  "kind": "image_operation_receipt",
+  "operation_id": "imgop_15151515151515151515151515151515",
+  "operation_kind": "film_image_adopt",
+  "issued_at": "2026-09-08T10:01:30Z",
+  "expires_at": "2026-09-09T10:01:30Z",
+  "payload_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+  "expected_revision": 1,
+  "target_scope": {
+    "scope_kind": "film_binding",
+    "project_id": "prj_99999999999999999999999999999999",
+    "binding_id": "imgbind_12121212121212121212121212121212",
+    "film_reference_id": "filmref_13131313131313131313131313131313"
+  },
+  "status": "committed",
+  "committed_revision": 2,
+  "result": {
+    "context_id": "imgctx_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "work_id": "imgwork_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "revision_id": "imgrev_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "material_id": null,
+    "binding_id": "imgbind_12121212121212121212121212121212",
+    "adoption_id": "imgadopt_14141414141414141414141414141414"
+  }
+}

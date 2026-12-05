@@ -1,0 +1,938 @@
+{
+ "name": "drop-insert",
+ "before": "inline",
+ "before_state": {
+  "active": "tl_1",
+  "slots": [
+   {
+    "id": "slot_1",
+    "name": "Shot 1",
+    "shot_id": "shot_1",
+    "takes": [
+     "studio:00000001-0000-4000-8000-000000000001",
+     "studio:11111111-2222-3333-4444-555555555555"
+    ],
+    "selected": "studio:00000001-0000-4000-8000-000000000001"
+   }
+  ],
+  "timelines": [
+   {
+    "id": "tl_1",
+    "name": "Cut 1",
+    "rate": {
+     "num": 24,
+     "den": 1
+    },
+    "format": {
+     "width": 1280,
+     "height": 704,
+     "fit": "fit"
+    },
+    "start_tc_frame": 86400,
+    "transitions": [],
+    "markers": [],
+    "tracks": [
+     {
+      "id": "V1",
+      "kind": "video",
+      "role": "storyline",
+      "enabled": true,
+      "locked": false,
+      "items": [
+       {
+        "id": "c_1",
+        "type": "clip",
+        "duration_frames": 24,
+        "source": {
+         "kind": "take",
+         "ref": "studio:00000001-0000-4000-8000-000000000001",
+         "slot": "slot_1"
+        },
+        "source_in_frame": 3,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 361,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Take 1",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c_2",
+        "type": "clip",
+        "duration_frames": 12,
+        "source": {
+         "kind": "take",
+         "ref": "studio:00000002-0000-4000-8000-000000000002"
+        },
+        "source_in_frame": 3,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 361,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Take 2",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c_3",
+        "type": "clip",
+        "duration_frames": 36,
+        "source": {
+         "kind": "take",
+         "ref": "studio:00000003-0000-4000-8000-000000000003"
+        },
+        "source_in_frame": 3,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 361,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Take 3",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c_4",
+        "type": "clip",
+        "duration_frames": 8,
+        "source": {
+         "kind": "take",
+         "ref": "studio:00000004-0000-4000-8000-000000000004"
+        },
+        "source_in_frame": 3,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 361,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Take 4",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c_5",
+        "type": "clip",
+        "duration_frames": 18,
+        "source": {
+         "kind": "take",
+         "ref": "studio:00000005-0000-4000-8000-000000000005"
+        },
+        "source_in_frame": 3,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 361,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Take 5",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c_6",
+        "type": "clip",
+        "duration_frames": 30,
+        "source": {
+         "kind": "take",
+         "ref": "studio:00000006-0000-4000-8000-000000000006"
+        },
+        "source_in_frame": 3,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 361,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Take 6",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c_7",
+        "type": "clip",
+        "duration_frames": 12,
+        "source": {
+         "kind": "take",
+         "ref": "studio:00000007-0000-4000-8000-000000000007"
+        },
+        "source_in_frame": 3,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 361,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Take 7",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c_8",
+        "type": "clip",
+        "duration_frames": 24,
+        "source": {
+         "kind": "take",
+         "ref": "studio:00000008-0000-4000-8000-000000000008"
+        },
+        "source_in_frame": 3,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 361,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Take 8",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c_9",
+        "type": "clip",
+        "duration_frames": 44,
+        "source": {
+         "kind": "take",
+         "ref": "studio:00000009-0000-4000-8000-000000000009"
+        },
+        "source_in_frame": 3,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 361,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Take 9",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c_10",
+        "type": "clip",
+        "duration_frames": 20,
+        "source": {
+         "kind": "take",
+         "ref": "studio:0000000a-0000-4000-8000-00000000000a"
+        },
+        "source_in_frame": 3,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 361,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Take 10",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c_11",
+        "type": "clip",
+        "duration_frames": 32,
+        "source": {
+         "kind": "take",
+         "ref": "studio:0000000b-0000-4000-8000-00000000000b"
+        },
+        "source_in_frame": 3,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 361,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Take 11",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c_12",
+        "type": "clip",
+        "duration_frames": 54,
+        "source": {
+         "kind": "take",
+         "ref": "studio:0000000c-0000-4000-8000-00000000000c"
+        },
+        "source_in_frame": 3,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 361,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Take 12",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       }
+      ]
+     },
+     {
+      "id": "V2",
+      "kind": "video",
+      "role": "overlay",
+      "enabled": true,
+      "locked": false,
+      "items": [
+       {
+        "id": "c_30",
+        "type": "clip",
+        "duration_frames": 18,
+        "source": {
+         "kind": "take",
+         "ref": "studio:0000001e-0000-4000-8000-00000000001e"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 361,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Insert",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        },
+        "record_start_frame": 40
+       }
+      ]
+     },
+     {
+      "id": "M1",
+      "kind": "music",
+      "enabled": true,
+      "locked": false,
+      "music": {
+       "track_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+       "map_id": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+       "record_start_frame": 0,
+       "source_in_frame": 0,
+       "duration_frames": 720,
+       "gain_db": 0
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "resolve": {
+  "studio:11111111-2222-3333-4444-555555555555": {
+   "media_info": {
+    "frames": 361,
+    "width": 1280,
+    "height": 704,
+    "has_audio": true
+   },
+   "source_rate": {
+    "num": 24,
+    "den": 1
+   }
+  },
+  "studio:22222222-3333-4444-5555-666666666666": {
+   "media_info": {
+    "frames": 48,
+    "width": 1280,
+    "height": 704,
+    "has_audio": true
+   },
+   "source_rate": {
+    "num": 24,
+    "den": 1
+   }
+  }
+ },
+ "ops": [
+  {
+   "op": "insert",
+   "clip": {
+    "source": {
+     "kind": "take",
+     "ref": "studio:22222222-3333-4444-5555-666666666666"
+    },
+    "label": "Take 13"
+   },
+   "at_frame": 72,
+   "track": "V1"
+  }
+ ],
+ "after": {
+  "active": "tl_1",
+  "slots": [
+   {
+    "id": "slot_1",
+    "name": "Shot 1",
+    "shot_id": "shot_1",
+    "takes": [
+     "studio:00000001-0000-4000-8000-000000000001",
+     "studio:11111111-2222-3333-4444-555555555555"
+    ],
+    "selected": "studio:00000001-0000-4000-8000-000000000001"
+   }
+  ],
+  "timelines": [
+   {
+    "id": "tl_1",
+    "name": "Cut 1",
+    "rate": {
+     "num": 24,
+     "den": 1
+    },
+    "format": {
+     "width": 1280,
+     "height": 704,
+     "fit": "fit"
+    },
+    "start_tc_frame": 86400,
+    "transitions": [],
+    "markers": [],
+    "tracks": [
+     {
+      "id": "V1",
+      "kind": "video",
+      "role": "storyline",
+      "enabled": true,
+      "locked": false,
+      "items": [
+       {
+        "id": "c_1",
+        "type": "clip",
+        "duration_frames": 24,
+        "source": {
+         "kind": "take",
+         "ref": "studio:00000001-0000-4000-8000-000000000001",
+         "slot": "slot_1"
+        },
+        "source_in_frame": 3,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 361,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Take 1",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c_2",
+        "type": "clip",
+        "duration_frames": 12,
+        "source": {
+         "kind": "take",
+         "ref": "studio:00000002-0000-4000-8000-000000000002"
+        },
+        "source_in_frame": 3,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 361,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Take 2",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c_3",
+        "type": "clip",
+        "duration_frames": 36,
+        "source": {
+         "kind": "take",
+         "ref": "studio:00000003-0000-4000-8000-000000000003"
+        },
+        "source_in_frame": 3,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 361,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Take 3",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c1",
+        "type": "clip",
+        "duration_frames": 48,
+        "source": {
+         "kind": "take",
+         "ref": "studio:22222222-3333-4444-5555-666666666666"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 48,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Take 13",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c_4",
+        "type": "clip",
+        "duration_frames": 8,
+        "source": {
+         "kind": "take",
+         "ref": "studio:00000004-0000-4000-8000-000000000004"
+        },
+        "source_in_frame": 3,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 361,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Take 4",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c_5",
+        "type": "clip",
+        "duration_frames": 18,
+        "source": {
+         "kind": "take",
+         "ref": "studio:00000005-0000-4000-8000-000000000005"
+        },
+        "source_in_frame": 3,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 361,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Take 5",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c_6",
+        "type": "clip",
+        "duration_frames": 30,
+        "source": {
+         "kind": "take",
+         "ref": "studio:00000006-0000-4000-8000-000000000006"
+        },
+        "source_in_frame": 3,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 361,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Take 6",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c_7",
+        "type": "clip",
+        "duration_frames": 12,
+        "source": {
+         "kind": "take",
+         "ref": "studio:00000007-0000-4000-8000-000000000007"
+        },
+        "source_in_frame": 3,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 361,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Take 7",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c_8",
+        "type": "clip",
+        "duration_frames": 24,
+        "source": {
+         "kind": "take",
+         "ref": "studio:00000008-0000-4000-8000-000000000008"
+        },
+        "source_in_frame": 3,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 361,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Take 8",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c_9",
+        "type": "clip",
+        "duration_frames": 44,
+        "source": {
+         "kind": "take",
+         "ref": "studio:00000009-0000-4000-8000-000000000009"
+        },
+        "source_in_frame": 3,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 361,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Take 9",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c_10",
+        "type": "clip",
+        "duration_frames": 20,
+        "source": {
+         "kind": "take",
+         "ref": "studio:0000000a-0000-4000-8000-00000000000a"
+        },
+        "source_in_frame": 3,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 361,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Take 10",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c_11",
+        "type": "clip",
+        "duration_frames": 32,
+        "source": {
+         "kind": "take",
+         "ref": "studio:0000000b-0000-4000-8000-00000000000b"
+        },
+        "source_in_frame": 3,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 361,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Take 11",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c_12",
+        "type": "clip",
+        "duration_frames": 54,
+        "source": {
+         "kind": "take",
+         "ref": "studio:0000000c-0000-4000-8000-00000000000c"
+        },
+        "source_in_frame": 3,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 361,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Take 12",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       }
+      ]
+     },
+     {
+      "id": "V2",
+      "kind": "video",
+      "role": "overlay",
+      "enabled": true,
+      "locked": false,
+      "items": [
+       {
+        "id": "c_30",
+        "type": "clip",
+        "duration_frames": 18,
+        "source": {
+         "kind": "take",
+         "ref": "studio:0000001e-0000-4000-8000-00000000001e"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 361,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Insert",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        },
+        "record_start_frame": 40
+       }
+      ]
+     },
+     {
+      "id": "M1",
+      "kind": "music",
+      "enabled": true,
+      "locked": false,
+      "music": {
+       "track_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+       "map_id": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+       "record_start_frame": 0,
+       "source_in_frame": 0,
+       "duration_frames": 720,
+       "gain_db": 0
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

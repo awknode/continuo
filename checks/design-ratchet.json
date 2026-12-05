@@ -1,0 +1,269 @@
+{
+ "note": "Design ratchet ledger. Counts may only go down; checks/design-ratchet.cjs --update lowers them.",
+ "totals": {
+  "color": 207,
+  "radius": 141,
+  "font": 10,
+  "height": 369
+ },
+ "files": {
+  "catalog/targets/derive-provider-target.js": {
+   "color": 5,
+   "radius": 9,
+   "font": 0,
+   "height": 9
+  },
+  "image/builder-ui/image-workbench-css.js": {
+   "color": 12,
+   "radius": 18,
+   "font": 1,
+   "height": 22
+  },
+  "image/canvas-nav/canvas-nav.js": {
+   "color": 3,
+   "radius": 0,
+   "font": 0,
+   "height": 2
+  },
+  "image/canvas-nav/canvas-view.js": {
+   "color": 2,
+   "radius": 0,
+   "font": 0,
+   "height": 3
+  },
+  "image/compare/compare-css.js": {
+   "color": 8,
+   "radius": 4,
+   "font": 0,
+   "height": 6
+  },
+  "image/import/use-image-import.js": {
+   "color": 0,
+   "radius": 0,
+   "font": 0,
+   "height": 4
+  },
+  "image/loras/lora-browser-css.js": {
+   "color": 2,
+   "radius": 2,
+   "font": 1,
+   "height": 3
+  },
+  "image/model/fim-controls-open-key.js": {
+   "color": 0,
+   "radius": 0,
+   "font": 0,
+   "height": 2
+  },
+  "image/module/parts/crop-css.js": {
+   "color": 0,
+   "radius": 0,
+   "font": 0,
+   "height": 1
+  },
+  "image/module/parts/develop-presets-css.js": {
+   "color": 0,
+   "radius": 0,
+   "font": 0,
+   "height": 4
+  },
+  "image/module/parts/gen-layer-css.js": {
+   "color": 2,
+   "radius": 0,
+   "font": 0,
+   "height": 0
+  },
+  "image/module/parts/grading-css.js": {
+   "color": 7,
+   "radius": 1,
+   "font": 0,
+   "height": 7
+  },
+  "image/module/parts/mask-range-css.js": {
+   "color": 7,
+   "radius": 2,
+   "font": 0,
+   "height": 2
+  },
+  "image/module/parts/outpaint-css.js": {
+   "color": 0,
+   "radius": 0,
+   "font": 0,
+   "height": 2
+  },
+  "image/module/parts/relight-css.js": {
+   "color": 2,
+   "radius": 2,
+   "font": 0,
+   "height": 11
+  },
+  "image/module/parts/tat-css.js": {
+   "color": 2,
+   "radius": 1,
+   "font": 0,
+   "height": 1
+  },
+  "image/module/parts/use-mask-overlay.js": {
+   "color": 0,
+   "radius": 0,
+   "font": 0,
+   "height": 2
+  },
+  "image/panel/generation-panel.js": {
+   "color": 0,
+   "radius": 0,
+   "font": 0,
+   "height": 4
+  },
+  "image/selection/sel-ui.js": {
+   "color": 0,
+   "radius": 0,
+   "font": 0,
+   "height": 1
+  },
+  "image/styles/legacy-image.js": {
+   "color": 15,
+   "radius": 19,
+   "font": 1,
+   "height": 23
+  },
+  "image/styles/style-browser-css.js": {
+   "color": 5,
+   "radius": 3,
+   "font": 0,
+   "height": 16
+  },
+  "image/workbench/image-workbench-pane.js": {
+   "color": 0,
+   "radius": 0,
+   "font": 0,
+   "height": 1
+  },
+  "image/workbench/parts/use-image-generation.js": {
+   "color": 0,
+   "radius": 0,
+   "font": 0,
+   "height": 1
+  },
+  "image/workbench/parts/use-image-state.js": {
+   "color": 0,
+   "radius": 0,
+   "font": 0,
+   "height": 2
+  },
+  "media/view/film-suite-media.js": {
+   "color": 1,
+   "radius": 0,
+   "font": 0,
+   "height": 1
+  },
+  "media/view/media-facets.js": {
+   "color": 0,
+   "radius": 4,
+   "font": 0,
+   "height": 5
+  },
+  "media/view/media-marks-bar.js": {
+   "color": 2,
+   "radius": 4,
+   "font": 0,
+   "height": 5
+  },
+  "music/pro/mpro-css.js": {
+   "color": 3,
+   "radius": 9,
+   "font": 0,
+   "height": 16
+  },
+  "music/pro/music-bridge-snapshot.js": {
+   "color": 0,
+   "radius": 0,
+   "font": 0,
+   "height": 2
+  },
+  "music/pro/music-layers.js": {
+   "color": 2,
+   "radius": 1,
+   "font": 0,
+   "height": 8
+  },
+  "music/timing-ui/music-timing-inspector.js": {
+   "color": 1,
+   "radius": 0,
+   "font": 0,
+   "height": 0
+  },
+  "music/view/film-suite-music-view.js": {
+   "color": 5,
+   "radius": 7,
+   "font": 0,
+   "height": 9
+  },
+  "music/waveform/draw-music-envelope.js": {
+   "color": 0,
+   "radius": 0,
+   "font": 0,
+   "height": 4
+  },
+  "page/styles/film-suite-page-css.js": {
+   "color": 45,
+   "radius": 27,
+   "font": 3,
+   "height": 34
+  },
+  "project/start/project-start-screen.js": {
+   "color": 2,
+   "radius": 0,
+   "font": 0,
+   "height": 0
+  },
+  "shared/ui/components/pick-row.js": {
+   "color": 0,
+   "radius": 1,
+   "font": 0,
+   "height": 5
+  },
+  "shared/ui/components/sortable-list.js": {
+   "color": 1,
+   "radius": 1,
+   "font": 0,
+   "height": 2
+  },
+  "shared/ui/styles/workstation.js": {
+   "color": 43,
+   "radius": 19,
+   "font": 2,
+   "height": 114
+  },
+  "shoot/cards/pending-row.js": {
+   "color": 2,
+   "radius": 0,
+   "font": 0,
+   "height": 0
+  },
+  "shoot/view/fsh-css.js": {
+   "color": 21,
+   "radius": 5,
+   "font": 2,
+   "height": 24
+  },
+  "timeline/ops/timeline-schema.js": {
+   "color": 0,
+   "radius": 0,
+   "font": 0,
+   "height": 1
+  },
+  "timeline/view/timeline-css.js": {
+   "color": 7,
+   "radius": 2,
+   "font": 0,
+   "height": 9
+  },
+  "timeline/view/timeline-model.js": {
+   "color": 0,
+   "radius": 0,
+   "font": 0,
+   "height": 1
+  }
+ }
+}

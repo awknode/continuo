@@ -1,0 +1,75 @@
+{
+  "schema": "studio.image-operation/1",
+  "kind": "image_workspace_opened",
+  "context_id": "imgctx_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "revision": 2,
+  "works": [
+    {
+      "work_id": "imgwork_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Dawn portrait",
+      "draft": {
+        "intent": "A quiet portrait at dawn, rain on the window, preserve the cobalt scarf.",
+        "intent_sha256": "04aa0cc581de8e37f66190fbdaf4ede093d12ec247b40a30764831a6268c7afc",
+        "notes": "Keep the face natural; no automatic style substitution.",
+        "references": [
+          {
+            "reference_id": "imgref_cccccccccccccccccccccccccccccccc",
+            "material_id": "imgmat_dddddddddddddddddddddddddddddddd",
+            "role": "cobalt scarf",
+            "instruction": "Use the scarf colour and weave as visual reference.",
+            "preserve": "Do not change the scarf to a different garment."
+          }
+        ],
+        "alternatives": [],
+        "based_on_revision_id": "imgrev_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "draft_generation": 2
+      },
+      "saved_revisions": [
+        {
+          "revision_id": "imgrev_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "work_id": "imgwork_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "parent_revision_id": null,
+          "saved_at": "2026-09-08T09:59:00Z",
+          "content": {
+            "intent": "A quiet portrait at dawn, rain on the window, preserve the cobalt scarf.",
+            "intent_sha256": "04aa0cc581de8e37f66190fbdaf4ede093d12ec247b40a30764831a6268c7afc",
+            "notes": "Keep the face natural; no automatic style substitution.",
+            "references": [
+              {
+                "reference_id": "imgref_cccccccccccccccccccccccccccccccc",
+                "material_id": "imgmat_dddddddddddddddddddddddddddddddd",
+                "role": "cobalt scarf",
+                "instruction": "Use the scarf colour and weave as visual reference.",
+                "preserve": "Do not change the scarf to a different garment."
+              }
+            ],
+            "alternatives": []
+          },
+          "selected_artifact": "imgmat_dddddddddddddddddddddddddddddddd",
+          "material_ids": [
+            "imgmat_dddddddddddddddddddddddddddddddd"
+          ]
+        }
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "material_id": "imgmat_dddddddddddddddddddddddddddddddd",
+      "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "media_type": "image",
+      "label": "cobalt scarf reference.png",
+      "availability": "available"
+    }
+  ],
+  "allowed_actions": [
+    "create_work",
+    "update_draft",
+    "register_material",
+    "relink_material",
+    "save_revision",
+    "branch_revision",
+    "inspect",
+    "close"
+  ]
+}

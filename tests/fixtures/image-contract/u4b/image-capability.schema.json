@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "studio.image-capability/1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "capability_id", "provider_id", "target_id", "operation", "graph_sha256", "api_graph_sha256", "models", "accepted_controls", "output_contract", "health_policy", "admission_limit", "graph_mutation"],
+  "properties": {
+    "schema": {"const": "studio.image-capability/1"},
+    "capability_id": {"const": "krea2-turbo-t2i-create"},
+    "provider_id": {"const": "local-comfyui"},
+    "target_id": {"const": "krea2-turbo-t2i-create"},
+    "operation": {"const": "create"},
+    "graph_sha256": {"$ref": "#/$defs/sha256"},
+    "api_graph_sha256": {"$ref": "#/$defs/sha256"},
+    "models": {
+      "type": "object", "additionalProperties": false,
+      "required": ["diffusion_model", "text_encoder", "vae"],
+      "properties": {
+        "diffusion_model": {"$ref": "#/$defs/model"},
+        "text_encoder": {"$ref": "#/$defs/model"},
+        "vae": {"$ref": "#/$defs/model"}
+      }
+    },
+    "accepted_controls": {"const": ["prompt", "seed", "width", "height"]},
+    "output_contract": {
+      "type": "object", "additionalProperties": false,
+      "required": ["format", "mime_type", "descriptor_count", "accepted_keys", "retrieve_via", "type"],
+      "properties": {
+        "format": {"const": "png"}, "mime_type": {"const": "image/png"},
+        "descriptor_count": {"const": 1}, "accepted_keys": {"const": ["images"]},
+        "retrieve_via": {"const": "/view"}, "type": {"const": "temp"}
+      }
+    },
+    "health_policy": {"const": "static_only"},
+    "admission_limit": {"type": "integer", "minimum": 1, "maximum": 16},
+    "graph_mutation": {"const": "declared_pointers_only"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "model": {
+      "type": "object", "additionalProperties": false,
+      "required": ["filename", "folder", "pointer", "source_node"],
+      "properties": {
+        "filename": {"type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[^/\\\\]+$"},
+        "folder": {"enum": ["diffusion_models", "text_encoders", "vae"]},
+        "pointer": {"enum": ["/289/inputs/unet_name", "/291/inputs/clip_name", "/292/inputs/vae_name"]},
+        "source_node": {"type": "integer", "enum": [289, 291, 292]}
+      }
+    }
+  }
+}

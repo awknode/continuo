@@ -1,0 +1,11 @@
+{
+  "schema": "studio.image-operation/2",
+  "kind": "image_operation_status_result",
+  "branch_version": "new_reference/1",
+  "owner_scope": "film_owner:prj_99999999999999999999999999999999",
+  "operation_id": "imgop_20202020202020202020202020202020",
+  "operation_kind": "film_image_adopt_new_reference",
+  "status": "expired",
+  "reason_code": "image_operation_expired",
+  "receipt": null
+}

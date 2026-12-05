@@ -1,0 +1,118 @@
+{
+  "schema": "studio.image-operation/1",
+  "kind": "film_image_inspect_result",
+  "project_id": "prj_99999999999999999999999999999999",
+  "revision": 2,
+  "binding_id": "imgbind_12121212121212121212121212121212",
+  "film_reference_id": "filmref_13131313131313131313131313131313",
+  "binding": {
+    "binding_id": "imgbind_12121212121212121212121212121212",
+    "label": "Dawn portrait reference",
+    "film_reference_id": "filmref_13131313131313131313131313131313",
+    "active_adoption_id": "imgadopt_14141414141414141414141414141414",
+    "adoptions": [
+      {
+        "adoption_id": "imgadopt_14141414141414141414141414141414",
+        "source_context_id": "imgctx_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "source_work_id": "imgwork_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "source_revision_id": "imgrev_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "snapshot": {
+          "revision": {
+            "revision_id": "imgrev_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "work_id": "imgwork_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "parent_revision_id": null,
+            "saved_at": "2026-09-08T09:59:00Z",
+            "content": {
+              "intent": "A quiet portrait at dawn, rain on the window, preserve the cobalt scarf.",
+              "intent_sha256": "04aa0cc581de8e37f66190fbdaf4ede093d12ec247b40a30764831a6268c7afc",
+              "notes": "Keep the face natural; no automatic style substitution.",
+              "references": [
+                {
+                  "reference_id": "imgref_cccccccccccccccccccccccccccccccc",
+                  "material_id": "imgmat_dddddddddddddddddddddddddddddddd",
+                  "role": "cobalt scarf",
+                  "instruction": "Use the scarf colour and weave as visual reference.",
+                  "preserve": "Do not change the scarf to a different garment."
+                }
+              ],
+              "alternatives": []
+            },
+            "selected_artifact": "imgmat_dddddddddddddddddddddddddddddddd",
+            "material_ids": [
+              "imgmat_dddddddddddddddddddddddddddddddd"
+            ]
+          },
+          "materials": [
+            {
+              "material_id": "imgmat_dddddddddddddddddddddddddddddddd",
+              "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+              "media_type": "image",
+              "label": "cobalt scarf reference.png",
+              "availability": "available"
+            }
+          ]
+        },
+        "adopted_at": "2026-09-08T10:02:00Z",
+        "operation_id": "imgop_15151515151515151515151515151515"
+      }
+    ]
+  },
+  "bindings": [
+    {
+      "binding_id": "imgbind_12121212121212121212121212121212",
+      "label": "Dawn portrait reference",
+      "film_reference_id": "filmref_13131313131313131313131313131313",
+      "active_adoption_id": "imgadopt_14141414141414141414141414141414",
+      "adoptions": [
+        {
+          "adoption_id": "imgadopt_14141414141414141414141414141414",
+          "source_context_id": "imgctx_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "source_work_id": "imgwork_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "source_revision_id": "imgrev_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "snapshot": {
+            "revision": {
+              "revision_id": "imgrev_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+              "work_id": "imgwork_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "parent_revision_id": null,
+              "saved_at": "2026-09-08T09:59:00Z",
+              "content": {
+                "intent": "A quiet portrait at dawn, rain on the window, preserve the cobalt scarf.",
+                "intent_sha256": "04aa0cc581de8e37f66190fbdaf4ede093d12ec247b40a30764831a6268c7afc",
+                "notes": "Keep the face natural; no automatic style substitution.",
+                "references": [
+                  {
+                    "reference_id": "imgref_cccccccccccccccccccccccccccccccc",
+                    "material_id": "imgmat_dddddddddddddddddddddddddddddddd",
+                    "role": "cobalt scarf",
+                    "instruction": "Use the scarf colour and weave as visual reference.",
+                    "preserve": "Do not change the scarf to a different garment."
+                  }
+                ],
+                "alternatives": []
+              },
+              "selected_artifact": "imgmat_dddddddddddddddddddddddddddddddd",
+              "material_ids": [
+                "imgmat_dddddddddddddddddddddddddddddddd"
+              ]
+            },
+            "materials": [
+              {
+                "material_id": "imgmat_dddddddddddddddddddddddddddddddd",
+                "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+                "media_type": "image",
+                "label": "cobalt scarf reference.png",
+                "availability": "available"
+              }
+            ]
+          },
+          "adopted_at": "2026-09-08T10:02:00Z",
+          "operation_id": "imgop_15151515151515151515151515151515"
+        }
+      ]
+    }
+  ],
+  "allowed_actions": [
+    "preview_adoption",
+    "adopt"
+  ]
+}

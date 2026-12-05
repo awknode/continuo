@@ -1,0 +1,53 @@
+{
+  "schema": "studio.image-operation/2",
+  "kind": "image_operation_status_result",
+  "branch_version": "new_reference/1",
+  "owner_scope": "film_owner:prj_99999999999999999999999999999999",
+  "operation_id": "imgop_18181818181818181818181818181818",
+  "operation_kind": "film_image_adopt_new_reference",
+  "status": "committed",
+  "reason_code": null,
+  "receipt": {
+    "schema": "studio.image-operation/2",
+    "kind": "image_operation_receipt",
+    "branch_version": "new_reference/1",
+    "owner_scope": "film_owner:prj_99999999999999999999999999999999",
+    "operation_id": "imgop_18181818181818181818181818181818",
+    "operation_kind": "film_image_adopt_new_reference",
+    "issued_at": "2026-09-08T10:01:30Z",
+    "expires_at": "2026-09-09T10:01:30Z",
+    "payload_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+    "expected_revision": 1,
+    "target_scope": {
+      "scope_kind": "film_binding",
+      "project_id": "prj_99999999999999999999999999999999",
+      "binding_id": "imgbind_66666666666666666666666666666666",
+      "film_reference_id": "filmref_77777777777777777777777777777777"
+    },
+    "operation_intent": {
+      "branch_version": "new_reference/1",
+      "target_scope": {
+        "scope_kind": "film_binding",
+        "project_id": "prj_99999999999999999999999999999999",
+        "binding_id": "imgbind_66666666666666666666666666666666",
+        "film_reference_id": "filmref_77777777777777777777777777777777"
+      },
+      "expected_revision": 1,
+      "label": "Dawn portrait reference",
+      "source_context_id": "imgctx_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_work_id": "imgwork_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_revision_id": "imgrev_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "snapshot_sha256": "5555555555555555555555555555555555555555555555555555555555555555"
+    },
+    "status": "committed",
+    "committed_revision": 2,
+    "result": {
+      "context_id": "imgctx_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "work_id": "imgwork_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "revision_id": "imgrev_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "material_id": null,
+      "binding_id": "imgbind_66666666666666666666666666666666",
+      "adoption_id": "imgadopt_88888888888888888888888888888888"
+    }
+  }
+}

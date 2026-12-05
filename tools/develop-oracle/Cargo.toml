@@ -1,0 +1,16 @@
+[package]
+name = "develop-oracle"
+version.workspace = true
+edition.workspace = true
+license = "MIT OR Apache-2.0"
+publish = false
+description = "Renders Continuo's Develop reference cases with LightCraft's CPU pipeline"
+
+# Built inside a LightCraft checkout at the pinned commit (see README.md): copied to
+# apps/develop-oracle/, it is a member of LightCraft's workspace and uses its Cargo.lock.
+[dependencies]
+lightcraft-develop = { workspace = true }
+lightcraft-geom = { workspace = true }
+lightcraft-pipeline = { workspace = true }
+lightcraft-codecs = { workspace = true }
+serde_json = { workspace = true }

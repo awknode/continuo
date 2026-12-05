@@ -1,0 +1,364 @@
+{
+ "name": "add-insert-playhead",
+ "before": "inline",
+ "before_state": {
+  "active": "tl_1",
+  "slots": [],
+  "timelines": [
+   {
+    "id": "tl_1",
+    "name": "Cut 1",
+    "rate": {
+     "num": 24,
+     "den": 1
+    },
+    "format": {
+     "width": 1280,
+     "height": 704,
+     "fit": "fit"
+    },
+    "start_tc_frame": 86400,
+    "transitions": [],
+    "markers": [],
+    "tracks": [
+     {
+      "id": "V1",
+      "kind": "video",
+      "role": "storyline",
+      "enabled": true,
+      "locked": false,
+      "items": [
+       {
+        "id": "c1",
+        "type": "clip",
+        "duration_frames": 48,
+        "source": {
+         "kind": "take",
+         "ref": "studio:a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 48,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Rain on the bus window",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c2",
+        "type": "clip",
+        "duration_frames": 72,
+        "source": {
+         "kind": "picture",
+         "ref": "imgjob_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": null,
+         "width": 1024,
+         "height": 1024,
+         "has_audio": false
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Vending keep",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c3",
+        "type": "clip",
+        "duration_frames": 72,
+        "source": {
+         "kind": "take",
+         "ref": "studio:11111111-2222-3333-4444-555555555555"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 72,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "The diver turns to camera",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       }
+      ]
+     },
+     {
+      "id": "V2",
+      "kind": "video",
+      "role": "overlay",
+      "enabled": true,
+      "locked": false,
+      "items": []
+     },
+     {
+      "id": "M1",
+      "kind": "music",
+      "enabled": true,
+      "locked": false,
+      "music": null
+     }
+    ]
+   }
+  ]
+ },
+ "resolve": {
+  "studio:11111111-2222-3333-4444-555555555555": {
+   "media_info": {
+    "frames": 72,
+    "width": 1280,
+    "height": 704,
+    "has_audio": true
+   },
+   "source_rate": {
+    "num": 24,
+    "den": 1
+   }
+  },
+  "studio:a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4": {
+   "media_info": {
+    "frames": 48,
+    "width": 1280,
+    "height": 704,
+    "has_audio": true
+   },
+   "source_rate": {
+    "num": 24,
+    "den": 1
+   }
+  }
+ },
+ "ops": [
+  {
+   "op": "insert",
+   "clip": {
+    "source": {
+     "kind": "take",
+     "ref": "studio:11111111-2222-3333-4444-555555555555"
+    },
+    "label": "The diver turns to camera"
+   },
+   "at_frame": 10,
+   "track": "V1"
+  }
+ ],
+ "after": {
+  "active": "tl_1",
+  "slots": [],
+  "timelines": [
+   {
+    "id": "tl_1",
+    "name": "Cut 1",
+    "rate": {
+     "num": 24,
+     "den": 1
+    },
+    "format": {
+     "width": 1280,
+     "height": 704,
+     "fit": "fit"
+    },
+    "start_tc_frame": 86400,
+    "transitions": [],
+    "markers": [],
+    "tracks": [
+     {
+      "id": "V1",
+      "kind": "video",
+      "role": "storyline",
+      "enabled": true,
+      "locked": false,
+      "items": [
+       {
+        "id": "c1",
+        "type": "clip",
+        "duration_frames": 10,
+        "source": {
+         "kind": "take",
+         "ref": "studio:a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 48,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Rain on the bus window",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c5",
+        "type": "clip",
+        "duration_frames": 72,
+        "source": {
+         "kind": "take",
+         "ref": "studio:11111111-2222-3333-4444-555555555555"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 72,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "The diver turns to camera",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c4",
+        "type": "clip",
+        "duration_frames": 38,
+        "source": {
+         "kind": "take",
+         "ref": "studio:a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4"
+        },
+        "source_in_frame": 10,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 48,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Rain on the bus window",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c2",
+        "type": "clip",
+        "duration_frames": 72,
+        "source": {
+         "kind": "picture",
+         "ref": "imgjob_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": null,
+         "width": 1024,
+         "height": 1024,
+         "has_audio": false
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "Vending keep",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       },
+       {
+        "id": "c3",
+        "type": "clip",
+        "duration_frames": 72,
+        "source": {
+         "kind": "take",
+         "ref": "studio:11111111-2222-3333-4444-555555555555"
+        },
+        "source_in_frame": 0,
+        "source_rate": {
+         "num": 24,
+         "den": 1
+        },
+        "media_info": {
+         "frames": 72,
+         "width": 1280,
+         "height": 704,
+         "has_audio": true
+        },
+        "audio": "off",
+        "enabled": true,
+        "label": "The diver turns to camera",
+        "note": "",
+        "anchors": {
+         "in": null,
+         "out": null
+        }
+       }
+      ]
+     },
+     {
+      "id": "V2",
+      "kind": "video",
+      "role": "overlay",
+      "enabled": true,
+      "locked": false,
+      "items": []
+     },
+     {
+      "id": "M1",
+      "kind": "music",
+      "enabled": true,
+      "locked": false,
+      "music": null
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+# gitleaks configuration (used by .github/workflows/privacy.yml).
+# The default rules stay on. Each allowlist below names one kind of value that the generic-api-key rule mistakes
+# for a key; keep them narrow. A new finding is fixed in the code, not added here, unless it is the same kind.
+
+title = "Continuo"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "sha256 digests (model files, workflow pins, content ids such as ctrl_<sha256>) are hashes, not secrets"
+regexTarget = "secret"
+regexes = ['''^(?:[a-z0-9]+_)?[0-9a-f]{64}$''']
+
+[[allowlists]]
+description = "Fake secrets that the redaction tests plant on purpose, in these two files only"
+condition = "AND"
+paths = ['''^tests/backend/test_gmi_cloud_provider\.py$''', '''^tests/backend/test_w39_env_real_child\.py$''']
+regexTarget = "match"
+regexes = ['''gmi-test-key-0123456789abcdefABCDEF-secret''', '''sk-w39\.\.\.[a-z]{4}''', '''w39-planted-[a-z]+''']
+
+[[allowlists]]
+description = "Identifiers the generic rule reads as keys (a ComfyUI argument, a fake LoRA key, a variable)"
+regexTarget = "secret"
+regexes = ['''^disable_weights=True$''', '''^renamed_style_v2$''', '''^ctx\.h3Megapixels$''']

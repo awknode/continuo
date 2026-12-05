@@ -1,0 +1,9 @@
+{
+  "schema": "studio.receipt-key-enrollment/1",
+  "owner_scope": "profile",
+  "enrollment_id": "imgkey_ffffffffffffffffffffffffffffffff",
+  "enrollment_revision": 1,
+  "receipt_key_fingerprint": "4444444444444444444444444444444444444444444444444444444444444444",
+  "key_length": 32,
+  "enrolled_at": "2026-09-08T10:00:00Z"
+}

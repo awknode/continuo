@@ -1,0 +1,2036 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "studio.image-operations/1",
+  "title": "Closed Image authoring and film-adoption operation protocol (P2a candidate)",
+  "type": "object",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/openWorkspace"
+    },
+    {
+      "$ref": "#/$defs/workspaceResponse"
+    },
+    {
+      "$ref": "#/$defs/inspect"
+    },
+    {
+      "$ref": "#/$defs/imageInspectResponse"
+    },
+    {
+      "$ref": "#/$defs/filmInspect"
+    },
+    {
+      "$ref": "#/$defs/filmInspectResponse"
+    },
+    {
+      "$ref": "#/$defs/prepare"
+    },
+    {
+      "$ref": "#/$defs/execute"
+    },
+    {
+      "$ref": "#/$defs/preview"
+    },
+    {
+      "$ref": "#/$defs/previewResponse"
+    },
+    {
+      "$ref": "#/$defs/status"
+    },
+    {
+      "$ref": "#/$defs/statusResponse"
+    },
+    {
+      "$ref": "#/$defs/preparedResponse"
+    },
+    {
+      "$ref": "#/$defs/receiptResponse"
+    }
+  ],
+  "$defs": {
+    "contextId": {
+      "type": "string",
+      "pattern": "^imgctx_[0-9a-f]{32}$"
+    },
+    "workId": {
+      "type": "string",
+      "pattern": "^imgwork_[0-9a-f]{32}$"
+    },
+    "revisionId": {
+      "type": "string",
+      "pattern": "^imgrev_[0-9a-f]{32}$"
+    },
+    "materialId": {
+      "type": "string",
+      "pattern": "^imgmat_[0-9a-f]{32}$"
+    },
+    "bindingId": {
+      "type": "string",
+      "pattern": "^imgbind_[0-9a-f]{32}$"
+    },
+    "adoptionId": {
+      "type": "string",
+      "pattern": "^imgadopt_[0-9a-f]{32}$"
+    },
+    "filmReferenceId": {
+      "type": "string",
+      "pattern": "^filmref_[0-9a-f]{32}$"
+    },
+    "operationId": {
+      "type": "string",
+      "pattern": "^imgop_[0-9a-f]{32}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "casRevision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "positiveRevision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "previewToken": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{43}$"
+    },
+    "pickerHandleId": {
+      "type": "string",
+      "pattern": "^imgpick_[0-9a-f]{32}$"
+    },
+    "importedArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "material_id",
+        "origin",
+        "job_id"
+      ],
+      "properties": {
+        "material_id": {
+          "$ref": "#/$defs/materialId"
+        },
+        "origin": {
+          "const": "imported"
+        },
+        "job_id": {
+          "const": null
+        }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference_id",
+        "material_id",
+        "role",
+        "instruction",
+        "preserve"
+      ],
+      "properties": {
+        "reference_id": {
+          "$ref": "#/$defs/referenceId"
+        },
+        "material_id": {
+          "$ref": "#/$defs/materialId"
+        },
+        "role": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "instruction": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "preserve": {
+          "type": "string",
+          "maxLength": 2048
+        }
+      }
+    },
+    "imageScope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope_kind",
+        "context_id",
+        "work_id",
+        "material_id"
+      ],
+      "properties": {
+        "scope_kind": {
+          "const": "image_context"
+        },
+        "context_id": {
+          "$ref": "#/$defs/contextId"
+        },
+        "work_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^imgwork_[0-9a-f]{32}$"
+        },
+        "material_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^imgmat_[0-9a-f]{32}$"
+        }
+      }
+    },
+    "filmScope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope_kind",
+        "project_id",
+        "binding_id",
+        "film_reference_id"
+      ],
+      "properties": {
+        "scope_kind": {
+          "const": "film_binding"
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^prj_[0-9a-f]{32}$"
+        },
+        "binding_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^imgbind_[0-9a-f]{32}$"
+        },
+        "film_reference_id": {
+          "$ref": "#/$defs/filmReferenceId"
+        }
+      }
+    },
+    "draftInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "intent",
+        "notes",
+        "references",
+        "alternatives",
+        "based_on_revision_id"
+      ],
+      "properties": {
+        "intent": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "references": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "alternatives": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/importedArtifact"
+          }
+        },
+        "based_on_revision_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^imgrev_[0-9a-f]{32}$"
+        }
+      }
+    },
+    "createPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/name"
+        }
+      }
+    },
+    "updateDraftPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "work_id",
+        "draft"
+      ],
+      "properties": {
+        "work_id": {
+          "$ref": "#/$defs/workId"
+        },
+        "draft": {
+          "$ref": "#/$defs/draftInput"
+        }
+      }
+    },
+    "saveRevisionPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "work_id",
+        "expected_draft_generation",
+        "selected_artifact"
+      ],
+      "properties": {
+        "work_id": {
+          "$ref": "#/$defs/workId"
+        },
+        "expected_draft_generation": {
+          "$ref": "#/$defs/casRevision"
+        },
+        "selected_artifact": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^imgmat_[0-9a-f]{32}$"
+        }
+      }
+    },
+    "branchRevisionPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "work_id",
+        "source_revision_id",
+        "name"
+      ],
+      "properties": {
+        "work_id": {
+          "$ref": "#/$defs/workId"
+        },
+        "source_revision_id": {
+          "$ref": "#/$defs/revisionId"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        }
+      }
+    },
+    "registerMaterialPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "picker_handle_id",
+        "label"
+      ],
+      "properties": {
+        "picker_handle_id": {
+          "$ref": "#/$defs/pickerHandleId"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 260
+        }
+      }
+    },
+    "relinkMaterialPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "material_id",
+        "picker_handle_id"
+      ],
+      "properties": {
+        "material_id": {
+          "$ref": "#/$defs/materialId"
+        },
+        "picker_handle_id": {
+          "$ref": "#/$defs/pickerHandleId"
+        }
+      }
+    },
+    "adoptPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "preview_token",
+        "binding_id",
+        "film_reference_id",
+        "source_context_id",
+        "source_work_id",
+        "source_revision_id"
+      ],
+      "properties": {
+        "preview_token": {
+          "$ref": "#/$defs/previewToken"
+        },
+        "binding_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^imgbind_[0-9a-f]{32}$"
+        },
+        "film_reference_id": {
+          "$ref": "#/$defs/filmReferenceId"
+        },
+        "source_context_id": {
+          "$ref": "#/$defs/contextId"
+        },
+        "source_work_id": {
+          "$ref": "#/$defs/workId"
+        },
+        "source_revision_id": {
+          "$ref": "#/$defs/revisionId"
+        }
+      }
+    },
+    "prepare": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "kind",
+            "context_id",
+            "target_kind",
+            "expected_revision",
+            "target_scope",
+            "payload"
+          ],
+          "properties": {
+            "schema": {
+              "const": "studio.image-operation/1"
+            },
+            "kind": {
+              "const": "image_prepare_operation"
+            },
+            "context_id": {
+              "$ref": "#/$defs/contextId"
+            },
+            "target_kind": {
+              "const": "image_create_work"
+            },
+            "expected_revision": {
+              "$ref": "#/$defs/casRevision"
+            },
+            "target_scope": {
+              "$ref": "#/$defs/imageCreateScope"
+            },
+            "payload": {
+              "$ref": "#/$defs/createPayload"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "kind",
+            "context_id",
+            "target_kind",
+            "expected_revision",
+            "target_scope",
+            "payload"
+          ],
+          "properties": {
+            "schema": {
+              "const": "studio.image-operation/1"
+            },
+            "kind": {
+              "const": "image_prepare_operation"
+            },
+            "context_id": {
+              "$ref": "#/$defs/contextId"
+            },
+            "target_kind": {
+              "const": "image_update_draft"
+            },
+            "expected_revision": {
+              "$ref": "#/$defs/casRevision"
+            },
+            "target_scope": {
+              "$ref": "#/$defs/imageWorkScope"
+            },
+            "payload": {
+              "$ref": "#/$defs/updateDraftPayload"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "kind",
+            "context_id",
+            "target_kind",
+            "expected_revision",
+            "target_scope",
+            "payload"
+          ],
+          "properties": {
+            "schema": {
+              "const": "studio.image-operation/1"
+            },
+            "kind": {
+              "const": "image_prepare_operation"
+            },
+            "context_id": {
+              "$ref": "#/$defs/contextId"
+            },
+            "target_kind": {
+              "const": "image_save_revision"
+            },
+            "expected_revision": {
+              "$ref": "#/$defs/casRevision"
+            },
+            "target_scope": {
+              "$ref": "#/$defs/imageWorkScope"
+            },
+            "payload": {
+              "$ref": "#/$defs/saveRevisionPayload"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "kind",
+            "context_id",
+            "target_kind",
+            "expected_revision",
+            "target_scope",
+            "payload"
+          ],
+          "properties": {
+            "schema": {
+              "const": "studio.image-operation/1"
+            },
+            "kind": {
+              "const": "image_prepare_operation"
+            },
+            "context_id": {
+              "$ref": "#/$defs/contextId"
+            },
+            "target_kind": {
+              "const": "image_branch_revision"
+            },
+            "expected_revision": {
+              "$ref": "#/$defs/casRevision"
+            },
+            "target_scope": {
+              "$ref": "#/$defs/imageWorkScope"
+            },
+            "payload": {
+              "$ref": "#/$defs/branchRevisionPayload"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "kind",
+            "context_id",
+            "target_kind",
+            "expected_revision",
+            "target_scope",
+            "payload"
+          ],
+          "properties": {
+            "schema": {
+              "const": "studio.image-operation/1"
+            },
+            "kind": {
+              "const": "image_prepare_operation"
+            },
+            "context_id": {
+              "$ref": "#/$defs/contextId"
+            },
+            "target_kind": {
+              "const": "image_register_material"
+            },
+            "expected_revision": {
+              "$ref": "#/$defs/casRevision"
+            },
+            "target_scope": {
+              "$ref": "#/$defs/imageCreateScope"
+            },
+            "payload": {
+              "$ref": "#/$defs/registerMaterialPayload"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "kind",
+            "context_id",
+            "target_kind",
+            "expected_revision",
+            "target_scope",
+            "payload"
+          ],
+          "properties": {
+            "schema": {
+              "const": "studio.image-operation/1"
+            },
+            "kind": {
+              "const": "image_prepare_operation"
+            },
+            "context_id": {
+              "$ref": "#/$defs/contextId"
+            },
+            "target_kind": {
+              "const": "image_relink_material"
+            },
+            "expected_revision": {
+              "$ref": "#/$defs/casRevision"
+            },
+            "target_scope": {
+              "$ref": "#/$defs/imageMaterialScope"
+            },
+            "payload": {
+              "$ref": "#/$defs/relinkMaterialPayload"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "kind",
+            "context_id",
+            "target_kind",
+            "expected_revision",
+            "target_scope",
+            "payload"
+          ],
+          "properties": {
+            "schema": {
+              "const": "studio.image-operation/1"
+            },
+            "kind": {
+              "const": "image_prepare_operation"
+            },
+            "context_id": {
+              "$ref": "#/$defs/contextId"
+            },
+            "target_kind": {
+              "const": "film_image_adopt"
+            },
+            "expected_revision": {
+              "$ref": "#/$defs/positiveRevision"
+            },
+            "target_scope": {
+              "$ref": "#/$defs/filmScope"
+            },
+            "payload": {
+              "$ref": "#/$defs/adoptPayload"
+            }
+          }
+        }
+      ]
+    },
+    "execute": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "kind",
+            "context_id",
+            "operation_id",
+            "issued_at",
+            "expected_revision",
+            "target_scope",
+            "payload"
+          ],
+          "properties": {
+            "schema": {
+              "const": "studio.image-operation/1"
+            },
+            "kind": {
+              "const": "image_create_work"
+            },
+            "context_id": {
+              "$ref": "#/$defs/contextId"
+            },
+            "operation_id": {
+              "$ref": "#/$defs/operationId"
+            },
+            "issued_at": {
+              "$ref": "#/$defs/timestamp"
+            },
+            "expected_revision": {
+              "$ref": "#/$defs/casRevision"
+            },
+            "target_scope": {
+              "$ref": "#/$defs/imageCreateScope"
+            },
+            "payload": {
+              "$ref": "#/$defs/createPayload"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "kind",
+            "context_id",
+            "operation_id",
+            "issued_at",
+            "expected_revision",
+            "target_scope",
+            "payload"
+          ],
+          "properties": {
+            "schema": {
+              "const": "studio.image-operation/1"
+            },
+            "kind": {
+              "const": "image_update_draft"
+            },
+            "context_id": {
+              "$ref": "#/$defs/contextId"
+            },
+            "operation_id": {
+              "$ref": "#/$defs/operationId"
+            },
+            "issued_at": {
+              "$ref": "#/$defs/timestamp"
+            },
+            "expected_revision": {
+              "$ref": "#/$defs/casRevision"
+            },
+            "target_scope": {
+              "$ref": "#/$defs/imageWorkScope"
+            },
+            "payload": {
+              "$ref": "#/$defs/updateDraftPayload"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "kind",
+            "context_id",
+            "operation_id",
+            "issued_at",
+            "expected_revision",
+            "target_scope",
+            "payload"
+          ],
+          "properties": {
+            "schema": {
+              "const": "studio.image-operation/1"
+            },
+            "kind": {
+              "const": "image_save_revision"
+            },
+            "context_id": {
+              "$ref": "#/$defs/contextId"
+            },
+            "operation_id": {
+              "$ref": "#/$defs/operationId"
+            },
+            "issued_at": {
+              "$ref": "#/$defs/timestamp"
+            },
+            "expected_revision": {
+              "$ref": "#/$defs/casRevision"
+            },
+            "target_scope": {
+              "$ref": "#/$defs/imageWorkScope"
+            },
+            "payload": {
+              "$ref": "#/$defs/saveRevisionPayload"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "kind",
+            "context_id",
+            "operation_id",
+            "issued_at",
+            "expected_revision",
+            "target_scope",
+            "payload"
+          ],
+          "properties": {
+            "schema": {
+              "const": "studio.image-operation/1"
+            },
+            "kind": {
+              "const": "image_branch_revision"
+            },
+            "context_id": {
+              "$ref": "#/$defs/contextId"
+            },
+            "operation_id": {
+              "$ref": "#/$defs/operationId"
+            },
+            "issued_at": {
+              "$ref": "#/$defs/timestamp"
+            },
+            "expected_revision": {
+              "$ref": "#/$defs/casRevision"
+            },
+            "target_scope": {
+              "$ref": "#/$defs/imageWorkScope"
+            },
+            "payload": {
+              "$ref": "#/$defs/branchRevisionPayload"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "kind",
+            "context_id",
+            "operation_id",
+            "issued_at",
+            "expected_revision",
+            "target_scope",
+            "payload"
+          ],
+          "properties": {
+            "schema": {
+              "const": "studio.image-operation/1"
+            },
+            "kind": {
+              "const": "image_register_material"
+            },
+            "context_id": {
+              "$ref": "#/$defs/contextId"
+            },
+            "operation_id": {
+              "$ref": "#/$defs/operationId"
+            },
+            "issued_at": {
+              "$ref": "#/$defs/timestamp"
+            },
+            "expected_revision": {
+              "$ref": "#/$defs/casRevision"
+            },
+            "target_scope": {
+              "$ref": "#/$defs/imageCreateScope"
+            },
+            "payload": {
+              "$ref": "#/$defs/registerMaterialPayload"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "kind",
+            "context_id",
+            "operation_id",
+            "issued_at",
+            "expected_revision",
+            "target_scope",
+            "payload"
+          ],
+          "properties": {
+            "schema": {
+              "const": "studio.image-operation/1"
+            },
+            "kind": {
+              "const": "image_relink_material"
+            },
+            "context_id": {
+              "$ref": "#/$defs/contextId"
+            },
+            "operation_id": {
+              "$ref": "#/$defs/operationId"
+            },
+            "issued_at": {
+              "$ref": "#/$defs/timestamp"
+            },
+            "expected_revision": {
+              "$ref": "#/$defs/casRevision"
+            },
+            "target_scope": {
+              "$ref": "#/$defs/imageMaterialScope"
+            },
+            "payload": {
+              "$ref": "#/$defs/relinkMaterialPayload"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "kind",
+            "context_id",
+            "operation_id",
+            "issued_at",
+            "expected_revision",
+            "target_scope",
+            "payload"
+          ],
+          "properties": {
+            "schema": {
+              "const": "studio.image-operation/1"
+            },
+            "kind": {
+              "const": "film_image_adopt"
+            },
+            "context_id": {
+              "$ref": "#/$defs/contextId"
+            },
+            "operation_id": {
+              "$ref": "#/$defs/operationId"
+            },
+            "issued_at": {
+              "$ref": "#/$defs/timestamp"
+            },
+            "expected_revision": {
+              "$ref": "#/$defs/positiveRevision"
+            },
+            "target_scope": {
+              "$ref": "#/$defs/filmScope"
+            },
+            "payload": {
+              "$ref": "#/$defs/adoptPayload"
+            }
+          }
+        }
+      ]
+    },
+    "openWorkspace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "kind",
+        "context_id"
+      ],
+      "properties": {
+        "schema": {
+          "const": "studio.image-operation/1"
+        },
+        "kind": {
+          "const": "open_image_workspace"
+        },
+        "context_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^imgctx_[0-9a-f]{32}$"
+        }
+      }
+    },
+    "inspect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "kind",
+        "context_id",
+        "work_id"
+      ],
+      "properties": {
+        "schema": {
+          "const": "studio.image-operation/1"
+        },
+        "kind": {
+          "const": "image_inspect"
+        },
+        "context_id": {
+          "$ref": "#/$defs/contextId"
+        },
+        "work_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^imgwork_[0-9a-f]{32}$"
+        }
+      }
+    },
+    "filmInspect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "kind",
+        "project_id",
+        "binding_id",
+        "film_reference_id"
+      ],
+      "properties": {
+        "schema": {
+          "const": "studio.image-operation/1"
+        },
+        "kind": {
+          "const": "film_image_inspect"
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^prj_[0-9a-f]{32}$"
+        },
+        "binding_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^imgbind_[0-9a-f]{32}$"
+        },
+        "film_reference_id": {
+          "$ref": "#/$defs/filmReferenceId"
+        }
+      }
+    },
+    "preview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "kind",
+        "expected_revision",
+        "target_scope",
+        "label",
+        "source_context_id",
+        "source_work_id",
+        "source_revision_id"
+      ],
+      "properties": {
+        "schema": {
+          "const": "studio.image-operation/1"
+        },
+        "kind": {
+          "const": "film_image_preview_adoption"
+        },
+        "expected_revision": {
+          "$ref": "#/$defs/positiveRevision"
+        },
+        "target_scope": {
+          "$ref": "#/$defs/filmScope"
+        },
+        "label": {
+          "$ref": "#/$defs/name"
+        },
+        "source_context_id": {
+          "$ref": "#/$defs/contextId"
+        },
+        "source_work_id": {
+          "$ref": "#/$defs/workId"
+        },
+        "source_revision_id": {
+          "$ref": "#/$defs/revisionId"
+        }
+      }
+    },
+    "status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "kind",
+        "context_id",
+        "operation_id",
+        "expected_revision",
+        "target_scope"
+      ],
+      "properties": {
+        "schema": {
+          "const": "studio.image-operation/1"
+        },
+        "kind": {
+          "const": "image_operation_status"
+        },
+        "context_id": {
+          "$ref": "#/$defs/contextId"
+        },
+        "operation_id": {
+          "$ref": "#/$defs/operationId"
+        },
+        "expected_revision": {
+          "$ref": "#/$defs/casRevision"
+        },
+        "target_scope": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/imageScope"
+            },
+            {
+              "$ref": "#/$defs/filmScope"
+            }
+          ]
+        }
+      }
+    },
+    "work": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "work_id",
+        "name",
+        "draft",
+        "saved_revisions"
+      ],
+      "properties": {
+        "work_id": {
+          "$ref": "#/$defs/workId"
+        },
+        "name": {
+          "$ref": "#/$defs/shortName"
+        },
+        "draft": {
+          "$ref": "#/$defs/draft"
+        },
+        "saved_revisions": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/savedRevision"
+          }
+        }
+      }
+    },
+    "material": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "material_id",
+        "sha256",
+        "media_type",
+        "label",
+        "availability"
+      ],
+      "properties": {
+        "material_id": {
+          "$ref": "#/$defs/materialId"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "media_type": {
+          "const": "image"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 260
+        },
+        "availability": {
+          "enum": [
+            "available",
+            "missing",
+            "denied"
+          ]
+        }
+      }
+    },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "binding_id",
+        "label",
+        "film_reference_id",
+        "active_adoption_id",
+        "adoptions"
+      ],
+      "properties": {
+        "binding_id": {
+          "$ref": "#/$defs/bindingId"
+        },
+        "label": {
+          "$ref": "#/$defs/shortName"
+        },
+        "film_reference_id": {
+          "$ref": "#/$defs/filmReferenceId"
+        },
+        "active_adoption_id": {
+          "$ref": "#/$defs/adoptionId"
+        },
+        "adoptions": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/adoption"
+          }
+        }
+      }
+    },
+    "adoption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "adoption_id",
+        "source_context_id",
+        "source_work_id",
+        "source_revision_id",
+        "snapshot",
+        "adopted_at",
+        "operation_id"
+      ],
+      "properties": {
+        "adoption_id": {
+          "$ref": "#/$defs/adoptionId"
+        },
+        "source_context_id": {
+          "$ref": "#/$defs/contextId"
+        },
+        "source_work_id": {
+          "$ref": "#/$defs/workId"
+        },
+        "source_revision_id": {
+          "$ref": "#/$defs/revisionId"
+        },
+        "snapshot": {
+          "$ref": "#/$defs/snapshot"
+        },
+        "adopted_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "operation_id": {
+          "$ref": "#/$defs/operationId"
+        }
+      }
+    },
+    "workspaceResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "kind",
+        "context_id",
+        "revision",
+        "works",
+        "materials",
+        "allowed_actions"
+      ],
+      "properties": {
+        "schema": {
+          "const": "studio.image-operation/1"
+        },
+        "kind": {
+          "const": "image_workspace_opened"
+        },
+        "context_id": {
+          "$ref": "#/$defs/contextId"
+        },
+        "revision": {
+          "$ref": "#/$defs/positiveRevision"
+        },
+        "works": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/work"
+          }
+        },
+        "materials": {
+          "type": "array",
+          "maxItems": 4096,
+          "items": {
+            "$ref": "#/$defs/material"
+          }
+        },
+        "allowed_actions": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "enum": [
+              "create_work",
+              "update_draft",
+              "register_material",
+              "relink_material",
+              "save_revision",
+              "branch_revision",
+              "inspect",
+              "close"
+            ]
+          }
+        }
+      }
+    },
+    "imageInspectResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "kind",
+        "context_id",
+        "revision",
+        "work_id",
+        "work",
+        "materials",
+        "receipt_floor_at",
+        "allowed_actions"
+      ],
+      "properties": {
+        "schema": {
+          "const": "studio.image-operation/1"
+        },
+        "kind": {
+          "const": "image_inspect_result"
+        },
+        "context_id": {
+          "$ref": "#/$defs/contextId"
+        },
+        "revision": {
+          "$ref": "#/$defs/positiveRevision"
+        },
+        "work_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^imgwork_[0-9a-f]{32}$"
+        },
+        "work": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/work"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "materials": {
+          "type": "array",
+          "maxItems": 4096,
+          "items": {
+            "$ref": "#/$defs/material"
+          }
+        },
+        "receipt_floor_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "allowed_actions": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "string",
+            "maxLength": 80
+          }
+        }
+      }
+    },
+    "filmInspectResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "kind",
+        "project_id",
+        "revision",
+        "binding_id",
+        "film_reference_id",
+        "binding",
+        "bindings",
+        "allowed_actions"
+      ],
+      "properties": {
+        "schema": {
+          "const": "studio.image-operation/1"
+        },
+        "kind": {
+          "const": "film_image_inspect_result"
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^prj_[0-9a-f]{32}$"
+        },
+        "revision": {
+          "$ref": "#/$defs/positiveRevision"
+        },
+        "binding_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^imgbind_[0-9a-f]{32}$"
+        },
+        "film_reference_id": {
+          "$ref": "#/$defs/filmReferenceId"
+        },
+        "binding": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/binding"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bindings": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/binding"
+          }
+        },
+        "allowed_actions": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "string",
+            "maxLength": 80
+          }
+        }
+      }
+    },
+    "preparedResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "kind",
+        "context_id",
+        "target_kind",
+        "operation_id",
+        "issued_at",
+        "expires_at",
+        "expected_revision",
+        "target_scope",
+        "payload_sha256"
+      ],
+      "properties": {
+        "schema": {
+          "const": "studio.image-operation/1"
+        },
+        "kind": {
+          "const": "image_operation_prepared"
+        },
+        "context_id": {
+          "$ref": "#/$defs/contextId"
+        },
+        "target_kind": {
+          "enum": [
+            "image_create_work",
+            "image_update_draft",
+            "image_save_revision",
+            "image_branch_revision",
+            "image_register_material",
+            "image_relink_material",
+            "film_image_adopt"
+          ]
+        },
+        "operation_id": {
+          "$ref": "#/$defs/operationId"
+        },
+        "issued_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "expected_revision": {
+          "$ref": "#/$defs/casRevision"
+        },
+        "target_scope": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/imageScope"
+            },
+            {
+              "$ref": "#/$defs/filmScope"
+            }
+          ]
+        },
+        "payload_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "previewResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "kind",
+        "expected_revision",
+        "target_scope",
+        "preview_token",
+        "expires_at",
+        "label",
+        "source_context_id",
+        "source_work_id",
+        "source_revision_id",
+        "snapshot_sha256"
+      ],
+      "properties": {
+        "schema": {
+          "const": "studio.image-operation/1"
+        },
+        "kind": {
+          "const": "film_image_preview_ready"
+        },
+        "expected_revision": {
+          "$ref": "#/$defs/positiveRevision"
+        },
+        "target_scope": {
+          "$ref": "#/$defs/filmScope"
+        },
+        "preview_token": {
+          "$ref": "#/$defs/previewToken"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "label": {
+          "$ref": "#/$defs/name"
+        },
+        "source_context_id": {
+          "$ref": "#/$defs/contextId"
+        },
+        "source_work_id": {
+          "$ref": "#/$defs/workId"
+        },
+        "source_revision_id": {
+          "$ref": "#/$defs/revisionId"
+        },
+        "snapshot_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "receiptResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "kind",
+        "operation_id",
+        "operation_kind",
+        "issued_at",
+        "expires_at",
+        "payload_sha256",
+        "expected_revision",
+        "target_scope",
+        "status",
+        "committed_revision",
+        "result"
+      ],
+      "properties": {
+        "schema": {
+          "const": "studio.image-operation/1"
+        },
+        "kind": {
+          "const": "image_operation_receipt"
+        },
+        "operation_id": {
+          "$ref": "#/$defs/operationId"
+        },
+        "operation_kind": {
+          "enum": [
+            "image_create_work",
+            "image_update_draft",
+            "image_save_revision",
+            "image_branch_revision",
+            "image_register_material",
+            "image_relink_material",
+            "film_image_adopt"
+          ]
+        },
+        "issued_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "payload_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "expected_revision": {
+          "$ref": "#/$defs/casRevision"
+        },
+        "target_scope": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/imageScope"
+            },
+            {
+              "$ref": "#/$defs/filmScope"
+            }
+          ]
+        },
+        "status": {
+          "const": "committed"
+        },
+        "committed_revision": {
+          "$ref": "#/$defs/positiveRevision"
+        },
+        "result": {
+          "$ref": "#/$defs/receiptResult"
+        }
+      }
+    },
+    "statusResponse": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "kind",
+            "context_id",
+            "operation_id",
+            "expected_revision",
+            "target_scope",
+            "status",
+            "receipt"
+          ],
+          "properties": {
+            "schema": {
+              "const": "studio.image-operation/1"
+            },
+            "kind": {
+              "const": "image_operation_status_result"
+            },
+            "context_id": {
+              "$ref": "#/$defs/contextId"
+            },
+            "operation_id": {
+              "$ref": "#/$defs/operationId"
+            },
+            "expected_revision": {
+              "$ref": "#/$defs/casRevision"
+            },
+            "target_scope": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/imageScope"
+                },
+                {
+                  "$ref": "#/$defs/filmScope"
+                }
+              ]
+            },
+            "status": {
+              "const": "committed"
+            },
+            "receipt": {
+              "$ref": "#/$defs/receiptResponse"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "kind",
+            "context_id",
+            "operation_id",
+            "expected_revision",
+            "target_scope",
+            "status",
+            "reason_code",
+            "receipt"
+          ],
+          "properties": {
+            "schema": {
+              "const": "studio.image-operation/1"
+            },
+            "kind": {
+              "const": "image_operation_status_result"
+            },
+            "context_id": {
+              "$ref": "#/$defs/contextId"
+            },
+            "operation_id": {
+              "$ref": "#/$defs/operationId"
+            },
+            "expected_revision": {
+              "$ref": "#/$defs/casRevision"
+            },
+            "target_scope": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/imageScope"
+                },
+                {
+                  "$ref": "#/$defs/filmScope"
+                }
+              ]
+            },
+            "status": {
+              "enum": [
+                "unknown",
+                "expired",
+                "conflict"
+              ]
+            },
+            "reason_code": {
+              "enum": [
+                "image_operation_unknown",
+                "image_operation_expired",
+                "image_operation_conflict",
+                "image_preview_expired",
+                "image_conflict",
+                "image_source_unavailable",
+                "image_capacity",
+                "image_state_unavailable",
+                "image_picker_invalid",
+                "image_format_unsupported",
+                "image_bytes_exceeded",
+                "image_pixels_exceeded",
+                "image_dimensions_invalid"
+              ]
+            },
+            "receipt": {
+              "const": null
+            }
+          }
+        }
+      ]
+    },
+    "referenceId": {
+      "type": "string",
+      "pattern": "^imgref_[0-9a-f]{32}$"
+    },
+    "shortName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "intent": {
+      "type": "string",
+      "maxLength": 16384
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 16384
+    },
+    "draft": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "intent",
+        "intent_sha256",
+        "notes",
+        "references",
+        "alternatives",
+        "based_on_revision_id",
+        "draft_generation"
+      ],
+      "properties": {
+        "intent": {
+          "$ref": "#/$defs/intent"
+        },
+        "intent_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "notes": {
+          "$ref": "#/$defs/notes"
+        },
+        "references": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "alternatives": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/importedArtifact"
+          }
+        },
+        "based_on_revision_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^imgrev_[0-9a-f]{32}$"
+        },
+        "draft_generation": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "revisionContent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "intent",
+        "intent_sha256",
+        "notes",
+        "references",
+        "alternatives"
+      ],
+      "properties": {
+        "intent": {
+          "$ref": "#/$defs/intent"
+        },
+        "intent_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "notes": {
+          "$ref": "#/$defs/notes"
+        },
+        "references": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "alternatives": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/importedArtifact"
+          }
+        }
+      }
+    },
+    "savedRevision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision_id",
+        "work_id",
+        "parent_revision_id",
+        "saved_at",
+        "content",
+        "selected_artifact",
+        "material_ids"
+      ],
+      "properties": {
+        "revision_id": {
+          "$ref": "#/$defs/revisionId"
+        },
+        "work_id": {
+          "$ref": "#/$defs/workId"
+        },
+        "parent_revision_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^imgrev_[0-9a-f]{32}$"
+        },
+        "saved_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "content": {
+          "$ref": "#/$defs/revisionContent"
+        },
+        "selected_artifact": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^imgmat_[0-9a-f]{32}$"
+        },
+        "material_ids": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/materialId"
+          }
+        }
+      }
+    },
+    "receiptResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "context_id",
+        "work_id",
+        "revision_id",
+        "material_id",
+        "binding_id",
+        "adoption_id"
+      ],
+      "properties": {
+        "context_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^imgctx_[0-9a-f]{32}$"
+        },
+        "work_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^imgwork_[0-9a-f]{32}$"
+        },
+        "revision_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^imgrev_[0-9a-f]{32}$"
+        },
+        "material_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^imgmat_[0-9a-f]{32}$"
+        },
+        "binding_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^imgbind_[0-9a-f]{32}$"
+        },
+        "adoption_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^imgadopt_[0-9a-f]{32}$"
+        }
+      }
+    },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision",
+        "materials"
+      ],
+      "properties": {
+        "revision": {
+          "$ref": "#/$defs/savedRevision"
+        },
+        "materials": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/material"
+          }
+        }
+      }
+    },
+    "imageCreateScope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope_kind",
+        "context_id",
+        "work_id",
+        "material_id"
+      ],
+      "properties": {
+        "scope_kind": {
+          "const": "image_context"
+        },
+        "context_id": {
+          "$ref": "#/$defs/contextId"
+        },
+        "work_id": {
+          "const": null
+        },
+        "material_id": {
+          "const": null
+        }
+      }
+    },
+    "imageWorkScope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope_kind",
+        "context_id",
+        "work_id",
+        "material_id"
+      ],
+      "properties": {
+        "scope_kind": {
+          "const": "image_context"
+        },
+        "context_id": {
+          "$ref": "#/$defs/contextId"
+        },
+        "work_id": {
+          "type": "string",
+          "pattern": "^imgwork_[0-9a-f]{32}$"
+        },
+        "material_id": {
+          "const": null
+        }
+      }
+    },
+    "imageMaterialScope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope_kind",
+        "context_id",
+        "work_id",
+        "material_id"
+      ],
+      "properties": {
+        "scope_kind": {
+          "const": "image_context"
+        },
+        "context_id": {
+          "$ref": "#/$defs/contextId"
+        },
+        "work_id": {
+          "const": null
+        },
+        "material_id": {
+          "type": "string",
+          "pattern": "^imgmat_[0-9a-f]{32}$"
+        }
+      }
+    }
+  }
+}
