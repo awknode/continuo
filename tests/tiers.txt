@@ -826,6 +826,23 @@ tests/backend/test_w47_v1_fail_closed.py | hermes | needs the Hermes Agent check
 tests/backend/test_w47_v1_fail_closed.py::test_r10_b4_texts_claim_nothing_unknown | core | runs on the core machine (nothing beyond ci/requirements.txt)
 tests/backend/test_w48_bundle_paths.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_w48_bundle_paths.py::test_the_committed_bundle_names_no_install_folder | core | runs on the core machine (nothing beyond ci/requirements.txt)
+tests/backend/test_model_choices_route.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
+tests/backend/test_w49_blockout_plan.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
+tests/backend/test_w49_chain_media_guide.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
+tests/backend/test_w49_guide_slice.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
+tests/backend/test_w49_jobs_line.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
+tests/backend/test_w49_jobs_line.py::test_the_jobs_tool_names_both_counts | core | runs on the core machine (nothing beyond ci/requirements.txt)
+tests/backend/test_w49_jobs_line.py::test_the_poll_and_jobs_tools_say_a_pending_cancel_is_not_waiting | core | runs on the core machine (nothing beyond ci/requirements.txt)
+tests/backend/test_w49_jobs_surfaces.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
+tests/backend/test_w49_jobs_surfaces.py::test_the_poll_tool_names_the_line_total | core | runs on the core machine (nothing beyond ci/requirements.txt)
+tests/backend/test_w49_previz_clip_mp4.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) and ffmpeg
+tests/backend/test_w49_take_frames.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
+tests/backend/test_w49_take_frames.py::test_a_grid_length_renders_exactly_those_frames | core | runs on the core machine (nothing beyond ci/requirements.txt)
+tests/backend/test_w49_take_frames.py::test_a_whole_second_request_keeps_its_durable_identity_and_frames_make_another | core | runs on the core machine (nothing beyond ci/requirements.txt)
+tests/backend/test_w49_take_frames.py::test_a_whole_second_request_renders_what_it_rendered_before | core | runs on the core machine (nothing beyond ci/requirements.txt)
+tests/backend/test_w49_take_frames.py::test_an_off_grid_or_out_of_range_length_is_refused_in_words | core | runs on the core machine (nothing beyond ci/requirements.txt)
+tests/backend/test_w49_take_frames.py::test_the_model_grid_is_the_modules_and_every_length_has_its_whole_second | core | runs on the core machine (nothing beyond ci/requirements.txt)
+tests/backend/test_w49_take_length.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_image_film_composition_root.py::test_plugin_actual_hermes_constants_cache_snapshot_rejects_post_anchor_switch | local | Windows-only and needs the Hermes Agent: the hermes CI job runs on Linux, where this test skips
 tests/backend/test_image_film_composition_root.py::test_plugin_actual_hermes_constants_cached_final_failure_maps_generic_and_clears[OSError] | local | Windows-only and needs the Hermes Agent: the hermes CI job runs on Linux, where this test skips
 tests/backend/test_image_film_composition_root.py::test_plugin_actual_hermes_constants_cached_final_failure_maps_generic_and_clears[RuntimeError] | local | Windows-only and needs the Hermes Agent: the hermes CI job runs on Linux, where this test skips
