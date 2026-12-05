@@ -1,0 +1,45 @@
+name: Design proposal
+description: A change you would see on a page. Approved before any code is written.
+labels: ["needs design"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        UI and design changes start here. DESIGN.md is binding: compose from its blocks, do not restyle one page.
+        The maintainer approves or declines the proposal in this issue; a pull request for it comes after approval.
+  - type: dropdown
+    id: page
+    attributes:
+      label: Page
+      options: ["Script", "Audio", "Image", "Video", "Cut", "Deliver", "Media", "Jobs", "Other or several"]
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What the artist cannot do, or does with too many steps, today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: The proposal
+      description: What the page shows and what each control does. Name the DESIGN.md blocks you use.
+    validations:
+      required: true
+  - type: textarea
+    id: sketch
+    attributes:
+      label: Sketch or screenshot
+      description: A mock-up, a sketch or an annotated screenshot.
+  - type: textarea
+    id: states
+    attributes:
+      label: States
+      description: Empty, loading, refused, error, and the narrow window. What does each look like?
+  - type: textarea
+    id: hermes
+    attributes:
+      label: What Hermes can do with it
+      description: The tool or route that does the same thing, if any.

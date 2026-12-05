@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-# --- w47-u1 (cold review IL/w47-r8-COLDREVIEW.md H11): the ENGINE is the truth, not the clock ---------------------------
+# --- w47-u1 (cold review r8, H11): the ENGINE is the truth, not the clock ---------------------------
 # Loaded after video_line_worker_1.py (same namespace). A timer only decides when to LOOK; what happened is decided by
 # what ComfyUI lists under the take's marker (extra_data.studio.client_request_id), and a late send is undone there.
 # - The sender binds its prompt id by ONE conditional ledger move (JobStore.bind_unsent_v4: only a row still sending).
@@ -11,7 +11,7 @@ from __future__ import annotations
 #   Hermes' start through the starter) looks the live tombstones up in ComfyUI's queue and history by marker
 #   (_vq_tomb_pass); a found prompt is cancelled on the engine and the row notes it. Tombstones expire after 24 hours.
 # - A pending line cancel is settled against such a given-up row only together with its tombstone (_vq_ledger_ended).
-# w47-v1 (cold review IL/w47-r9-COLDREVIEW.md): this is BEST-EFFORT cleanup of late copies, not a guarantee. A late copy
+# w47-v1 (cold review r9): this is BEST-EFFORT cleanup of late copies, not a guarantee. A late copy
 # may run before Hermes sees it; one that already finished cannot be undone; one outside 24 hours or the last 100
 # history entries can be missed; a later take can reach ComfyUI before an earlier delayed one.
 # - H14: only a definite "no such ledger row" (JobNotFoundError) counts as "nothing owns this prompt". Any other ledger

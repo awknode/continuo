@@ -3,7 +3,7 @@ from __future__ import annotations
 
 # --- Subtitles (lane w23-subs, CUT-173 / CUT-011): the cut's subtitle track ST1 --------------------------------------
 #
-# Reference (docs/studies/w23-subs-STUDY.md): Resolve's subtitle track + Create Subtitles from Audio, Premiere's
+# Reference (a design study): Resolve's subtitle track + Create Subtitles from Audio, Premiere's
 # Create captions, FCP's caption clips; Netflix / BBC readability numbers. One document per project
 # (state/subtitles.json, studio.subtitles/1) keyed by the cut's timeline id, with its own revision (a stale write is
 # refused with subtitles_conflict, never last-writer-wins). The pure rules live in timeline_export/subtitles.py, the

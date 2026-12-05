@@ -150,7 +150,7 @@
         "height": 2176,
         "sha256": "4b5ce4019996bb0cf344ce56757b1e07c93085804e9833ab01f5b3094374a41f"
       },
-      "note": "workflow-submit, 8 MP 16:9 harbour (full prompt), seed 7; 3 prompts x 2 sizes rendered 07.11. (lane w24-h3img)"
+      "note": "workflow-submit, 8 MP 16:9 harbour (full prompt), seed 7; 3 prompts x 2 sizes rendered (lane w24-h3img)"
     },
     "p_h3_image/edit": {
       "target_id": "p-h3-image-lora-edit-v1",
@@ -186,7 +186,7 @@
         "relight": "rendered",
         "outpaint": "rendered"
       },
-      "note": "remove the lighthouse: removed, a faint seam remains. Box -> mask (Remove tower + Keep house) 2026-10-22 seeds 7 and 11: removed in 45-46 s, a dark remnant at the house's left roof end | matrix 2026-11-07 (image-lanes/w24-edit-MATRIX.md, Harbour kf0 + Sample film shot-04, seed 7, outside the mask 0 px): Fill, Replace, Remove, Restyle, Relight, Outpaint good"
+      "note": "remove the lighthouse: removed, a faint seam remains. Box -> mask (Remove tower + Keep house) seeds 7 and 11: removed in 45-46 s, a dark remnant at the house's left roof end | the edit render matrix (Harbour kf0 + Sample film shot-04, seed 7, outside the mask 0 px): Fill, Replace, Remove, Restyle, Relight, Outpaint good"
     },
     "flux3-klein-sd-edit-v1": {
       "state": "rendered",
@@ -205,7 +205,7 @@
         "relight": "rendered",
         "outpaint": "rendered"
       },
-      "note": "remove the lighthouse: removed, a faint seam remains | matrix 2026-11-07 (image-lanes/w24-edit-MATRIX.md): Fill (inside wording), Remove, Restyle, Relight, Outpaint (colour match) rendered; Replace refused"
+      "note": "remove the lighthouse: removed, a faint seam remains | the edit render matrix: Fill (inside wording), Remove, Restyle, Relight, Outpaint (colour match) rendered; Replace refused"
     },
     "flux2-klein-9b-kv-edit-v1": {
       "state": "rendered",
@@ -226,7 +226,7 @@
         "fill": "rendered",
         "box": "rendered"
       },
-      "note": "Fill and Remove (2026-10-21 grey crop: the grey area came back unchanged, std under 1) now see the original crop located by words; rendered 2026-10-22 on lighthouse.jpg seeds 7 and 11: Remove emptied the tower (11-12 s), Fill put the boat on the open sea (3.4 s). Replace, Restyle, Outpaint, Relight edit. | matrix 2026-11-07: Fill, Box, Outpaint refused (see capabilities)"
+      "note": "Fill and Remove (with the grey crop the grey area came back unchanged, std under 1) now see the original crop located by words; rendered on lighthouse.jpg seeds 7 and 11: Remove emptied the tower (11-12 s), Fill put the boat on the open sea (3.4 s). Replace, Restyle, Outpaint, Relight edit. | the edit render matrix: Fill, Box, Outpaint refused (see capabilities)"
     },
     "flux3-klein-box-edit-v1": {
       "state": "rendered",
@@ -241,7 +241,7 @@
       "operations": {
         "box": "rendered"
       },
-      "note": "Image Box through NKD Klein Presampling (Klein 3), lighthouse.jpg seeds 7 and 11: Remove tower, Remove tower + Keep house (house kept), Move tower left (a whole tower stands at the target) in 4.5-8.8 s; colour match on | matrix 2026-11-07: Box Add good on both pictures, seeds 7 and 111"
+      "note": "Image Box through NKD Klein Presampling (Klein 3), lighthouse.jpg seeds 7 and 11: Remove tower, Remove tower + Keep house (house kept), Move tower left (a whole tower stands at the target) in 4.5-8.8 s; colour match on | the edit render matrix: Box Add good on both pictures, seeds 7 and 111"
     },
     "p-h3-image-lora-crop-edit-v1": {
       "state": "rendered",
@@ -276,7 +276,7 @@
       "operations": {
         "replace": "rendered"
       },
-      "note": "lane w24-krea study (docs/studies/w24-krea-RESEARCH.md): the Suite's prepare / instruction / stitch on the pinned General Edit V2 graph, Kroma, latent-mask Replace on the Harbour kf0 (white ferry -> red cargo ship) and Sample shot-03 (hat -> red beanie), seeds 7 and 111: 8 of 8 usable or good, 0 px changed outside the selection; median 18.8 s"
+      "note": "lane w24-krea study (a render study): the Suite's prepare / instruction / stitch on the pinned General Edit V2 graph, Kroma, latent-mask Replace on the Harbour kf0 (white ferry -> red cargo ship) and Sample shot-03 (hat -> red beanie), seeds 7 and 111: 8 of 8 usable or good, 0 px changed outside the selection; median 18.8 s"
     },
     "krea2-edit-turbo-v1": {
       "state": "rendered",

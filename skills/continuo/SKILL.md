@@ -34,6 +34,7 @@ page open: say so, or use the route tools (they work on the project files withou
 | Deliver: check, export, show the package | `continuo_timeline_export*` |
 | Media: list, probe, marks, references, control layers, shot analysis | `continuo_media_*`, `continuo_references_read`, `continuo_reference_use`, `continuo_control_*`, `continuo_scene_*` |
 | Shots, elements and Previz: shot record (size, framing, lens, camera), characters/places/props with versions, a scene's previz set, shot cameras, figures, block a scene as an undoable proposal | `continuo_shot_plan_*`, `continuo_elements_*`, `continuo_previz_*` |
+| Model files: which files on this machine fit each role of a target (diffusion model, text encoder, VAE, LoRA), and why a file does not | `continuo_model_choices` |
 | Jobs and the GPU line | `continuo_jobs_*`, `continuo_gpu_status` |
 | Where ComfyUI runs: read, test or set the address (this machine only) | `continuo_settings_*` |
 | Review notes and decisions | `continuo_review_*` |
@@ -65,6 +66,22 @@ cabin, lamp, console, bench, table, chair, crate, suitcase, bollard, rope), a fi
 (pos [x, z], yaw 0 faces the camera side +z, pose stand|sit|walk|coil|lean), a camera with `continuo_previz_camera`
 (`expected_revision` = the read's `shot_plan_revision`). Metres, y up, the floor is y = 0. Each write is one
 proposal the artist can undo.
+
+**A take that follows the Previz camera (Use as blockout).** With the Script page in the Previz view
+(`continuo_suite_action script_view {view: previz}`) and the shot's frame kept (`script_previz_keep {shot}`),
+`continuo_suite_action script_previz_blockout {shot}` runs Previz > More > Use as blockout: the page renders the
+shot's camera move at the References take's size and length into the project's `media/` and opens Video on References
+with that clip as Reference clip 1, the kept frame as keyframe 1, the take's length and the `<Video 1>` lines in the
+prompt (a six-field prompt gets the role and its `weak_reference` line). The take is the shortest length on the
+model's own frame grid that holds the shot (H3: a 5.2 s shot is 141 frames = 5.88 s, sent as `duration_seconds` 6 with
+`frames` 141); `continuo_take_length` gives the same numbers and the exact `args` for any target. A shot longer than
+the model's longest take gets the longest take and a note saying so. Its answer names the clip, frames, size,
+holds_shot and the note: tell the artist the note. It refuses in words when Previz is not open, the shot has no camera or no kept frame: do that
+step, then call it again. The hand-off carries the camera only: keyframe 1 is the Previz frame itself and the prompt
+holds only the camera line, so a take submitted as it stands looks like the Previz. First develop the kept frame into
+the start picture (Image page edit, `continuo_use_in_shoot`, its path as keyframe 1) and write the whole prompt
+(`film-suite:video-prompts`) with its `<Video 1>` lines. Submit from the Video page state; the clip is never the
+Motion guide.
 
 ## Budget: read once, change once, check once
 

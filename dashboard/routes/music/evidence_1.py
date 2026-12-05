@@ -147,7 +147,9 @@ def _music_import_v6_from_cache(track_sha256: str, engine: str | None = None) ->
     try:
         catalog_path = _music_owned_catalog_path()
         _music_require_regular_nonreparse(catalog_path, directory=False)
-        catalog = _music_read_json_file(catalog_path)
+        local = _music_core_module("local_recordings")
+        local_file = local.local_path(_local_data.records_base(), state_root)
+        catalog = local.with_local(_music_read_json_file(catalog_path), local_file, only=track_sha256)
         evidence, waveform, _audit = _music_core_module("import_v6").import_v6(
             payload,
             catalog_record=catalog,

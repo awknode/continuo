@@ -101,12 +101,20 @@ def remux_video_only(plan: Plan, media_dir: Path, *, ffmpeg: Path, ffprobe: Path
 # frames by time and the cut would land on other frames. It is re-encoded once (x264 CRF 10, every
 # frame kept, none added) at its nominal rate, frame N at N / rate: the frame-index conform the film
 # render uses too (render_film._conform).
+#
+# The frames are stamped on their slots in the rate's own time base (settb + setpts=N, no rounding)
+# and passed through the fps filter, which gives each one a duration of exactly one slot. Without
+# it ffmpeg 9's cfr output still sees the recorded duration (a 15 fps frame is 1.6 slots of 23.976)
+# and writes that frame twice in the middle of the clip; ffmpeg 7.1 does not. The frame cap makes
+# any end-of-stream fill impossible as well. Each recorded frame is then written once on every version.
 VFR_NOTE = "A clip with a variable frame rate (phone) is conformed by frame: every recorded frame once at {rate} fps; its sound may drift."
 
 
 def conform_vfr(info: Any, target: Path, *, ffmpeg: Path, should_cancel: CancelFn | None) -> None:
     rate = f"{info.rate.numerator}/{info.rate.denominator}"
-    run_ffmpeg([str(ffmpeg), "-y", "-i", str(info.path), "-map", "0:v:0", "-vf", f"setpts=N/({rate})/TB",
+    slot = f"{info.rate.denominator}/{info.rate.numerator}"
+    run_ffmpeg([str(ffmpeg), "-y", "-i", str(info.path), "-map", "0:v:0",
+                "-vf", f"settb=expr={slot},setpts=N,fps={rate}", "-frames:v", str(info.frames),
                 "-fps_mode", "cfr", "-r", rate, "-c:v", "libx264", "-preset", "medium", "-crf", "10",
                 "-pix_fmt", "yuv420p", "-an", "-movflags", "+faststart", "-map_metadata", "-1", str(target)],
                should_cancel=should_cancel, what=f"Conform {info.path.name}")

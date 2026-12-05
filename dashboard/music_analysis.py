@@ -93,6 +93,8 @@ SCHEMA = "flux3.music/6"
 # master can use published meter/form facts that audio DSP cannot establish as
 # reliably as a score or scholarly analysis can.
 KNOWN_RECORDINGS_PATH = Path(__file__).with_name("known-recordings.v1.json")
+# A user's own mixes are not shipped: an optional local file of the same shape in this machine's Continuo data folder
+# adds them (music_core/local_recordings.py).
 
 # Fixed seed so any stochastic step in librosa/numpy is reproducible.
 _SEED = 0
@@ -117,11 +119,16 @@ class MusicAnalysisError(Exception):
     """
 
 
+def _local_recordings_path() -> Path:
+    return _local_recordings.local_path(local_data.records_base(), state_root)
+
+
 def _known_recordings() -> dict[str, dict[str, Any]]:
     try:
         payload = json.loads(KNOWN_RECORDINGS_PATH.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError, TypeError):
-        return {}
+        payload = {"recordings": {}}
+    payload = _local_recordings.with_local(payload, _local_recordings_path())
     recordings = payload.get("recordings") if isinstance(payload, dict) else None
     if not isinstance(recordings, dict):
         return {}
@@ -153,6 +160,7 @@ def _load_sibling(name: str, relative: str) -> Any:
 
 
 _beat_engine = _load_sibling("film_suite_beat_engine", "beat_engine.py")
+_local_recordings = _load_sibling("film_suite_local_recordings", "local_recordings.py")
 _beat_cal = _beat_engine.cal
 FALLBACK_ENGINE_ID = "librosa_v6"
 # fs-inout: the artist picks the beat engine for an analysis ("beat_this" = Beat This! when installed, the default;
@@ -1396,7 +1404,7 @@ def _energy_envelope(y: np.ndarray, sr: int) -> list[dict[str, float]]:
 
 
 # Key (lane w18-amap, AUD-134). Reference: Mixed In Key / Rekordbox name a key with its confidence and never state a
-# wrong key as certain. Measured on base (Krumhansl profile, mean CQT chroma): It's Only Love (C major, Pollack) read
+# wrong key as certain. Measured on base (Krumhansl profile, mean CQT chroma): song B (C major) read
 # E minor, a synthetic i-VI-III-VII in A minor read C major, every confidence ~0.50. Now: Temperley's profiles on
 # tuning-corrected chroma of the sounding frames; the bass (C1-B3, the most played bass note per frame) decides the
 # relative major/minor pair by which tonic it sits on; a key a fifth away wins when the song's final bass note is its tonic and its score is close (the cadence);

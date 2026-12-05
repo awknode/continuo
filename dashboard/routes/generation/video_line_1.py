@@ -5,7 +5,7 @@ import hashlib
 import json
 import threading
 
-# --- One line for local video takes (lane w46-a, HER-094 / VID-172; study docs/studies/w39-queue-STUDY.md) -----------
+# --- One line for local video takes (lane w46-a, HER-094 / VID-172; study a design study) -----------
 # The ledger runs one comfyui-local job at a time (its one-active index). A take sent while one runs used to be refused
 # provider_busy and thrown away. The line is a small private SQLite store BESIDE the ledger (the ledger itself is not
 # changed): one row per admitted take with a reserved studio job id, its normalised request and its author. A take enters
@@ -13,7 +13,7 @@ import threading
 # Rows: waiting -> starting (claimed by one process, owner token of generation/take_owner.py) -> started (its ledger row
 # exists under the same id) | failed (refused at start, with code and cause) | removed (cancelled, proven never sent).
 #
-# w47-s1: the take line's five invariants and the one rule that enforces each (docs: IL/w47-s1-REPORT.md).
+# w47-s1: the take line's five invariants and the one rule that enforces each (each rule names its invariant).
 # 1. A cancel intent is durable until settled. cancel_requested 1 (pending) / 3 (settle under way) is unsettled; 2 is
 #    settled. Rule: no statement ends, prunes or deletes a row while its cancel is unsettled, except the one that settles
 #    it: the ledger job ended (_vq_settle_cancel) or the take is proven never sent (_VQ_NEVER_SENT_SQL sets 2 with 'removed').
@@ -142,9 +142,11 @@ def _vq_dict(row: Any) -> dict[str, Any] | None:
 
 
 def _vq_with_positions(connection: sqlite3.Connection, rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Position 1 = the next take to start, over the whole connection (one engine for every project)."""
+    """Position 1 = the next take to start, over the whole connection (one engine for every project). A take whose
+    cancel is not settled has no place: it will be cancelled, not started, so the takes behind it move up."""
     order = [r[0] for r in connection.execute(
-        "SELECT seq FROM video_line WHERE state IN ('waiting', 'starting') ORDER BY seq").fetchall()]
+        "SELECT seq FROM video_line WHERE state IN ('waiting', 'starting') AND cancel_requested NOT IN (1, 3)"
+        " ORDER BY seq").fetchall()]
     places = {seq: index + 1 for index, seq in enumerate(order)}
     for row in rows:
         row["position"] = places.get(row["seq"])
@@ -221,8 +223,11 @@ def _vq_rows(project_id: str | None, states: tuple[str, ...]) -> list[dict[str, 
     return _vq_read(f"SELECT * FROM video_line WHERE project_id IS ? AND state IN ({marks}) ORDER BY seq", (project_id, *states))
 
 
-def _vq_count(states: tuple[str, ...] = ("waiting", "starting")) -> int:
-    return len(_vq_read(f"SELECT seq FROM video_line WHERE state IN ({','.join('?' * len(states))})", tuple(states)))
+def _vq_count(states: tuple[str, ...] = ("waiting", "starting"), *, in_line: bool = False) -> int:
+    """Rows in the given states (the starter's work). in_line=True: only the takes that hold a place in the line, the
+    same ones _vq_with_positions numbers (a take whose cancel is not settled is left out)."""
+    settled = " AND cancel_requested NOT IN (1, 3)" if in_line else ""
+    return len(_vq_read(f"SELECT seq FROM video_line WHERE state IN ({','.join('?' * len(states))}){settled}", tuple(states)))
 
 
 def _vq_prune(connection: sqlite3.Connection) -> None:
@@ -413,6 +418,16 @@ def _vq_receipt(row: Mapping[str, Any]) -> dict[str, Any]:
         "effective": None, "row_contract": 4, "project_id": row.get("project_id"), "position": row.get("position"),
     }
     receipt: dict[str, Any] = {"result": None, "details": details, "reason_code": None, "retry_after": None}
+    if status == "waiting" and isinstance(details["position"], int):
+        # The line's length beside the place, counted over the same takes as the jobs list's line_total ("Waiting ·
+        # 2 of 3"); a take that joined between the two reads is counted too, so the place never exceeds the length.
+        try:
+            details["line_total"] = max(int(_vq_count(in_line=True)), details["position"])
+        except Exception:  # noqa: BLE001 - an unreadable line: the place answers without a length
+            pass
+    if status == "waiting" and row.get("cancel_requested") in (1, 3):
+        # Its cancel is kept and not settled yet: it will be cancelled, so it reads as the cancel answer does.
+        receipt.update(cancel_pending=True, reason_text=_VQ_CANCEL_PENDING_TEXT)
     if status == "cancelled":
         receipt["reason_code"] = "cancelled"
     elif status == "failed":
@@ -578,7 +593,16 @@ async def _poll_route(request: PollRequest) -> dict[str, Any]:  # noqa: F811
         return refusal
     if row is not None:
         return _vq_receipt(row)
-    return await _poll_route_before_line(request)
+    result = await _poll_route_before_line(request)
+    # A take the line sent whose cancel is not settled yet still reads queued or running on the ledger: its own answer
+    # (never a refusal) then says that it will be cancelled, with the cancel answer's sentence.
+    details = result.get("details") if isinstance(result, Mapping) else None
+    if not (isinstance(details, Mapping) and details.get("id") == request.id.strip() and details.get("status") in ("queued", "running")):
+        return result
+    try:
+        return await asyncio.to_thread(_vq_cancel_truth, request.id.strip(), result)
+    except Exception:  # noqa: BLE001 - an unreadable line: the ledger's answer stands
+        return result
 
 
 _cancel_route_before_line = _cancel_route
@@ -635,7 +659,8 @@ async def _vq_cancel_outcome(studio_job_id: str) -> dict[str, Any] | None:
 
 def _vq_waiting_total(project_id: str | None) -> int:
     """w47-q1 item 3 (L3): how many of this scope's local takes wait (or are being started), whatever a limit shows."""
-    rows = _vq_read("SELECT seq FROM video_line WHERE project_id IS ? AND state IN ('waiting', 'starting')", (project_id,))
+    rows = _vq_read("SELECT seq FROM video_line WHERE project_id IS ? AND state IN ('waiting', 'starting')"
+                    " AND cancel_requested NOT IN (1, 3)", (project_id,))  # a take that will be cancelled does not wait
     return len(rows)
 
 

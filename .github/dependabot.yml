@@ -1,0 +1,14 @@
+# Weekly update pull requests for the pinned GitHub Actions only (Python and Node pins are updated by hand: ci/).
+# GitHub reads this file from the default branch (main, the built package); the workflows live on dev.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+    commit-message:
+      prefix: ci

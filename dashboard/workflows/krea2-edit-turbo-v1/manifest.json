@@ -49,7 +49,7 @@
   "rule": "ImageScaleToTotalPixels 1.0 MP on /16 = the Suite's work size of the crop (sent at that size, no second resample)"
  },
  "live_preview": null,
- "measured": "w24-krea render study 2026-11-07 (docs/studies/w24-krea-RESEARCH.md, 124 cells on the Harbour kf0 and Sample shot-03, seeds 7 and 111).",
+ "measured": "w24-krea render study (a render study, 124 cells on the Harbour kf0 and Sample shot-03, seeds 7 and 111).",
  "workflow": {
   "api_sha256": "68c9e62705b0b3018d7dfd9e91ebc09013df24cb8fa7044a99012bf8cbe6ffe3",
   "node_count": 16

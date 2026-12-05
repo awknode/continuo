@@ -46,13 +46,13 @@ SEAM_OPERATIONS = ("fill", "replace", "remove")
 # as a halo); the output is registered to the picture and the edge band next to the kept subject is decontaminated.
 # A Restyle recorded before (colour match on) keeps the old paste, so its composite rebuilds as it was.
 MATTE_OPERATIONS = ("restyle",)
-# w24-edit2 (owner decision 1, Photoshop Edit > Sky Replacement, image-lanes/w24-edit2-STUDY.md PS-SR/PTC-SR/SE-SR):
+# w24-edit2 (owner decision 1, Photoshop Edit > Sky Replacement, a design study PS-SR/PTC-SR/SE-SR):
 # Restyle inside a mask is composited with the dialog's settings, every one visible and settable by hand and Hermes and
 # recorded in the recipe (``options.sky``). Defaults follow Photoshop's dialog (foreground harmonised to the new sky),
 # with Shift Edge moving the matte 2 px INTO the subject over pixels that still read as the old sky (the warm rim).
 # Outside the mask stays byte-identical only with shift_edge 0, lighting 0 and color 0; with the defaults the pixels
 # changed outside the mask are exactly those three settings' (the proof's ``outside_by``).
-# w25-sky (GEM-077, image-lanes/w25-sky-STUDY.md): two settings after Luminar Sky AI - ``haze`` (Horizon Blending: a
+# w25-sky (GEM-077, a design study): two settings after Luminar Sky AI - ``haze`` (Horizon Blending: a
 # soft haze band joins the new sky and the water) and ``reflect`` (Reflection Amount + Water Blur: open water takes
 # the new sky, mirrored and blurred). A recipe that records them is composited by sky_replace.py (v2: plate edges and
 # grain, unmixed rim, slots and thin structures, an open-horizon ramp); a recipe recorded before keeps v1.
@@ -95,7 +95,7 @@ LATENT_MASK_TARGETS = ("qwen-image-2.1-edit-pe-v3", "flux3-klein-sd-edit-v1", "f
 # Remove (IMG-131/133, maintainer decision): the crop is pre-filled by the owned LaMa engine (selection grown
 # ``prefill_grow_px`` at crop size, inpaint_core/lama_engine), then the edit model refines the FILLED crop through the
 # latent mask (grow 10 + blur 8 at work size) at denoise 0.5 with a background-only instruction. Owner prototype
-# 31.10. (FLUX.2 Klein): box-edge jump 0.63-0.67 against 2.9 at install 112; 70 % invented objects, 50 % best.
+# Measured (FLUX.2 Klein): box-edge jump 0.63-0.67 against 2.9 at install 112; 70 % invented objects, 50 % best.
 # Krita pre-fills with LaMa too (workflow.py 913-915) but skips it for edit models (1546-1547); we deliberately
 # keep it (that path painted the miniature harbour on Qwen/Klein and a ghost on FLUX.3).
 # w22-img (IMG-129): Replace's soft mask scales with the selection (Krita AI Diffusion: feather = max(10 % of the
@@ -146,7 +146,7 @@ STRENGTH_CURVES = {"qwen-image-2.1-edit-pe-v3": STRENGTH_CURVE}
 # the sampler starts: ``start`` = the fraction of the schedule skipped (0 = the whole schedule, as at 100 %; 1 = none:
 # the source comes back). The adapter makes the start exact with integers: ``steps`` sampled of ``total`` (KSampler:
 # steps + denoise = steps / (total + 0.5)); a sigma-list adapter cuts its list at ``start``. Per model the start of each
-# 10 % step comes from a measured sweep (image-lanes/w24-edit-MATRIX.md, w24-edit2 strength table): every 10 % step a
+# 10 % step comes from a measured sweep (the edit render matrix, w24-edit2 strength table): every 10 % step a
 # different start, 0 % = the source, the default (Restyle 70 %) visibly the style at the same composition.
 STRENGTH_CURVE_START = "start_v1"
 STRENGTH_START = {  # start fraction at 0, 10, ..., 100 % (piecewise linear between)
@@ -268,8 +268,8 @@ EDIT_TARGETS: dict[str, dict[str, Any]] = {
         "family": "qwen-image-2.1",
         "variant": "edit-pe-v3",
         "preset": "turbo",
-        "capability_manifest_sha256": "632c313962fb25100064975a7595059d2ea0832dede0f18c4462186404c67dd0",
-        "api_graph_sha256": "bdb7cf1acd5cef4c10c13ade7958bacbd42adcbf035354bfdd5633fdbaf982f1",
+        "capability_manifest_sha256": "f851ab0da2a0d64a57a7359d8487c1236b30cfb7d327cdfe35be20264eff79a9",
+        "api_graph_sha256": "85aa826d54b868f3cb6cabca239e1d4130e10de17fcd085e5738a15fa863028f",
         "grid": 32,
         "work_resolution": 1024,
         "files": {
@@ -282,15 +282,15 @@ EDIT_TARGETS: dict[str, dict[str, Any]] = {
         "sampling": {"steps": 12, "cfg": 1.5, "sampler": "er_sde", "scheduler": "beta", "denoise": 1, "lora_strength": 1},
     },
     # FLUX.3 Klein distilled, the official ComfyUI edit template (ReferenceMultiLatent).
-    # Measured 2026-10-18 on the Suite's bench: Qwen is better in every operation;
+    # Measured on the Suite's bench: Qwen is better in every operation;
     # Klein is the artist's alternative.  Same Suite instructions (its own phrasing
     # measured no better), so no new legacy instruction texts.
     KLEIN_TARGET_ID: {
         "family": "flux3-klein",
         "variant": "edit-distilled",
         "preset": "distilled",
-        "capability_manifest_sha256": "8b27a9d8d72eab2d0f569399a6a4193b574b7532436f5b373f625353de9fac72",
-        "api_graph_sha256": "67d4d505fb9ebf37c886ebe851dc6f55c080a7cf4f7b512f30810fe57e66e9b9",
+        "capability_manifest_sha256": "5640c3cd229bd378f3a4dc110e187d9a2496c6d14231ab945b607f83a8187b35",
+        "api_graph_sha256": "3424730df223605fa90b9ef5141407d9e713f74ec7e35f2c2c88456a456863f4",
         "grid": 16,
         "work_resolution": 1024,
         "files": {
@@ -303,14 +303,14 @@ EDIT_TARGETS: dict[str, dict[str, Any]] = {
         "sampling": {"steps": 16, "cfg": 1.0, "sampler": "euler", "scheduler": "simple", "denoise": 1, "lora_strength": 0},
     },
     # FLUX.2 Klein 9B KV (distilled, 4 steps), the official ComfyUI edit template with one
-    # reference.  Measured 2026-10-18 on the same bench: about 2-3 s per edit (Qwen 6.2 s),
+    # reference.  Measured on the same bench: about 2-3 s per edit (Qwen 6.2 s),
     # weaker in Fill and Remove; the fast choice.  No prompt upsampler in the template.
     KLEIN2_TARGET_ID: {
         "family": "flux2-klein",
         "variant": "edit-9b-kv",
         "preset": "distilled",
-        "capability_manifest_sha256": "8a401f8d37d51f66ce00241040e9f6a7ea7e5778b80c67d72415587f2b9560f5",
-        "api_graph_sha256": "7f2ab1757c7cc36378b01a65f266d78d8015f99d095b62f5cb96e2034231b245",
+        "capability_manifest_sha256": "7244e7a2cf9bda5fe6b8f26478ef6f86c374349e0faf52274bc417db54f6e090",
+        "api_graph_sha256": "707c26fac724362bea75975988e52249c4f386a75b9316c9047977fd66e2e8a2",
         "grid": 16,
         "work_resolution": 1024,
         "files": {
@@ -322,7 +322,7 @@ EDIT_TARGETS: dict[str, dict[str, Any]] = {
         },
         "sampling": {"steps": 4, "cfg": 1.0, "sampler": "euler", "scheduler": "flux2", "denoise": 1, "lora_strength": 0},
         # Fill and Remove see the ORIGINAL crop, located by words: the grey area came back unchanged
-        # (img-models 2026-10-21, std < 1 inside it); measured 2026-10-22 with the original crop:
+        # (img-models renders, std < 1 inside it); measured again with the original crop:
         # Remove emptied the lighthouse (seeds 7, 11), Fill put the boat into open sea (seeds 7, 11).
         "fill_remove_on": "original",
     },
@@ -352,8 +352,8 @@ EDIT_TARGETS: dict[str, dict[str, Any]] = {
         "family": "p-h3-image",
         "variant": "lora-edit",
         "preset": "card",
-        "capability_manifest_sha256": "e764e5fa7897842d09dc994f71a9db38960a15387c61bbbda392c6678f52bec9",  # w32-fix5 IMG-216b: Steps; earlier 9077fa79 in workflow_pin_history
-        "api_graph_sha256": "6753056a8d63ac6b249e1001a883ab462b2c8f8aa842d62d1ecc93fc730446d8",
+        "capability_manifest_sha256": "f12a02f24c5a8eaa5256527f72404a7f2051eefac797433e9e616c64961e874e",  # w32-fix5 IMG-216b: Steps; earlier 9077fa79 in workflow_pin_history
+        "api_graph_sha256": "f06b605f63f9c25df54b27939d679f03825c759be35aa08d3ea6d7b58a3050a9",
         "grid": 32,
         "work_resolution": 2048,
         "files": {
@@ -364,13 +364,13 @@ EDIT_TARGETS: dict[str, dict[str, Any]] = {
             "prompt_enhancer": None,
         },
         "sampling": {"steps": 8, "cfg": 1.0, "sampler": "euler", "scheduler": "manual_sigmas", "denoise": 1, "lora_strength": 1},
-        # Matrix 07.11. (seed 7): with the grey crop Remove left a grey box on both pictures and Fill a hard rectangle on
+        # The edit render matrix (seed 7): with the grey crop Remove left a grey box on both pictures and Fill a hard rectangle on
         # shot-04, like FLUX.2 Klein; Fill and Remove see the ORIGINAL crop, located by words (FLUX.2 Klein's fix).
         "fill_remove_on": "original",
     },
 }
 # w24-krea: Krea 2 Edit (General Edit V2 LoRA, comfyui-krea2edit 2.0.0) on the Suite's crop, one picture. The render
-# study (docs/studies/w24-krea-RESEARCH.md, 124 cells, Harbour kf0 + Sample shot-03, seeds 7/111) chose the base per
+# study (a render study, 124 cells, Harbour kf0 + Sample shot-03, seeds 7/111) chose the base per
 # operation: Kroma (the artist's Turbo model) for Replace through the latent-mask step, Krea 2 Turbo for Restyle and
 # Relight (Kroma left the photo unchanged). Card settings: 8 steps, CFG 1, ref_boost 4, grounding 768, euler/simple.
 KREA_REPLACE_TARGET_ID = "krea2-edit-kroma-v1"
@@ -380,7 +380,7 @@ _KREA_FILES = {"text_encoder": "qwen3vl_4b_fp8_scaled.safetensors", "vae": "qwen
 _KREA_SAMPLING = {"steps": 8, "cfg": 1.0, "sampler": "euler", "scheduler": "simple", "denoise": 1, "lora_strength": 1}
 EDIT_TARGETS[KREA_REPLACE_TARGET_ID] = {
     "family": "krea2", "variant": "general-edit-v2", "preset": "turbo",
-    "capability_manifest_sha256": "900c3691a1bef4ec4c48a3c013685ab5eb6ad57def2712c2b77220791f23a644",
+    "capability_manifest_sha256": "63c15409f280145f5c8f64cffa800d1053b466f9d6ddfce341243456bf78fab7",
     "api_graph_sha256": "b240bd96ff434341354f8b702a17b538d031fb7509a474657a2343a4b1f195c6",
     "grid": 16, "work_resolution": 1024,
     "files": {"diffusion_model": "kroma-v0.3.1-turbo-opd-int8-convrot.safetensors", **_KREA_FILES},
@@ -388,7 +388,7 @@ EDIT_TARGETS[KREA_REPLACE_TARGET_ID] = {
 }
 EDIT_TARGETS[KREA_LOOK_TARGET_ID] = {
     "family": "krea2", "variant": "general-edit-v2", "preset": "turbo",
-    "capability_manifest_sha256": "360d4e412eecc74218e8269c9e550c0de5f0c9622db0a89eee6fd56d936f68bd",
+    "capability_manifest_sha256": "32b20951a4870b3d965eabd2d8f68f112354b36d5fd529da97e89cf306d3436e",
     "api_graph_sha256": "68c9e62705b0b3018d7dfd9e91ebc09013df24cb8fa7044a99012bf8cbe6ffe3",
     "grid": 16, "work_resolution": 1024,
     "files": {"diffusion_model": "krea2_turbo_int8_convrot.safetensors", **_KREA_FILES},
@@ -682,7 +682,7 @@ def normalize_request(raw: Mapping[str, Any]) -> dict[str, Any]:
     # IMG-073 (artist's rule A-3192): a prompt enhancer/upsampler exists only as a manual checkbox, never
     # automatic. A missing value is off; only an explicit True from the caller turns it on.
     enhancer = options.get("prompt_enhancer", False)
-    # Box edits on FLUX.3 Klein: the model brightens the whole crop (measured 2026-10-22, lighthouse seed 7: sky
+    # Box edits on FLUX.3 Klein: the model brightens the whole crop (measured, lighthouse seed 7: sky
     # +13.5/+11.3/+6.6 RGB), pasted back that is a visible rectangle; colour match is on unless asked off.
     # Area edits (p10-imgb): the edit models re-tone the whole crop too; matched by default (see SEAM_OPERATIONS).
     color_match = options.get("color_match", box_mode == "native" or operation in SEAM_OPERATIONS
@@ -695,7 +695,7 @@ def normalize_request(raw: Mapping[str, Any]) -> dict[str, Any]:
     sky = sky_settings(options.get("sky"), operation)
     options = {k: v for k, v in options.items() if k != "canvas"}
     if operation == "relight" and enhancer is True:
-        # Measured 2026-10-18 (4 lights x 3 wordings): Qwen's enhancer rewrote relight texts into blown
+        # Measured (4 lights x 3 wordings): Qwen's enhancer rewrote relight texts into blown
         # white "text pages" and other people in 6 of 8 cells; without it 0 of 8. Relight never uses it.
         enhancer = False
     if not isinstance(enhancer, bool) or not isinstance(color_match, bool) or mode not in ("template", "raw") \
@@ -827,7 +827,7 @@ LIGHT_BACKLIT = ("with the light source directly behind it like everything else 
                  "silhouettes in the picture, its own colours only faintly visible, a thin warm rim of light along its top "
                  "edges, and a long dark reflection of it on the water below, broken into the same horizontal ripples as the "
                  "other reflections on the water")
-# w22-img2 (renders 06.11., kf0 oval + rect, seeds 111/7, harbour_measure.py): the wording above broke the reflection
+# w22-img2 (renders, kf0 oval + rect, seeds 111/7, a measuring script): the wording above broke the reflection
 # into ripples (row-to-row change 1.39-2.01x the water's, was 0.79-0.89x: a solid smear) and darkened the hull sides
 # (mean 24.6-31.7, was 29.2-35.1). Asking for a smaller boat ("a third of the white ship's length") shrank it on the
 # oval but repainted the rest of a rectangle selection as skyline, erasing part of the moored ship: not shipped.
@@ -835,9 +835,9 @@ LIGHT_BACKLIT_E4D85751 = ("with the light source directly behind it like everyth
                           "black silhouette against the bright background, its own colours only faintly visible in deep shadow, "
                           "a thin warm rim of light along its top edges, and a long dark reflection or shadow of it on the "
                           "surface below it")  # lane w22-img e4d85751 .. w22-img2: recorded snapshots keep it
-# The first w22-img wording (render 06.11. 09:58, seeds 111/7): still front-lit to the eye; never shipped.
+# The first w22-img wording (rendered, seeds 111/7): still front-lit to the eye; never shipped.
 
-# w24-edit (Edit matrix 2026-11-07, image-lanes/w24-edit-MATRIX.md): FLUX.3 Klein filled a harbour rectangle with a boat
+# w24-edit (the edit render matrix): FLUX.3 Klein filled a harbour rectangle with a boat
 # cut off at the selection edge (seed 7); naming that the whole object fits inside the area gave a complete boat on
 # seeds 7 and 111 on both matrix pictures (BFL's own advice: say in the instruction where the element goes).
 FILL_INSIDE = "the whole of it small enough to fit inside the area, with the surrounding scene continuing all around it"
@@ -905,7 +905,7 @@ def instruction(intent: Mapping[str, Any], where: str, target_id: str | None = N
         # Real engine (person / glass, watercolour / ink / noir, seeds 7 and 11): "Restyle the whole picture"
         # restyles everything clearly; asking for "only the rendering style" without naming the background
         # dropped the hedge to white paper (98 % white). The mask alone confines a regional restyle.
-        # p11-img (31.10.): Restyle 70 % put a second sun in the sky (IMG-121).
+        # p11-img: Restyle 70 % put a second sun in the sky (IMG-121).
         return (f"Redraw the whole picture as {prompt}. Keep the same composition, every subject and the whole "
                 f"background; change only the rendering style. Keep every light source where it is and add none.")
     if op == "relight" and target_id == KREA_LOOK_TARGET_ID:
@@ -937,7 +937,7 @@ def legacy_instructions(intent: Mapping[str, Any], where: str, target_id: str | 
         return (f"Add {prompt}{at}. Keep everything else in the picture exactly the same.",  # until 2026-10-17 (unpainted, by words)
                 f"Fill the grey area with {prompt}. Keep everything else in the picture exactly the same.",  # FLUX.3 Klein until w24-edit
                 f"Fill the grey area with {prompt}, {LIGHT_MATCH}, at the scene's scale and perspective. "
-                "Keep everything else in the picture exactly the same.")  # 2026-10-31 only (p11-img bench, reverted)
+                "Keep everything else in the picture exactly the same.")  # one p11-img bench version only, reverted
     if op == "replace":  # until 2026-10-31 (p11-img: light match, nothing of the old object)
         target = intent.get("target") or ("the object" + at if at else "the main object")
         if intent.get("target") and at:

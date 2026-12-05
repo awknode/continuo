@@ -48,7 +48,7 @@ child_env = _child_env_module.child_env
 
 TARGET_ID = "relayvsr-video-upscale-v1"
 PROVIDER_ID = "comfyui-local"
-_PINS = {"manifest_sha256": "98069892c6b04d79d7e91497cb589a1b4ee23743fbe732c11bb307f536b897dd", "api_sha256": "47444ecc2521288789c285a9badb9eb5cbce5d6e273994e9037ded9830c082c2", "node_count": 12}
+_PINS = {"manifest_sha256": "429d297468ee1cede94b126eb745716ba095530c0f93acc6c31f51b62412189b", "api_sha256": "47444ecc2521288789c285a9badb9eb5cbce5d6e273994e9037ded9830c082c2", "node_count": 12}
 MODELS = {
     "x2": {"unet": "relayvsr_x2_lightx2v_int8_convrot.safetensors", "vae": "relayvsr_flash_vae_x2_fp32.safetensors", "factor": 2},
     "x4": {"unet": "relayvsr_x4_int8_convrot.safetensors", "vae": "relayvsr_flash_vae_x4_fp32.safetensors", "factor": 4},

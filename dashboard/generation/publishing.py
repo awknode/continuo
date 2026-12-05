@@ -165,11 +165,12 @@ def validate_frozen_destination(path_text: str, *, now: float | None = None) -> 
     if path_text.startswith("\\\\") or path_text.startswith("//"):
         raise PublishingError("invalid_request", "UNC paths are not accepted as frozen destinations")
     candidate = Path(path_text)
-    drive, tail = ntpath.splitdrive(path_text)
     if not candidate.is_absolute():
         raise PublishingError("invalid_request", "frozen destination must be absolute")
-    if not drive or not tail:
-        raise PublishingError("invalid_request", "frozen destination must be a local drive path")
+    if os.name == "nt":  # a drive-letter path on Windows; on macOS and Linux an absolute path is local by itself
+        drive, tail = ntpath.splitdrive(path_text)
+        if not drive or not tail:
+            raise PublishingError("invalid_request", "frozen destination must be a local drive path")
     if not candidate.exists():
         raise PublishingError("invalid_request", "frozen destination does not exist")
     if not candidate.is_dir():

@@ -135,18 +135,25 @@ def prefit_clip(
     ffmpeg: str | os.PathLike[str],
     scratch: str | os.PathLike[str],
     sound: bool = False,
+    start_frame: int = 0,
 ) -> bytes:
-    """MP4 bytes at 24 fps holding the first ``frames`` frames; cover-cropped or aspect kept.
+    """MP4 bytes at 24 fps holding ``frames`` frames from source frame ``start_frame``; cover-cropped or aspect kept.
 
     ``sound``: keep the clip's first audio stream (AAC, cut with the picture);
     without ``sound`` the clip is silent, as before.
+    ``start_frame`` (VID-216): a long blockout is cut into takes, each reading its own slice. The slice is cut by frame
+    index (``trim``) BEFORE the rate change, so it counts source frames exactly as the chain's marks and the Previz
+    frames do; a time seek would land on the nearest keyframe. 0 = the filter graph before, byte for byte.
     """
     if os.path.getsize(path) > MAX_CLIP_BYTES:
         raise H3MediaError("clip is too large")
+    if type(start_frame) is not int or start_frame < 0:
+        raise H3MediaError("the clip's start frame must be a whole number from 0")
+    head = f"trim=start_frame={start_frame},setpts=PTS-STARTPTS," if start_frame else ""
     if cover:
-        vf = f"fps=24,scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos,crop={width}:{height},setsar=1"
+        vf = f"{head}fps=24,scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos,crop={width}:{height},setsar=1"
     else:
-        vf = "fps=24,scale=trunc(iw/2)*2:trunc(ih/2)*2,setsar=1"
+        vf = f"{head}fps=24,scale=trunc(iw/2)*2:trunc(ih/2)*2,setsar=1"
     if sound and not audio_streams(path, ffmpeg):
         raise H3MediaError("this clip has no sound to use")
     Path(scratch).mkdir(parents=True, exist_ok=True)
@@ -163,7 +170,7 @@ def prefit_clip(
         if run.returncode != 0 or not target.is_file():
             raise H3MediaError("clip cannot be converted")
         if count_frames(target, ffmpeg) < MIN_CLIP_FRAMES:
-            raise H3MediaError("clip must have at least 5 frames")
+            raise H3MediaError("clip must have at least 5 frames" + (f" from its start frame {start_frame}" if start_frame else ""))
         return target.read_bytes()
     finally:
         try:
@@ -395,7 +402,7 @@ def prefit_media(
             data, ext = prefit_audio(path, *spans[item["key"]], ffmpeg=ffmpeg, scratch=scratch), ".wav"
         else:
             data, ext = prefit_clip(path, width, height, frames, cover=cover, ffmpeg=ffmpeg, scratch=scratch,
-                                    sound=bool(item.get("sound"))), ".mp4"
+                                    sound=bool(item.get("sound")), start_frame=int(item.get("start_frame") or 0)), ".mp4"
         entry = {"key": item["key"], "data": data, "ext": ext, "sha256": hashlib.sha256(data).hexdigest(),
                  "source_sha256": item["source_sha256"]}
         if item["key"] in spans:

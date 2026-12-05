@@ -84,7 +84,7 @@ _ALLOWED_ACTIONS = frozenset({
     # Lane w17-ainsp item 1 (AUD-077; the Image inspector's ✕ and Ctrl+[): hide / show the Audio inspector.
     "set_inspector",
 })
-# Lane p14-sam item 2 (HER-051; live 01.11. Hermes sent seek {"time"} and was refused with no hint): ONE table of every
+# Lane p14-sam item 2 (HER-051; found live: Hermes sent seek {"time"} and was refused with no hint): ONE table of every
 # action's payload. The validator checks key sets against it and the continuo_music_action description Hermes reads is
 # built from it (payload_description), so the two can never disagree. (key, required, value) per key; () = no payload.
 ACTION_PAYLOADS: dict[str, tuple[tuple[str, bool, str], ...]] = {

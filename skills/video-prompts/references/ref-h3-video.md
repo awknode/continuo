@@ -280,7 +280,9 @@ gestures; a background figure given a murmur spoke gibberish `[house]`.
   slow motion `[community]`.
 - **Clip length is a tempo control.** H3 fits the written arc into the clip: a fast beat in a long clip plays in
   slow motion, a calm beat in a short clip turns hectic `[house]` `[community]`. Size the take to the action's
-  natural duration, not to its slot in the cut; trim in the Cut. Continuo submits whole seconds 4-15.
+  natural duration, not to its slot in the cut; trim in the Cut. Continuo's length control takes whole seconds 4-15;
+  Frames and References also take `frames`, any length on H3's 17k+5 grid (107, 124, 141 ... 362 at 24 fps), sent
+  with its whole second (`continuo_take_length` answers both).
 - **Slow motion is the default drift.** Against it: the medium opener, timestamped beats with short windows
   ("At 00:01.20, in one quick snap lasting a quarter of a second, ..."), brisk verbs (snaps, slams, stops dead),
   a moving cause that keeps running until its trigger, and never "slowly" or "gradually" on gestures `[house]`.

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-# --- Dismissed failures (lane p5c-frm item 1; frame charter decision 3, added 28.10.) ------------------------
+# --- Dismissed failures (lane p5c-frm item 1; frame charter decision 3, as amended) ------------------------
 # A failed job stays in the Jobs list until the artist dismisses it (Dismiss per row, "Clear failed"; the
 # Premiere/Resolve render queue "Clear"). Hermes has the same verb (continuo_jobs_dismiss) on the same route
 # with the same refusals. The ids live in one small JSON per owner scope under the Hermes state root

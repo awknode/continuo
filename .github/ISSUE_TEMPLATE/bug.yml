@@ -1,0 +1,64 @@
+name: Bug report
+description: Something in Continuo does not work as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Security problems go through SECURITY.md, not here.
+        Leave out personal paths, names and secrets (replace your user folder with `artist`).
+  - type: dropdown
+    id: page
+    attributes:
+      label: Page
+      options: ["Script", "Audio", "Image", "Video", "Cut", "Deliver", "Media", "Jobs", "Other or several"]
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Drag the picture here.
+  - type: input
+    id: hermes
+    attributes:
+      label: Hermes version (`hermes --version`)
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: Continuo build (`source_commit` in `BUILD-INFO.json` of the plugin folder, or the commit of this repository)
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and version
+    validations:
+      required: true
+  - type: input
+    id: comfyui
+    attributes:
+      label: ComfyUI used (yes or no), and the workflow if it is about a model
+  - type: textarea
+    id: who
+    attributes:
+      label: By hand or by Hermes
+      description: Did you click, or did you ask Hermes? If Hermes, the sentence you used.

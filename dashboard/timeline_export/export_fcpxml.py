@@ -1,13 +1,13 @@
 """FCPXML 1.9 for DaVinci Resolve from a resolved plan (TIMELINE-INPUT.md 6.2).
 
 Structure (FilmCraft ``fcpxml.rs:1-15`` mapping; our tested Resolve file
-``THE-BOOTH-RC4-MOVING.fcpxml``):
+``a Resolve-written FCPXML export``):
 
 - one ``format`` per (rate, size); the sequence uses the timeline format;
 - one ``asset`` per unique picture source; moving assets point to the
   full-length video-only remux and always carry ``start="0s"`` and an explicit
   rational ``duration`` (Resolve imports a duration-less moving asset as a
-  still: ``resolve-fcpxml-moving-media-handoff.md``); stills carry none;
+  still: a Resolve import note); stills carry none;
 - V1 -> ``spine`` of ``asset-clip`` and ``gap``; V2 -> connected clips
   ``lane="1"``; music -> connected audio clip ``lane="-1" audioRole="music"``;
   clip audio set to on -> connected ``lane="-2"`` audio clip from the original

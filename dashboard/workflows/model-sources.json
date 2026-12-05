@@ -56,7 +56,7 @@
    "sha256": "6119aef379a6c7264e0b37db65ae1e6488b8ca4a00baf56d6d244737b8488226",
    "url": "https://huggingface.co/Kijai/MelBandRoFormer_comfy/resolve/7dc5fa7824f1f3089a5c4b130d767004ccc1ed12/MelBandRoformer_fp16.safetensors",
    "repo": "Kijai/MelBandRoFormer_comfy",
-   "license_source": "the original KimberleyJSN/melbandroformer (MIT on its card); Kijai/MelBandRoFormer_comfy is an fp16 conversion of it whose card names none (w24-rest BCK-028, read 07.11.)",
+   "license_source": "the original KimberleyJSN/melbandroformer (MIT on its card); Kijai/MelBandRoFormer_comfy is an fp16 conversion of it whose card names none (w24-rest BCK-028)",
    "license": "mit",
    "gated": false
   },
@@ -273,7 +273,7 @@
    "license": "Qwen Research License (repo LICENSE)",
    "gated": false,
    "upstream_name": "p_q_image_2.1_8step_v0.1.safetensors",
-   "note": "PrunaAI renamed the file upstream (p_qwen_ -> p_q_); same bytes, LFS sha256 equal. Found 23.10. after the artist's hint."
+   "note": "PrunaAI renamed the file upstream (p_qwen_ -> p_q_); same bytes, LFS sha256 equal. Found after a hint from a user."
   },
   "model_patches/minimax_h3_fun_controlnet_union_2.0_pruned_int8_convrot.safetensors": {
    "name": "minimax_h3_fun_controlnet_union_2.0_pruned_int8_convrot.safetensors",
@@ -313,7 +313,7 @@
    "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/feef60b0aaf63a4773ace96636ebbcf43b881312/text_encoders/qwen3.5_9b_flux3_prompt_upsampler_int8_convrot.safetensors",
    "license": "FLUX Kommunity License (repo LICENSE.md)",
    "gated": true,
-   "note": "Gated BFL repo (accepted via the artist's HF login). LFS sha256 equal in every commit since 0424378a (15.10.)."
+   "note": "Gated BFL repo (licence accepted on a Hugging Face account). LFS sha256 equal in every commit since 0424378a."
   },
   "text_encoders/qwen3.5_9b_int8_convrot.safetensors": {
    "name": "qwen3.5_9b_int8_convrot.safetensors",
@@ -504,7 +504,7 @@
    "sha256": "d64f3a68e1cc4f9f4e29b6e0da38a0204fe9a49f2d4053f0ec1fa1ca02f9c4b5",
    "url": "https://huggingface.co/Comfy-Org/Flux-2-Dev/resolve/be27b9cf1b7212b3a281c2abbd9ecf6985242bb8/split_files/vae/flux2-vae.safetensors",
    "repo": "Comfy-Org/Flux-2-Dev",
-   "license_source": "the original black-forest-labs/FLUX.2-dev (FLUX Non-Commercial License); the Comfy-Org/Flux-2-Dev card names flux-1-dev-non-commercial-license with a FLUX.1 link (w24-rest BCK-028, read 07.11.)",
+   "license_source": "the original black-forest-labs/FLUX.2-dev (FLUX Non-Commercial License); the Comfy-Org/Flux-2-Dev card names flux-1-dev-non-commercial-license with a FLUX.1 link (w24-rest BCK-028)",
    "license": "flux-non-commercial-license",
    "gated": false,
    "mirrors": [
@@ -544,7 +544,7 @@
    "sha256": "9bb2d96f218c76babd85e0611b85ca8fb330a90546c01a0005e8a58a59593410",
    "url": "https://huggingface.co/Kijai/MiniMax-H3-experimental/resolve/382271aa8f5b97bc1b376d3f1f83f9a500c42a80/minimax_h3_video_vae_int8_convrot.safetensors",
    "repo": "Kijai/MiniMax-H3-experimental",
-   "license_source": "the original MiniMaxAI/MiniMax-H3 (MiniMax H3 Community License Agreement); Kijai/MiniMax-H3-experimental is an int8 quantisation of its video VAE whose card names none (w24-rest BCK-028, read 07.11.)",
+   "license_source": "the original MiniMaxAI/MiniMax-H3 (MiniMax H3 Community License Agreement); Kijai/MiniMax-H3-experimental is an int8 quantisation of its video VAE whose card names none (w24-rest BCK-028)",
    "license": "minimax-h3-community-license-agreement",
    "gated": false,
    "mirrors": [
@@ -633,7 +633,7 @@
    "sha256": "0e9013ae2873e3415dcb7bb59a9677293bdbdb6f663e138a79bb9bdced00ea61",
    "url": "https://huggingface.co/PrunaAI/P-H3-Image-Comfy/resolve/44a0fb73f299da1bb715bdb5ff59ce3fd3c6f543/loras/p-h3-image_lora_bf16.safetensors",
    "repo": "PrunaAI/P-H3-Image-Comfy",
-   "license_source": "model card of PrunaAI/P-H3-Image-Comfy (the repo whose file has this sha256) and its LICENSE (MiniMax H3 Community License Agreement, 02.08.2026)",
+   "license_source": "model card of PrunaAI/P-H3-Image-Comfy (the repo whose file has this sha256) and its LICENSE (MiniMax H3 Community License Agreement, as published at commit 44a0fb73)",
    "license": "minimax-h3-community-license-agreement",
    "gated": false
   },
@@ -644,7 +644,7 @@
    "sha256": "fb42c9ff0597e61729475d0b48b69b591ffe06d0b442a79dde22b14fadbe1c0f",
    "url": "https://huggingface.co/PrunaAI/P-H3-Image-Comfy/resolve/44a0fb73f299da1bb715bdb5ff59ce3fd3c6f543/text_encoders/p-h3-image_text_encoder_int8_convrot.safetensors",
    "repo": "PrunaAI/P-H3-Image-Comfy",
-   "license_source": "model card of PrunaAI/P-H3-Image-Comfy (the repo whose file has this sha256) and its LICENSE (MiniMax H3 Community License Agreement, 02.08.2026)",
+   "license_source": "model card of PrunaAI/P-H3-Image-Comfy (the repo whose file has this sha256) and its LICENSE (MiniMax H3 Community License Agreement, as published at commit 44a0fb73)",
    "license": "minimax-h3-community-license-agreement",
    "gated": false
   },
@@ -655,7 +655,7 @@
    "sha256": "583e0d43354b6b833aa9a0815a5fac831b1ef6d0c19a7eaa0616980a3dab5ffe",
    "url": "https://huggingface.co/PrunaAI/P-H3-Image-Comfy/resolve/44a0fb73f299da1bb715bdb5ff59ce3fd3c6f543/vae/p-h3-image_vae_int8_convrot.safetensors",
    "repo": "PrunaAI/P-H3-Image-Comfy",
-   "license_source": "model card of PrunaAI/P-H3-Image-Comfy (the repo whose file has this sha256) and its LICENSE (MiniMax H3 Community License Agreement, 02.08.2026)",
+   "license_source": "model card of PrunaAI/P-H3-Image-Comfy (the repo whose file has this sha256) and its LICENSE (MiniMax H3 Community License Agreement, as published at commit 44a0fb73)",
    "license": "minimax-h3-community-license-agreement",
    "gated": false
   },
@@ -850,7 +850,7 @@
     {
      "repo": "https://github.com/LBH-123-AI/Comfyui_Minimax_h3_latent_Upscaler",
      "commit": "40316cf008b2fd8663263270669eb4da23f89d2c",
-     "note": "the local checkout equals this commit (git status: only __pycache__ untracked, no source change; read 07.11. by w24-rest BCK-028); MIT, LICENSE added in this commit"
+     "note": "the local checkout equals this commit (git status: only __pycache__ untracked, no source change; read by w24-rest BCK-028); MIT, LICENSE added in this commit"
     }
    ]
   },

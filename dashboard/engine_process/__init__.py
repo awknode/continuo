@@ -10,7 +10,7 @@ stays in the backend: no ``*_API_KEY`` / ``*_TOKEN`` / ``*_SECRET``, no ``HERMES
 ``engine_env()`` is the same environment for a foreign engine Python: every owned engine (song map, scene analysis,
 camera flow, LaMa, Beat This!, speech recognition) runs in its own venv.  The backend itself runs with PYTHONPATH /
 PYTHONHOME pointing at the plugin's dependency env (another NumPy): inherited, the engine imports the backend's
-packages and dies (live 01.11.: "No module named numpy._core._multiarray_umath" on every song-map track).  Same
+packages and dies (found live: "No module named numpy._core._multiarray_umath" on every song-map track).  Same
 isolation as ``uv run`` or an embedded venv: the child sees no ``PYTHON*`` variable, no ``VIRTUAL_ENV`` /
 ``CONDA_PREFIX``, and runs with ``-I`` (no environment paths, no user site, no script folder on ``sys.path``; a
 venv's own ``.pth`` files still apply, which is how the song engine reaches its ``vendor/`` folder; runners that

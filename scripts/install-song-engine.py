@@ -26,7 +26,7 @@ code never enters the Film Suite repository, only this engine folder.
 Every model file must have its pinned sha256; a file with another one is refused, never replaced.  Idempotent:
 re-running re-installs from the lock (--require-hashes), re-checks every hash and resumes an interrupted download.
 Remove the directory to uninstall; the Music page then names each map track "Not installed".
-Decisions and numbers: eval/bench/RESULTS.md (B1 SongFormer, B2 ADTOF, B3 RMVPE, B4 Qwen3-FA).
+Decisions and numbers: the bench results (B1 SongFormer, B2 ADTOF, B3 RMVPE, B4 Qwen3-FA).
 """
 from __future__ import annotations
 

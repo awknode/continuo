@@ -1,0 +1,52 @@
+name: Task card
+description: A proof, platform run or model measurement someone can pick up and do
+labels: ["task"]
+body:
+  - type: markdown
+    attributes:
+      value: A task card is written by the maintainer or agreed in an issue first. Results come back as a Platform report or a comment.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: ["Proof", "Platform run", "Model measurement"]
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: The one question this card answers.
+    validations:
+      required: true
+  - type: textarea
+    id: needs
+    attributes:
+      label: What you need
+      description: Operating system, GPU and memory, Hermes version, ComfyUI version, model files (with the names in workflows/model-sources.json).
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: What counts as a pass, as a measurable fact (for example "the MP4 is 1920x1080, 24 fps, 12.0 s").
+    validations:
+      required: true
+  - type: textarea
+    id: attach
+    attributes:
+      label: What to attach
+      description: Logs, `ffprobe` lines, screenshots, timings. No personal paths, names or secrets.
+    validations:
+      required: true

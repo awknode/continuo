@@ -282,7 +282,7 @@ def _lead(target: dict[str, Any], figures: list[dict[str, Any]], size: str | Non
     return math.copysign(0.18 * dist * 36 / lens, near[0][1])
 
 
-# --- the set kit (lane w39-p2-previz; study docs/studies/w39-previz-STUDY.md: FrameForge / Cine Tracer libraries, the
+# --- the set kit (lane w39-p2-previz; study a design study: FrameForge / Cine Tracer libraries, the
 # Tein open-source previs' props.ts): a set piece is a box whose NAME picks a piece the renderer builds in code
 # (previz-kit.js), scaled to the box. The words below are the kit; any other name stays a plain box. Order matters:
 # the first word found in the name wins ("Ferry hull" is a hull, "Cabin lamp" a lamp).

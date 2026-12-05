@@ -36,8 +36,8 @@ anything not in the sources is marked **untested**.
   into a film still, a game map turned into a first-person view, ten references composed into one room).
 - **Not for:** video or sound (single images). Long dense text is shown on the card but untested through Continuo.
 - **No render through the Suite on record yet** `[code: model_evidence.v1.json has no minimax_h3_image entry]`.
-  The pinned recipe is the artist's own, read from the API graphs in the PNG metadata of his renders of 13 Nov 2026
-  on ComfyUI 0.45.0 `[code: manifest.json source.note]`.
+  The pinned recipe was read from the API graphs in the PNG metadata of real renders on ComfyUI 0.45.0
+  `[code: manifest.json source.note]`.
 
 ## 2. What Continuo sends (do not duplicate it)
 
@@ -72,7 +72,7 @@ anything not in the sources is marked **untested**.
 - **The size hint.** With at least one reference and megapixels above 4, the submit answer carries the warning
   `reference_soft_above_4mp: with a reference picture, results turn soft above 4 MP`
   `[code: h3_image_workflow_adapter.py:181-194; image_workflow_run.py:239-242]`. Nothing is refused or lowered;
-  the fact comes from the artist's renders of 13 Nov.
+  the fact comes from those renders.
 - Controls `[code: manifest.json descriptor.controls]`: `seed` (default 0), `aspect_ratio` (1:1, 2:3, 3:2, 3:4,
   4:3, 9:16, **16:9 default**, 21:9, 2.39:1 "Scope"; labels carry the name in brackets, e.g. `16:9 (Widescreen)`),
   `megapixels` 1–33 (**default 16**), `steps` 1–50 (default 6), `switch_at` (default 3), `sampler` (default
@@ -188,13 +188,13 @@ cold.
 identity hold, the best number of references, and whether an unnamed picture is ignored: **untested** through
 Continuo. Start with 1–2 references and add more only once those hold (advice, untested). One clean view per
 identity, never a character sheet (shared skill rule; untested on this model). The one measured fact: with a
-reference, results turn soft above about 4 MP `[code: image_workflow_run.py:239-241, from the artist's renders]`.
+reference, results turn soft above about 4 MP `[code: image_workflow_run.py:239-241, from real renders]`.
 At 16 MP with references, expect softness or render the plate without references and compose at a smaller size —
 the trade-off itself is untested.
 
 ## 5. The recipe Continuo runs, and sizes
 
-**One pass, up to 16 MP** `[code: workflow-api.json; manifest.json source.note; the artist's renders of 13 Nov 2026]`:
+**One pass, up to 16 MP** `[code: workflow-api.json; manifest.json source.note; the recipe's renders]`:
 - 6 steps on the `simple` schedule, CFG 1.0 against a zeroed negative (the checkpoint is distilled to 6 steps with
   no CFG `[official]`).
 - `SplitSigmas` after step 3 (`switch_at`): **steps 1–3 run `er_sde`** with the seed's noise (`RandomNoise` →
@@ -209,7 +209,7 @@ pass 1 makes the picture at 16 MP in the chosen format; then lanczos scale to th
 same seed, on pass 1's conditioning. The conditioning does not depend on the size, so the 32B encoder runs once
 `[local: nodes_minimax_h3.py:736-745]`. The second pass's euler sampler is pinned; the `sampler` control only
 chooses pass 1's sampler `[code: workflow-api.json node 43; h3_image_workflow_adapter.py:171-174]`. Whether the
-second pass keeps the composition through the Suite is **untested** (the artist's own 33 MP render used this pass
+second pass keeps the composition through the Suite is **untested** (the recipe's own 33 MP render used this pass
 `[code: manifest.json source.note]`).
 
 **Sizes.** The card's working range is about **4–20 MP, best around 16 MP** `[official]`. Card sizes at 16 MP:
@@ -242,7 +242,7 @@ hunting seeds (advice; whether composition shifts with size on this model is unt
 | Prompt in the wrong model's syntax | P-H3's `Edit <Picture 1>.`, six-section brief, `[keyframe completion]`, H3 video fields | Use §3/§4 of this file; the forms are not transferable |
 | Bare short request | the trained form is the expanded description `[official]`; local effect untested | Write the full paragraph (§3) |
 | Literal `(word:1.3)` | weights are off `[local]` | Plain words |
-| Soft results with a reference above 4 MP | measured on the artist's renders `[code: image_workflow_run.py:239-241]` | Render at ≤4 MP with references, or accept the warning; nothing is refused |
+| Soft results with a reference above 4 MP | measured on real renders `[code: image_workflow_run.py:239-241]` | Render at ≤4 MP with references, or accept the warning; nothing is refused |
 | Reference ignored or loosely copied | job not stated; too many references (untested) | Definitions with `<Subject N>` and a stated job; start with 1–2 |
 | Preserved subject re-described in the delta part | breaks the official edit form `[official, PE]` | Fully preserved subjects get their one clause and no later description |
 | `switch_at` / `second_pass_start` refused | value ≥ steps `[code: h3_image_workflow_adapter.py:116-123]` | Keep both before the last step |
@@ -265,5 +265,5 @@ hunting seeds (advice; whether composition shifts with size on this model is unt
   :187-246, weights disabled)
 - `[code]` Continuo `h3_image_workflow_adapter.py`, `workflows/minimax-h3-image-create-v1/manifest.json` and
   `workflow-api.json`, `model_catalog.v1.json` (family `minimax_h3_image`), `image_workflow_run.py:68, 239-242`,
-  `catalog_create_workflow_adapter.py:99`, `model_evidence.v1.json` (no entry yet). The recipe's provenance: the
-  artist's renders of 13 Nov 2026, API graphs read from their PNG metadata (`manifest.json source.note`).
+  `catalog_create_workflow_adapter.py:99`, `model_evidence.v1.json` (no entry yet). The recipe's provenance: real
+  renders on ComfyUI 0.45.0, API graphs read from their PNG metadata (`manifest.json source.note`).

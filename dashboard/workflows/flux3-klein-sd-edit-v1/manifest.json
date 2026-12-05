@@ -59,9 +59,9 @@
   "model_from": "/7/inputs/model",
   "tiny_vae": null
  },
- "measured": "Measured 18 Oct 2026 on an RTX 5090 against Qwen-Image 2.1 Edit on the same pictures and masks: Qwen-Image 2.1 Edit was better in every operation; Klein is offered as a choice.",
+ "measured": "Measured on an RTX 5090 against Qwen-Image 2.1 Edit on the same pictures and masks: Qwen-Image 2.1 Edit was better in every operation; Klein is offered as a choice.",
  "workflow": {
-  "api_sha256": "67d4d505fb9ebf37c886ebe851dc6f55c080a7cf4f7b512f30810fe57e66e9b9",
+  "api_sha256": "3424730df223605fa90b9ef5141407d9e713f74ec7e35f2c2c88456a456863f4",
   "node_count": 16
  }
 }

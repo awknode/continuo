@@ -3,7 +3,7 @@
 The pinned graphs are the Suite's ``krea2-general-edit-v2`` workflow (comfyui-krea2edit 2.0.0, model card
 huggingface.co/conradlocke/krea2-identity-edit, General Edit V2: Turbo 8 steps, CFG 1, ref_boost 4,
 grounding 768) reduced to one picture, the Suite's crop.  Two targets, chosen per operation by the render
-study (docs/studies/w24-krea-RESEARCH.md):
+study (a render study):
 
 - ``krea2-edit-kroma-v1``: UNET Kroma (the artist's Turbo model; Krea 2 tensor keys) for Replace, through
   the Suite's latent-mask Replace step (SetLatentNoiseMask + DifferentialDiffusion on KSampler 27).

@@ -292,14 +292,16 @@ def _previz_review(request: PrevizReviewRequest) -> dict[str, Any]:
 
 
 def _previz_clip(request: PrevizClipRequest) -> dict[str, Any]:
-    """Contract 5 seam (no UI): the page's rendered normal-pass frames at an EXPLICIT size, rational fps and frame count
-    -> one frame-exact lossless clip (FFV1 .mkv) + sidecar in the project's exports/previz."""
+    """Contract 5: the page's rendered normal-pass frames at an EXPLICIT size, rational fps and frame count -> one
+    frame-exact H.264 mp4 + sidecar in the project's media/. media/ is a folder of the project for every reader (the
+    submit, the chain, Media), so the clip goes to Video as a reference clip as it is, even in a project with no
+    approved folder."""
     clip = _planning_module("previz_clip")
     directory = _planning_project(request.project_ref)
     with _planning_open(request.project_ref, directory) as tx:
         pv, _plan, doc, shots = _previz_docs(tx)
         rev, plan_rev = int(doc.get("revision") or 0), int(shots.get("revision") or 0)
-    out = clip.encode(Path(directory) / "exports" / "previz", request.shot, request.width, request.height, request.fps_num, request.fps_den,
+    out = clip.encode(_project_media_dir(directory, create=True), request.shot, request.width, request.height, request.fps_num, request.fps_den,
                       request.frames, {**request.sidecar, "previz_revision": rev, "shot_plan_revision": plan_rev}, str(FFMPEG_PATH))
     return {"ok": True, "reason_code": None, "message": None, **out}
 
@@ -351,5 +353,6 @@ async def projects_previz_review(request: PrevizReviewRequest) -> dict[str, Any]
 
 @project_router.post("/projects/previz/clip")
 async def projects_previz_clip(request: PrevizClipRequest) -> dict[str, Any]:
-    """Encode rendered normal-pass frames to a frame-exact guide clip (no UI; the H3 guide seam)."""
-    return await asyncio.to_thread(_previz_answer, lambda: _previz_clip(request))
+    """Encode rendered normal-pass frames to a frame-exact camera clip in media/ (Previz > More > Use as blockout)."""
+    # media.changed: Media and the Video page's pickers list the new clip at once.
+    return _previz_announce(request.project_ref, await asyncio.to_thread(_previz_answer, lambda: _previz_clip(request)))

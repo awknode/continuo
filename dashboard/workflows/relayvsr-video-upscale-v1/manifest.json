@@ -21,7 +21,7 @@
     "api_file": "workflow-api.json",
     "api_sha256": "47444ecc2521288789c285a9badb9eb5cbce5d6e273994e9037ded9830c082c2",
     "node_count": 12,
-    "source": "Native core RelayVSR nodes (Kijai, ComfyUI 2f8943324 comfy_extras/nodes_wan.py: RelayVSRConditioning, VSRDecode), wired as the PR example relayvsr_x2_video.json and research RELAYVSR.md 4.3 A/B, measured by the probe intb/relay/relay_vsr.py on the 5090 (480p x4 -> 1080p 38.5 s, detail 0.5 SSIM 0.949). Frames and audio are cut to IN..OUT (ImageFromBatch / TrimAudioDuration); ImageScale is removed for the model's own size. Lane w23-vsr (VID-153)."
+    "source": "Native core RelayVSR nodes (Kijai, ComfyUI 2f8943324 comfy_extras/nodes_wan.py: RelayVSRConditioning, VSRDecode), wired as the PR example relayvsr_x2_video.json and research RELAYVSR.md 4.3 A/B, measured by a probe script on an RTX 5090 (480p x4 -> 1080p 38.5 s, detail 0.5 SSIM 0.949). Frames and audio are cut to IN..OUT (ImageFromBatch / TrimAudioDuration); ImageScale is removed for the model's own size. Lane w23-vsr (VID-153)."
   },
   "capabilities": {
     "modalities": [

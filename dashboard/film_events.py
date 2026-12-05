@@ -1,4 +1,4 @@
-"""Film Suite push events (Weg A1, contract: docs/plans/FILM-SUITE-WEG-A.md 3b).
+"""Film Suite push events (Weg A1, contract: the push-event design 3b).
 
 Events are hints that something changed; the existing routes stay the truth
 and the renderer keeps a slow safety-net poll. Every helper here therefore:

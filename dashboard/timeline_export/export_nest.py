@@ -1,7 +1,7 @@
 """Nested cuts at export (lane w23-bins, CUT-180): a nested clip is replaced by what it shows.
 
 Reference: Resolve / Premiere render a nested timeline as the inner timeline's picture and sound inside the clip's
-range (w23-bins-STUDY.md). ``flatten_document`` rewrites the exported cut so every nested clip becomes the inner
+range. ``flatten_document`` rewrites the exported cut so every nested clip becomes the inner
 cut's items for that range (recursively), before ``build_plan``. The film, its mix and every writer then work on
 ordinary clips and stay frame-exact with the same verifiers; the EDL has no nesting anyway (it gets a warning).
 

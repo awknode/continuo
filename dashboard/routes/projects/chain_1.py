@@ -54,19 +54,26 @@ def _chain_project(project_ref: ProjectReference) -> tuple[str, str, dict[str, A
     return directory, project_ref.project_id, manifest
 
 
-def _chain_roots(directory: str, manifest: dict[str, Any]) -> list[str]:
-    return [*manifest["approved_roots"], str(Path(os.path.realpath(directory)))]
+def _chain_roots(directory: str | None, manifest: dict[str, Any]) -> list[str]:
+    """The folders a chain may read a guide from and submit with: the manifest's approved folders plus the project's
+    own output/ and media/ once they exist. A new project has no approved folder, and its imports and Previz clips
+    land in media/, so a manifest-only list refused every guide there. The same list the /submit admission builds
+    (_with_output_root over the manifest), so a guide the chain accepts is one the submit accepts. With no
+    directory, the project's folder is read from the Recent list."""
+    project_id = manifest["project_id"]
+    return _with_output_root(list(manifest["approved_roots"]), _project_output_existing(project_id, directory),
+                             _project_media_existing(project_id, directory))
 
 
-def _chain_stored_guide(guide: dict[str, Any], manifest: dict[str, Any]) -> Path:
+def _chain_stored_guide(guide: dict[str, Any], manifest: dict[str, Any], directory: str | None = None) -> Path:
     """Lane w34-sec (scan finding 1): a guide read back from state/chains/<id>.json is project data, never trusted.
-    It is confined again to the project's approved folders (as set_guide's probe_guide did) before any open: a network
+    It is confined again to the project's folders (as set_guide's probe_guide did) before any open: a network
     or device path is refused on its text, anything outside the folders is unreadable."""
     path = guide.get("path") if isinstance(guide, dict) else None
     try:
         if not isinstance(path, str) or _local_path_module.remote_path_reason(path) is not None:
             raise ValueError("not a local path")
-        return resolve_approved_path(path, list(manifest["approved_roots"]))
+        return resolve_approved_path(path, _chain_roots(directory, manifest))
     except (OSError, ValueError):
         _chain_doc().fail("guide_unreadable", "the guide is missing or outside the project's approved folders")
 
@@ -104,11 +111,15 @@ def _chain_json(response: Any) -> dict[str, Any]:
 def _chain_env(project_id: str, directory: str, manifest: dict[str, Any]) -> dict[str, Any]:
     document = _chain_doc()
     scope = f"film_owner:{project_id}"
-    allowed = list(manifest["approved_roots"])  # a guide must be usable by the submit, whose roots are exactly these
+    allowed = _chain_roots(directory, manifest)  # a guide must be usable by the submit, whose roots are exactly these
 
     def probe_guide(path: str, approved_roots: list[str]) -> dict[str, Any]:
+        # A sent list only narrows: the file must lie in a sent folder or in the project's own output/ and media/
+        # (as _request_roots adds them), and in any case inside the project's list (``allowed``, checked next).
+        # An empty list reads the project's whole list.
+        own = [root for root in allowed if root not in manifest["approved_roots"]]
         try:
-            file = _confined_local_path(path, approved_roots)
+            file = _confined_local_path(path, [*approved_roots, *own] if approved_roots else allowed)
             resolve_approved_path(str(file), allowed)
         except (RecipeError, OSError, ValueError):
             document.fail("guide_unreadable", "the guide is missing or outside the project's approved folders")
@@ -140,7 +151,7 @@ def _chain_env(project_id: str, directory: str, manifest: dict[str, Any]) -> dic
         os.close(fd)
         try:
             run = subprocess.run([str(FFMPEG_PATH), "-hide_banner", "-loglevel", "error", "-y", "-i", str(stored),
-                                  "-vf", f"select=eq(n\\,{int(frame)})", "-vsync", "0", "-frames:v", "1", name],
+                                  "-vf", f"select=eq(n\\,{int(frame)})", "-fps_mode", "passthrough", "-frames:v", "1", name],
                                  capture_output=True, timeout=300, check=False, env=_child_env())
             data = Path(name).read_bytes() if run.returncode == 0 else b""
         finally:
@@ -191,10 +202,11 @@ def _chain_support_body(chain: dict[str, Any], manifest: dict[str, Any], directo
     return {
         "target_id": step["target_id"],
         "duration_seconds": step["args"].get("duration_seconds"),
-        "keyframes": [{"frame": document.shot_frame(guide, m["frame"], fps), "source": (m.get("picture") or {}).get("path")}
+        "keyframes": [{"frame": document.shot_frame(guide, m["frame"], fps, document.guide_offset(guide)), "source": (m.get("picture") or {}).get("path")}
                       for m in sorted(chain["marks"], key=lambda m: m["frame"])],
-        "motion_guide": {"source": guide["path"], "offset_frame": 0} if step_manifest and step_manifest["motion_guide"] else None,
-        "approved_roots": list(manifest["approved_roots"]),
+        # VID-216: the shot reads the guide from the chain's guide start (its first frame when none is set)
+        "motion_guide": {"source": guide["path"], "offset_frame": document.guide_offset(guide)} if step_manifest and step_manifest["motion_guide"] else None,
+        "approved_roots": _chain_roots(directory, manifest),
     }
 
 
@@ -366,12 +378,17 @@ def _chain_submit_args(chain: dict[str, Any], manifest: dict[str, Any], project_
     fps = _chain_fps(chain)
     document = _chain_doc()
     args = dict(step["args"])
-    args["keyframes"] = [{"source": m["picture"]["path"], "frame": document.shot_frame(guide, m["frame"], fps)}
+    args["keyframes"] = [{"source": m["picture"]["path"], "frame": document.shot_frame(guide, m["frame"], fps, document.guide_offset(guide))}
                          for m in sorted(chain["marks"], key=lambda m: m["frame"])]
     step_manifest = _chain_step_manifest(step["target_id"])
     if step_manifest and step_manifest["motion_guide"]:
         args["control_video"] = guide["path"]
-    roots = list(manifest["approved_roots"])
+        if document.guide_offset(guide):  # VID-216: the guide slice from the chain's guide start
+            args["control_video_start_frame"] = document.guide_offset(guide)
+    # The take's folder is made first, so output/ is one of the roots from the very first plan (plan and shoot answer
+    # the same body).
+    save_to = str(_project_output_dir(_project_reference_directory(project_ref), project_ref.project_id, create=True))
+    roots = _chain_roots(_project_reference_directory(project_ref), manifest)
     return {
         "schema": "studio.generation-request/1",
         "provider_id": step_manifest["provider_id"] if step_manifest else None,
@@ -379,7 +396,7 @@ def _chain_submit_args(chain: dict[str, Any], manifest: dict[str, Any], project_
         "client_request_id": client_request_id,
         "args": args,
         # lane p5c-frm: the take goes into the project's output folder (Project charter decision 2).
-        "save_to": str(_project_output_dir(_project_reference_directory(project_ref), project_ref.project_id, create=True)),
+        "save_to": save_to,
         "requested_basename": _chain_take_name(project_ref, manifest, client_request_id, reserve),
         "approved_roots": roots,
         "project_id": project_ref.project_id,
@@ -473,7 +490,7 @@ def _chain_measure_sync(request: ChainMeasureRequest) -> dict[str, Any]:
     if chain["guide"] is None:
         raise studio_core.ProjectError("no_guide", "the chain has no guide to compare with")
     flow = _camera_flow()
-    stored = _chain_stored_guide(chain["guide"], manifest)  # lane w34-sec (finding 1): guide_unreadable outside
+    stored = _chain_stored_guide(chain["guide"], manifest, directory)  # lane w34-sec (finding 1): guide_unreadable outside
     try:
         guide = _camera_measure(stored)
         shot = _camera_measure(_camera_take_file(request.studio_job_id, project_id))

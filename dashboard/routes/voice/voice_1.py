@@ -129,7 +129,7 @@ def _voice_project_name(directory: str, project_id: str) -> str:
 
 
 def _voice_home(roots: list[str], output: Any = None) -> Path:
-    """Where the project's voice files live (Project charter decisions 1, 2 + the 28.10. write-sites line).
+    """Where the project's voice files live (Project charter decisions 1, 2 and the write-sites line).
 
     output given = a generated take: <project output folder>/Voice. Without it = imported material (voice
     references, recordings): <first approved folder>/Voice, where the project's imports go (refused without a folder).
@@ -142,7 +142,7 @@ def _voice_home(roots: list[str], output: Any = None) -> Path:
 
 
 def _voice_import_home(directory: str, roots: list[str]) -> Path:
-    """Imported material (Project decision 1 + 28.10.): a legacy project's first approved folder, else <project>/media."""
+    """Imported material (Project decision 1 and the write-sites line): a legacy project's first approved folder, else <project>/media."""
     if roots:
         return _voice_home(roots)
     return _project_media_dir(directory, create=True) / "Voice"
@@ -190,7 +190,7 @@ def _voice_copy_in(source: Path, folder: Path) -> tuple[Path, str]:
 
 def _voice_import(request: VoiceImportRequest) -> dict[str, Any]:
     directory, project_id, roots = _voice_project(request.project_ref)
-    folder = _voice_import_home(directory, roots) / "References"  # imported material stays where imports go (28.10.)
+    folder = _voice_import_home(directory, roots) / "References"  # imported material stays where imports go (write-sites line)
     footage = _timeline_module("footage")
     index = _timeline_audio_index(project_id)
     made: list[dict[str, Any]] = []

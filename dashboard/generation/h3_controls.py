@@ -2,8 +2,8 @@
 
 Sampling (turbo on/off + strength, recipe, sigma shift video/audio, engine), user
 LoRAs and performance (attention, sparse, cache) for ``minimax-h3-frames-v1`` and
-``minimax-h3-references-v1``.  Source of every node and value: the artist's
-``H3_CE_0.6_TEMPORAL_RC2.json`` (groups ENGINE, TURBO, SAMPLING RECIPE, USER LORAS,
+``minimax-h3-references-v1``.  Source of every node and value: the maintainer's
+H3 workbench graph (RC2) (groups ENGINE, TURBO, SAMPLING RECIPE, USER LORAS,
 ATTENTION BACKEND, SLA / NATIVE SPARSE, CACHE).
 
 The controls are compiled structurally into the graph the pinned compile returns:
@@ -85,7 +85,7 @@ _SEED, _NOISE, _SAMPLER, _SCHEDULER, _GUIDER, _RUN = "9", "10", "11", "12", "13"
 _GENERATOR, _VIDEO_VAE = "8", "3"
 _NEW = 300  # every added node id is >= 300 (pinned graphs use ids < 100)
 
-# RC2 widget values (H3_CE_0.6_TEMPORAL_RC2.json), read once and frozen here.
+# RC2 widget values (the H3 workbench graph), read once and frozen here.
 _SLA_INPUTS = {"block_size": "64", "min_seq_len": 4096, "dense_last_steps": 1, "protect_audio": True, "enabled": True,
                "dense_steps": "0", "disable_fp16_accum": True, "stabilize_motion": False, "reference_protection": "Off",
                "tail_correction": False, "use_int8_qk": True, "engine": "comfy_kitchen"}
@@ -129,14 +129,14 @@ NEEDS: dict[tuple[str, Any], tuple[tuple[str, str | None, str | None], ...]] = {
                           ("ClownOptions_ExtraOptions_Beta", None, None), ("ConditioningZeroOut", None, None)),
 }
 
-# Real renders through the Suite's own /submit on the local ComfyUI (lane w2-h3ctl, see the
-# lane report: prompt id, seconds, ffprobe facts).  Only what is listed here is ``rendered``;
+# Real renders through the Suite's own /submit on the local ComfyUI (lane w2-h3ctl, each with
+# its prompt id, seconds and ffprobe facts).  Only what is listed here is ``rendered``;
 # every other control value is ``untested`` (offered, not proven).
 EVIDENCE: dict[tuple[str, Any], dict[str, Any]] = {
     # Scalar controls are keyed (control, True): rendered with a value other than the pinned one.
     ("turbo", True): {'prompt_id': '698ca948-07e9-4809-a814-07f3e61ed2a9', 'date': '2026-10-22', 'seconds': 32.6, 'output': '960x544 107 frames 24/1 fps, aac 32000 Hz', 'note': 'turbo off: node 6 removed; mean frame difference to the default take 15.8 (0-255)'},
     ("recipe", "sandwich"): {'prompt_id': '9c43db86-7078-40cc-9e3e-209c2bc92039', 'date': '2026-10-22', 'seconds': 32.6, 'output': '960x544 107 frames 24/1 fps, aac 32000 Hz', 'note': '3 SamplerCustomAdvanced (A 3 | B 2 | C 3 of 8 steps); mean frame difference to the default 44.3'},
-    ("loras", True): {'prompt_id': '95a142d6-d573-4b29-9ee0-6c1e48a7fb41', 'date': '2026-10-22', 'seconds': 32.5, 'output': '960x544 107 frames 24/1 fps, aac 32000 Hz', 'note': 'H3_Motion_BoosterV2 at 0.8 + H3AdaLNLoRAFix port; mean frame difference to the default 8.9'},
+    ("loras", True): {'prompt_id': '95a142d6-d573-4b29-9ee0-6c1e48a7fb41', 'date': '2026-10-22', 'seconds': 32.5, 'output': '960x544 107 frames 24/1 fps, aac 32000 Hz', 'note': 'H3-motion-style-a at 0.8 + H3AdaLNLoRAFix port; mean frame difference to the default 8.9'},
     ("attention", "sage"): {'prompt_id': '60784c87-d95a-432e-822c-ffd071d974d1', 'date': '2026-10-22', 'seconds': 24.6, 'output': '960x544 107 frames 24/1 fps, aac 32000 Hz', 'note': 'PathchSageAttentionKJ auto + MiniMaxH3MemoryEfficientSageAttentionPatch; 21.0 s engine time vs 21.1 s comfy_kitchen'},
     ("attention", "comfy_kitchen"): {'prompt_id': 'd3c73614-f902-4023-b1a2-715301c8c87f', 'date': '2026-10-22', 'seconds': 24.5, 'output': '960x544 107 frames 24/1 fps, aac 32000 Hz', 'note': 'ModelAttentionBackend comfy kitchen attention; mean frame difference to sage 8.2'},
     ("cache", "t8"): {'prompt_id': '740b7d78-62b7-4236-a601-c8242deac6da', 'date': '2026-10-22', 'seconds': 32.6, 'output': '960x544 107 frames 24/1 fps, aac 32000 Hz', 'note': 'ran, but the cache took 0 of 8 forwards (also 0 of 12 at 12 steps): the take is identical to the default; no speed-up measured at this size'},

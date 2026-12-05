@@ -1,6 +1,6 @@
 """FCPXML verifier that runs inside every export; the export fails closed when it fails.
 
-Port of our archived ``nle-timeline-interchange verification tool``
+Port of an earlier in-house FCPXML verifier
 with the gates of TIMELINE-INPUT.md 6.2:
 
 1. the XML parses and is ``fcpxml`` version 1.9 with one sequence and spine;

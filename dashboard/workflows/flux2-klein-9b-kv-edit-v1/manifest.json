@@ -43,9 +43,9 @@
   "rule": "output follows the reference picture (GetImageSize); the Suite sends the crop at its work size"
  },
  "live_preview": null,
- "measured": "Measured 18 Oct 2026 on an RTX 5090 against Qwen-Image 2.1 Edit and FLUX.3 Klein on the same pictures and masks: about 2-3 s per edit (Qwen-Image 2.1 Edit 6.2 s), weaker in Fill and Remove; offered as the fast choice.",
+ "measured": "Measured on an RTX 5090 against Qwen-Image 2.1 Edit and FLUX.3 Klein on the same pictures and masks: about 2-3 s per edit (Qwen-Image 2.1 Edit 6.2 s), weaker in Fill and Remove; offered as the fast choice.",
  "workflow": {
-  "api_sha256": "7f2ab1757c7cc36378b01a65f266d78d8015f99d095b62f5cb96e2034231b245",
+  "api_sha256": "707c26fac724362bea75975988e52249c4f386a75b9316c9047977fd66e2e8a2",
   "node_count": 19
  }
 }

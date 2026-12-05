@@ -1,4 +1,4 @@
-"""w25-sky (GEM-077): Sky Replacement composite v2 - the compositor's verdict on Install 130 (image-lanes/w25-sky-STUDY.md).
+"""w25-sky (GEM-077): Sky Replacement composite v2 - the compositor's verdict on Install 130 (a design study).
 
 Reference mechanisms, one per step:
 - plate: Luminar Sky AI "Defocus" (match the depth of field of the photo) and the compositing rule "match grain": the

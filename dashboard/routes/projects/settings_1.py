@@ -243,7 +243,7 @@ def _manifest_roots_of(reference: Any) -> list[str]:  # noqa: F811 - append-only
     return _with_output_root(roots, folder, str(media) if media.is_dir() else None)
 
 
-# Lane p5d-frm (Project decision 2 + the 28.10. write-sites line): the output folder is a folder of the project for
+# Lane p5d-frm (Project decision 2 and its write-sites line): the output folder is a folder of the project for
 # every reader, not only for _manifest_roots_of. Generated results (voice takes, stems, chain takes) land there, so
 # Cut (_timeline_footage_roots: Add to cut, the footage resolver) and every request that names a project
 # (_request_roots: Media's folder listing, recipe reads) also read it, once it exists. Resolved now, never cached.

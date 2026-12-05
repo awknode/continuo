@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 
-# --- Push events (Weg A1, docs/plans/FILM-SUITE-WEG-A.md 3b) -----------------
+# --- Push events (Weg A1, the push-event design 3b) -----------------
 # Hints only: the routes stay the truth and the renderer keeps a slow poll as
 # a safety net. Every announce helper below swallows its own failures, so an
 # event can never change a route's answer.

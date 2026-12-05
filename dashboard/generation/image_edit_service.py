@@ -238,7 +238,7 @@ def soft_mask(mask: Any, crop: list[int], work: list[int] | tuple[int, int], spe
 # at most a quarter of the selection's width and height, in the band from 10 % above the selection's bottom to the end
 # of the soft edge below, and mostly (more than half) outside the selection. An object mostly inside the selection is
 # the artist's to replace: the small object at the kf0 oval's edge has 35 of its 38 dark px inside, and keeping it
-# pasted its old outline over the new hull (render 06.11. 17:41, vision: "a pasted artifact"). Kept on kf0: the small
+# pasted its old outline over the new hull (a render read by the vision check as a pasted artifact). Kept on kf0: the small
 # objects over the water below the oval (x 447-603, y 326-375); the moored ship's hull line is never kept (a long run
 # is scenery).
 EDGE_OBJECT_STEP = 24
@@ -727,7 +727,7 @@ def decontaminate(piece: Any, alpha: Any, depth: int = DECONTAMINATE_PX) -> Any:
 
 
 # w24-edit2 (owner review of 1cdbd6df, decisions 1+2; Photoshop Sky Replacement / Select Sky + Refine Edge, Lightroom
-# Select Sky + Edge / Defringe; image-lanes/w24-edit2-STUDY.md). The pieces of a Sky Replacement composite:
+# Select Sky + Edge / Defringe; a design study). The pieces of a Sky Replacement composite:
 SKY_TOL = 22.0          # RGB distance under which a pixel reads as the old sky's local colour
 SKY_GAP_REL = 0.004     # an enclosed sky gap (the mast-jib slot) is at most this share of the picture ...
 SKY_GAP_RADIUS = 10.0   # ... or at most this many px from its own edge anywhere (a narrow slot of any length)
@@ -939,7 +939,7 @@ def sky_composite(source: Any, piece: Any, alpha: Any, sky: Mapping[str, Any]) -
     return np.clip(np.rint(out), 0, 255).astype(np.uint8), np.clip(np.rint(a * 255.0), 0, 255).astype(np.uint8), facts
 
 
-# w25-sky (GEM-077, image-lanes/w25-sky-STUDY.md): the Sky Replacement composite v2 (sky_replace.py) - plate edges and
+# w25-sky (GEM-077, a design study): the Sky Replacement composite v2 (sky_replace.py) - plate edges and
 # grain, unmixed rim and thin structures, open-horizon ramp + haze (Luminar Horizon Blending), water reflection (Luminar
 # Reflection Amount). A recipe that records ``haze`` or ``reflect`` uses it.
 SKY_V2_KEYS = frozenset({"haze", "reflect"})

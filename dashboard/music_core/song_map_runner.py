@@ -11,7 +11,7 @@ Tasks (each reports ok / reason on its own; one failing task never hides another
   melody    RMVPE onnx on the vocal stem: f0 on a 10 ms grid + voiced flag, notes and the
             peak note of every phrase.                                       (B3 winner)
   words     Qwen3-ForcedAligner-0.6B with the given lyrics, on the vocal stem.  (B4 winner)
-            Carries the three fixes of eval/bench/RESULTS.md B4.
+            Carries the three fixes of the bench results B4.
   sections  SongFormer (HX-8class head).                                     (B1 winner)
             Carries the four offline / transformers-5 fixes of RESULTS.md B1.
   novelty   Foote checkerboard novelty on the given beats (librosa chroma + MFCC).

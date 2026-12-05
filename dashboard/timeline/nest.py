@@ -1,6 +1,6 @@
 """Cuts as items (lane w23-bins, CUT-180): a cut placed inside another cut (a nested clip).
 
-Reference (study w23-bins-STUDY.md): DaVinci Resolve's nested timelines and Premiere's nested sequences. A
+Reference: DaVinci Resolve's nested timelines and Premiere's nested sequences. A
 timeline dragged into a timeline is ONE clip; it is live (edits of the inner cut show in every instance) and
 keeps its own length (Resolve: "editing an original timeline does nothing to change the duration of nested
 instances ... those areas of the nested timeline simply go black").

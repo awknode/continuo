@@ -215,7 +215,7 @@ N/A
   medium-first prompt and the pictures "barely changed" `[community, 2026-11-11]`. If a reference's look is wrong, swap
   the reference instead of rewording.
 - Scale and placement are weak spots: a Continuo run with `<Picture 2>` "ignored the scale request" [code evidence,
-  2026-11-07]. Give the size relative to an object already in Picture 1 ("about as tall as the cabin door").
+  the edit render matrix]. Give the size relative to an object already in Picture 1 ("about as tall as the cabin door").
 - One tester reports faces and references hold better than with MiniMax's own image model. Another saw smoother,
   retouched skin `[community, 2026-11-11]`. Judge on your own material.
 
@@ -338,6 +338,6 @@ for H3 video takes [hypothesis that this transfers better than other models' fra
 - `[official]` Official demo Space example prompts — https://huggingface.co/spaces/PrunaAI/P-H3-Image (`examples.py`)
 - `[official]` MiniMax-H3 `docs/VIDEO_PROMPT_WRITING_GUIDE_ref_en.md` (six-section reference schema) — https://huggingface.co/MiniMaxAI/MiniMax-H3
 - `[official]` ComfyUI tutorial "P-H3-Image in ComfyUI" — https://docs.comfy.org/tutorials/image/pruna/p-h3-image
-- `[local]` ComfyUI `comfy_extras/nodes_minimax_h3.py` (`PH3ImageConditioning`), `comfy/text_encoders/minimax.py` (commit "Support PH3Image", 2026-11-03)
+- `[local]` ComfyUI `comfy_extras/nodes_minimax_h3.py` (`PH3ImageConditioning`), `comfy/text_encoders/minimax.py` (commit 576b642e7, "Support PH3Image")
 - `[code]` Continuo `p_h3_image_workflow_adapter.py`, `p_h3_image_edit_adapter.py`, `image_edit_contract.py`, workflow manifests `p-h3-image-lora-{t2i,edit}-v1`, `model_evidence.v1.json`, `h3_media.py`
 - `[community]` Hugging Face discussions on P-H3-Image-Comfy #5, #8, #12 (2026-11-04 … 11-11); Banodoco `minimax_h3_chatter` (2026-11-03 … 11-10)

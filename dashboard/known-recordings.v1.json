@@ -94,19 +94,6 @@
       "meter": {"status": "fixed", "value": 3},
       "evidence": [{"kind": "published_sheet_music", "url": "https://www.musicnotes.com/sheetmusic/elliott-smith/waltz-2-xo/MN0052133"}]
     },
-    "a36b388a35bddc3db1ff5634b5f55c8983e13361d28d1321ab95784755f7cf2e": {
-      "id": "audacity3-artist-mix",
-      "title": "AUDACITY3",
-      "tempo": {"status": "fixed", "bpm": 127.706, "candidates": [{"bpm": 127.706, "relation": "artist_grid"}]},
-      "meter": {"status": "fixed", "value": 4},
-      "structure": {"status": "artist_validated", "sections": [{"start": 0.0, "label": "A"}, {"start": 47.2, "label": "B"}, {"start": 68.0, "label": "C"}, {"start": 79.3, "label": "D"}, {"start": 124.7, "label": "E"}, {"start": 158.8, "label": "F"}, {"start": 262.6, "label": "G"}, {"start": 280.8, "label": "H"}]}
-    },
-    "9ac1de4b23d0a3a5e93ccfe922c39daf6406651c1e7e5b0f47e5d1a9e6510504": {
-      "id": "doechii-daft-punk-custom-mashup",
-      "title": "Doechii x Daftpunk custom mashup",
-      "tempo": {"status": "fixed", "bpm": 123.05, "candidates": [{"bpm": 123.05, "relation": "local_grid"}]},
-      "meter": {"status": "fixed", "value": 4}
-    },
     "b50972b272bf3f79c69766f79fa0d5ad0fe37da6765af81307e9bb9ce5f53672": {
       "id": "behind-every-decision",
       "title": "Behind Every Decision",

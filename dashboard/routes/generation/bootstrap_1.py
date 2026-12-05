@@ -138,7 +138,7 @@ _private_operations_store_marker: Any = None
 
 # --- GMI Cloud (Wan 3.0) -----------------------------------------------------
 # Standalone adapter loaded unregistered (no package imports, no dataclasses).
-# Contract: docs/plans/film-suite-gmi-wan3-contract.md.
+# Contract: the GMI provider contract.
 # Loaded from generation/paid/ by the optional loader; without paid/ a stand-in (no key, no client, refusals).
 _gmi_module = _paid_loader.gmi()
 GMI_PROVIDER_ID = _gmi_module.PROVIDER_ID

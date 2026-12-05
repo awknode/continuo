@@ -133,8 +133,9 @@ def manifest(source: StepSource, provider: Mapping[str, Any], target: Mapping[st
     motion_guide = None
     if guide_max:
         motion_guide = {"max": guide_max, "accepts": ["video"],
-                        "length_rule": (f"The guide is read from its first frame at {fps} fps (another rate is resampled); "
-                                        "a longer guide is cut to the shot length, a shorter one is refused.")}
+                        "length_rule": (f"The guide is read from its frame offset_frame (0 = its first frame) at {fps} fps "
+                                        "(another rate is resampled); a longer guide is cut to the shot length, one with too "
+                                        "few frames from offset_frame is refused.")}
     return {
         "schema": SCHEMA,
         "id": target_id,
@@ -269,12 +270,11 @@ def support(
         elif step["motion_guide"] is None:
             reasons.append(f"{step['label']} takes no motion guide.")
         else:
+            # VID-216: the shot reads the guide from its source frame offset_frame (a long blockout cut into takes).
             offset = guide.get("offset_frame", 0)
             if not _is_int(offset) or offset < 0:
                 reasons.append("The guide's offset_frame must be a whole number from 0.")
-            elif offset != 0:
-                reasons.append(f"This step reads the guide from its first frame; offset_frame {offset} is not possible; "
-                               "the shot starts at the guide's frame 0.")
+                offset = 0
             problems = _file_reasons("The guide", guide.get("source"), source.video_suffixes(), roots, confine)
             reasons.extend(problems)
             if not problems:
@@ -284,18 +284,25 @@ def support(
                 except Exception:  # noqa: BLE001 - an unreadable clip is a plain reason
                     reasons.append("The guide clip cannot be read as a video.")
                 else:
-                    shot_frames_available = math.floor(frames_in * fps / fps_in + 1e-9)
+                    if offset >= frames_in:
+                        reasons.append(f"The guide has {frames_in} frames; offset_frame {offset} is past its last frame {frames_in - 1}.")
+                    left = max(0, frames_in - offset)
+                    shot_frames_available = math.floor(left * fps / fps_in + 1e-9)
                     action = "resample" if abs(fps_in - fps) > 1e-3 else "exact"
                     if frames is not None:
-                        if shot_frames_available < frames:
+                        if shot_frames_available < frames and offset and offset < frames_in:
+                            reasons.append(f"From frame {offset} the guide has {left} frames at {fps_in:g} fps "
+                                           f"({shot_frames_available} shot frames); the shot needs {frames}; the latest start that fits is frame "
+                                           f"{max(0, frames_in - math.ceil(frames * fps_in / fps))}.")
+                        elif shot_frames_available < frames and not offset:
                             reasons.append(f"The guide has {frames_in} frames at {fps_in:g} fps ({shot_frames_available} shot frames); "
                                            f"the shot needs {frames}.")
-                        elif action == "exact" and frames_in > frames:
+                        elif action == "exact" and left > frames:
                             action = "cut"
                         if frames_in < source.min_clip_frames():
                             reasons.append(f"The guide must have at least {source.min_clip_frames()} frames.")
                     effective["motion_guide"] = {"frames_in": frames_in, "fps_in": round(fps_in, 3),
-                                                 "frames_used": frames, "action": action}
+                                                 "frames_used": frames, "action": action, "offset_frame": offset}
     return {"supported": not reasons, "reasons": reasons, "effective": effective}
 
 

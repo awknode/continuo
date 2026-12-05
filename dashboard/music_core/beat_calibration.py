@@ -1,4 +1,4 @@
-"""Calibrated thresholds for honest tempo / meter status (lane fs-beat, 2026-10-20).
+"""Calibrated thresholds for honest tempo / meter status (lane fs-beat).
 
 Every constant carries the measurement it was chosen from.  Change a value only with a new
 measurement on held-out data, and update the numbers here in the same commit.

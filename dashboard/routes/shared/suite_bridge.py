@@ -67,6 +67,8 @@ SCRIPT_ACTIONS.update({"script_hermes_undo": (set(), {"change"}), "script_hermes
 SCRIPT_VIEWS = ("write", "board", "previz")  # w28-fix item 5c (HER-TXT-3): the one table of Script views (check + description)
 SCRIPT_ACTIONS.update({"script_view": ({"view"}, set()), "script_shot": ({"shot"}, set())})  # lane w20-plan: Write | Board (planning board round 2, variant A)
 SCRIPT_ACTIONS.update({"script_previz_keep": ({"shot"}, set())})  # lane w20-plan2: Previz Keep frame (the shot's view as a Previz picture)
+# VID-214: Previz > More > Use as blockout (the shot's camera move to Video as Reference clip 1, its kept frame as keyframe 1).
+SCRIPT_ACTIONS.update({"script_previz_blockout": ({"shot"}, set())})
 ALL_ACTIONS = ACTIONS | frozenset(SCRIPT_ACTIONS)
 _ACTION_SEQ = itertools.count(time.perf_counter_ns())
 ACTION_TTL_SECONDS = 30.0

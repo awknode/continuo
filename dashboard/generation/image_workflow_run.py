@@ -76,7 +76,7 @@ FAMILY_LABELS: dict[str, str] = {
     "p_h3_image": "MiniMax H3",  # w24-h3img: H3 LoRAs (lora_library names them MiniMax H3) fit the FL2VA transformer
     "minimax_h3_image": "MiniMax-H3-Image",  # w46-c
 }
-# Real renders with one matching LoRA through the Suite (lane w1-imgout, 2026-10-21; seconds = route time).
+# Real renders with one matching LoRA through the Suite (lane w1-imgout; seconds = route time).
 # w39-face 6: every LORA_ROOTS target is offered; a render record only changes the reason (the tooltip), not the offer.
 # w27-catalog: the rows name no LoRA file (the renders used the artist's private LoRAs; the published tree and the
 # agent catalog name none of them). The reason says which family was rendered, never which file.

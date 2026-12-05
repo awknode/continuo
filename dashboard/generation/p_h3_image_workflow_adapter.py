@@ -36,7 +36,7 @@ CREATE_TARGET = "p-h3-image-lora-t2i-v1"
 EDIT_TARGET = "p-h3-image-lora-edit-v1"
 MAX_PICTURES = 8  # model card: "edits with up to 8 input images" (Picture 1 + 7 references)
 
-# w24-h3img item 4 (memory). Measured 07.11.2026 on the RTX 5090 (32 GB) under ComfyUI --enable-dynamic-vram
+# w24-h3img item 4 (memory). Measured on an RTX 5090 (32 GB) under ComfyUI --enable-dynamic-vram
 # --vram-headroom 2: 4, 8, 12 and 16 MP all rendered; nvidia-smi peaked at 29.6-29.8 GB in every size (dynamic VRAM
 # fills to the headroom and streams the rest of the weights), a cold load took 2.0-2.5 GB of system RAM on top.
 # So what decides "fits" is the weight set against graphics memory plus free RAM, like the video upscaler's RAM guard:

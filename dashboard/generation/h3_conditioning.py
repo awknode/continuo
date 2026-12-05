@@ -115,10 +115,14 @@ SCHEDULERS = ("beta", "simple")
 SCALAR_KEYS = frozenset(
     {"prompt", "duration_seconds", "seed", "aspect_ratio", "megapixels", "steps", "sampler_name", "scheduler"}
 )
+# ``frames``: a take length on the model's frame grid, sent with the whole second that goes with it (see _take_frames).
+OPTIONAL_LENGTH_KEYS = frozenset({"frames"})
 MEDIA_KEYS = {
     FRAMES_TARGET_ID: frozenset({"keyframes", "sound_track", "camera"}),
     REFERENCES_TARGET_ID: frozenset({"keyframes", "reference_images", "reference_videos", "control_video",
-                                     "reference_audios", "reference_video_sound", "sound_track", "camera"}),
+                                     "reference_audios", "reference_video_sound", "sound_track", "camera",
+                                     # VID-216: the source frame each clip is read from (absent = its first frame)
+                                     "control_video_start_frame", "reference_video_start_frames"}),
 }
 LIMITS = {"keyframes": 10, "reference_images": 9, "reference_videos": 3, "control_video": 1, "reference_audios": 3}
 IMAGE_SUFFIXES = (".png", ".jpg", ".jpeg", ".webp")
@@ -169,6 +173,36 @@ def effective_frames(duration_seconds: int, fps: int = 24) -> int:
     """``round_fps_then_align_modulo``: 17k+5 frames at 24 fps (5 s -> 124)."""
     base = max(5, round(duration_seconds * fps))
     return base + ((5 - base) % 17)
+
+
+# The length control takes whole seconds 4 to 15 (Continuo's control, not the model's limit): the official node takes
+# ``length`` as a frame count snapped up to the same 17k+5 grid, so every grid length from the 4 s take to the 15 s take
+# renders. Whole seconds reach 12 of those 16 lengths; ``frames`` reaches the other four (141, 209, 260, 311).
+DURATION_MIN, DURATION_MAX = 4, 15
+
+
+def frame_lengths(fps: int = 24) -> list[int]:
+    """Every frame count H3 renders inside the length control's range, ascending (107, 124, 141, ... 362 at 24 fps)."""
+    low, high = effective_frames(DURATION_MIN, fps), effective_frames(DURATION_MAX, fps)
+    return [n for n in range(low, high + 1) if effective_frames(n / fps, fps) == n]
+
+
+def duration_for_frames(frames: int, fps: int = 24) -> int:
+    """The whole second that goes with a grid length: the shortest whole second whose take holds it (141 -> 6)."""
+    return next(s for s in range(DURATION_MIN, DURATION_MAX + 1) if effective_frames(s, fps) >= frames)
+
+
+def _take_frames(args: Mapping[str, Any], duration: int) -> int:
+    """The frames a request renders: ``frames`` when given (a grid length that goes with ``duration_seconds``), else the
+    whole second's own take. A wrong ``frames`` is refused in words, never moved to the nearest grid length."""
+    if "frames" not in args:
+        return effective_frames(duration)
+    frames, lengths = args["frames"], frame_lengths()
+    if type(frames) is not int or frames not in lengths:
+        raise _fail("frames must be a length H3 renders: " + ", ".join(map(str, lengths[:-1])) + f" or {lengths[-1]}")
+    if duration_for_frames(frames) != duration:
+        raise _fail(f"frames {frames} goes with duration_seconds {duration_for_frames(frames)}, not {duration}")
+    return frames
 
 
 def _adapt_canvas(width: float, height: float, short_edge: float = BASE_SHORT_EDGE) -> tuple[int, int]:
@@ -340,7 +374,7 @@ def validate_args(target_id: str, args: Mapping[str, Any]) -> dict[str, Any]:
                 error.diagnostic = exc.diagnostic
             raise error from exc
         args = h3k.split_args(args)[0]
-    allowed = SCALAR_KEYS | MEDIA_KEYS[target_id]
+    allowed = SCALAR_KEYS | MEDIA_KEYS[target_id] | OPTIONAL_LENGTH_KEYS
     names = set(args)
     if names - allowed:
         raise _fail("args contain an unknown field: " + ", ".join(sorted(map(str, names - allowed))))
@@ -350,8 +384,8 @@ def validate_args(target_id: str, args: Mapping[str, Any]) -> dict[str, Any]:
     if type(prompt) is not str or not prompt.strip() or PROMPT_SENTINEL in prompt:
         raise _fail("prompt must contain text")
     duration = args["duration_seconds"]
-    if type(duration) is not int or not 4 <= duration <= 15:
-        raise _fail("duration_seconds must be a whole number from 4 to 15")
+    if type(duration) is not int or not DURATION_MIN <= duration <= DURATION_MAX:
+        raise _fail(f"duration_seconds must be a whole number from {DURATION_MIN} to {DURATION_MAX}")
     seed = args["seed"]
     if type(seed) is not int or not 0 <= seed <= 4294967295:
         raise _fail("seed must be a whole number from 0 to 4294967295")
@@ -368,7 +402,7 @@ def validate_args(target_id: str, args: Mapping[str, Any]) -> dict[str, Any]:
     if type(args["scheduler"]) is not str or args["scheduler"] not in SCHEDULERS:
         raise _fail("scheduler is not an approved preset")
 
-    frames = effective_frames(duration)
+    frames = _take_frames(args, duration)
     width, height = canvas(aspect, float(megapixels))
     image, video = IMAGE_SUFFIXES, VIDEO_SUFFIXES
 
@@ -427,6 +461,8 @@ def validate_args(target_id: str, args: Mapping[str, Any]) -> dict[str, Any]:
         "reference_video_sound": [],
         "sound_track": sound_track,
     }
+    if "frames" in args:
+        plan["frames"] = frames
     if camera is not None:
         plan["camera"] = camera
     if controls is not None:
@@ -451,7 +487,31 @@ def validate_args(target_id: str, args: Mapping[str, Any]) -> dict[str, Any]:
         if sound != sorted(set(sound)) or any(not 0 <= i < len(plan["reference_videos"]) for i in sound):
             raise _fail("reference_video_sound must name each reference clip at most once, in order")
         plan["reference_video_sound"] = list(sound)
+        _clip_starts(args, plan)
     return plan
+
+
+def _clip_starts(args: Mapping[str, Any], plan: dict[str, Any]) -> None:
+    """VID-216: ``control_video_start_frame`` and ``reference_video_start_frames`` (one per reference clip) name the
+    source frame each clip is read from. Absent (or all 0) = the first frame, the plan as before."""
+    def start(value: Any, field_name: str) -> int:
+        if type(value) is not int or value < 0:
+            raise _fail(f"{field_name} must be a whole number from 0")
+        return value
+
+    if "control_video_start_frame" in args:
+        if plan["control_video"] is None:
+            raise _fail("control_video_start_frame needs control_video")
+        plan["control_video_start_frame"] = start(args["control_video_start_frame"], "control_video_start_frame")
+    if "reference_video_start_frames" in args:
+        raw = args["reference_video_start_frames"]
+        if type(raw) is not list or len(raw) != len(plan["reference_videos"]):
+            raise _fail("reference_video_start_frames needs one start frame per reference clip")
+        starts = [start(value, f"reference_video_start_frames[{i}]") for i, value in enumerate(raw)]
+        # A clip's own sound plays from the shot's first frame; a sliced picture would drift from it.
+        if any(starts[i] for i in plan["reference_video_sound"]):
+            raise _fail("a reference clip whose sound is used plays from its first frame (its start frame must be 0)")
+        plan["reference_video_start_frames"] = starts
 
 
 def _seconds(value: Any, field_name: str) -> float:
@@ -709,13 +769,19 @@ def media_items(plan: Mapping[str, Any]) -> list[dict[str, Any]]:
                       "source": entry["source"], "frame": entry["frame"], "slot": entry["slot"]})
     for i, value in enumerate(plan["reference_images"]):
         items.append({"key": f"reference_images/{i}", "role": "reference_images", "kind": "image", "fit": "keep", "source": value})
+    starts = plan.get("reference_video_start_frames") or ()
     for i, value in enumerate(plan["reference_videos"]):
         item = {"key": f"reference_videos/{i}", "role": "reference_videos", "kind": "video", "fit": "keep", "source": value}
         if i in plan.get("reference_video_sound", ()):
             item["sound"] = True
+        if i < len(starts) and starts[i]:
+            item["start_frame"] = starts[i]  # VID-216: the pre-fit reads the clip from this source frame
         items.append(item)
     if plan["control_video"] is not None:
-        items.append({"key": "control_video/0", "role": "control_video", "kind": "video", "fit": "cover", "source": plan["control_video"]})
+        item = {"key": "control_video/0", "role": "control_video", "kind": "video", "fit": "cover", "source": plan["control_video"]}
+        if plan.get("control_video_start_frame"):
+            item["start_frame"] = plan["control_video_start_frame"]
+        items.append(item)
     for i, entry in enumerate(plan.get("reference_audios", ())):
         items.append({"key": f"reference_audios/{i}", "role": "reference_audios", "kind": "audio", "fit": "reference",
                       "source": entry["source"], "start": entry["start"], "end": entry["end"], "audio_role": entry["role"]})
@@ -860,6 +926,8 @@ def compile_h3_conditioning_request(
 
     labels = {item["key"]: item["label"] for item in audio_labels(plan)}
     requested = {key: plan[key] for key in ("duration_seconds", "seed", "aspect_ratio", "megapixels", "steps", "sampler_name", "scheduler")}
+    if "frames" in plan:
+        requested["frames"] = plan["frames"]
     if plan.get("camera"):
         requested["camera"] = dict(plan["camera"])
     if plan.get("controls") is not None:
@@ -921,7 +989,7 @@ def live_schema_problem(rule: Mapping[str, Any], info: Mapping[str, Any]) -> str
     """Check one manifest ``live_schema`` rule against a live ``/object_info`` answer.
 
     Autogrow groups are read in the shape ComfyUI 0.41.0 serves them (read
-    live once, 19.10.): ``["COMFY_AUTOGROW_V3", {"template": {"input":
+    live once): ``["COMFY_AUTOGROW_V3", {"template": {"input":
     {"required": {<slot>: [...]}}, "prefix": "ref_image_", "min": 0, "max": 9}}]``:
     prefix and bounds sit inside ``template``.
     """
@@ -1082,6 +1150,8 @@ __all__ = [
     "canvas",
     "compile_h3_conditioning_request",
     "effective_frames",
+    "frame_lengths",
+    "duration_for_frames",
     "conditioning_static_health",
     "keyframe_slots",
     "live_schema_problem",

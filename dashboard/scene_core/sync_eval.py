@@ -10,8 +10,8 @@ runner produces the inputs:
                 13, 14 (inner lips), 61, 291 (mouth corners), 33, 263 (eye corners), same pixel scale.
 * ``audio``     mono float samples, for the speech / music decision.
 
-Every constant below was set on gt g1 (eval/bench RESULTS.md section A, w6-scene measurements in
-eval/scene/); change one only with a new measurement.  Numbers per constant:
+Every constant below was set on gt g1 (the bench results section A, w6-scene measurements in
+the scene bench); change one only with a new measurement.  Numbers per constant:
 
 FOREIGN_Z_MIN 2.4      global curve peak z (peak minus median over std of the lag curve), round 2. Genuine
                        speech >= 2.596 (h3 frozen), 2.873 (h3 shift-4), 3.536 (tp drift); foreign 2.20 (h3)

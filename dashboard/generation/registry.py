@@ -957,7 +957,7 @@ def _register_local(registry: ProviderRegistry) -> None:
 
 def _register_gmi_cloud(registry: ProviderRegistry) -> None:
     # Wan 3.0 through the GMI Cloud request queue (contract:
-    # docs/plans/film-suite-gmi-wan3-contract.md).  Media controls are image,
+    # the GMI provider contract).  Media controls are image,
     # video and audio slots; the backend uploads local files and sends only the
     # hosted model id pinned in gmi_cloud_provider.MODEL_ID.
     wan3_controls = (

@@ -8,7 +8,7 @@ music and render the film. Hermes works in the same project, on the page you hav
 **Start without any model.** Open the Sample film, change the cut and render an MP4. Only ffmpeg is needed for that.
 Script, Cut, beat analysis and Deliver run on the CPU.
 
-**You and Hermes work on the same film.** Hermes gets 212 tools that cover every page, and the open page shows
+**You and Hermes work on the same film.** Hermes gets 214 tools that cover every page, and the open page shows
 what Hermes did. On Script and Cut you can undo each of its changes. Only you can approve a folder for Continuo.
 
 ```
@@ -309,7 +309,7 @@ Thanks to @ShawnCRMer for reporting the missing installer (#1) and for the macOS
 
 ## Talk to Hermes
 
-Continuo gives Hermes 212 `continuo_*` tools that cover all pages. Hermes picks the right ones from a plain
+Continuo gives Hermes 214 `continuo_*` tools that cover all pages. Hermes picks the right ones from a plain
 sentence, and the page you have open shows the result live.
 
 | You say | Hermes uses |
@@ -430,8 +430,11 @@ Issues are welcome at [github.com/realartsbro/continuo/issues](https://github.co
 - your Hermes version (`hermes --version`)
 - the Continuo build: `source_commit` from `BUILD-INFO.json` in the plugin folder
 
-Pull requests are welcome through a fork. This repository is a built tree: the maintainer carries an accepted change
-over into the source, and it comes back here with the next build.
+### Contributing
+
+This branch (`main`) is the built package that Hermes installs. The source code, the tests and the contribution guide
+are on the branch [`dev`](https://github.com/realartsbro/continuo/tree/dev). Pull requests are welcome through a fork, against `dev`:
+[CONTRIBUTING.md](https://github.com/realartsbro/continuo/blob/dev/CONTRIBUTING.md) says how. `main` is generated and never edited by hand.
 
 ### Testing on macOS and Linux
 

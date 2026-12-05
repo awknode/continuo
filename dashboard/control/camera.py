@@ -33,7 +33,7 @@ RANSAC_INLIER_PX = 2.0
 RANSAC_ITERS = 400
 SHAKE = 0.004  # of the frame per sample: above this the shot reads as handheld
 # A pan or tilt under 5 % of the frame over the shot is not named (the original: 3 %). Measured: the residual
-# drift of a locked-off shot on a featureless wall (DancerInRed) is 3.5 % (fs-ctrl CHOICE §5).
+# drift of a locked-off shot on a featureless wall (the dancer clip) is 3.5 % (fs-ctrl CHOICE §5).
 PAN_FLOOR = 0.05
 # A zoom under 6 % (log 0.058) is not named (the original: 4 %). Measured: the same locked-off shot drifts to
 # 1.034-1.041 through the live route (fs-ctrl CHOICE §5).
@@ -269,7 +269,7 @@ def subject_mask(width: int, height: int, people: Sequence[Sequence[Sequence[flo
     edge (feet, shadow and floor reflection move with the subject).
 
     ``people``: per person a list of OpenPose-18 points (x, y, confidence) in 0..1 frame units. The original
-    carves thin capsules round the limbs; measured on DancerInRed (a static camera) those let the corners on
+    carves thin capsules round the limbs; measured on the dancer clip (a static camera) those let the corners on
     the dancer's clothes and floor reflection through and the solve drifted into a tilt (fs-ctrl CHOICE §5)."""
     if not people:
         return None

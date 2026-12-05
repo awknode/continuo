@@ -84,6 +84,7 @@ Write every section label alone on its own line (the server matches whole lines)
 | concept only, look free | `<Subject k> is the premise of <Picture i> ...` | `weak_reference` |
 | motion/performance from a clip onto a new character | `<Subject k> is the walking motion from <Video n>` | `attribute_transfer` |
 | camera path / cut rhythm of a clip | `<Video n> is the camera-movement reference for [Shot 1]` | `weak_reference` or `partially_preserved` `[official example uses weak_reference for pacing]` |
+| Previz blockout (Use as blockout, a normal-pass clip) | `<Video 1> is the camera-movement reference for [Shot 1]: a surface-normal map of a rough grey-box previsualisation of the same place that provides only the camera path and its timing, not its shapes, colours, light or surfaces.` | `weak_reference` - only the camera path and its timing are followed `[house, measured: edge lag 0.06-0.08 s]` |
 | storyboard / composition frame | standalone `<Picture i>` line | `fully_preserved` |
 | voice timbre | server line, or your own `voice-timbre reference for <Subject k> (Sk)` | `reference` |
 | background music | server line | `partially_copy` |

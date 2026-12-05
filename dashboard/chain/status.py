@@ -56,6 +56,8 @@ def take_why(before: Mapping[str, Any] | None, chain: Mapping[str, Any]) -> list
     why: list[str] = []
     if before.get("guide_sha256") != (chain.get("guide") or {}).get("sha256"):
         why.append("guide changed")
+    elif int(before.get("guide_offset_frame") or 0) != D.guide_offset(chain.get("guide")):
+        why.append(f"guide start moved {int(before.get('guide_offset_frame') or 0)} → {D.guide_offset(chain.get('guide'))}")
     then = {m["mark_id"]: m for m in before.get("marks") or ()}
     now = {m["mark_id"]: m for m in chain.get("marks") or ()}
     for mark in chain.get("marks") or ():

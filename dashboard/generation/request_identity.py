@@ -126,12 +126,17 @@ _COMFY_H3_V2_KEYS = frozenset({"steps", "sampler_name", "scheduler"})
 H3_CONDITIONING_MEDIA_KEYS = {
     "minimax-h3-frames-v1": frozenset({"keyframes", "sound_track"}),
     "minimax-h3-references-v1": frozenset({"keyframes", "reference_images", "reference_videos", "control_video",
-                                           "reference_audios", "reference_video_sound", "sound_track"}),
+                                           "reference_audios", "reference_video_sound", "sound_track",
+                                           # VID-216: the source frame a clip is read from; another start = another take
+                                           "control_video_start_frame", "reference_video_start_frames"}),
 }
 H3_CONDITIONING_TARGETS = frozenset(H3_CONDITIONING_MEDIA_KEYS)
 # Camera field (lane w1-h3): the normalized camera and the server-compiled prompt enter
 # the identity together, so the same camera is the same request.
 _H3_CAMERA_IDENTITY_KEYS = frozenset({"camera", "prompt_compiled"})
+# A take length on the model's frame grid (h3_conditioning.OPTIONAL_LENGTH_KEYS): a request without it keeps exactly
+# its earlier identity, one with it is another request.
+_H3_LENGTH_IDENTITY_KEYS = frozenset({"frames"})
 _H3_CAMERA_FIELDS = frozenset({"move", "direction", "amplitude", "speed"})
 # Inspector controls and Generate x N (lane w2-h3ctl): scalars plus the user LoRA list; a request
 # without them keeps exactly its earlier identity.  count/take_index name one take of a batch.
@@ -737,7 +742,7 @@ def _h3_conditioning_args(args: Any, target_id: str) -> dict[str, Any]:
     if not isinstance(args, Mapping):
         raise _invalid("args must be an object")
     allowed = (COMFY_H3_KEYS | _COMFY_H3_V2_KEYS | H3_CONDITIONING_MEDIA_KEYS[target_id] | _H3_CAMERA_IDENTITY_KEYS
-               | _H3_CONTROL_IDENTITY_KEYS | {"loras", "passes", "sigmas"})
+               | _H3_CONTROL_IDENTITY_KEYS | _H3_LENGTH_IDENTITY_KEYS | {"loras", "passes", "sigmas"})
     names = _safe_mapping_keys(args, "args")
     if any(type(name) is not str or name not in allowed for name in names):
         raise _invalid("H3 args contain an unknown key")
@@ -779,6 +784,18 @@ def _h3_conditioning_args(args: Any, target_id: str) -> dict[str, Any]:
         elif name == "reference_video_sound":
             if type(value) is not list or len(value) > _H3_MEDIA_LIMITS["reference_videos"] or any(type(i) is not int or i < 0 for i in value):
                 raise _invalid("args.reference_video_sound must list reference clip indices")
+            result[name] = list(value)
+        elif name == "frames":  # the grid rule is h3_conditioning._take_frames; here only its shape
+            if type(value) is not int or value < 1:
+                raise _invalid("args.frames must be a whole number of frames")
+            result[name] = value
+        elif name == "control_video_start_frame":
+            if type(value) is not int or value < 0:
+                raise _invalid("args.control_video_start_frame must be a whole number from 0")
+            result[name] = value
+        elif name == "reference_video_start_frames":
+            if type(value) is not list or len(value) > _H3_MEDIA_LIMITS["reference_videos"] or any(type(i) is not int or i < 0 for i in value):
+                raise _invalid("args.reference_video_start_frames must list whole numbers from 0")
             result[name] = list(value)
         elif name == "megapixels":
             _megapixels(target_id, value)

@@ -133,6 +133,10 @@ Built; being proven on a real install or finished.
 - Generate shows a live preview during the run with every image model that can (P-H3-Image, Klein, Ideogram and the other catalog workflows), as Krea 2 Create and Qwen Edit do.
 - Replace places the whole new object believably in the picture (not cut off at the selection, hull in the water).
 
+### Video
+
+- Previz to keyframe to render: a 3D preview with its camera is shown inside Continuo (from three.js or from Blender, decided by measurement) and gives keyframes and a camera clip to H3.
+
 ### Hermes can do what the hand does; jobs
 
 - In plain words, Hermes picks the tools itself, changes the project, the artist corrects by hand, Hermes reads the correction back, and one Undo reverts Hermes' step.
@@ -162,4 +166,4 @@ Planned for the release.
 
 ---
 
-166 release musts in the plan; 71 of them are internal working notes and are not listed here.
+166 release musts in the plan; 70 of them are internal working notes and are not listed here.

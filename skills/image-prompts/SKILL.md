@@ -104,7 +104,7 @@ targets 400-500; the 8-step path is untested that long) · FLUX.3 100-350 · Kre
 Edit 6-15 · Ideogram `high_level_description` 20-50 · GPT Image 1-3 sentences for simple frames, a labelled brief for
 complex ones.
 
-**"Cinematic" and hype words.** Avoid them on P-H3-Image (glossy, oversaturated) and Krea 2 (3D-render look); name
+**"Cinematic" and hype words.** Avoid them on P-H3-Image (glossy, oversaturated) and Krea 2 (glossy CG look); name
 the medium instead ("a frame from a feature film", "a 35 mm film still"). H3 video is different: its guide opens
 `[Shot 1] Live-action, cinematic, ...`.
 

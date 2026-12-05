@@ -81,7 +81,7 @@ Rules, all `[official]` unless marked:
 ### How Ideogram's own caption writer fills the fields (copy this style) [official magic prompt v1]
 - `high_level_description`: one long sentence (two at most), at most 50 words, starts with the subject, names the medium
   and overall composition; no "this image shows". Continuo house rule: at least 20 words — terse fragments here rendered
-  the blocked text painted over a real scene [code caption-json.js, live test 2026-11-09].
+  the blocked text painted over a real scene [code caption-json.js, live test].
 - One coherent subject = one `obj` element; parts (limbs, wheels, roof) go in its `desc`. Several subjects = several elements.
 - `desc`: 30-60 words, identity first ("Woman walking on the platform, ..."), then major attributes: people get skin tone,
   hair colour and style, each garment with colour, expression, pose, held prop; objects get shape, material, colour,

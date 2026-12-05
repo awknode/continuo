@@ -195,7 +195,7 @@
   "76": {
     "class_type": "LoadImage",
     "inputs": {
-      "image": "man_in_street.png"
+      "image": "input.png"
     }
   },
   "94": {

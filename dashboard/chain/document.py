@@ -106,15 +106,26 @@ def shot_frame(guide: Mapping[str, Any] | None, guide_frame: int, shot_fps: int,
     return int(round((guide_frame - offset_frame) * shot_fps / fps))
 
 
+def guide_offset(guide: Mapping[str, Any] | None) -> int:
+    """The guide frame the shot starts at (VID-216; a guide stored before has none: its first frame)."""
+    return int((guide or {}).get("offset_frame") or 0)
+
+
 def inputs_of(chain: Mapping[str, Any], shot_fps: int) -> dict[str, Any]:
-    """What a take is made of: guide sha256, the step and per mark (in frame order) its shot frame and picture."""
+    """What a take is made of: guide sha256, the step and per mark (in frame order) its shot frame and picture.
+    A guide read from a later frame adds its start, so a moved slice makes the takes stale; from frame 0 the inputs are
+    exactly those before (a take recorded then stays current)."""
     guide = chain.get("guide")
     marks = sorted(chain.get("marks") or (), key=lambda m: m["frame"])
-    return {
+    offset = guide_offset(guide)
+    inputs = {
         "guide_sha256": guide["sha256"] if guide else None,
         "step": chain.get("step"),
-        "marks": [[shot_frame(guide, m["frame"], shot_fps), (m.get("picture") or {}).get("sha256")] for m in marks],
+        "marks": [[shot_frame(guide, m["frame"], shot_fps, offset), (m.get("picture") or {}).get("sha256")] for m in marks],
     }
+    if offset:
+        inputs["guide_offset_frame"] = offset
+    return inputs
 
 
 def inputs_sha256(chain: Mapping[str, Any], shot_fps: int) -> str:
@@ -123,7 +134,7 @@ def inputs_sha256(chain: Mapping[str, Any], shot_fps: int) -> str:
 
 def take_record(chain: Mapping[str, Any], shot_fps: int) -> dict[str, Any]:
     """The private memory of one take's inputs, readable by status: guide, step and every mark."""
-    return {"guide_sha256": (chain.get("guide") or {}).get("sha256"), "step": chain.get("step"),
+    return {"guide_sha256": (chain.get("guide") or {}).get("sha256"), "guide_offset_frame": guide_offset(chain.get("guide")), "step": chain.get("step"),
             "marks": [{"mark_id": m["mark_id"], "label": m["label"], "frame": m["frame"],
                        "picture_sha256": (m.get("picture") or {}).get("sha256"),
                        "kind": (m.get("picture") or {}).get("kind")} for m in chain.get("marks") or ()]}
@@ -174,8 +185,11 @@ def check_chain(chain: Any, project_id: str) -> dict[str, Any]:
         fail("invalid_chain", "by must be artist or hermes")
     guide = chain["guide"]
     if guide is not None:
-        if not isinstance(guide, dict) or set(guide) != {"path", "media_id", "sha256", "fps", "frames", "width", "height", "label"}:
+        keys = {"path", "media_id", "sha256", "fps", "frames", "width", "height", "label"}
+        if not isinstance(guide, dict) or set(guide) - {"offset_frame"} != keys:
             fail("invalid_chain", "guide has the wrong fields")
+        if "offset_frame" in guide and (type(guide["offset_frame"]) is not int or not 0 < guide["offset_frame"] < guide["frames"]):
+            fail("invalid_chain", "guide offset_frame is not a frame of the guide past frame 0")
         if type(guide["sha256"]) is not str or not SHA_RE.fullmatch(guide["sha256"]) or guide["media_id"] != "file:" + guide["sha256"]:
             fail("invalid_chain", "guide sha256 / media_id are wrong")
         _int(guide["frames"], "guide.frames", 1)

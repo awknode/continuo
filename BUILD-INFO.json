@@ -1,13 +1,13 @@
 {
   "builder_options_removed": {
-    "character": 27,
-    "lora": 17,
-    "outfit": 50,
-    "scene": 25,
-    "shot": 17,
-    "style": 24
+    "character": 0,
+    "lora": 0,
+    "outfit": 0,
+    "scene": 0,
+    "shot": 0,
+    "style": 0
   },
-  "desktop_bytes": 6696037,
+  "desktop_bytes": 6714807,
   "excluded": [
     "__pycache__",
     "dashboard/generation/paid",
@@ -15,10 +15,10 @@
     "tests",
     "README.md"
   ],
-  "files": 501,
+  "files": 515,
   "license": "MIT",
   "requires_hermes": ">=0.22.7",
   "schema": "film-suite.catalog-build/1",
-  "source_commit": "6078036763216758e3f6d5ffb6cb832692cd53cc",
-  "tools": 212
+  "source_commit": "9d0141a78218c32032b717ef8737e6a66f925512",
+  "tools": 214
 }

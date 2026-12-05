@@ -7,7 +7,7 @@ stdin/stdout; the process exits after the job, which releases its GPU memory.  G
 the shared ComfyUI ``GET /queue`` is busy (ComfyUI not running leaves the GPU free), then CPU; device, wall time and nvidia-smi
 memory before/after are recorded per job.
 
-Engine choices (eval/bench/RESULTS.md, binding): sections SongFormer (B1), drums ADTOF
+Engine choices (the bench results, binding): sections SongFormer (B1), drums ADTOF
 Frame_RNN (B2), melody RMVPE on the vocal stem (B3), words Qwen3-ForcedAligner-0.6B with the
 known lyrics (B4); novelty Foote on the beat grid, loudness and silence/risers librosa.
 Never a silent fallback: an absent engine names every track "Not installed", a failing one
@@ -191,7 +191,7 @@ def run_engine(record: dict[str, Any], *, audio_path: str, beats: list[float], s
                "weights": _weights(record)}
     job: dict[str, Any] = {"requested_device": requested, "queue": queue, "nvidia_smi_before_mb": gpu_memory_used_mb()}
     started = time.perf_counter()
-    # The engine's own venv, isolated (engine_process; live 01.11. it imported the backend's NumPy and failed); -B for
+    # The engine's own venv, isolated (engine_process; found live: it imported the backend's NumPy and failed); -B for
     # the PYTHONDONTWRITEBYTECODE that -I ignores.
     env = engine_process.engine_env({"HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1"})
     try:

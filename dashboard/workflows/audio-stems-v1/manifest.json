@@ -70,7 +70,7 @@
    "models": []
   }
  },
- "source": "Local node packs already installed in the artist's ComfyUI (object_info 22.10.2026): audio-separation-nodes-comfyui (AudioSeparation = torchaudio HDEMUCS_HIGH_MUSDB_PLUS, checkpoint already in the torch hub cache) and ComfyUI-MelBandRoFormer (MelBandRoformer_fp16.safetensors present). Pack defaults; outputs saved by core SaveAudio (FLAC).",
+ "source": "Local node packs read from a live ComfyUI's object_info: audio-separation-nodes-comfyui (AudioSeparation = torchaudio HDEMUCS_HIGH_MUSDB_PLUS, checkpoint already in the torch hub cache) and ComfyUI-MelBandRoFormer (MelBandRoformer_fp16.safetensors present). Pack defaults; outputs saved by core SaveAudio (FLAC).",
  "policy": {
   "graph_mutation": "declared_pointers_only",
   "custom_node_install": "never",

@@ -5,7 +5,7 @@ One document per project (state/subtitles.json): ``timelines {<timeline id>: {tr
 [{w, start, end}] (the text's tokens in order, with record frames), edited, by}``. Frames against the cut's rate, so
 SRT / WebVTT times are frame-exact by construction (``frame * den / num`` to the millisecond).
 
-Reference (docs/studies/w23-subs-STUDY.md): Resolve's subtitle track and Create Subtitles from Audio (max characters
+Reference (a design study): Resolve's subtitle track and Create Subtitles from Audio (max characters
 per line, lines, gap), Premiere's Create captions (length, duration, gap, single line / single word), FCP's caption
 clips (move, trim, blade, split); the numbers are the Netflix Timed Text Style Guide's (42 characters, two lines,
 5/6 s - 7 s, 2-frame gap, chaining under 0.5 s, shot changes) with the task's stricter 1 s minimum and 17 cps, and

@@ -397,17 +397,20 @@ def _studio_recipe_envelope(
         envelope["workflow_api_hash"] = workflow_hashes[0]
         envelope["editor_template_hash"] = workflow_hashes[1]
         envelope["effective_frames"] = _manifest_effective_frames(
-            envelope["target_id"], envelope.get("duration_seconds")
+            envelope["target_id"], envelope.get("duration_seconds"), args.get("frames")
         )
+    elif "frames" in args:  # a grid take between two whole seconds records its frames; a whole-second one is unchanged
+        envelope["effective_frames"] = _manifest_effective_frames(envelope["target_id"], envelope.get("duration_seconds"), args["frames"])
     return envelope
 
 
-def _manifest_effective_frames(target_id: str | None, duration_seconds: Any) -> int | None:
+def _manifest_effective_frames(target_id: str | None, duration_seconds: Any, frames: Any = None) -> int | None:
     """Compute the manifest's named duration rule server-side.
 
-    The renderer submits only the requested seconds; the effective frame
-    count is a manifest rule (round_fps_then_align_modulo) and is computed
-    here so the stamp embeds the real value.
+    The renderer submits the requested seconds (and ``frames`` for a grid take
+    between two whole seconds); the effective frame count is a manifest rule
+    (round_fps_then_align_modulo) and is computed here so the stamp embeds the
+    real value. A ``frames`` off that second's grid records none, never a moved one.
     """
     try:
         manifest_path = _comfy_manifest_path(target_id)
@@ -434,8 +437,15 @@ def _manifest_effective_frames(target_id: str | None, duration_seconds: Any) -> 
         minimum_frames = int(effective.get("minimum_frames") or 5)
         modulus = int(effective.get("modulus") or 17)
         remainder = int(effective.get("remainder") or 5)
-        base = max(minimum_frames, round(seconds * fps))
-        return base + ((remainder - base) % modulus)
+        def take(s: float) -> int:
+            base = max(minimum_frames, round(s * fps))
+            return base + ((remainder - base) % modulus)
+        if frames is None:
+            return take(seconds)
+        # a grid length goes with its whole second: above the second before's take, at most its own, not below the range
+        low = take(minimum) if minimum is not None else minimum_frames
+        fits = type(frames) is int and frames % modulus == remainder % modulus and max(low, take(seconds - 1) + 1) <= frames <= take(seconds)
+        return frames if fits else None
     except (OSError, ValueError, TypeError):
         return None
 

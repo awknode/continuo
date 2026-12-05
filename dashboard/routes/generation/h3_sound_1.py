@@ -7,7 +7,7 @@ from __future__ import annotations
 # total and the refusal here are exactly what a submit would do.  Nothing is uploaded.
 _H3_SOUND_SCALARS = {"prompt": "sound check", "seed": 1, "aspect_ratio": "16:9 (Widescreen)", "megapixels": 0.5,
                      "steps": 12, "sampler_name": "er_sde", "scheduler": "beta"}
-_H3_SOUND_KEYS = frozenset({"duration_seconds", "reference_images", "reference_videos", "reference_audios",
+_H3_SOUND_KEYS = frozenset({"duration_seconds", "frames", "reference_images", "reference_videos", "reference_audios",
                             "reference_video_sound", "sound_track"})
 
 
@@ -54,7 +54,7 @@ async def h3_sound_check(request: H3SoundCheckRequest) -> dict[str, Any]:
         return _folder_refusal(exc)
     extra = set(request.args) - _H3_SOUND_KEYS
     if extra:
-        return {"error": "Only the sound fields and duration_seconds are read here", "reason_code": "invalid_request"}
+        return {"error": "Only the sound fields, duration_seconds and frames are read here", "reason_code": "invalid_request"}
     args = {**_H3_SOUND_SCALARS, "duration_seconds": 5, **request.args}
     answer: dict[str, Any] = {"limit_seconds": _h3m_module.AUDIO_TOTAL_SECONDS, "min_seconds": _h3m_module.AUDIO_MIN_SECONDS,
                               "max_seconds": _h3m_module.AUDIO_MAX_SECONDS, "items": [], "total_seconds": 0.0, "problem": None}
@@ -63,9 +63,12 @@ async def h3_sound_check(request: H3SoundCheckRequest) -> dict[str, Any]:
     except _h3c_module.H3ConditioningError as exc:
         # Lane w30-fix3 item 4 (VID-165): a length outside the target's range is a Duration problem, named with its range
         # next to the field (problem_field), never the sound sentence; the sound is then not judged.
-        if "duration_seconds" in str(exc):
+        if str(exc).startswith("duration_seconds"):
             return {**answer, "problem": "Duration must be a whole number from 4 to 15 s", "problem_field": "duration_seconds",
                     "duration_range": {"min": 4, "max": 15}}
+        # A take length off the model's frame grid is a length problem too, said in the backend's words.
+        if str(exc).startswith("frames"):
+            return {**answer, "problem": "Length: " + str(exc), "problem_field": "duration_seconds"}
         # The spans with a typed end are known without reading a file (as validate_args counts them).
         audios = args.get("reference_audios") if isinstance(args.get("reference_audios"), list) else []
         known = sum(float(a["end"]) - float(a.get("start") or 0) for a in audios

@@ -230,7 +230,7 @@
   "key": "audio",
   "extension": ".flac"
  },
- "source": "Saganaki22/ComfyUI-OmniVoice-TTS 0.4.7 live (object_info 21.10.); settings = artist's omnivoice-hoerspiel-pipeline (steps 64, guidance 2.0, speed 0.9); keep_model_loaded false (fs-tf5 RESULT item 8: true keeps ~6 GB RAM per take); voice traits (w41-audio F17): optional choices joined into the node's instruct, the closed vocabulary of upstream omnivoice 0.2.1 utils/voice_design.py (gender, age, pitch, style whisper, English accent, Chinese dialect); all empty = the pinned instruct \"\" (byte-identical graph)",
+ "source": "Saganaki22/ComfyUI-OmniVoice-TTS 0.4.7, read from a live ComfyUI's object_info; settings = a tested omnivoice-voice-pipeline (steps 64, guidance 2.0, speed 0.9); keep_model_loaded false (fs-tf5 RESULT item 8: true keeps ~6 GB RAM per take); voice traits (w41-audio F17): optional choices joined into the node's instruct, the closed vocabulary of upstream omnivoice 0.2.1 utils/voice_design.py (gender, age, pitch, style whisper, English accent, Chinese dialect); all empty = the pinned instruct \"\" (byte-identical graph)",
  "policy": {
   "graph_mutation": "declared_pointers_only",
   "custom_node_install": "never",

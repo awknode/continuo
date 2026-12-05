@@ -20,7 +20,7 @@ VERBS = ("create", "set_guide", "clear_guide", "add_mark", "move_mark", "rename_
          "bind_picture", "unbind_picture", "set_step")
 _ARGS = {
     "create": ({"label"}, {"shot_id"}),
-    "set_guide": ({"path", "approved_roots"}, set()),
+    "set_guide": ({"path", "approved_roots"}, {"offset_frame"}),  # VID-216: the guide frame the shot starts at
     "clear_guide": (set(), set()),
     "add_mark": ({"frame", "label"}, set()),
     "move_mark": ({"mark_id", "frame"}, set()),
@@ -115,10 +115,17 @@ def apply(chain: Mapping[str, Any], bindings: Mapping[str, Any], ops: list[dict[
             roots = op["approved_roots"]
             if type(op["path"]) is not str or not op["path"].strip() or not isinstance(roots, list) or not all(type(r) is str for r in roots):
                 _bad(index, "set_guide needs path (text) and approved_roots (list of folders)")
+            offset = op.get("offset_frame", 0)
+            if type(offset) is not int or offset < 0:
+                _bad(index, "set_guide offset_frame must be a whole number from 0 (the guide frame the shot starts at)")
             try:
                 chain["guide"] = dict(env["probe_guide"](op["path"], roots))
             except D.ChainError as exc:
                 _bad(index, str(exc), exc.code)
+            if offset >= chain["guide"]["frames"]:
+                _bad(index, f"offset_frame {offset} is past the guide's last frame {chain['guide']['frames'] - 1}", "frame_outside_guide")
+            if offset:
+                chain["guide"]["offset_frame"] = offset  # absent = from the first frame (a guide stored before reads the same)
             result["guide"] = {k: chain["guide"][k] for k in ("media_id", "fps", "frames")}
         elif verb == "clear_guide":
             chain["guide"] = None

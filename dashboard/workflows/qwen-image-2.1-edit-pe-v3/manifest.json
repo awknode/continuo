@@ -6,10 +6,10 @@
   "preset": "turbo",
   "provider_id": "comfyui-local",
   "source": {
-    "path": "ComfyUI/user/default/workflows/qwen_image_2_1_edit_PE_v3_v0.1_EDITOR.json",
+    "path": "maintainer Qwen PE v3 workbench graph v0.1",
     "bytes": 59683,
     "sha256": "d6a1ced64231a040f4963f9829fc407547b57e1e47968c211195c9f021f2dac2",
-    "note": "The artist's PE v3 edit workbench (2026-10-02). Node ids and widget values kept; editor-only notes dropped."
+    "note": "The PE v3 edit workbench graph. Node ids and widget values kept; editor-only notes dropped."
   },
   "dropped_editor_nodes": [
     "463",
@@ -102,7 +102,7 @@
     "tiny_vae": "TAEQwenImage21_AcademiaSD.safetensors"
   },
   "workflow": {
-    "api_sha256": "bdb7cf1acd5cef4c10c13ade7958bacbd42adcbf035354bfdd5633fdbaf982f1",
+    "api_sha256": "85aa826d54b868f3cb6cabca239e1d4130e10de17fcd085e5738a15fa863028f",
     "node_count": 26
   }
 }

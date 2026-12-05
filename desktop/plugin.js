@@ -661,7 +661,7 @@ var init_previz_eval = __esm({
   }
 });
 
-// ../../../hermes-agent/node_modules/three/build/three.core.js
+// node_modules/three@0.180.0/build/three.core.js
 function generateUUID() {
   const d0 = Math.random() * 4294967295 | 0;
   const d1 = Math.random() * 4294967295 | 0;
@@ -1688,7 +1688,7 @@ function getTextureTypeByteLength(type) {
 }
 var REVISION, CullFaceNone, CullFaceBack, CullFaceFront, PCFShadowMap, PCFSoftShadowMap, VSMShadowMap, FrontSide, BackSide, DoubleSide, NoBlending, NormalBlending, AdditiveBlending, SubtractiveBlending, MultiplyBlending, CustomBlending, AddEquation, SubtractEquation, ReverseSubtractEquation, MinEquation, MaxEquation, ZeroFactor, OneFactor, SrcColorFactor, OneMinusSrcColorFactor, SrcAlphaFactor, OneMinusSrcAlphaFactor, DstAlphaFactor, OneMinusDstAlphaFactor, DstColorFactor, OneMinusDstColorFactor, SrcAlphaSaturateFactor, ConstantColorFactor, OneMinusConstantColorFactor, ConstantAlphaFactor, OneMinusConstantAlphaFactor, NeverDepth, AlwaysDepth, LessDepth, LessEqualDepth, EqualDepth, GreaterEqualDepth, GreaterDepth, NotEqualDepth, MultiplyOperation, MixOperation, AddOperation, NoToneMapping, LinearToneMapping, ReinhardToneMapping, CineonToneMapping, ACESFilmicToneMapping, CustomToneMapping, AgXToneMapping, NeutralToneMapping, UVMapping, CubeReflectionMapping, CubeRefractionMapping, EquirectangularReflectionMapping, EquirectangularRefractionMapping, CubeUVReflectionMapping, RepeatWrapping, ClampToEdgeWrapping, MirroredRepeatWrapping, NearestFilter, NearestMipmapNearestFilter, NearestMipmapLinearFilter, LinearFilter, LinearMipmapNearestFilter, LinearMipmapLinearFilter, UnsignedByteType, ByteType, ShortType, UnsignedShortType, IntType, UnsignedIntType, FloatType, HalfFloatType, UnsignedShort4444Type, UnsignedShort5551Type, UnsignedInt248Type, UnsignedInt5999Type, UnsignedInt101111Type, AlphaFormat, RGBFormat, RGBAFormat, DepthFormat, DepthStencilFormat, RedFormat, RedIntegerFormat, RGFormat, RGIntegerFormat, RGBAIntegerFormat, RGB_S3TC_DXT1_Format, RGBA_S3TC_DXT1_Format, RGBA_S3TC_DXT3_Format, RGBA_S3TC_DXT5_Format, RGB_PVRTC_4BPPV1_Format, RGB_PVRTC_2BPPV1_Format, RGBA_PVRTC_4BPPV1_Format, RGBA_PVRTC_2BPPV1_Format, RGB_ETC1_Format, RGB_ETC2_Format, RGBA_ETC2_EAC_Format, RGBA_ASTC_4x4_Format, RGBA_ASTC_5x4_Format, RGBA_ASTC_5x5_Format, RGBA_ASTC_6x5_Format, RGBA_ASTC_6x6_Format, RGBA_ASTC_8x5_Format, RGBA_ASTC_8x6_Format, RGBA_ASTC_8x8_Format, RGBA_ASTC_10x5_Format, RGBA_ASTC_10x6_Format, RGBA_ASTC_10x8_Format, RGBA_ASTC_10x10_Format, RGBA_ASTC_12x10_Format, RGBA_ASTC_12x12_Format, RGBA_BPTC_Format, RGB_BPTC_SIGNED_Format, RGB_BPTC_UNSIGNED_Format, RED_RGTC1_Format, SIGNED_RED_RGTC1_Format, RED_GREEN_RGTC2_Format, SIGNED_RED_GREEN_RGTC2_Format, InterpolateDiscrete, InterpolateLinear, InterpolateSmooth, ZeroCurvatureEnding, ZeroSlopeEnding, WrapAroundEnding, BasicDepthPacking, RGBADepthPacking, TangentSpaceNormalMap, ObjectSpaceNormalMap, NoColorSpace, SRGBColorSpace, LinearSRGBColorSpace, LinearTransfer, SRGBTransfer, KeepStencilOp, AlwaysStencilFunc, NeverCompare, LessCompare, EqualCompare, LessEqualCompare, GreaterCompare, NotEqualCompare, GreaterEqualCompare, AlwaysCompare, StaticDrawUsage, GLSL3, WebGLCoordinateSystem, WebGPUCoordinateSystem, EventDispatcher, _lut, DEG2RAD, RAD2DEG, Vector2, Quaternion, Vector3, _vector$c, _quaternion$4, Matrix3, _m3, _cache, LINEAR_REC709_TO_XYZ, XYZ_TO_LINEAR_REC709, ColorManagement, _canvas, ImageUtils, _sourceId, Source, _textureId, _tempVec3, Texture, Vector4, RenderTarget, WebGLRenderTarget, DataArrayTexture, Data3DTexture, Box3, _points, _vector$b, _box$4, _v0$2, _v1$7, _v2$4, _f0, _f1, _f2, _center, _extents, _triangleNormal, _testAxis, _box$3, _v1$6, _v2$3, Sphere, _vector$a, _segCenter, _segDir, _diff, _edge1, _edge2, _normal$1, Ray, Matrix4, _v1$5, _m1$2, _zero, _one, _x, _y, _z, _matrix$2, _quaternion$3, Euler, Layers, _object3DId, _v1$4, _q1, _m1$1, _target, _position$3, _scale$2, _quaternion$2, _xAxis, _yAxis, _zAxis, _addedEvent, _removedEvent, _childaddedEvent, _childremovedEvent, Object3D, _v0$1, _v1$3, _v2$2, _v3$2, _vab, _vac, _vbc, _vap, _vbp, _vcp, _v40, _v41, _v42, Triangle, _colorKeywords, _hslA, _hslB, Color, _color, _materialId, Material, MeshBasicMaterial, _vector$9, _vector2$1, _id$2, BufferAttribute, Uint16BufferAttribute, Uint32BufferAttribute, Float32BufferAttribute, _id$1, _m1, _obj, _offset, _box$2, _boxMorphTargets, _vector$8, BufferGeometry, _inverseMatrix$3, _ray$3, _sphere$6, _sphereHitAt, _vA$1, _vB$1, _vC$1, _tempA, _morphA, _intersectionPoint, _intersectionPointWorld, Mesh, BoxGeometry, UniformsUtils, default_vertex, default_fragment, ShaderMaterial, Camera, _v3$1, _minTarget, _maxTarget, PerspectiveCamera, fov, aspect, CubeCamera, CubeTexture, WebGLCubeRenderTarget, Group, _moveEvent, WebXRController, Fog, Scene, InterleavedBuffer, _vector$7, InterleavedBufferAttribute, SpriteMaterial, _geometry, _intersectPoint, _worldScale, _mvPosition, _alignedPosition, _rotatedPosition, _viewWorldMatrix, _vA, _vB, _vC, _uvA, _uvB, _uvC, Sprite, DataTexture, InstancedBufferAttribute, _instanceLocalMatrix, _instanceWorldMatrix, _instanceIntersects, _box3, _identity, _mesh$1, _sphere$4, InstancedMesh, _vector1, _vector2, _normalMatrix, Plane, _sphere$3, _defaultSpriteCenter, _vector$6, Frustum, LineBasicMaterial, _vStart, _vEnd, _inverseMatrix$1, _ray$1, _sphere$1, _intersectPointOnRay, _intersectPointOnSegment, Line, CanvasTexture, DepthTexture, ExternalTexture, CapsuleGeometry, CylinderGeometry, ConeGeometry, PolyhedronGeometry, Curve, EllipseCurve, ArcCurve, tmp, px, py, pz, CatmullRomCurve3, CubicBezierCurve, CubicBezierCurve3, LineCurve, LineCurve3, QuadraticBezierCurve, QuadraticBezierCurve3, SplineCurve, Curves, CurvePath, Path, Shape, Earcut, ShapeUtils, ExtrudeGeometry, WorldUVGenerator, IcosahedronGeometry, PlaneGeometry, SphereGeometry, TorusGeometry, MeshStandardMaterial, MeshNormalMaterial, MeshDepthMaterial, MeshDistanceMaterial, Interpolant, CubicInterpolant, LinearInterpolant, DiscreteInterpolant, KeyframeTrack, BooleanKeyframeTrack, ColorKeyframeTrack, NumberKeyframeTrack, QuaternionLinearInterpolant, QuaternionKeyframeTrack, StringKeyframeTrack, VectorKeyframeTrack, LoadingManager, DefaultLoadingManager, Loader, Light, HemisphereLight, _projScreenMatrix$1, _lightPositionWorld$1, _lookTarget$1, LightShadow, SpotLightShadow, SpotLight, _projScreenMatrix, _lightPositionWorld, _lookTarget, PointLightShadow, PointLight, OrthographicCamera, DirectionalLightShadow, DirectionalLight, ArrayCamera, _RESERVED_CHARS_RE, _reservedRe, _wordChar, _wordCharOrDot, _directoryRe, _nodeRe, _objectRe, _propertyRe, _trackRe, _supportedObjectNames, Composite, PropertyBinding, _controlInterpolantsResultBuffer, _matrix, Raycaster;
 var init_three_core = __esm({
-  "../../../hermes-agent/node_modules/three/build/three.core.js"() {
+  "node_modules/three@0.180.0/build/three.core.js"() {
     /**
      * @license
      * Copyright 2010-2025 Three.js Authors
@@ -20237,7 +20237,7 @@ var init_three_core = __esm({
   }
 });
 
-// ../../../hermes-agent/node_modules/three/build/three.module.js
+// node_modules/three@0.180.0/build/three.module.js
 function WebGLAnimation() {
   let context = null;
   let isAnimating = false;
@@ -26961,7 +26961,7 @@ function WebGLUniformsGroups(gl, info, capabilities, state) {
 }
 var alphahash_fragment, alphahash_pars_fragment, alphamap_fragment, alphamap_pars_fragment, alphatest_fragment, alphatest_pars_fragment, aomap_fragment, aomap_pars_fragment, batching_pars_vertex, batching_vertex, begin_vertex, beginnormal_vertex, bsdfs, iridescence_fragment, bumpmap_pars_fragment, clipping_planes_fragment, clipping_planes_pars_fragment, clipping_planes_pars_vertex, clipping_planes_vertex, color_fragment, color_pars_fragment, color_pars_vertex, color_vertex, common, cube_uv_reflection_fragment, defaultnormal_vertex, displacementmap_pars_vertex, displacementmap_vertex, emissivemap_fragment, emissivemap_pars_fragment, colorspace_fragment, colorspace_pars_fragment, envmap_fragment, envmap_common_pars_fragment, envmap_pars_fragment, envmap_pars_vertex, envmap_vertex, fog_vertex, fog_pars_vertex, fog_fragment, fog_pars_fragment, gradientmap_pars_fragment, lightmap_pars_fragment, lights_lambert_fragment, lights_lambert_pars_fragment, lights_pars_begin, envmap_physical_pars_fragment, lights_toon_fragment, lights_toon_pars_fragment, lights_phong_fragment, lights_phong_pars_fragment, lights_physical_fragment, lights_physical_pars_fragment, lights_fragment_begin, lights_fragment_maps, lights_fragment_end, logdepthbuf_fragment, logdepthbuf_pars_fragment, logdepthbuf_pars_vertex, logdepthbuf_vertex, map_fragment, map_pars_fragment, map_particle_fragment, map_particle_pars_fragment, metalnessmap_fragment, metalnessmap_pars_fragment, morphinstance_vertex, morphcolor_vertex, morphnormal_vertex, morphtarget_pars_vertex, morphtarget_vertex, normal_fragment_begin, normal_fragment_maps, normal_pars_fragment, normal_pars_vertex, normal_vertex, normalmap_pars_fragment, clearcoat_normal_fragment_begin, clearcoat_normal_fragment_maps, clearcoat_pars_fragment, iridescence_pars_fragment, opaque_fragment, packing, premultiplied_alpha_fragment, project_vertex, dithering_fragment, dithering_pars_fragment, roughnessmap_fragment, roughnessmap_pars_fragment, shadowmap_pars_fragment, shadowmap_pars_vertex, shadowmap_vertex, shadowmask_pars_fragment, skinbase_vertex, skinning_pars_vertex, skinning_vertex, skinnormal_vertex, specularmap_fragment, specularmap_pars_fragment, tonemapping_fragment, tonemapping_pars_fragment, transmission_fragment, transmission_pars_fragment, uv_pars_fragment, uv_pars_vertex, uv_vertex, worldpos_vertex, vertex$h, fragment$h, vertex$g, fragment$g, vertex$f, fragment$f, vertex$e, fragment$e, vertex$d, fragment$d, vertex$c, fragment$c, vertex$b, fragment$b, vertex$a, fragment$a, vertex$9, fragment$9, vertex$8, fragment$8, vertex$7, fragment$7, vertex$6, fragment$6, vertex$5, fragment$5, vertex$4, fragment$4, vertex$3, fragment$3, vertex$2, fragment$2, vertex$1, fragment$1, ShaderChunk, UniformsLib, ShaderLib, _rgb, _e1$1, _m1$12, LOD_MIN, EXTRA_LOD_SIGMA, MAX_SAMPLES, _flatCamera, _clearColor, _oldTarget, _oldActiveCubeFace, _oldActiveMipmapLevel, _oldXrEnabled, PHI, INV_PHI, _axisDirections, _origin, PMREMGenerator, emptyTexture, emptyShadowTexture, emptyArrayTexture, empty3dTexture, emptyCubeTexture, arrayCacheF32, arrayCacheI32, mat4array, mat3array, mat2array, SingleUniform, PureArrayUniform, StructuredUniform, RePathPart, WebGLUniforms, COMPLETION_STATUS_KHR, programIdCount, _m0, _v0, includePattern, shaderChunkMap, unrollLoopPattern, _id, WebGLShaderCache, WebGLShaderStage, nextVersion, vertex, fragment, reversedFuncs, _occlusion_vertex, _occlusion_fragment, WebXRDepthSensing, WebXRManager, _e1, _m12, WebGLRenderer;
 var init_three_module = __esm({
-  "../../../hermes-agent/node_modules/three/build/three.module.js"() {
+  "node_modules/three@0.180.0/build/three.module.js"() {
     init_three_core();
     init_three_core();
     /**
@@ -31490,7 +31490,7 @@ var init_previz_render = __esm({
   }
 });
 
-// ../../../hermes-agent/node_modules/@marijn/find-cluster-break/src/index.js
+// node_modules/@marijn/find-cluster-break@1.0.4/src/index.js
 function isExtendingChar(code2) {
   if (code2 < 768) return false;
   for (let from = 0, to = rangeFrom.length; ; ) {
@@ -31557,7 +31557,7 @@ function codePointSize(code2) {
 }
 var rangeFrom, rangeTo, ZWJ;
 var init_src = __esm({
-  "../../../hermes-agent/node_modules/@marijn/find-cluster-break/src/index.js"() {
+  "node_modules/@marijn/find-cluster-break@1.0.4/src/index.js"() {
     rangeFrom = [];
     rangeTo = [];
     (() => {
@@ -31569,7 +31569,7 @@ var init_src = __esm({
   }
 });
 
-// ../../../hermes-agent/node_modules/@codemirror/state/dist/index.js
+// node_modules/@codemirror/state@6.7.6/dist/index.js
 function textLength(text2) {
   let length = -1;
   for (let line of text2)
@@ -32191,7 +32191,7 @@ function findColumn(string2, col, tabSize, strict) {
 }
 var Text, TextLeaf, TextNode, RawTextCursor, PartialTextCursor, LineCursor, Line2, DefaultSplit, MapMode, ChangeDesc, ChangeSet, SectionIter, SelectionRange, EditorSelection, nextID, Facet, FacetProvider, initField, StateField, Prec_, Prec, PrecExtension, Compartment, CompartmentInstance, Configuration, languageData, allowMultipleSelections, lineSeparator, changeFilter, transactionFilter, transactionExtender, readOnly, Annotation, AnnotationType, StateEffectType, StateEffect, Transaction, none, CharCategory, nonASCIISingleCaseWordChar, wordChar, EditorState, RangeValue, Range, Chunk, RangeSet, RangeSetBuilder, LayerCursor, HeapCursor, SpanCursor;
 var init_dist = __esm({
-  "../../../hermes-agent/node_modules/@codemirror/state/dist/index.js"() {
+  "node_modules/@codemirror/state@6.7.6/dist/index.js"() {
     init_src();
     Text = class _Text {
       /**
@@ -34980,10 +34980,10 @@ var init_dist = __esm({
   }
 });
 
-// ../../../hermes-agent/node_modules/style-mod/src/style-mod.js
+// node_modules/style-mod@4.1.4/src/style-mod.js
 var C2, COUNT, SET, top, StyleModule, adoptedSet, StyleSet;
 var init_style_mod = __esm({
-  "../../../hermes-agent/node_modules/style-mod/src/style-mod.js"() {
+  "node_modules/style-mod@4.1.4/src/style-mod.js"() {
     C2 = "ͼ";
     COUNT = typeof Symbol == "undefined" ? "__" + C2 : Symbol.for(C2);
     SET = typeof Symbol == "undefined" ? "__styleSet" + Math.floor(Math.random() * 1e8) : /* @__PURE__ */ Symbol("styleSet");
@@ -35121,7 +35121,7 @@ var init_style_mod = __esm({
   }
 });
 
-// ../../../hermes-agent/node_modules/w3c-keyname/index.js
+// node_modules/w3c-keyname@2.2.8/index.js
 function keyName(event) {
   var ignoreKey = mac && event.metaKey && event.shiftKey && !event.ctrlKey && !event.altKey || ie && event.shiftKey && event.key && event.key.length == 1 || event.key == "Unidentified";
   var name2 = !ignoreKey && event.key || (event.shiftKey ? shift : base)[event.keyCode] || event.key || "Unidentified";
@@ -35135,7 +35135,7 @@ function keyName(event) {
 }
 var base, shift, mac, ie, i, i, i, code;
 var init_w3c_keyname = __esm({
-  "../../../hermes-agent/node_modules/w3c-keyname/index.js"() {
+  "node_modules/w3c-keyname@2.2.8/index.js"() {
     base = {
       8: "Backspace",
       9: "Tab",
@@ -35228,13 +35228,13 @@ var init_w3c_keyname = __esm({
   }
 });
 
-// ../../../hermes-agent/node_modules/crelt/index.js
+// node_modules/crelt@1.0.7/index.js
 var init_crelt = __esm({
-  "../../../hermes-agent/node_modules/crelt/index.js"() {
+  "node_modules/crelt@1.0.7/index.js"() {
   }
 });
 
-// ../../../hermes-agent/node_modules/@codemirror/view/dist/index.js
+// node_modules/@codemirror/view@6.43.14/dist/index.js
 function combineAttrs(source, target) {
   for (let name2 in source) {
     if (name2 == "class" && target.class)
@@ -37381,7 +37381,7 @@ function rm(node) {
 }
 var nav, doc, ie_edge, ie_upto10, ie_11up, ie2, gecko, chrome, webkit, safari, ios, browser, noAttrs, WidgetType, BlockType, Decoration, MarkDecoration, LineDecoration, PointDecoration, BlockWrapper, isElt, isText, DOMSelectionState, preventScrollSupported, scratchRange, DOMPos, Direction, LTR, RTL, LowTypes, ArabicTypes, Brackets, BracketStack, BidiRE, BidiSpan, types, movedOver, clickAddsSelectionRange, dragMovesSelection$1, mouseSelectionStyle, exceptionSink, updateListener, inputHandler, focusChangeEffect, clipboardInputFilter, clipboardOutputFilter, perLineTextDirection, nativeSelectionHidden, scrollHandler, ScrollTarget, scrollIntoView, setEditContextFormatting, editable, nextPluginID, viewPlugin, ViewPlugin, PluginInstance, editorAttributes, contentAttributes, decorations, blockWrappers, outerDecorations, atomicRanges, bidiIsolatedRanges, scrollMargins, styleModule, ChangedRange, ViewUpdate, noChildren, Tile, CompositeTile, DocTile, BlockWrapperTile, LineTile, MarkTile, TextTile, WidgetTile, WidgetBufferTile, TilePointer, OpenWrapper, TileBuilder, TextStream, buckets, TileCache, TileUpdate, lineBaseAttrs, NullWidget, BreakWidget, DocView, DecorationComparator$1, WrapperComparator, BlockGapWidget, PosAssoc, InlineCoordsScan, LineBreakPlaceholder, DOMReader, DOMPoint, DOMChange, InputState, PendingKeys, EmacsyPendingKeys, modifierCodes, dragScrollMargin, MouseSelection, handlers, observers, brokenClipboardAPI, BadMouseDetail, lastMouseDown, lastMouseDownCount, lastMouseDownTime, lastLinewiseCopy, isFocusChange, appliedFirefoxHack, wrappingWhiteSpace, heightChangeFlag, HeightOracle, MeasuredHeights, BlockInfo, QueryType, Epsilon, HeightMap, SpaceDeco, HeightMapBlock, HeightMapText, HeightMapGap, HeightMapBranch, relevantWidgetHeight, NodeBuilder, DecorationComparator2, LineGap, LineGapWidget, ViewState, Viewport, IdScaler, BigScaler, theme, darkTheme, baseThemeID, baseLightID, baseDarkID, lightDarkIDs, baseTheme$1, observeOptions, useCharData, DOMObserver, EditContextManager, EditorView, MaxBidiLine, BadMeasure, CachedOrder, currentPlatform, handleKeyEvents, keymap, Keymaps, storedPrefix, PrefixTimeout, currentKeyEvent, RectangleMarker, LayerView, layerOrder, drawMainRange, selectionBg, hideNativeSelection, UnicodeRegexpSupport, baseTheme, panelConfig, panelPlugin, PanelGroup, showPanel, GutterMarker;
 var init_dist2 = __esm({
-  "../../../hermes-agent/node_modules/@codemirror/view/dist/index.js"() {
+  "node_modules/@codemirror/view@6.43.14/dist/index.js"() {
     init_dist();
     init_style_mod();
     init_w3c_keyname();
@@ -44134,7 +44134,7 @@ var init_dist2 = __esm({
   }
 });
 
-// ../../../hermes-agent/node_modules/@lezer/common/dist/index.js
+// node_modules/@lezer/common@1.5.3/dist/index.js
 function checkSide(side, pos2, from, to) {
   switch (side) {
     case -2:
@@ -44498,7 +44498,7 @@ function balanceRange(balanceType, children, positions, from, to, start, length,
 }
 var DefaultBufferLength, nextPropID, Range2, NodeProp, MountedTree, noProps, NodeType, CachedNode, CachedInnerNode, IterMode, Tree, FlatBufferCursor, TreeBuffer, BaseNode, TreeNode, BufferContext, BufferNode, StackIterator, TreeCursor, nodeSizeCache, TreeFragment, Parser, StringInput, stoppedInner;
 var init_dist3 = __esm({
-  "../../../hermes-agent/node_modules/@lezer/common/dist/index.js"() {
+  "node_modules/@lezer/common@1.5.3/dist/index.js"() {
     DefaultBufferLength = 1024;
     nextPropID = 0;
     Range2 = class {
@@ -45726,7 +45726,7 @@ var init_dist3 = __esm({
   }
 });
 
-// ../../../hermes-agent/node_modules/@lezer/highlight/dist/index.js
+// node_modules/@lezer/highlight@1.2.5/dist/index.js
 function sameArray2(a, b) {
   return a.length == b.length && a.every((x, i2) => x == b[i2]);
 }
@@ -45807,7 +45807,7 @@ function tagHighlighter(tags2, options) {
 }
 var nextTagID, Tag, nextModifierID, Modifier, ruleNodeProp, Rule, t, comment, name, typeName, propertyName, literal, string, number, content, heading, keyword, operator, punctuation, bracket, meta, tags, classHighlighter;
 var init_dist4 = __esm({
-  "../../../hermes-agent/node_modules/@lezer/highlight/dist/index.js"() {
+  "node_modules/@lezer/highlight@1.2.5/dist/index.js"() {
     init_dist3();
     nextTagID = 0;
     Tag = class _Tag {
@@ -46356,7 +46356,7 @@ var init_dist4 = __esm({
   }
 });
 
-// ../../../hermes-agent/node_modules/@codemirror/language/dist/index.js
+// node_modules/@codemirror/language@6.13.1/dist/index.js
 function topNodeAt(state, pos2, side) {
   let topLang = state.facet(language), tree = syntaxTree(state).topNode;
   if (!topLang || topLang.allowsNesting) {
@@ -46603,7 +46603,7 @@ function createTokenType(extra, tagStr) {
 }
 var _a, languageDataProp, sublanguageProp, Language, DocInput, currentContext, ParseContext, LanguageState, requestIdle, isInputPending, parseWorker, language, indentService, indentUnit, IndentContext, indentNodeProp, TreeIndentContext, HighlightStyle, defaultHighlightStyle, DefaultScanDist, DefaultBrackets, bracketMatchingHandle, noTokens, typeArray, warned, byTag, defaultTable, marks;
 var init_dist5 = __esm({
-  "../../../hermes-agent/node_modules/@codemirror/language/dist/index.js"() {
+  "node_modules/@codemirror/language@6.13.1/dist/index.js"() {
     init_dist3();
     init_dist();
     init_dist2();
@@ -47387,7 +47387,7 @@ var init_dist5 = __esm({
   }
 });
 
-// ../../../hermes-agent/node_modules/@codemirror/commands/dist/index.js
+// node_modules/@codemirror/commands@6.11.1/dist/index.js
 function command(f2, option) {
   return ({ state, dispatch }) => {
     if (state.readOnly)
@@ -47968,7 +47968,7 @@ function changeBySelectedLine(state, f2) {
 }
 var toggleComment, toggleLineComment, toggleBlockComment, toggleBlockCommentByLine, SearchMargin, fromHistory, isolateHistory, invertedEffects, historyConfig, historyField_, undo, redo, undoSelection, redoSelection, undoDepth, redoDepth, HistEvent, none2, MaxSelectionsPerEvent, joinableUserEvent, HistoryState, historyKeymap, cursorCharLeft, cursorCharRight, cursorGroupLeft, cursorGroupRight, segmenter, cursorSyntaxLeft, cursorSyntaxRight, cursorLineUp, cursorLineDown, cursorPageUp, cursorPageDown, cursorLineBoundaryForward, cursorLineBoundaryBackward, cursorLineBoundaryLeft, cursorLineBoundaryRight, cursorLineStart, cursorLineEnd, cursorMatchingBracket, selectCharLeft, selectCharRight, selectGroupLeft, selectGroupRight, selectSyntaxLeft, selectSyntaxRight, selectLineUp, selectLineDown, selectPageUp, selectPageDown, selectLineBoundaryForward, selectLineBoundaryBackward, selectLineBoundaryLeft, selectLineBoundaryRight, selectLineStart, selectLineEnd, cursorDocStart, cursorDocEnd, selectDocStart, selectDocEnd, selectAll, selectLine, selectParentSyntax, addCursorAbove, addCursorBelow, simplifySelection, deleteByChar, deleteCharBackward, deleteCharForward, deleteByGroup, deleteGroupBackward, deleteGroupForward, deleteToLineEnd, deleteLineBoundaryBackward, deleteLineBoundaryForward, splitLine, transposeChars, moveLineUp, moveLineDown, copyLineUp, copyLineDown, deleteLine, insertNewlineAndIndent, insertBlankLine, indentSelection, indentMore, indentLess, toggleTabFocusMode, emacsStyleKeymap, standardKeymap, defaultKeymap;
 var init_dist6 = __esm({
-  "../../../hermes-agent/node_modules/@codemirror/commands/dist/index.js"() {
+  "node_modules/@codemirror/commands@6.11.1/dist/index.js"() {
     init_dist();
     init_dist2();
     init_dist5();
@@ -49631,7 +49631,7 @@ var init_layout = __esm({
       // Anchored to the heading's own left edge (the paper margin is >= 2ch at every width, decision 15; --sp-ml is a cqw
       // expression and resolves against another container inside a line): 1.6ch at most + .3ch gap always fits. No `top`:
       // like .sp-snum it keeps its static position on the text line (top would count from the space-before padding).
-      // p14-sam (HER-050): the mark (--fw-hmark, 14 px since 02.11.) sits in the paper's left margin, its right edge .5ch before the
+      // p14-sam (HER-050): the mark (--fw-hmark, 14 px) sits in the paper's left margin, its right edge .5ch before the
       // heading text (it touched "EXT." before), centred on the heading's text line, when the margin holds the left scene
       // number, a .3ch gap and the mark (--sp-hneed); in a narrower margin it sits in the heading's space before instead,
       // at the heading's x, its bottom .75ch above the text (the glyph box overhangs the 1em line). The switch is a CSS step: clamp(lo, (room - need) * 1000, hi).
@@ -51500,6 +51500,7 @@ var normalizeStatus = (status) => {
   return legacy[value] || value.toLowerCase();
 };
 var isActive = (job) => normalizeStatus(job && job.status) === "ready" ? !Boolean(job && job.savedPath) : !TERMINAL.has(normalizeStatus(job && job.status));
+var countsAsLive = (job) => isActive(job) && !(job && job.cancelPending === true);
 var isFailed = (job) => FAILED.has(normalizeStatus(job && job.status));
 var outcomeFor = (status, savedPath) => {
   const value = normalizeStatus(status);
@@ -51545,8 +51546,11 @@ function canCancelJob(job) {
   const status = job.status.trim().toLowerCase();
   const studioJobId = typeof job.id === "string" ? job.id : "";
   const providerJobId = typeof job.providerJobId === "string" ? job.providerJobId : "";
-  return studioJobId === studioJobId.trim() && studioJobId.startsWith("studio:") && Boolean(studioJobId.slice("studio:".length).trim()) && targetDescriptor(job.providerId, job.targetId)?.capabilities?.cancel === true && providerJobId === providerJobId.trim() && // Lane w46-a7 (VID-172): a take waiting in the backend's video line has no engine job yet; leaving the line cancels it.
-  (Boolean(providerJobId) && (status === "queued" || status === "running") || !providerJobId && status === "waiting");
+  return (
+    // A take whose cancel is kept but not settled was already stopped: there is nothing to stop again.
+    job.cancelPending !== true && studioJobId === studioJobId.trim() && studioJobId.startsWith("studio:") && Boolean(studioJobId.slice("studio:".length).trim()) && targetDescriptor(job.providerId, job.targetId)?.capabilities?.cancel === true && providerJobId === providerJobId.trim() && // Lane w46-a7 (VID-172): a take waiting in the backend's video line has no engine job yet; leaving the line cancels it.
+    (Boolean(providerJobId) && (status === "queued" || status === "running") || !providerJobId && status === "waiting")
+  );
 }
 function jobTitle(filename, sequence) {
   return basename(String(filename || "").trim()) || `Clip ${sequence}`;
@@ -53156,8 +53160,7 @@ function compileKrea2Prompt(catalog, selections, intent) {
   const nousGirlWording = isNousGirlKey(selections.character) || !picked.character ? [] : ["shot", "outfit", "scene", "style"].filter((axis) => picked[axis] && picked[axis].written_for_nous_girl).map(imageAxisLabel);
   return { prompt: segments.map((part) => part.text).join("").trim(), segments, omitted, nousGirlWording };
 }
-var IMAGE_LABEL_EN = {};
-var imageOptionLabel = (option) => option ? option.neutral ? "None" : IMAGE_LABEL_EN[option.label] || option.label : "";
+var imageOptionLabel = (option) => option ? option.neutral ? "None" : option.label_en || option.label : "";
 var joinWithAnd = (items) => items.length <= 1 ? items.join("") : items.slice(0, -1).join(", ") + " and " + items[items.length - 1];
 
 // desktop/film-suite/src/shared/ui/components/workstation.js
@@ -53287,7 +53290,7 @@ var FW_ICONS = {
   "play-io": '<path d="M5 5v14M19 5v14"/><path d="M9.5 8.5v7l5.5-3.5z" fill="currentColor"/>',
   "metronome": '<path d="M9.5 3h5l3.5 18H6z"/><path d="M12 16l5-9"/><path d="M8 16h8"/><circle cx="14.6" cy="11.3" r="1.5" fill="currentColor" stroke="none"/>',
   "wand": '<path d="M4 20L15 9"/><path d="M14 6l1-2 1 2 2 1-2 1-1 2-1-2-2-1z"/><path d="M19 12.5l.5-1 .5 1 1 .5-1 .5-.5 1-.5-1-1-.5z"/>',
-  // Lane w39-p2-icons (docs/studies/w39-icons-STUDY.md, the artist's Cut / Video notes): glyphs an editor names without
+  // Lane w39-p2-icons (a design study, the artist's Cut / Video notes): glyphs an editor names without
   // a tooltip, drawn in this house style from the shared NLE conventions (no vendor artwork): Select = cursor, Trim = edit
   // point ][, Blade = notched razor, Slip = content moves inside the clip, Slide = the clip moves between its edges, zoom =
   // magnifier, Show in folder = folder + out arrow, Open large = expand arrows, Open in Media = the library. One glyph, one meaning.
@@ -61937,9 +61940,10 @@ function useShootValidation(ctx) {
   useEffect(() => {
     ctx.jobsRef.current = ctx.jobs;
   }, [ctx.jobs]);
+  const liveCount = activeJobs.filter(countsAsLive).length + ctx.pending.length;
   useEffect(() => {
-    $activeJobs.set(activeJobs.length + ctx.pending.length);
-  }, [activeJobs.length, ctx.pending.length]);
+    $activeJobs.set(liveCount);
+  }, [liveCount]);
   useEffect(() => () => $activeJobs.set(0), []);
   useEffect(() => {
     const listed = ctx.tab === "jobs" && ctx.jobs.length;
@@ -62196,7 +62200,7 @@ var FSM_ROLE_WORDS = { ...CATALOG_ROLE_WORDS, input_video: "Continue or edit" };
 var FSM_UNITS = { image: "pictures", video: "clips", audio: "sounds" };
 var FSM_CLIP_NOTE = "The take continues or edits this clip; total ≤ 30 s.";
 var fsmLabel = (target, control) => FSM_LABELS[control.id] || catalogControlLabel(target, control);
-var fsmSecs = (secs) => Number.isFinite(secs) && secs > 0 ? `${Math.max(1, Math.round(secs))} s` : "";
+var fsmSecs = (secs) => Number.isFinite(secs) && secs > 0 ? `${(Math.round(secs * 100) / 100).toFixed(2).replace(/\.?0+$/, "")} s` : "";
 var fsmHasBin = (event) => dragTypes(event).includes(FSH_BIN_DRAG);
 var FSM_CONTROL_DRAG = "application/x-fs-control";
 var fsmHasControl = (event) => dragTypes(event).includes(FSM_CONTROL_DRAG);
@@ -63399,6 +63403,70 @@ function AssetField({ id, label: label2, hint, kind, value, onChange, onNotice, 
 // desktop/film-suite/src/shoot/parts/use-shoot-actions.js
 import { useValue as useValue7 } from "@hermes/plugin-sdk";
 
+// desktop/film-suite/src/planning/blockout-plan.js
+async function blockoutPlan({ target, seconds: seconds2, aspect: aspect2, ask }) {
+  const out = await Promise.resolve(ask("/generation/take-length", { target_id: target && target.id, seconds: Number(seconds2) || 0, aspect: aspect2 || null })).catch((e) => ({ error: { message: String(e && e.message || e) } }));
+  if (!out || out.error) return { refused: { reason_code: "take_length_unavailable", message: `The length of the take cannot be worked out: ${out && out.error && out.error.message || "no answer"}.` } };
+  if (out.known === false || out.reason_code) return { refused: { reason_code: out.reason_code || "take_rules_unknown", message: out.message || "The length of the take cannot be worked out." } };
+  if (!(out.width > 0 && out.height > 0 && out.frames > 0 && out.fps > 0)) {
+    return { refused: { reason_code: "take_canvas_unknown", message: out.canvas_note || "The canvas of this model is not known before the render, so the camera clip cannot be made to fit it." } };
+  }
+  return {
+    duration_seconds: out.duration_seconds,
+    aspect_ratio: out.aspect_ratio,
+    megapixels: out.megapixels,
+    fps: out.fps,
+    frames: out.frames,
+    width: out.width,
+    height: out.height,
+    seconds: out.seconds,
+    holds_shot: out.holds_shot !== false,
+    limit: out.limit || "",
+    note: out.note || "",
+    args: out.args && typeof out.args === "object" ? { ...out.args } : { duration_seconds: out.duration_seconds }
+  };
+}
+var BLOCKOUT_CAMERA = "follows the camera path and timing of <Video 1>, the camera-movement reference";
+function sectionEnd(lines, heading2) {
+  const start = lines.findIndex((line) => line.trim().toLowerCase() === heading2 + ":");
+  if (start < 0) return -1;
+  let end2 = start + 1;
+  for (let i2 = start + 1; i2 < lines.length; i2++) {
+    const t2 = lines[i2].trim();
+    if (t2.endsWith(":") && !t2.includes(" ")) break;
+    if (t2) end2 = i2 + 1;
+  }
+  return end2;
+}
+function withBlockoutLines(prompt, fragment2, withCameraPart2) {
+  const text2 = String(prompt || "");
+  const nl = text2.includes("\r\n") ? "\r\n" : "\n";
+  const lines = text2.split(nl);
+  if (sectionEnd(lines, "subject_definitions") < 0) return withCameraPart2(text2, BLOCKOUT_CAMERA);
+  for (const [heading2, line] of [["subject_definitions", fragment2.definition], ["retention_analysis", fragment2.retention]]) {
+    const end2 = sectionEnd(lines, heading2);
+    if (end2 < 0) {
+      if (line) lines.push("", heading2 + ":", line);
+      continue;
+    }
+    const start = lines.findIndex((l) => l.trim().toLowerCase() === heading2 + ":");
+    if (line && !lines.slice(start, end2).some((l) => l.includes("<Video 1>"))) lines.splice(end2, 0, line);
+  }
+  return lines.join(nl);
+}
+
+// desktop/film-suite/src/planning/blockout-clips.js
+var samePath = (p) => String(p || "").replace(/\\/g, "/").toLowerCase();
+var fileName = (p) => String(p || "").split(/[\\/]/).pop();
+function blockoutClips(current2, clip3, blockouts, max) {
+  const earlier = new Set([clip3, ...Array.isArray(blockouts) ? blockouts : []].map(samePath));
+  const own2 = (Array.isArray(current2) ? current2 : []).filter((p) => p && !earlier.has(samePath(p)));
+  const room2 = Math.max(0, (Number(max) || 1) - 1);
+  const pushedOut = own2.slice(room2);
+  const note = pushedOut.length ? `Reference clips hold at most ${max}: ${pushedOut.map(fileName).join(" and ")} left References to make room for the blockout.` : "";
+  return { clips: [clip3, ...own2.slice(0, room2)], pushedOut, note };
+}
+
 // desktop/film-suite/src/catalog/continuation-policy.js
 import { atom as atom11 } from "@hermes/plugin-sdk";
 var LOCAL_CONTINUE_WHY = "Local models continue their own takes";
@@ -63413,6 +63481,36 @@ function foreignContinuationBlock(catalog = currentGenerationCatalog(), provider
   const pick = providerId || ($shootModelPick.get() || {}).providerId || (defaultGenerationTarget(list) || {}).provider_id || null;
   if (!pick || foreignContinuationTarget(list, pick)) return null;
   return providerDescriptor(pick, list).location === "local" ? LOCAL_CONTINUE_WHY : OTHER_CONTINUE_WHY;
+}
+
+// desktop/film-suite/src/shoot/parts/take-length.js
+function takeLengthOf(kept, durationText2) {
+  if (!kept || typeof kept !== "object" || !kept.args || typeof kept.args !== "object") return null;
+  const frames = Number(kept.frames), fps = Number(kept.fps), seconds2 = Number(kept.seconds);
+  if (!(Number.isInteger(frames) && frames > 0 && fps > 0 && seconds2 > 0)) return null;
+  if (String(kept.args.duration_seconds ?? "") !== String(durationText2 ?? "").trim()) return null;
+  return { args: { ...kept.args }, frames, fps, seconds: seconds2, note: typeof kept.note === "string" ? kept.note : "" };
+}
+function keptTakeLength(plan) {
+  if (!plan || !plan.args || !(Number(plan.frames) > 0)) return null;
+  return { args: { ...plan.args }, frames: Number(plan.frames), fps: Number(plan.fps), seconds: Number(plan.seconds), note: plan.note || "" };
+}
+function keptFromArgs(args, fps) {
+  const frames = Number(args && args.frames);
+  if (!Number.isInteger(frames) || frames <= 0 || !(Number(fps) > 0) || args.duration_seconds === void 0) return null;
+  return { args: { duration_seconds: args.duration_seconds, frames }, frames, fps: Number(fps), seconds: frames / Number(fps), note: "" };
+}
+function takeLengthArgs(length) {
+  if (!length) return {};
+  const { duration_seconds: _second, ...extra } = length.args;
+  return extra;
+}
+var secondsText = (value) => (Math.round(Number(value) * 100) / 100).toFixed(2).replace(/\.?0+$/, "");
+function argsSeconds(args, fps) {
+  const frames = Number(args && args.frames);
+  if (Number.isInteger(frames) && frames > 0 && Number(fps) > 0) return frames / Number(fps);
+  const secs = Number(args && (args.duration_seconds ?? args.duration));
+  return Number.isFinite(secs) ? secs : null;
 }
 
 // desktop/film-suite/src/shoot/parts/use-shoot-actions.js
@@ -63530,6 +63628,34 @@ function useShootActions(ctx) {
       ctx.note(request.reliable === false ? "Camera part set. The solve was unsure." : "Camera part of the prompt set.");
     }
   }, [controlRequest]);
+  const [blockoutStep, setBlockoutStep] = useState(null);
+  useEffect(() => {
+    const request = controlRequest;
+    if (!request || request.kind !== "camera_reference" || typeof request.path !== "string" || !request.path) return;
+    $shootControlRequest.set(null);
+    if (ctx.selectedTargetId !== request.targetId || ctx.selectedProviderId !== request.providerId) ctx.selectTarget(request.providerId, request.targetId);
+    setBlockoutStep(request);
+  }, [controlRequest]);
+  useEffect(() => {
+    const request = blockoutStep;
+    if (!request || ctx.selectedTargetId !== request.targetId || !ctx.selectedTarget) return;
+    setBlockoutStep(null);
+    rememberAssetName(request.path, request.label);
+    const control = catalogMediaControls(ctx.selectedTarget).find((c) => c.id === "reference_videos");
+    const placed = blockoutClips(ctx.catalogMedia.reference_videos, request.path, request.blockouts, catalogMediaMax(control));
+    ctx.setCatalogMedia("reference_videos", placed.clips);
+    ctx.setCatalogValue("duration_seconds", String(request.duration));
+    if (request.length) ctx.setTakeLength(request.length);
+    if (request.aspect) ctx.setCatalogValue("aspect_ratio", request.aspect);
+    if (request.megapixels) ctx.setCatalogValue("megapixels", String(request.megapixels));
+    if (request.keyframe) ctx.setKeyframes((rows) => pictureOnFirstKeyframe(rows, request.keyframe, { replace: true }));
+    if (request.fragment) ctx.setCatalogPrompt(withBlockoutLines(ctx.catalogPrompt, request.fragment, withCameraPart));
+    ctx.setTab("create");
+    const length = request.length ? `${secondsText(request.length.seconds)} s (${request.length.frames} frames)` : `${request.duration} s`;
+    const words2 = [request.note, placed.note].filter(Boolean).join(" ");
+    ctx.note(`${request.label}, ${length} → Reference clip 1, its kept frame → keyframe 1.${words2 ? " " + words2 : ""}`, request.holdsShot === false || placed.note ? "warn" : "done");
+    if (typeof request.settle === "function") request.settle({ reference_clips: placed.clips.map(fileName), ...placed.note ? { pushed_out: placed.pushedOut.map(fileName), reference_note: placed.note } : {} });
+  }, [blockoutStep, ctx.selectedTargetId, ctx.selectedTarget]);
   const shootTakesReferences = Boolean(!ctx.targetUsesSamplingState && ctx.targetIsCatalog && catalogReferenceControl(ctx.selectedTarget));
   useEffect(() => {
     $shootTakesReferences.set(shootTakesReferences);
@@ -64286,7 +64412,7 @@ function FshShotSections({ wb, target, steps = [], chainActive = false }) {
   const reset = (id, run, testid) => jsx31(FwButton, { icon: "restore", className: "fsh-sec-reset", "data-testid": testid, "aria-label": `Reset ${id}`, title: `Reset ${id} to the defaults`, onClick: run });
   const genSummary = isCat ? genCat.filter((control) => control.id !== "seed" && control.kind !== "textarea" && control.kind !== "boolean").map((control) => {
     const t2 = catText(control);
-    return control.id === "duration_seconds" ? `${t2} s` : control.id === "megapixels" && !isSizeTierControl(control) ? `${t2} MP` : t2;
+    return control.id === "duration_seconds" ? wb.takeLength ? `${secondsText(wb.takeLength.seconds)} s` : `${t2} s` : control.id === "megapixels" && !isSizeTierControl(control) ? `${t2} MP` : t2;
   }).filter(Boolean).join(" · ") : [wb.durationRaw ? `${wb.durationSeconds} s` : "Auto length", wb.aspectRatio === "auto" ? "Auto aspect" : wb.aspectRatio].join(" · ");
   const genChanged = isCat && catChanged(genCat.filter((control) => control.id !== "seed"));
   const sections = [
@@ -64534,7 +64660,7 @@ function FshCount({ wb, target }) {
 
 // desktop/film-suite/src/shoot/sound/use-shoot-sound.js
 var SOUND_CHECK_DELAY_MS = 250;
-function soundCheckBody(target, sound2, media, roots, duration) {
+function soundCheckBody(target, sound2, media, roots, duration, lengthArgs = {}) {
   if (!target || !soundControlIds(target).length) return null;
   const args = soundArgs(target, sound2, media);
   if (!Object.keys(args).length) return null;
@@ -64542,9 +64668,9 @@ function soundCheckBody(target, sound2, media, roots, duration) {
   const extra = {};
   for (const id of ["reference_images", "reference_videos"]) if (list(id).length && (target.controls || []).some((c) => c && c.id === id)) extra[id] = list(id);
   const seconds2 = /^\d+$/.test(String(duration || "").trim()) ? Number(duration) : 5;
-  return { target_id: target.id, args: { duration_seconds: seconds2, ...extra, ...args }, ...requestContext([...roots || []]) };
+  return { target_id: target.id, args: { duration_seconds: seconds2, ...lengthArgs, ...extra, ...args }, ...requestContext([...roots || []]) };
 }
-function useShootSound({ target, draft, media, roots, duration, catalogKey, updateCatalogDraft, enabled }) {
+function useShootSound({ target, draft, media, roots, duration, lengthArgs, catalogKey, updateCatalogDraft, enabled }) {
   const sound2 = enabled ? soundDraft(draft) : soundDraft(null);
   const setSound = useCallback((change) => {
     updateCatalogDraft(catalogKey, (before) => {
@@ -64552,7 +64678,7 @@ function useShootSound({ target, draft, media, roots, duration, catalogKey, upda
       return { sound: soundDraft(typeof change === "function" ? change(current2) : change) };
     });
   }, [catalogKey, updateCatalogDraft]);
-  const body2 = enabled ? soundCheckBody(target, sound2, media, roots, duration) : null;
+  const body2 = enabled ? soundCheckBody(target, sound2, media, roots, duration, lengthArgs) : null;
   const key = body2 ? JSON.stringify(body2) : "";
   const [state, setState] = useState({ key: "", answer: null });
   useEffect(() => {
@@ -64813,19 +64939,26 @@ function useShootCatalog(ctx) {
       else if (id === "scheduler") ctx.setH3Scheduler(String(value));
       return;
     }
+    if (id === "duration_seconds") updateCatalogDraft(catalogKey, (before) => {
+      const values2 = { ...before.values || {} };
+      delete values2.take_length;
+      return { values: values2 };
+    });
     if (durationInShootState && id === "duration_seconds") {
       ctx.setH3Duration(/^\d+$/.test(String(value).trim()) ? Number(value) : value);
       return;
     }
     updateCatalogDraft(catalogKey, (before) => ({ values: { ...before.values || {}, [id]: value } }));
   }, [catalogKey, durationInShootState, targetUsesSamplingState, updateCatalogDraft]);
+  const setTakeLength = useCallback((kept) => updateCatalogDraft(catalogKey, (before) => ({ values: { ...before.values || {}, take_length: kept } })), [catalogKey, updateCatalogDraft]);
   const setCatalogMedia = useCallback((id, list, key = catalogKey) => {
     updateCatalogDraft(key, (before) => ({ media: { ...before.media || {}, [id]: (Array.isArray(list) ? list : []).filter(Boolean) } }));
   }, [catalogKey, updateCatalogDraft]);
   const keyframesControl = targetIsCatalog && !targetUsesSamplingState ? catalogKeyframesControl(selectedTarget) : null;
   const durationText2 = String(catalogValue("duration_seconds") ?? "");
-  const catalogMaxFrame = keyframesControl ? catalogLastFrame(selectedTarget, /^\d+$/.test(durationText2.trim()) ? Number(durationText2) : 5) : 0;
-  const shotLastFrame = targetIsCatalog && catalogControls(selectedTarget).some((control) => control.id === "duration_seconds") ? catalogLastFrame(selectedTarget, /^\d+$/.test(durationText2.trim()) ? Number(durationText2) : 5) : 0;
+  const takeLength = targetIsCatalog && !targetUsesSamplingState ? takeLengthOf(catalogValues.take_length, durationText2) : null;
+  const catalogMaxFrame = keyframesControl ? takeLength ? takeLength.frames - 1 : catalogLastFrame(selectedTarget, /^\d+$/.test(durationText2.trim()) ? Number(durationText2) : 5) : 0;
+  const shotLastFrame = targetIsCatalog && catalogControls(selectedTarget).some((control) => control.id === "duration_seconds") ? takeLength ? takeLength.frames - 1 : catalogLastFrame(selectedTarget, /^\d+$/.test(durationText2.trim()) ? Number(durationText2) : 5) : 0;
   const keyframeCheck = keyframesControl ? catalogKeyframeProblems(ctx.keyframes, catalogMaxFrame, Number(keyframesControl.max) || 10) : { invalid: /* @__PURE__ */ new Set(), why: "" };
   const soundTarget = targetIsCatalog && !targetUsesSamplingState && soundControlIds(selectedTarget).length > 0;
   const { sound: catalogSound, setSound: setCatalogSound, check: soundCheck } = useShootSound({
@@ -64834,6 +64967,7 @@ function useShootCatalog(ctx) {
     media: catalogMedia,
     roots: ctx.approvedRoots,
     duration: durationText2,
+    lengthArgs: takeLengthArgs(takeLength),
     catalogKey,
     updateCatalogDraft,
     enabled: soundTarget
@@ -64845,7 +64979,7 @@ function useShootCatalog(ctx) {
   const continueRole = selectedTarget && selectedTarget.continuation_role;
   const continueSource = (catalogMedia && catalogMedia.source || [])[0] || "";
   const sourceFrame2 = (continueRole === "extend" || continueRole === "prepend") && continueOut && continueOut.path === continueSource && Number.isInteger(continueOut.frame) ? continueOut.frame : null;
-  const catalogArgs = targetIsCatalog && !targetUsesSamplingState ? { ...buildCatalogArgs(selectedTarget, { prompt: catalogPrompt, values: catalogValues, media: catalogMedia, keyframes: keyframesControl ? ctx.keyframes : [], sound: catalogSound }), ...h3xArgs(selectedTarget, h3x), ...sourceFrame2 === null ? {} : { source_frame: sourceFrame2 } } : null;
+  const catalogArgs = targetIsCatalog && !targetUsesSamplingState ? { ...buildCatalogArgs(selectedTarget, { prompt: catalogPrompt, values: catalogValues, media: catalogMedia, keyframes: keyframesControl ? ctx.keyframes : [], sound: catalogSound }), ...takeLengthArgs(takeLength), ...h3xArgs(selectedTarget, h3x), ...sourceFrame2 === null ? {} : { source_frame: sourceFrame2 } } : null;
   const soundWhy = soundTarget ? soundBlocker(selectedTarget, catalogSound, catalogMedia, soundCheck.answer) || (soundCheck.pending ? "Checking the sound…" : "") : "";
   const catalogBlock = targetIsCatalog ? catalogBlocker(selectedTarget, { prompt: catalogPrompt, values: targetUsesSamplingState ? {} : catalogValues, media: catalogMedia }) || (targetUsesSamplingState ? samplingBlocker(selectedTarget, ctx, (control) => catalogControlLabel(selectedTarget, control)) : keyframeCheck.why || soundWhy || h3xBlocker(selectedTarget, catalogArgs)) : "";
   const outputBlock = targetIsCatalog ? generationOutputBlocker(ctx.activeProject, ctx.outputFolder, ctx.filename, ctx.approvedRoots) : "";
@@ -65060,6 +65194,8 @@ function useShootCatalog(ctx) {
     catalogMaxFrame,
     shotLastFrame,
     catalogInvalidKeyframeIds: keyframeCheck.invalid,
+    takeLength,
+    setTakeLength,
     catalogSound,
     setCatalogSound,
     soundCheck,
@@ -65611,6 +65747,142 @@ function useShootPersistence(ctx) {
 
 // desktop/film-suite/src/shoot/parts/use-shoot-jobs.js
 import { haptic as haptic4, host as host2 } from "@hermes/plugin-sdk";
+
+// desktop/film-suite/src/shared/jobs/job-state.js
+var FAILURE_LINE = Object.freeze({
+  output_folder_missing: "No output folder.",
+  output_name_missing: "Output file name missing.",
+  output_name_invalid: "File name not a valid MP4 name.",
+  folders_changed: "Media folders changed.",
+  output_folder_not_approved: "Output folder not approved.",
+  folders_invalid: "Approved media folders invalid.",
+  project_mismatch: "The take does not match the open project.",
+  project_folder_missing: "The project folder was not found.",
+  project_unavailable: "The project folder is unavailable right now.",
+  path_refused: "A chosen folder or file cannot be used.",
+  unknown_target: "This provider does not offer that model.",
+  request_id_missing: "Each take needs an id.",
+  request_id_conflict: "This id was already used for another take.",
+  payload_invalid: "Some settings are missing or not valid.",
+  settings_rejected: "The model did not accept these settings.",
+  missing_model: "A model file is missing.",
+  missing_node: "A required node is missing.",
+  unreachable: "The model could not be reached.",
+  output_missing: "The output file is gone.",
+  output_invalid: "The output file is not valid.",
+  save_failed: "Saving the result failed.",
+  moderated: "Moderated by the provider.",
+  job_lost: "The engine lost this job.",
+  provider_busy: "The engine is busy.",
+  out_of_memory: "Not enough memory.",
+  // lane w24-rest (GEM-056)
+  folder_not_approved: "Folder not approved."
+});
+var REMEDY_OF_CODE = Object.freeze({
+  folders_changed: "folders",
+  folders_invalid: "folders",
+  output_folder_not_approved: "folders",
+  path_refused: "folders",
+  project_folder_missing: "folders",
+  folder_not_approved: "folders",
+  output_folder_missing: "output",
+  missing_model: "model",
+  missing_node: "model",
+  unknown_target: "model",
+  settings_rejected: "settings",
+  payload_invalid: "settings",
+  output_name_missing: "settings",
+  output_name_invalid: "settings"
+});
+var REMEDY = Object.freeze({
+  folders: { label: "Open project folders", title: "Show this project’s folders" },
+  output: { label: "Choose output folder", title: "Choose the folder every page writes its results to" },
+  model: { label: "Show model", title: "Open the page that sent it with its model menu focused" },
+  settings: { label: "Open settings", title: "Open the page that sent it with the refused settings focused" },
+  copy: { label: "Copy error", title: "Copy the full error text" }
+});
+var PATH_IN_TEXT = /(?:[A-Za-z]:[\\/]|\\\\|\/)[^\s"'<>|*?]+/;
+function middleShort(name2, max = 32) {
+  const s = String(name2 || "");
+  if (s.length <= max) return s;
+  const keep = max - 1, head2 = Math.ceil(keep / 2), tail2 = Math.floor(keep / 2);
+  return s.slice(0, head2) + "…" + s.slice(s.length - tail2);
+}
+function refusedName(job) {
+  if (!job) return "";
+  for (const text2 of [job.refusedPath, job.reason, job.error]) {
+    const m = typeof text2 === "string" ? PATH_IN_TEXT.exec(text2) : null;
+    if (!m) continue;
+    const parts = m[0].replace(/[\\/.,;:)]+$/, "").split(/[\\/]/).filter(Boolean);
+    if (parts.length) return middleShort(parts[parts.length - 1]);
+  }
+  return "";
+}
+function failureLine(code2, job = null) {
+  if (code2 === "out_of_memory" && job && job.modelLabel) return `Not enough memory to load ${job.modelLabel}; other work holds it.`;
+  if ((code2 === "path_refused" || code2 === "output_folder_not_approved") && job && typeof job.reason === "string" && /\u201c[^\u201d]+\u201d/.test(job.reason)) {
+    const text2 = job.reason.trim().replace(/[.!?]?$/, ".");
+    return text2.charAt(0).toUpperCase() + text2.slice(1);
+  }
+  if (code2 === "path_refused") {
+    const name2 = refusedName(job);
+    if (name2) return `“${name2}” cannot be used here.`;
+  }
+  return typeof code2 === "string" && Object.prototype.hasOwnProperty.call(FAILURE_LINE, code2) ? FAILURE_LINE[code2] : null;
+}
+var fieldFocusSeq = 0;
+var fieldFocusRequest = null;
+var fieldFocusListeners = /* @__PURE__ */ new Set();
+function requestFieldFocus(kind, job) {
+  if (kind !== "model" && kind !== "settings") return;
+  fieldFocusSeq += 1;
+  fieldFocusRequest = { kind, module: job && job.module || "", reasonCode: job && job.reasonCode || null, seq: fieldFocusSeq };
+  for (const fn of [...fieldFocusListeners]) fn(fieldFocusRequest);
+}
+function takeFieldFocus(module, seq2) {
+  if (!fieldFocusRequest || fieldFocusRequest.module !== module || seq2 !== void 0 && fieldFocusRequest.seq !== seq2) return null;
+  const out = fieldFocusRequest;
+  fieldFocusRequest = null;
+  return out;
+}
+function peekFieldFocus() {
+  return fieldFocusRequest;
+}
+function onFieldFocus(fn) {
+  fieldFocusListeners.add(fn);
+  return () => fieldFocusListeners.delete(fn);
+}
+function failureRemedy(job) {
+  if (!job || job.state !== "failed" && job.state !== "refused") return null;
+  const kind = typeof job.reasonCode === "string" && REMEDY_OF_CODE[job.reasonCode] || (job.error || job.reason ? "copy" : null);
+  return kind ? { kind, ...REMEDY[kind] } : null;
+}
+var JOB_STATES = Object.freeze({
+  queued: Object.freeze({ word: "Waiting", glyph: "clock", tone: "quiet" }),
+  running: Object.freeze({ word: "Running", glyph: "spinner", tone: "quiet" }),
+  done: Object.freeze({ word: "Done", glyph: "done", tone: "ok" }),
+  uncollected: Object.freeze({ word: "Done · not loaded", glyph: "done-open", tone: "accent" }),
+  failed: Object.freeze({ word: "Failed", glyph: "failed", tone: "error" }),
+  cancelled: Object.freeze({ word: "Cancelled", glyph: "cancelled", tone: "quiet" }),
+  // w24-rest (maintainer review): a request refused before it was sent is not a job that failed: quiet, never counted.
+  refused: Object.freeze({ word: "Refused", glyph: "refused", tone: "quiet" }),
+  approval: Object.freeze({ word: "Needs your OK", glyph: "approval", tone: "accent" })
+});
+function jobStateKey(job) {
+  if (!job) return "queued";
+  if (job.state === "done" && job.module !== "shoot" && (job.rawState === "ready" || job.rawState === "ingested")) return "uncollected";
+  return Object.prototype.hasOwnProperty.call(JOB_STATES, job.state) ? job.state : "queued";
+}
+var jobState = (job) => JOB_STATES[jobStateKey(job)];
+var WILL_BE_CANCELLED = "Will be cancelled";
+var lineTotalOf = (position2, total) => Number.isInteger(position2) && position2 > 0 && Number.isInteger(total) && total >= position2 ? total : null;
+function waitingLine(position2, total = null) {
+  if (!(Number.isInteger(position2) && position2 > 0)) return JOB_STATES.queued.word;
+  const of = lineTotalOf(position2, total);
+  return `${JOB_STATES.queued.word} · ${position2}${of ? ` of ${of}` : ""}`;
+}
+
+// desktop/film-suite/src/shoot/parts/use-shoot-jobs.js
 function useShootJobs(ctx) {
   const applyPayload = useCallback(
     (id, payload, init) => {
@@ -65678,6 +65950,11 @@ function useShootJobs(ctx) {
         saveTo: init && init.saveTo || existing && existing.saveTo || "",
         status,
         position: status === "waiting" && Number.isInteger(details.position) && details.position > 0 ? details.position : null,
+        // The engine line's length beside the place (the poll's details.line_total, the jobs list's count), or null.
+        lineTotal: status === "waiting" ? lineTotalOf(details.position, details.line_total) : null,
+        // A take whose cancel is kept but not settled (the poll's cancel_pending) will be cancelled: the strip and the
+        // stage say so and offer no Stop. Only a poll of a live take carries it; any other answer clears it.
+        cancelPending: payload.cancel_pending === true && ["waiting", "queued", "running"].includes(status),
         startedAt: existing && existing.status === "waiting" && status !== "waiting" ? Date.now() : existing && existing.startedAt || Date.now(),
         message: payload.result || existing && existing.message || "",
         tidiedMessage: receipt.rawVendorDetail ? tidyError(String(receipt.rawVendorDetail)) : existing && existing.tidiedMessage || "",
@@ -65779,7 +66056,7 @@ function useShootJobs(ctx) {
           return;
         }
         applyPayload(job.id, payload);
-        ctx.note(`${job.requestedBasename || job.name || "Generation"} cancelled.`);
+        ctx.note(`${job.requestedBasename || job.name || "Generation"} ${payload.cancel_pending === true ? "will be cancelled" : "cancelled"}.`);
       } catch (error) {
         ctx.note(error instanceof Error ? error.message : "Could not cancel the generation job.", "error");
       } finally {
@@ -65825,8 +66102,8 @@ function useShootJobs(ctx) {
         ctx.note(`Takes folder too broad (${why})`, "warn");
         return;
       }
-      const ok4 = await ctx.commitApprovedRoots([...ctx.approvedRoots, picked], { audit: () => ctx.recordMediaAudit("added", picked) });
-      if (!ok4) return;
+      const ok5 = await ctx.commitApprovedRoots([...ctx.approvedRoots, picked], { audit: () => ctx.recordMediaAudit("added", picked) });
+      if (!ok5) return;
     }
     ctx.setOutputFolder(picked);
   };
@@ -66958,11 +67235,11 @@ function useShootMediaSlots(ctx) {
       if (large.length) return { ask: added, large };
     }
     const nextRoots = [.../* @__PURE__ */ new Set([...ctx.approvedRoots, ...added])];
-    const ok4 = await commitApprovedRoots(nextRoots, {
+    const ok5 = await commitApprovedRoots(nextRoots, {
       audit: () => added.forEach((root) => recordMediaAudit("added", root))
     });
-    if (ok4) ctx.note(`${added.length} media folder${added.length === 1 ? "" : "s"} added by the Artist.`);
-    return ok4 ? added.length : 0;
+    if (ok5) ctx.note(`${added.length} media folder${added.length === 1 ? "" : "s"} added by the Artist.`);
+    return ok5 ? added.length : 0;
   }, [ctx.approvedRoots, ctx.note, recordMediaAudit, commitApprovedRoots]);
   const catalogFolderApproved = useCallback(
     (path) => !path || isUrl(path) || isPreparedPath(path) || ctx.approvedRoots.some((root) => mediaPathInRoot(path, root)),
@@ -66987,8 +67264,8 @@ function useShootMediaSlots(ctx) {
       return false;
     }
     if (roots.length) {
-      const ok4 = await commitApprovedRoots([...ctx.approvedRoots, ...roots], { audit: () => roots.forEach((root) => recordMediaAudit("added", root)) });
-      if (!ok4) return false;
+      const ok5 = await commitApprovedRoots([...ctx.approvedRoots, ...roots], { audit: () => roots.forEach((root) => recordMediaAudit("added", root)) });
+      if (!ok5) return false;
     }
     const max = catalogMediaMax(control);
     const current2 = Array.isArray(ctx.catalogMedia[id]) ? ctx.catalogMedia[id] : [];
@@ -67045,10 +67322,10 @@ function useShootMediaSlots(ctx) {
     async (root) => {
       if (!ctx.approvedRoots.includes(root)) return;
       const nextRoots = ctx.approvedRoots.filter((item) => item !== root);
-      const ok4 = await commitApprovedRoots(nextRoots, {
+      const ok5 = await commitApprovedRoots(nextRoots, {
         audit: () => recordMediaAudit("removed", root)
       });
-      if (ok4) {
+      if (ok5) {
         ctx.note(`Removed ${basename(root)} from approved media folders.`);
         ctx.setMediaMusicRoots((current2) => {
           if (!(root in current2)) return current2;
@@ -69160,6 +69437,8 @@ function useShootWorkbench({ project: activeProject = null, contextKey = project
     catalogMaxFrame,
     shotLastFrame,
     catalogInvalidKeyframeIds,
+    takeLength,
+    setTakeLength,
     catalogSound,
     setCatalogSound,
     soundCheck,
@@ -70384,6 +70663,22 @@ function useShootWorkbench({ project: activeProject = null, contextKey = project
     },
     get setCatalogPrompt() {
       return setCatalogPrompt;
+    },
+    // VID-214 Use as blockout: select References, then fill its clip, length, size and keyframe.
+    get selectTarget() {
+      return selectTarget;
+    },
+    get setCatalogMedia() {
+      return setCatalogMedia;
+    },
+    get setCatalogValue() {
+      return setCatalogValue;
+    },
+    get catalogMedia() {
+      return catalogMedia;
+    },
+    get setTakeLength() {
+      return setTakeLength;
     }
   });
   return {
@@ -70715,6 +71010,8 @@ function useShootWorkbench({ project: activeProject = null, contextKey = project
     shotLastFrame,
     catalogInvalidKeyframeIds,
     newSeedJob,
+    takeLength,
+    setTakeLength,
     catalogSound,
     setCatalogSound,
     soundCheck,
@@ -70728,135 +71025,6 @@ function useShootWorkbench({ project: activeProject = null, contextKey = project
 // desktop/film-suite/src/page/jobs/film-suite-path.js
 import { cn as cn10, relativeTime as relativeTime2, useQuery as useQuery3, useValue as useValue9 } from "@hermes/plugin-sdk";
 import { jsx as jsx35, jsxs as jsxs30 } from "react/jsx-runtime";
-
-// desktop/film-suite/src/shared/jobs/job-state.js
-var FAILURE_LINE = Object.freeze({
-  output_folder_missing: "No output folder.",
-  output_name_missing: "Output file name missing.",
-  output_name_invalid: "File name not a valid MP4 name.",
-  folders_changed: "Media folders changed.",
-  output_folder_not_approved: "Output folder not approved.",
-  folders_invalid: "Approved media folders invalid.",
-  project_mismatch: "The take does not match the open project.",
-  project_folder_missing: "The project folder was not found.",
-  project_unavailable: "The project folder is unavailable right now.",
-  path_refused: "A chosen folder or file cannot be used.",
-  unknown_target: "This provider does not offer that model.",
-  request_id_missing: "Each take needs an id.",
-  request_id_conflict: "This id was already used for another take.",
-  payload_invalid: "Some settings are missing or not valid.",
-  settings_rejected: "The model did not accept these settings.",
-  missing_model: "A model file is missing.",
-  missing_node: "A required node is missing.",
-  unreachable: "The model could not be reached.",
-  output_missing: "The output file is gone.",
-  output_invalid: "The output file is not valid.",
-  save_failed: "Saving the result failed.",
-  moderated: "Moderated by the provider.",
-  job_lost: "The engine lost this job.",
-  provider_busy: "The engine is busy.",
-  out_of_memory: "Not enough memory.",
-  // lane w24-rest (GEM-056)
-  folder_not_approved: "Folder not approved."
-});
-var REMEDY_OF_CODE = Object.freeze({
-  folders_changed: "folders",
-  folders_invalid: "folders",
-  output_folder_not_approved: "folders",
-  path_refused: "folders",
-  project_folder_missing: "folders",
-  folder_not_approved: "folders",
-  output_folder_missing: "output",
-  missing_model: "model",
-  missing_node: "model",
-  unknown_target: "model",
-  settings_rejected: "settings",
-  payload_invalid: "settings",
-  output_name_missing: "settings",
-  output_name_invalid: "settings"
-});
-var REMEDY = Object.freeze({
-  folders: { label: "Open project folders", title: "Show this project’s folders" },
-  output: { label: "Choose output folder", title: "Choose the folder every page writes its results to" },
-  model: { label: "Show model", title: "Open the page that sent it with its model menu focused" },
-  settings: { label: "Open settings", title: "Open the page that sent it with the refused settings focused" },
-  copy: { label: "Copy error", title: "Copy the full error text" }
-});
-var PATH_IN_TEXT = /(?:[A-Za-z]:[\\/]|\\\\|\/)[^\s"'<>|*?]+/;
-function middleShort(name2, max = 32) {
-  const s = String(name2 || "");
-  if (s.length <= max) return s;
-  const keep = max - 1, head2 = Math.ceil(keep / 2), tail2 = Math.floor(keep / 2);
-  return s.slice(0, head2) + "…" + s.slice(s.length - tail2);
-}
-function refusedName(job) {
-  if (!job) return "";
-  for (const text2 of [job.refusedPath, job.reason, job.error]) {
-    const m = typeof text2 === "string" ? PATH_IN_TEXT.exec(text2) : null;
-    if (!m) continue;
-    const parts = m[0].replace(/[\\/.,;:)]+$/, "").split(/[\\/]/).filter(Boolean);
-    if (parts.length) return middleShort(parts[parts.length - 1]);
-  }
-  return "";
-}
-function failureLine(code2, job = null) {
-  if (code2 === "out_of_memory" && job && job.modelLabel) return `Not enough memory to load ${job.modelLabel}; other work holds it.`;
-  if ((code2 === "path_refused" || code2 === "output_folder_not_approved") && job && typeof job.reason === "string" && /\u201c[^\u201d]+\u201d/.test(job.reason)) {
-    const text2 = job.reason.trim().replace(/[.!?]?$/, ".");
-    return text2.charAt(0).toUpperCase() + text2.slice(1);
-  }
-  if (code2 === "path_refused") {
-    const name2 = refusedName(job);
-    if (name2) return `“${name2}” cannot be used here.`;
-  }
-  return typeof code2 === "string" && Object.prototype.hasOwnProperty.call(FAILURE_LINE, code2) ? FAILURE_LINE[code2] : null;
-}
-var fieldFocusSeq = 0;
-var fieldFocusRequest = null;
-var fieldFocusListeners = /* @__PURE__ */ new Set();
-function requestFieldFocus(kind, job) {
-  if (kind !== "model" && kind !== "settings") return;
-  fieldFocusSeq += 1;
-  fieldFocusRequest = { kind, module: job && job.module || "", reasonCode: job && job.reasonCode || null, seq: fieldFocusSeq };
-  for (const fn of [...fieldFocusListeners]) fn(fieldFocusRequest);
-}
-function takeFieldFocus(module, seq2) {
-  if (!fieldFocusRequest || fieldFocusRequest.module !== module || seq2 !== void 0 && fieldFocusRequest.seq !== seq2) return null;
-  const out = fieldFocusRequest;
-  fieldFocusRequest = null;
-  return out;
-}
-function peekFieldFocus() {
-  return fieldFocusRequest;
-}
-function onFieldFocus(fn) {
-  fieldFocusListeners.add(fn);
-  return () => fieldFocusListeners.delete(fn);
-}
-function failureRemedy(job) {
-  if (!job || job.state !== "failed" && job.state !== "refused") return null;
-  const kind = typeof job.reasonCode === "string" && REMEDY_OF_CODE[job.reasonCode] || (job.error || job.reason ? "copy" : null);
-  return kind ? { kind, ...REMEDY[kind] } : null;
-}
-var JOB_STATES = Object.freeze({
-  queued: Object.freeze({ word: "Waiting", glyph: "clock", tone: "quiet" }),
-  running: Object.freeze({ word: "Running", glyph: "spinner", tone: "quiet" }),
-  done: Object.freeze({ word: "Done", glyph: "done", tone: "ok" }),
-  uncollected: Object.freeze({ word: "Done · not loaded", glyph: "done-open", tone: "accent" }),
-  failed: Object.freeze({ word: "Failed", glyph: "failed", tone: "error" }),
-  cancelled: Object.freeze({ word: "Cancelled", glyph: "cancelled", tone: "quiet" }),
-  // w24-rest (maintainer review): a request refused before it was sent is not a job that failed: quiet, never counted.
-  refused: Object.freeze({ word: "Refused", glyph: "refused", tone: "quiet" }),
-  approval: Object.freeze({ word: "Needs your OK", glyph: "approval", tone: "accent" })
-});
-function jobStateKey(job) {
-  if (!job) return "queued";
-  if (job.state === "done" && job.module !== "shoot" && (job.rawState === "ready" || job.rawState === "ingested")) return "uncollected";
-  return Object.prototype.hasOwnProperty.call(JOB_STATES, job.state) ? job.state : "queued";
-}
-var jobState = (job) => JOB_STATES[jobStateKey(job)];
-
-// desktop/film-suite/src/page/jobs/film-suite-path.js
 var FILM_SUITE_PATH = "/film-suite";
 var FILM_SUITE_MODULE_KEY = "filmSuite.page.module";
 var FILM_SUITE_WIDE_PX = 980;
@@ -70899,6 +71067,10 @@ function normalizeListedJob(raw) {
     rawState: typeof raw.raw_state === "string" ? raw.raw_state : state,
     // Lane w46-a7 (VID-172): a take waiting in the backend's video line carries its place (1 = starts next).
     position: raw.raw_state === "waiting" && Number.isInteger(raw.position) && raw.position > 0 ? raw.position : null,
+    // VID-210: the length of the engine's line, counted over the same takes as the place (never the scope's own count).
+    lineTotal: raw.raw_state === "waiting" ? lineTotalOf(raw.position, raw.line_total) : null,
+    // VID-211: a take whose cancel is kept but not settled yet will be cancelled; it is neither waiting nor running.
+    cancelPending: raw.cancel_pending === true && (state === "queued" || state === "running"),
     label: typeof raw.label === "string" && raw.label.trim() ? raw.label.trim() : "Untitled",
     // lane p6-name (GEM-068): the file name the result gets, known at submit (project rule or the typed name).
     resultName: typeof raw.result_name === "string" && raw.result_name.trim() ? raw.result_name.trim() : null,
@@ -71130,8 +71302,9 @@ function FilmSuiteJobRow({ job, now, onCancel, moduleLabel = JOB_MODULE_LABEL, c
   const vocab = jobState(job);
   let status = vocab.word;
   if (job.interrupted) status = "Interrupted";
+  else if (job.cancelPending) status = WILL_BE_CANCELLED;
   else if (job.state === "running") status = `${vocab.word} ${elapsedClock(now - since)}`;
-  else if (job.state === "queued" && job.position) status = `${vocab.word} · ${job.position}`;
+  else if (job.state === "queued" && job.position) status = waitingLine(job.position, job.lineTotal);
   else if (job.state === "queued") status = job.createdAt ? `${vocab.word} ${elapsedClock(now - job.createdAt)}` : vocab.word;
   else if (job.resentBy) status = job.resentBy === "pending" ? "Failed · new take waiting in Video" : "Failed · retried as a new take";
   else if (uncollected) status = "Done · not loaded";
@@ -71146,6 +71319,8 @@ function FilmSuiteJobRow({ job, now, onCancel, moduleLabel = JOB_MODULE_LABEL, c
     // suite_state video.take.barely_moves keep the fact for Hermes.
     className: cn10("fsp-job", uncollected && "is-uncollected"),
     "data-state": job.resentBy ? "resent" : job.interrupted ? "interrupted" : job.state,
+    "data-cancel-pending": job.cancelPending ? "true" : void 0,
+    // VID-211: the row reads "Will be cancelled"
     "data-reason": (job.state === "failed" || job.state === "refused") && job.reasonCode ? job.reasonCode : void 0,
     // w24-rest: a refusal names its code too
     "data-word": vocab.word,
@@ -71188,8 +71363,9 @@ function FilmSuiteJobRow({ job, now, onCancel, moduleLabel = JOB_MODULE_LABEL, c
           !((job.state === "failed" || job.state === "refused") && job.error) && (runName && job.resultName || namedId) ? jsx35(JobFileDetails, { name: runName ? job.resultName : null, workflowId: namedId }) : null
         ]
       }),
-      // E1: every waiting or running Image run can be stopped on its own.
-      active && onCancel && (canStop ? canStop(job) : job.module === "image") ? jsx35("button", { type: "button", className: "fsp-job-cancel", "data-testid": "film-suite-job-cancel", "aria-label": `Stop ${label2}`, title: job.state === "queued" ? "Remove from the queue" : "Stop this run", onClick: () => onCancel(job), children: "✕" }) : null
+      // E1: every waiting or running Image run can be stopped on its own. A take whose cancel is being settled has no
+      // Stop: it was already taken.
+      active && !job.cancelPending && onCancel && (canStop ? canStop(job) : job.module === "image") ? jsx35("button", { type: "button", className: "fsp-job-cancel", "data-testid": "film-suite-job-cancel", "aria-label": `Stop ${label2}`, title: job.state === "queued" ? "Remove from the queue" : "Stop this run", onClick: () => onCancel(job), children: "✕" }) : null
     ]
   });
 }
@@ -73144,38 +73320,38 @@ function imagePickFamily(imageTarget, familyId, variantId) {
   return next;
 }
 var builtIn = () => IMAGE_PRESENTATION.family.id;
-function createModel(p, live2, refuse4) {
+function createModel(p, live2, refuse5) {
   const cat = live2.modelCatalog;
-  if (!cat || !Array.isArray(cat.families)) return refuse4("image_model_list_unavailable", "The model list is not loaded.");
+  if (!cat || !Array.isArray(cat.families)) return refuse5("image_model_list_unavailable", "The model list is not loaded.");
   const rows = imageFamilyRows(cat);
   const row2 = rows.find((r) => r.id === p.family);
-  if (!row2) return refuse4("image_model_unknown", `No model ${p.family} (${rows.filter((r) => r.runnable).map((r) => r.id).join(", ")}).`);
-  if (!row2.runnable) return refuse4("image_model_unavailable", `${row2.label} cannot be picked: ${row2.reason}`);
+  if (!row2) return refuse5("image_model_unknown", `No model ${p.family} (${rows.filter((r) => r.runnable).map((r) => r.id).join(", ")}).`);
+  if (!row2.runnable) return refuse5("image_model_unavailable", `${row2.label} cannot be picked: ${row2.reason}`);
   const family = cat.families.find((f2) => f2.id === p.family);
   const isBuiltIn = p.family === builtIn();
   let variantId;
   if (p.variant !== void 0) {
     if (isBuiltIn) {
-      if (!IMAGE_PRESET_IDS.includes(p.variant)) return refuse4("image_model_variant_unknown", `${row2.label} presets are ${IMAGE_PRESET_IDS.join(", ")}.`);
+      if (!IMAGE_PRESET_IDS.includes(p.variant)) return refuse5("image_model_variant_unknown", `${row2.label} presets are ${IMAGE_PRESET_IDS.join(", ")}.`);
     } else {
       const chips = family.variants.filter((v2) => v2.suite_targets && v2.suite_targets.length);
       const v = chips.find((x) => x.id === p.variant);
-      if (!v) return refuse4("image_model_variant_unknown", `${row2.label} presets are ${chips.map((x) => x.id).join(", ")}.`);
-      if (!imageVariantRunnable(v)) return refuse4("image_model_unavailable", `${row2.label} ${v.label} cannot be picked: ${v.evidence && v.evidence.reason || "not runnable"}`);
+      if (!v) return refuse5("image_model_variant_unknown", `${row2.label} presets are ${chips.map((x) => x.id).join(", ")}.`);
+      if (!imageVariantRunnable(v)) return refuse5("image_model_unavailable", `${row2.label} ${v.label} cannot be picked: ${v.evidence && v.evidence.reason || "not runnable"}`);
       variantId = v.id;
     }
   }
   let fileChoice = null;
   if (p.file !== void 0) {
-    if (!isBuiltIn) return refuse4("image_control_not_offered", `${row2.label} has no Model files choice.`);
+    if (!isBuiltIn) return refuse5("image_control_not_offered", `${row2.label} has no Model files choice.`);
     const spec = live2.specV2;
-    if (!spec || !live2.setFileChoice) return refuse4("image_control_not_offered", "Model files are not offered by this backend.");
+    if (!spec || !live2.setFileChoice) return refuse5("image_control_not_offered", "Model files are not offered by this backend.");
     const prof = p.variant || live2.profile;
     const defaults2 = (spec.profiles[prof] || spec.profiles.turbo || {}).files || {};
     const offered = (Array.isArray(spec.files.diffusion_model) ? spec.files.diffusion_model : []).filter((item) => item.installed).map((item) => item.name);
     const listed = live2.liveFiles && live2.liveFiles.roles && Array.isArray(live2.liveFiles.roles.diffusion_model) ? live2.liveFiles.roles.diffusion_model.map((item) => item.name) : [];
     const all = [.../* @__PURE__ */ new Set([...offered, ...listed])];
-    if (!all.includes(p.file)) return refuse4("image_model_file_invalid", `${p.file} is not in the Model files list (${all.join(", ")}).`);
+    if (!all.includes(p.file)) return refuse5("image_model_file_invalid", `${p.file} is not in the Model files list (${all.join(", ")}).`);
     fileChoice = [prof, p.file === defaults2.diffusion_model ? null : p.file];
   }
   imagePickFamily(live2.imageTarget, p.family, variantId);
@@ -73185,21 +73361,21 @@ function createModel(p, live2, refuse4) {
   const applied = { surface: "create", family: p.family, model: row2.label, variant: preset, ...p.file !== void 0 ? { file: p.file } : {} };
   return { ok: true, applied, note: `model · ${row2.label}${preset ? ` ${preset}` : ""}${p.file ? ` · ${p.file}` : ""}` };
 }
-async function editModel(p, live2, refuse4) {
+async function editModel(p, live2, refuse5) {
   const dev = live2.develop;
-  if (!dev || !dev.setEditModel) return refuse4("image_no_edit_picture", "No picture open in Edit");
-  if (p.variant !== void 0 || p.file !== void 0) return refuse4("image_control_not_offered", "Edit's Model has no presets or files.");
-  if (dev.mode() !== "generate" && !dev.setMode("generate")) return refuse4("image_mode_not_ready", "generate is not available now.");
+  if (!dev || !dev.setEditModel) return refuse5("image_no_edit_picture", "No picture open in Edit");
+  if (p.variant !== void 0 || p.file !== void 0) return refuse5("image_control_not_offered", "Edit's Model has no presets or files.");
+  if (dev.mode() !== "generate" && !dev.setMode("generate")) return refuse5("image_mode_not_ready", "generate is not available now.");
   const done = await dev.setEditModel(p.family);
-  if (!done.ok) return refuse4(done.code || "image_model_unavailable", done.reason);
+  if (!done.ok) return refuse5(done.code || "image_model_unavailable", done.reason);
   return {
     ok: true,
     applied: { surface: "edit", family: p.family, model: done.label, operation: done.operation, ...done.warning ? { warning: done.warning.slice(0, 240) } : {} },
     note: done.warning ? `edit model · ${done.label} (warning: ${done.warning.slice(0, 200)})` : `edit model · ${done.label}`
   };
 }
-function modelBridgeAction(p, live2, refuse4) {
-  return (p.surface || "create") === "edit" ? editModel(p, live2, refuse4) : createModel(p, live2, refuse4);
+function modelBridgeAction(p, live2, refuse5) {
+  return (p.surface || "create") === "edit" ? editModel(p, live2, refuse5) : createModel(p, live2, refuse5);
 }
 var PICKER_OPENERS = /* @__PURE__ */ new Set();
 var onOpenModelPicker = (fn) => {
@@ -75977,7 +76153,7 @@ function pump(scope, sha2) {
   const key = keyOf(scope, sha2), k = entry(key);
   if (k.inflight) return k.inflight;
   k.inflight = (async () => {
-    let ok4 = true;
+    let ok5 = true;
     while (k.next) {
       const draft = k.next;
       k.next = null;
@@ -75985,14 +76161,14 @@ function pump(scope, sha2) {
         const got = await editsRead(scope, [sha2]);
         if (!got.ok) {
           failed(key, k, got.damaged ? "damaged" : "offline");
-          ok4 = false;
+          ok5 = false;
           break;
         }
         const rec = got.pictures[sha2] || null;
         k.revision = rec ? rec.revision : 0;
         if (draft.base == null && k.revision > 0) {
           failed(key, k, "conflict");
-          ok4 = false;
+          ok5 = false;
           break;
         }
       }
@@ -76004,7 +76180,7 @@ function pump(scope, sha2) {
         setIssue(key, null);
         continue;
       }
-      ok4 = false;
+      ok5 = false;
       if (out.conflict) {
         if (Number.isInteger(out.revision)) k.revision = out.revision;
         else k.revision = null;
@@ -76015,8 +76191,8 @@ function pump(scope, sha2) {
       break;
     }
     k.inflight = null;
-    if (k.next && ok4) return pump(scope, sha2);
-    return ok4;
+    if (k.next && ok5) return pump(scope, sha2);
+    return ok5;
   })();
   return k.inflight;
 }
@@ -76298,13 +76474,13 @@ function selAgentState(doc2, tool, refining) {
   };
 }
 function selAgentApi(s, pickTool, toolNow) {
-  const refuse4 = (reason_code, message) => ({ ok: false, reason_code, message, applied: null });
+  const refuse5 = (reason_code, message) => ({ ok: false, reason_code, message, applied: null });
   const state = () => selAgentState(s.doc, toolNow(), s.refining());
   const done = (applied, note) => ({ ok: true, applied: { ...applied, ...state() }, note });
   return {
     state,
     select: (p) => {
-      if (s.refining()) return refuse4("image_selection_refining", "Select and Mask is open; refine_edit_selection {cancel: true} or {} (OK) first.");
+      if (s.refining()) return refuse5("image_selection_refining", "Select and Mask is open; refine_edit_selection {cancel: true} or {} (OK) first.");
       if (p.op === "all") {
         s.selAll();
         return done({ op: "all" }, "selected all");
@@ -76318,7 +76494,7 @@ function selAgentApi(s, pickTool, toolNow) {
         return done({ op: "invert" }, "inverted the selection");
       }
       if (p.op === "reselect") {
-        if (!s.doc.lastSel) return refuse4("image_nothing_to_reselect", "Nothing was deselected.");
+        if (!s.doc.lastSel) return refuse5("image_nothing_to_reselect", "Nothing was deselected.");
         s.selReselect();
         return done({ op: "reselect" }, "reselected");
       }
@@ -76328,32 +76504,32 @@ function selAgentApi(s, pickTool, toolNow) {
         return done({ op: "quick_mask", on }, on ? "quick mask on" : "quick mask off");
       }
       if (p.op === "transform") {
-        if (!s.doc.mask) return refuse4("image_no_selection", "Transform selection needs a selection.");
+        if (!s.doc.mask) return refuse5("image_no_selection", "Transform selection needs a selection.");
         const t2 = { tx: p.dx || 0, ty: p.dy || 0, sx: (p.scale_x ?? p.scale ?? 100) / 100, sy: (p.scale_y ?? p.scale ?? 100) / 100, rot: (p.rotate || 0) * Math.PI / 180 };
         s.selXformApply(t2, "Transform selection");
         return done({ op: "transform" }, "transformed the selection");
       }
       if (p.op === "save") {
-        if (!s.doc.mask) return refuse4("image_no_selection", "Save selection needs a selection.");
+        if (!s.doc.mask) return refuse5("image_no_selection", "Save selection needs a selection.");
         const name2 = s.selSave(p.name || "");
         return done({ op: "save", name: name2, saved: s.doc.saved.map((item) => item.name) }, `saved as ${name2}`);
       }
       if (p.op === "load") {
         const item = s.doc.saved.find((x) => x.name === p.name);
-        if (!item) return refuse4("image_saved_selection_unknown", `No saved selection ${p.name}; saved: ${s.doc.saved.map((x) => x.name).join(", ") || "none"}.`);
+        if (!item) return refuse5("image_saved_selection_unknown", `No saved selection ${p.name}; saved: ${s.doc.saved.map((x) => x.name).join(", ") || "none"}.`);
         s.selLoad(item, p.mode || "new");
         return done({ op: "load", name: item.name, mode: p.mode || "new" }, `loaded ${item.name}`);
       }
       const kind = SEL_AGENT_MODIFY[p.op];
-      if (!kind) return refuse4("image_selection_op_unknown", `No selection op ${p.op}.`);
-      if (!s.doc.mask) return refuse4("image_no_selection", `${SEL_MODIFY[kind].label} needs a selection.`);
+      if (!kind) return refuse5("image_selection_op_unknown", `No selection op ${p.op}.`);
+      if (!s.doc.mask) return refuse5("image_no_selection", `${SEL_MODIFY[kind].label} needs a selection.`);
       const px2 = p.px == null ? s.modDefault(kind) : p.px;
-      if (!(Number.isInteger(px2) && px2 >= 1 && px2 <= SEL_MODIFY[kind].max)) return refuse4("image_selection_px_invalid", `${SEL_MODIFY[kind].field} takes 1..${SEL_MODIFY[kind].max} px.`);
+      if (!(Number.isInteger(px2) && px2 >= 1 && px2 <= SEL_MODIFY[kind].max)) return refuse5("image_selection_px_invalid", `${SEL_MODIFY[kind].field} takes 1..${SEL_MODIFY[kind].max} px.`);
       s.modApply(kind, px2);
       return done({ op: p.op, px: px2 }, `${SEL_MODIFY[kind].label} ${px2} px`);
     },
     tool: (p) => {
-      if (!SEL_AGENT_TOOLS.includes(p.tool)) return refuse4("image_tool_unknown", `No rail tool ${p.tool}.`);
+      if (!SEL_AGENT_TOOLS.includes(p.tool)) return refuse5("image_tool_unknown", `No rail tool ${p.tool}.`);
       pickTool(p.tool);
       return { ok: true, applied: { tool: p.tool }, note: `picked ${p.tool}` };
     },
@@ -76368,7 +76544,7 @@ function selAgentApi(s, pickTool, toolNow) {
       if (p.output) patch.out = p.output;
       const apply = p.apply !== false;
       const out = s.smRun(patch, apply);
-      if (!out.ok) return refuse4("image_selection_refine_failed", out.reason);
+      if (!out.ok) return refuse5("image_selection_refine_failed", out.reason);
       return done({ refine: out.params, applied: apply }, apply ? "Select and Mask" : "Select and Mask is open");
     }
   };
@@ -77149,8 +77325,8 @@ function useStepHistory({ ownerScope, jobId }) {
     };
     put2({ state: "loading" });
     rest(`/image/steps?job=${encodeURIComponent(jobId)}&scope=${encodeURIComponent(ownerScope)}`, { method: "GET", timeoutMs: 15e3 }).then((body2) => {
-      const ok4 = body2 && body2.schema === "studio.image-step-history/1" && body2.image_producer_job_id === jobId && Array.isArray(body2.frames);
-      put2(ok4 && body2.frames.length ? { state: "ok", data: body2 } : { state: "none" });
+      const ok5 = body2 && body2.schema === "studio.image-step-history/1" && body2.image_producer_job_id === jobId && Array.isArray(body2.frames);
+      put2(ok5 && body2.frames.length ? { state: "ok", data: body2 } : { state: "none" });
     }, (error) => {
       const text2 = String(error && error.message || error);
       const off = (error && error.statusCode === 404 || /^404\b/.test(text2)) && /Not Found/.test(text2);
@@ -79706,7 +79882,7 @@ void main() {
   o = a * uInv;
 }`;
 function createGpuKit(gl) {
-  const ok4 = Boolean(gl.getExtension("EXT_color_buffer_float"));
+  const ok5 = Boolean(gl.getExtension("EXT_color_buffer_float"));
   const fbo = gl.createFramebuffer(), progs = /* @__PURE__ */ new Map(), owned = /* @__PURE__ */ new Set();
   const compile = (type, src) => {
     const s = gl.createShader(type);
@@ -79791,7 +79967,7 @@ function createGpuKit(gl) {
     for (const t2 of owned) gl.deleteTexture(t2);
     owned.clear();
   };
-  return { ok: ok4, target, free, run, gaussian: gaussian2, read: read2, done, dispose: dispose2 };
+  return { ok: ok5, target, free, run, gaussian: gaussian2, read: read2, done, dispose: dispose2 };
 }
 
 // desktop/film-suite/src/image/develop/gpu/nr-gpu.js
@@ -80467,8 +80643,8 @@ function useMaskFinder({ doc: doc2, masks, scope, pictureJob, bump: bump2, redra
   const segList = masksSegs(masks).join(",");
   useEffect(() => {
     if (!segList) return;
-    for (const sha2 of segList.split(",")) if (!segReady(sha2)) void segLoad(sha2).then((ok4) => {
-      if (!ok4 && !lostRef.current.has(sha2)) {
+    for (const sha2 of segList.split(",")) if (!segReady(sha2)) void segLoad(sha2).then((ok5) => {
+      if (!ok5 && !lostRef.current.has(sha2)) {
         lostRef.current.add(sha2);
         setSegTick((t2) => t2 + 1);
       }
@@ -81760,9 +81936,9 @@ function useImageCrop({ doc: doc2, dev, commit, gestureRef, endBefore, mode, don
   };
   const commitAngle = (next, label2, how) => {
     const b = baseRect();
-    const ok4 = write2(next, label2, how);
+    const ok5 = write2(next, label2, how);
     baseRef.current = { key: JSON.stringify(cropRead(next)), rect: b };
-    return ok4;
+    return ok5;
   };
   const setAngle = (a, how = "angle") => commitAngle(cropOpAngle(crop, Math.max(-GEOM_ANGLE_MAX, Math.min(GEOM_ANGLE_MAX, Number(a) || 0)), W3, H3, baseRect()), "Straighten", how);
   const rotate = (dir) => {
@@ -84550,13 +84726,13 @@ function boxFamilyWhy(family, boxes) {
   return "";
 }
 function boxDefaultFamily(families, boxes) {
-  const ok4 = (f2) => f2 && !boxFamilyWhy(f2, boxes);
+  const ok5 = (f2) => f2 && !boxFamilyWhy(f2, boxes);
   const find4 = (id) => families.find((f2) => f2.id === id);
   const changing = boxes.filter((b) => b.intent !== "keep");
   const allAdd = changing.length > 0 && changing.every((b) => b.intent === "add");
-  if (allAdd && ok4(find4(PREFER_ADD))) return find4(PREFER_ADD);
-  if (ok4(find4(PREFER_NATIVE))) return find4(PREFER_NATIVE);
-  return families.find(ok4) || find4(PREFER_NATIVE) || families[0] || null;
+  if (allAdd && ok5(find4(PREFER_ADD))) return find4(PREFER_ADD);
+  if (ok5(find4(PREFER_NATIVE))) return find4(PREFER_NATIVE);
+  return families.find(ok5) || find4(PREFER_NATIVE) || families[0] || null;
 }
 var ID_RE = /^[A-Za-z_][A-Za-z0-9_]{0,31}$/;
 function boxIdFrom(desc, taken, fallback) {
@@ -87989,19 +88165,19 @@ function editPromptText(area2, next, fallback) {
   let b = 0;
   while (b < now.length - a && b < next.length - a && now[now.length - 1 - b] === next[next.length - 1 - b]) b++;
   const active = document.activeElement;
-  let ok4 = false;
+  let ok5 = false;
   try {
     area2.focus({ preventScroll: true });
     if (document.activeElement === area2) {
       area2.setSelectionRange(a, now.length - b);
       const mid = next.slice(a, next.length - b);
-      ok4 = mid ? document.execCommand("insertText", false, mid) : document.execCommand("delete");
+      ok5 = mid ? document.execCommand("insertText", false, mid) : document.execCommand("delete");
     }
   } catch {
-    ok4 = false;
+    ok5 = false;
   }
   if (active && active !== area2 && typeof active.focus === "function") active.focus({ preventScroll: true });
-  if (!ok4 || area2.value !== next) fallback(next);
+  if (!ok5 || area2.value !== next) fallback(next);
 }
 function dropWords(text2, words2) {
   let out = String(text2 || "");
@@ -90096,35 +90272,35 @@ function panelSnapshot(pn) {
   if (pn.runSize && pn.sizeNow) out.size = { format: pn.runSize.format, width: pn.sizeNow.width, height: pn.sizeNow.height, mp: pn.mpNow, batch: pn.runSize.batch, aspect_lock: Boolean(pn.aspectLock) };
   return out;
 }
-async function panelBridgeAction(name2, p, pn, refuse4) {
-  if (!pn) return refuse4("image_panel_unavailable", "The Generate controls are not shown (open the Generate tab).");
+async function panelBridgeAction(name2, p, pn, refuse5) {
+  if (!pn) return refuse5("image_panel_unavailable", "The Generate controls are not shown (open the Generate tab).");
   if (name2 === "set_seed_mode") {
-    if (!PANEL_SEED_MODES.includes(p.mode)) return refuse4("image_seed_mode_invalid", `Seed mode “${p.mode}” is not offered.`);
+    if (!PANEL_SEED_MODES.includes(p.mode)) return refuse5("image_seed_mode_invalid", `Seed mode “${p.mode}” is not offered.`);
     pn.setSeedMode(p.mode);
     return { ok: true, applied: { seed_mode: p.mode }, note: `seed after each run · ${p.mode}` };
   }
   if (name2 === "set_size") {
-    if (!pn.specV2) return refuse4("image_size_fixed", "This image engine renders 1024 × 1024 only.");
+    if (!pn.specV2) return refuse5("image_size_fixed", "This image engine renders 1024 × 1024 only.");
     const spec = pn.specV2;
     if (p.aspect_lock !== void 0) pn.setAspectLock(Boolean(p.aspect_lock));
-    if (p.format !== void 0 && p.format !== "custom" && !pn.formats.includes(p.format)) return refuse4("image_size_invalid", `Format “${p.format}” is not offered (${pn.formats.join(", ")}).`);
+    if (p.format !== void 0 && p.format !== "custom" && !pn.formats.includes(p.format)) return refuse5("image_size_invalid", `Format “${p.format}” is not offered (${pn.formats.join(", ")}).`);
     if (p.format !== void 0 && p.format !== "custom") {
       const reach = pn.mpReachFor(p.format);
-      if (p.mp !== void 0 && !(p.mp >= pn.mpRange.min && p.mp <= reach)) return refuse4("image_size_invalid", `Megapixels are ${pn.mpRange.min}–${reach} at ${p.format}.`);
+      if (p.mp !== void 0 && !(p.mp >= pn.mpRange.min && p.mp <= reach)) return refuse5("image_size_invalid", `Megapixels are ${pn.mpRange.min}–${reach} at ${p.format}.`);
       pn.setRunSize(p.mp !== void 0 ? { format: p.format, mp: Math.round(p.mp * 100) / 100 } : { format: p.format });
     } else if (p.format === "custom") pn.setRunSize({ format: "custom", width: pn.sizeNow.width, height: pn.sizeNow.height });
     if (p.width !== void 0 || p.height !== void 0) {
       const wv = p.width ?? pn.sizeNow.width, hv = p.height ?? pn.sizeNow.height;
-      if (![wv, hv].every((n) => n >= spec.size.min_px && n <= spec.size.max_px)) return refuse4("image_size_invalid", `Width and height are ${spec.size.min_px}–${spec.size.max_px} px.`);
+      if (![wv, hv].every((n) => n >= spec.size.min_px && n <= spec.size.max_px)) return refuse5("image_size_invalid", `Width and height are ${spec.size.min_px}–${spec.size.max_px} px.`);
       pn.setSize(wv, hv);
     }
     if (p.swap) pn.setSize(pn.sizeNow.height, pn.sizeNow.width);
     if (p.mp !== void 0 && (p.format === void 0 || p.format === "custom")) {
-      if (!(p.mp >= pn.mpRange.min && p.mp <= pn.mpRange.max)) return refuse4("image_size_invalid", `Megapixels are ${pn.mpRange.min}–${pn.mpRange.max} at this aspect.`);
+      if (!(p.mp >= pn.mpRange.min && p.mp <= pn.mpRange.max)) return refuse5("image_size_invalid", `Megapixels are ${pn.mpRange.min}–${pn.mpRange.max} at this aspect.`);
       pn.setMp(p.mp);
     }
     if (p.batch !== void 0) {
-      if (!(Number.isInteger(p.batch) && p.batch >= spec.batch.min && p.batch <= spec.batch.max)) return refuse4("image_size_invalid", `Batch is ${spec.batch.min}–${spec.batch.max}.`);
+      if (!(Number.isInteger(p.batch) && p.batch >= spec.batch.min && p.batch <= spec.batch.max)) return refuse5("image_size_invalid", `Batch is ${spec.batch.min}–${spec.batch.max}.`);
       pn.setRunSize({ batch: p.batch });
     }
     return { ok: true, applied: { ...p }, note: "set size · " + Object.keys(p).join(", ") };
@@ -90170,41 +90346,41 @@ function inBounds(c, value) {
   if (c.kind === "integer" || c.kind === "number") return typeof value === "number" && (!Number.isFinite(c.min) || value >= c.min) && (!Number.isFinite(c.max) || value <= c.max);
   return true;
 }
-function targetBridgeAction(name2, p, target, refuse4) {
+function targetBridgeAction(name2, p, target, refuse5) {
   if (!target || !target.descriptor) return null;
   const label2 = modelLabel(target);
-  const none3 = (what) => refuse4("image_control_not_offered", `${label2} has no ${what} field.`);
+  const none3 = (what) => refuse5("image_control_not_offered", `${label2} has no ${what} field.`);
   const writes = [];
   const put2 = (id, value, what) => {
     const c = controlOf(target, id);
     if (!c) return none3(what);
-    if (!inBounds(c, value)) return refuse4("image_control_invalid", c.kind === "select" ? `${label2} ${c.label}: ${value} is not offered.` : `${label2} ${c.label} is ${c.min}–${c.max}.`);
+    if (!inBounds(c, value)) return refuse5("image_control_invalid", c.kind === "select" ? `${label2} ${c.label}: ${value} is not offered.` : `${label2} ${c.label} is ${c.min}–${c.max}.`);
     writes.push([id, value]);
     return null;
   };
   let bad2 = null;
   if (name2 === "set_seed") bad2 = put2("seed", p.seed, "Seed");
   else if (name2 === "set_sampling") {
-    if (p.profile) return refuse4("image_control_not_offered", `${label2} has no Turbo / Raw preset.`);
+    if (p.profile) return refuse5("image_control_not_offered", `${label2} has no Turbo / Raw preset.`);
     for (const [key, id] of Object.entries(SAMPLING_FIELDS2)) if (p[key] !== void 0 && !bad2) bad2 = put2(id, p[key], key === "cfg" ? "CFG" : key === "negative" ? "Negative prompt" : key[0].toUpperCase() + key.slice(1));
   } else if (name2 === "set_lora_strength") bad2 = put2("lora_strength", p.strength, "LoRA strength");
   else if (name2 === "set_size") {
-    for (const key of ["width", "height", "swap", "aspect_lock"]) if (p[key] !== void 0) return refuse4("image_control_not_offered", `${label2} sets its size by Format and Megapixels.`);
+    for (const key of ["width", "height", "swap", "aspect_lock"]) if (p[key] !== void 0) return refuse5("image_control_not_offered", `${label2} sets its size by Format and Megapixels.`);
     if (p.format !== void 0) {
       const c = controlOf(target, "aspect_ratio");
       if (!c) bad2 = none3("Format");
       else {
         const option = (c.options || []).find((o) => String(o).split(" ")[0] === p.format);
-        if (!option) return refuse4("image_size_invalid", `${label2} Format ${p.format} is not offered (${(c.options || []).map((o) => String(o).split(" ")[0]).join(", ")}).`);
+        if (!option) return refuse5("image_size_invalid", `${label2} Format ${p.format} is not offered (${(c.options || []).map((o) => String(o).split(" ")[0]).join(", ")}).`);
         writes.push(["aspect_ratio", option]);
       }
     }
     if (p.mp !== void 0 && !bad2) bad2 = put2("megapixels", Math.round(p.mp * 100) / 100, "Megapixels");
     if (p.batch !== void 0 && !bad2) {
-      if (!(p.batch >= target.batchMin && p.batch <= target.batchMax)) return refuse4("image_size_invalid", `${label2} batch is ${target.batchMin}–${target.batchMax}.`);
+      if (!(p.batch >= target.batchMin && p.batch <= target.batchMax)) return refuse5("image_size_invalid", `${label2} batch is ${target.batchMin}–${target.batchMax}.`);
       target.setBatch(p.batch);
     }
-  } else if (name2 === "set_seed_mode") return refuse4("image_control_not_offered", `${label2} has no seed mode field.`);
+  } else if (name2 === "set_seed_mode") return refuse5("image_control_not_offered", `${label2} has no seed mode field.`);
   else return null;
   if (bad2) return bad2;
   if (writes.length) target.setControls(Object.fromEntries(writes));
@@ -90394,33 +90570,33 @@ function useImageBridge(ctx) {
   const applyBridgeAction = useCallback(async (action) => {
     const live2 = liveRef.current;
     const p = action.payload || {};
-    const refuse4 = (reason_code, message) => ({ ok: false, reason_code, message, applied: null });
+    const refuse5 = (reason_code, message) => ({ ok: false, reason_code, message, applied: null });
     const optionOf = (axis, key) => {
       const k = imageTileKey(live2.catalog, axis, key);
       return live2.catalog ? live2.catalog.options.find((option) => option.axis === axis && option.key === k) || null : null;
     };
     const axisName = (axis) => (IMAGE_BUILDER_AXES.find(([key]) => key === axis) || [axis, axis])[1];
-    if (action.context_key && action.context_key !== live2.contextKey) return refuse4("image_context_changed", "Image switched project before this action arrived.");
+    if (action.context_key && action.context_key !== live2.contextKey) return refuse5("image_context_changed", "Image switched project before this action arrived.");
     if (Number.isInteger(action.expected_revision) && action.expected_revision !== bridgeRevisionRef.current) {
       const inFlight = bridgePublishRef.current.promise;
       if (inFlight) await inFlight.catch(() => {
       });
     }
     if (Number.isInteger(action.expected_revision) && action.expected_revision !== bridgeRevisionRef.current) {
-      return refuse4("image_state_conflict", "Image changed since it was read; read the state again before retrying.");
+      return refuse5("image_state_conflict", "Image changed since it was read; read the state again before retrying.");
     }
-    if (action.action === "set_model") return modelBridgeAction(p, { ...live2, develop: developBridgeRef.current }, refuse4);
-    const onModel = targetBridgeAction(action.action, p, live2.imageTarget, refuse4);
+    if (action.action === "set_model") return modelBridgeAction(p, { ...live2, develop: developBridgeRef.current }, refuse5);
+    const onModel = targetBridgeAction(action.action, p, live2.imageTarget, refuse5);
     if (onModel) return onModel;
     switch (action.action) {
       case "select_tile": {
         const option = optionOf(p.axis, p.key);
-        if (!option) return refuse4("image_option_unknown", `No ${axisName(p.axis)} tile “${p.key}”.`);
+        if (!option) return refuse5("image_option_unknown", `No ${axisName(p.axis)} tile “${p.key}”.`);
         p.key = option.key;
-        if (live2.noTemplates && p.axis !== "lora") return refuse4("image_templates_removed", "Image has no template tiles any more; write the words into the prompt instead.");
+        if (live2.noTemplates && p.axis !== "lora") return refuse5("image_templates_removed", "Image has no template tiles any more; write the words into the prompt instead.");
         if (p.axis === "lora" && p.key !== "none") {
           const current2 = Array.isArray(live2.selections.loras) ? live2.selections.loras : [];
-          if (!current2.includes(p.key) && current2.length >= LORA_MAX) return refuse4("image_lora_limit", `Up to ${LORA_MAX} LoRAs can be stacked.`);
+          if (!current2.includes(p.key) && current2.length >= LORA_MAX) return refuse5("image_lora_limit", `Up to ${LORA_MAX} LoRAs can be stacked.`);
           live2.pickBuilderOption("lora", p.key);
           const removed = current2.includes(p.key);
           return { ok: true, applied: { axis: "lora", key: p.key, selected: !removed }, note: `${removed ? "removed" : "selected"} LoRA · ${option.label}` };
@@ -90438,13 +90614,13 @@ function useImageBridge(ctx) {
           live2.pickBuilderOption("character", null);
           return { ok: true, applied: { axis: "character", key: null }, note: "cleared Character" };
         }
-        if (p.axis === "character") return refuse4("image_axis_required", "Character has no None tile; pick another character instead.");
+        if (p.axis === "character") return refuse5("image_axis_required", "Character has no None tile; pick another character instead.");
         if (p.axis === "lora") {
           live2.pickBuilderOption("lora", "none");
           return { ok: true, applied: { axis: "lora", key: "none" }, note: "cleared LoRA" };
         }
         const neutral = live2.catalog && live2.catalog.options.find((option) => option.axis === p.axis && (option.neutral || option.key === "none" || option.key === "free"));
-        if (!neutral) return refuse4("image_option_unknown", `${axisName(p.axis)} has no None tile.`);
+        if (!neutral) return refuse5("image_option_unknown", `${axisName(p.axis)} has no None tile.`);
         live2.pickBuilderOption(p.axis, neutral.key);
         return { ok: true, applied: { axis: p.axis, key: neutral.key }, note: `cleared ${axisName(p.axis)}` };
       }
@@ -90461,15 +90637,15 @@ function useImageBridge(ctx) {
         live2.setManualEdit(true);
         return { ok: true, applied: { mode: "manual", words: countPromptWords(p.text) }, note: "edited the prompt manually" };
       case "set_mode":
-        if (live2.noTemplates && p.mode !== "manual") return refuse4("image_templates_removed", "Image has no template tiles any more; the prompt is always your own words.");
+        if (live2.noTemplates && p.mode !== "manual") return refuse5("image_templates_removed", "Image has no template tiles any more; the prompt is always your own words.");
         live2.setMode(p.mode);
         return { ok: true, applied: { mode: p.mode }, note: p.mode === "manual" ? "switched to manual prompt" : "switched to the builder" };
       case "set_sampling": {
         const target = p.profile || live2.profile;
         const sampling = live2.catalog && live2.catalog.sampling ? live2.catalog.sampling : { samplers: ["euler"], schedulers: ["simple"] };
-        if (p.sampler !== void 0 && !sampling.samplers.includes(p.sampler)) return refuse4("image_sampling_invalid", `Sampler “${p.sampler}” is not offered.`);
-        if (p.scheduler !== void 0 && !sampling.schedulers.includes(p.scheduler)) return refuse4("image_sampling_invalid", `Scheduler “${p.scheduler}” is not offered.`);
-        if (p.negative !== void 0 && p.negative !== "" && target !== "raw") return refuse4("image_sampling_invalid", "A negative prompt applies to the Raw preset only.");
+        if (p.sampler !== void 0 && !sampling.samplers.includes(p.sampler)) return refuse5("image_sampling_invalid", `Sampler “${p.sampler}” is not offered.`);
+        if (p.scheduler !== void 0 && !sampling.schedulers.includes(p.scheduler)) return refuse5("image_sampling_invalid", `Scheduler “${p.scheduler}” is not offered.`);
+        if (p.negative !== void 0 && p.negative !== "" && target !== "raw") return refuse5("image_sampling_invalid", "A negative prompt applies to the Raw preset only.");
         if (p.profile) live2.setProfile(p.profile);
         const patch = {};
         for (const key of ["steps", "cfg", "sampler", "scheduler", "negative"]) if (p[key] !== void 0) patch[key] = p[key];
@@ -90479,7 +90655,7 @@ function useImageBridge(ctx) {
       }
       case "set_lora_strength": {
         const option = live2.selectedLoraOptions.find((item) => item.file === p.file);
-        if (!option) return refuse4("image_lora_not_selected", "Select that LoRA tile first.");
+        if (!option) return refuse5("image_lora_not_selected", "Select that LoRA tile first.");
         live2.setLoraStrengths((current2) => ({ ...current2, [option.key]: p.strength }));
         return { ok: true, applied: { file: p.file, strength: p.strength, effective_strength: Number((p.strength * (live2.profile === "raw" ? 0.6 : 1)).toFixed(3)) }, note: `set ${option.label} strength · ${p.strength}` };
       }
@@ -90487,54 +90663,54 @@ function useImageBridge(ctx) {
         live2.setSeed(p.seed);
         return { ok: true, applied: { seed: p.seed }, note: `set seed · ${p.seed}` };
       case "generate": {
-        if (!live2.ownerScope) return refuse4("image_scope_unavailable", "Image has no place to generate into.");
-        if (live2.busy) return refuse4("image_busy", "A generation is already starting.");
-        if (live2.varyRunning) return refuse4("image_busy", "A comparison is running — one run at a time.");
-        if (!String(live2.effectivePrompt || "").trim()) return refuse4("image_prompt_empty", "No prompt");
+        if (!live2.ownerScope) return refuse5("image_scope_unavailable", "Image has no place to generate into.");
+        if (live2.busy) return refuse5("image_busy", "A generation is already starting.");
+        if (live2.varyRunning) return refuse5("image_busy", "A comparison is running — one run at a time.");
+        if (!String(live2.effectivePrompt || "").trim()) return refuse5("image_prompt_empty", "No prompt");
         const outcome = await live2.submitGeneration();
-        if (!outcome || outcome.error || !outcome.jobId) return refuse4("image_submit_failed", bridgeText(outcome && outcome.error || "Generation could not start.", 240));
+        if (!outcome || outcome.error || !outcome.jobId) return refuse5("image_submit_failed", bridgeText(outcome && outcome.error || "Generation could not start.", 240));
         return { ok: true, applied: { job_id: outcome.jobId, state: outcome.state || "queued" }, note: outcome.queued ? "Generate waiting after the current run" : "started Generate" };
       }
       case "keep": {
         const vary = varyBridgeRef.current;
         const cellHit = p.job_id && vary ? vary.findCell(p.job_id) : null;
         if (cellHit) {
-          if (cellHit.cell.state !== "done") return refuse4("image_nothing_to_keep", "That comparison cell has no picture.");
-          if (cellHit.cell.keptAs) return refuse4("image_already_kept", `Already kept as “${cellHit.cell.keptAs}”.`);
+          if (cellHit.cell.state !== "done") return refuse5("image_nothing_to_keep", "That comparison cell has no picture.");
+          if (cellHit.cell.keptAs) return refuse5("image_already_kept", `Already kept as “${cellHit.cell.keptAs}”.`);
           const kept2 = await vary.keep(cellHit.index, p.name);
-          if (!kept2 || kept2.error) return refuse4("image_keep_failed", bridgeText(kept2 && kept2.error || "Could not keep this picture.", 240));
+          if (!kept2 || kept2.error) return refuse5("image_keep_failed", bridgeText(kept2 && kept2.error || "Could not keep this picture.", 240));
           return { ok: true, applied: { job_id: p.job_id, name: kept2.name }, note: `kept “${kept2.name}”` };
         }
         const current2 = live2.job && live2.job.image_producer_job_id;
-        if (p.job_id && p.job_id !== current2) return refuse4("image_result_not_open", "That picture is not open in Image; open_result it first.");
-        if (!live2.done || !live2.shownPicture) return refuse4("image_nothing_to_keep", "There is no finished picture to keep.");
-        if (live2.keptAs) return refuse4("image_already_kept", `Already kept as “${live2.keptAs}”.`);
+        if (p.job_id && p.job_id !== current2) return refuse5("image_result_not_open", "That picture is not open in Image; open_result it first.");
+        if (!live2.done || !live2.shownPicture) return refuse5("image_nothing_to_keep", "There is no finished picture to keep.");
+        if (live2.keptAs) return refuse5("image_already_kept", `Already kept as “${live2.keptAs}”.`);
         const kept = await live2.keepResult(p.name);
-        if (!kept || kept.error) return refuse4("image_keep_failed", bridgeText(kept && kept.error || "Could not keep this result.", 240));
+        if (!kept || kept.error) return refuse5("image_keep_failed", bridgeText(kept && kept.error || "Could not keep this result.", 240));
         return { ok: true, applied: { job_id: current2, name: kept.name }, note: `kept “${kept.name}”` };
       }
       case "vary": {
         const vary = varyBridgeRef.current;
-        if (!vary) return refuse4("image_catalog_loading", "Image is still loading its tiles.");
+        if (!vary) return refuse5("image_catalog_loading", "Image is still loading its tiles.");
         const started = vary.start(p.variable, p.values, action.action_id);
-        if (started.reason) return refuse4(started.reason, started.message);
+        if (started.reason) return refuse5(started.reason, started.message);
         let first = null;
         for (let waited = 0; waited < 25e3 && !first; waited += 100) {
           await new Promise((resolve) => setTimeout(resolve, 100));
           first = varyBridgeRef.current && varyBridgeRef.current.firstSubmit(started.runId);
         }
         if (!first) return { ok: true, applied: { variable: started.variable.id, values: started.values, first_job_id: null }, message: "The comparison started; the first submit has not answered yet — read the state.", note: `started Vary · ${started.variable.label}` };
-        if (first.error) return refuse4("image_submit_failed", bridgeText(first.error, 240));
+        if (first.error) return refuse5("image_submit_failed", bridgeText(first.error, 240));
         return { ok: true, applied: { variable: started.variable.id, values: started.values, first_job_id: first.jobId }, note: `started Vary · ${started.variable.label} × ${started.values.length}` };
       }
       case "vary_stop": {
         const vary = varyBridgeRef.current;
-        if (!vary || !vary.stop()) return refuse4("image_vary_idle", "No comparison is running.");
+        if (!vary || !vary.stop()) return refuse5("image_vary_idle", "No comparison is running.");
         return { ok: true, applied: { stopping: true }, note: "stopping Vary after the current cell" };
       }
       case "restore": {
         const row2 = live2.keptRows.find((item) => item.revisionId === p.revision_id);
-        if (!row2) return refuse4("image_revision_unknown", "No kept picture with that revision in Image.");
+        if (!row2) return refuse5("image_revision_unknown", "No kept picture with that revision in Image.");
         const note = live2.restoreSettings(row2, row2.label);
         return { ok: true, applied: { restored: note.restored, not_recorded: note.notRecorded, not_applied: note.notApplied }, note: `used settings of “${row2.label}”` };
       }
@@ -90542,7 +90718,7 @@ function useImageBridge(ctx) {
         const vary = varyBridgeRef.current;
         const cellHit = vary ? vary.findCell(p.job_id) : null;
         if (cellHit) {
-          if (cellHit.cell.state !== "done") return refuse4("image_nothing_to_open", "That comparison cell has no picture.");
+          if (cellHit.cell.state !== "done") return refuse5("image_nothing_to_open", "That comparison cell has no picture.");
           live2.openVaryCell(cellHit.cell);
           return { ok: true, applied: { job_id: p.job_id, source: "vary" }, note: `opened ${cellHit.cell.label}` };
         }
@@ -90555,18 +90731,18 @@ function useImageBridge(ctx) {
         if (live2.job && live2.job.image_producer_job_id === p.job_id) return { ok: true, applied: { job_id: p.job_id, source: "current" }, note: null };
         const recent = canvasBridgeRef.current && canvasBridgeRef.current.openRecent ? canvasBridgeRef.current.openRecent(p.job_id) : null;
         if (recent) return { ok: true, applied: { job_id: p.job_id, source: "recent", label: recent.label }, note: `opened “${recent.label}”` };
-        return refuse4("image_nothing_to_open", "That picture is not in Image.");
+        return refuse5("image_nothing_to_open", "That picture is not in Image.");
       }
       case "set_develop": {
         const dev = developBridgeRef.current;
-        if (!dev) return refuse4("image_no_edit_picture", "No picture open in Edit");
+        if (!dev) return refuse5("image_no_edit_picture", "No picture open in Edit");
         const groups2 = DEVELOP_GROUPS.map((g) => g.id).filter((g) => p[g]);
         const done = dev.apply(Object.fromEntries(groups2.map((g) => [g, p[g]])));
         return { ok: true, applied: { ...Object.fromEntries(DEVELOP_GROUPS.map((g) => [g.id, done[g.id]])), changed: done.changed }, note: done.changed ? `adjusted ${groups2.join(" and ")}` : null };
       }
       case "reset_develop": {
         const dev = developBridgeRef.current;
-        if (!dev) return refuse4("image_no_edit_picture", "No picture open in Edit");
+        if (!dev) return refuse5("image_no_edit_picture", "No picture open in Edit");
         if (p.group) {
           const was2 = dev.resetGroup(p.group);
           return { ok: true, applied: { reset: was2, group: p.group }, note: was2 ? `reset ${p.group}` : null };
@@ -90576,191 +90752,191 @@ function useImageBridge(ctx) {
       }
       case "auto_tone": {
         const dev = developBridgeRef.current;
-        if (!dev) return refuse4("image_no_edit_picture", "No picture open in Edit");
+        if (!dev) return refuse5("image_no_edit_picture", "No picture open in Edit");
         const done = dev.autoTone(Array.isArray(p.sliders) ? p.sliders : null);
-        if (!done.ok) return refuse4("image_auto_tone_unavailable", bridgeText(done.reason || "Auto tone is not available.", 240));
+        if (!done.ok) return refuse5("image_auto_tone_unavailable", bridgeText(done.reason || "Auto tone is not available.", 240));
         return { ok: true, applied: { light: { ...done.light }, changed: done.changed }, note: done.changed ? "set the Light sliders by Auto (one undo step)" : "already at Auto" };
       }
       case "set_develop_group": {
         const dev = developBridgeRef.current;
-        if (!dev) return refuse4("image_no_edit_picture", "No picture open in Edit");
+        if (!dev) return refuse5("image_no_edit_picture", "No picture open in Edit");
         const was = dev.setGroupOn(p.group, p.on);
         return { ok: true, applied: { group: p.group, on: p.on, changed: was }, note: was ? `turned ${p.group} ${p.on ? "on" : "off"}` : null };
       }
       case "set_develop_masks": {
         const dev = developBridgeRef.current;
-        if (!dev) return refuse4("image_no_edit_picture", "No picture open in Edit");
-        if (p.overlay && !dev.setMaskOverlay(p.overlay)) return refuse4("image_mask_overlay_invalid", "overlay takes show, mode red|mask|bw|black|white|edge, colour red|green|blue|cyan|magenta and opacity 0..100.");
+        if (!dev) return refuse5("image_no_edit_picture", "No picture open in Edit");
+        if (p.overlay && !dev.setMaskOverlay(p.overlay)) return refuse5("image_mask_overlay_invalid", "overlay takes show, mode red|mask|bw|black|white|edge, colour red|green|blue|cyan|magenta and opacity 0..100.");
         const done = p.masks ? dev.setMasks(p.masks) : { masks: [], changed: false };
-        if (p.select && !dev.selectMask(p.select.id, p.select.component || 0)) return refuse4("image_mask_unknown", `There is no mask ${p.select.id}.`);
+        if (p.select && !dev.selectMask(p.select.id, p.select.component || 0)) return refuse5("image_mask_unknown", `There is no mask ${p.select.id}.`);
         if (typeof p.pins === "boolean") dev.setMaskPins(p.pins);
         return { ok: true, applied: { ...p.masks ? { masks: done.masks.length } : {}, changed: done.changed, ...p.select ? { selected: p.select } : {}, ...typeof p.pins === "boolean" ? { pins: p.pins } : {}, ...p.overlay ? { overlay: p.overlay } : {} }, note: done.changed ? `${done.masks.length} mask${done.masks.length === 1 ? "" : "s"}` : p.select ? `selected mask ${p.select.id}` : null };
       }
       case "set_edit_crop": {
         const dev = developBridgeRef.current;
-        if (!dev) return refuse4("image_no_edit_picture", "No picture open in Edit");
+        if (!dev) return refuse5("image_no_edit_picture", "No picture open in Edit");
         const done = dev.setCrop(p);
         return { ok: true, applied: { crop: done.crop, px: done.px, changed: done.changed }, note: done.changed ? done.px ? `${done.px.w} x ${done.px.h} px` : "whole picture" : null };
       }
       case "generate_edit": {
         const dev = developBridgeRef.current;
-        if (!dev) return refuse4("image_no_edit_picture", "No picture open in Edit");
+        if (!dev) return refuse5("image_no_edit_picture", "No picture open in Edit");
         const done = dev.generate({ ...p, bridgeActionId: action.action_id });
-        if (!done.ok) return refuse4("image_edit_not_ready", done.reason);
+        if (!done.ok) return refuse5("image_edit_not_ready", done.reason);
         return { ok: true, applied: { operation: p.operation, started: true, ...done.warning ? { warning: bridgeText(done.warning, 240) } : {} }, note: done.warning ? `started with a warning: ${bridgeText(done.warning, 240)}; follow state.develop.generative.job` : "started; follow state.develop.generative.job, the layer appears in state.develop.generative.layers" };
       }
       case "set_edit_light": {
         const dev = developBridgeRef.current;
-        if (!dev) return refuse4("image_no_edit_picture", "No picture open in Edit");
-        if (dev.mode() !== "generate" && !dev.setMode("generate")) return refuse4("image_mode_not_ready", "generate is not available now.");
+        if (!dev) return refuse5("image_no_edit_picture", "No picture open in Edit");
+        if (dev.mode() !== "generate" && !dev.setMode("generate")) return refuse5("image_mode_not_ready", "generate is not available now.");
         const done = dev.setLight(p);
-        if (!done.ok) return refuse4("image_edit_not_ready", done.reason);
+        if (!done.ok) return refuse5("image_edit_not_ready", done.reason);
         return { ok: true, applied: { ...p, from: done.from, light: done.light, lights: done.lights }, note: "Relight is open; state.develop.generative.light.shape says when the live light shows" };
       }
       case "outpaint_edit": {
         const dev = developBridgeRef.current;
-        if (!dev) return refuse4("image_no_edit_picture", "No picture open in Edit");
+        if (!dev) return refuse5("image_no_edit_picture", "No picture open in Edit");
         const done = dev.outpaint({ ...p, bridgeActionId: action.action_id });
-        if (!done.ok) return refuse4("image_edit_not_ready", bridgeText(done.reason || "Outpaint could not start.", 240));
+        if (!done.ok) return refuse5("image_edit_not_ready", bridgeText(done.reason || "Outpaint could not start.", 240));
         return { ok: true, applied: { started: true, width: done.width, height: done.height }, note: "started; follow state.develop.outpaint.job, the variants appear in state.develop.outpaint.result; accept_outpaint keeps one" };
       }
       case "accept_outpaint": {
         const dev = developBridgeRef.current;
-        if (!dev) return refuse4("image_no_edit_picture", "No picture open in Edit");
+        if (!dev) return refuse5("image_no_edit_picture", "No picture open in Edit");
         const done = await dev.acceptOutpaint(p.variant, p.name);
-        if (!done.ok) return refuse4("image_accept_failed", bridgeText(done.reason || "The version could not be saved.", 240));
+        if (!done.ok) return refuse5("image_accept_failed", bridgeText(done.reason || "The version could not be saved.", 240));
         return { ok: true, applied: { job_id: done.job_id, revision_id: done.revision_id, name: done.name, width: done.width, height: done.height }, note: `kept “${done.name}” (${done.width} x ${done.height}) as a version; it is open in Edit with the develop settings carried over${done.dropped_masks ? `; ${done.dropped_masks} mask(s) not carried over (turned crop)` : ""}` };
       }
       case "discard_outpaint": {
         const dev = developBridgeRef.current;
-        if (!dev) return refuse4("image_no_edit_picture", "No picture open in Edit");
+        if (!dev) return refuse5("image_no_edit_picture", "No picture open in Edit");
         const done = dev.discardOutpaint();
-        if (!done.ok) return refuse4("image_edit_idle", bridgeText(done.reason, 240));
+        if (!done.ok) return refuse5("image_edit_idle", bridgeText(done.reason, 240));
         return { ok: true, applied: { discarded: true }, note: "the Outpaint result is gone; the margins stay" };
       }
       case "stop_edit": {
         const dev = developBridgeRef.current;
-        if (!dev) return refuse4("image_no_edit_picture", "No picture open in Edit");
+        if (!dev) return refuse5("image_no_edit_picture", "No picture open in Edit");
         const done = await dev.stopEdit();
-        if (!done.ok) return refuse4("image_edit_idle", done.reason);
+        if (!done.ok) return refuse5("image_edit_idle", done.reason);
         return { ok: true, applied: { stopping: true }, note: "stopping; finished variants stay and become the layer" };
       }
       case "export_edit": {
         const dev = developBridgeRef.current;
-        if (!dev || !dev.output) return refuse4("image_no_edit_picture", "No picture open in Edit");
+        if (!dev || !dev.output) return refuse5("image_no_edit_picture", "No picture open in Edit");
         const done = await dev.output.export(p);
-        if (!done.ok) return refuse4("image_export_failed", bridgeText(done.reason || "The export failed.", 240));
+        if (!done.ok) return refuse5("image_export_failed", bridgeText(done.reason || "The export failed.", 240));
         return { ok: true, applied: { file: done.file, width: done.width, height: done.height, format: done.format, bit_depth: done.bit_depth, metadata: done.metadata, shown: done.shown }, note: `wrote ${done.file} (${done.width} x ${done.height}) ${done.shown ? "as Edit shows it" : "from the Original (no edits)"}` };
       }
       case "accept_edit": {
         const dev = developBridgeRef.current;
-        if (!dev) return refuse4("image_no_edit_picture", "No picture open in Edit");
+        if (!dev) return refuse5("image_no_edit_picture", "No picture open in Edit");
         const done = await dev.accept(p.name);
-        if (!done.ok) return refuse4("image_accept_failed", bridgeText(done.reason || "The version could not be saved.", 240));
+        if (!done.ok) return refuse5("image_accept_failed", bridgeText(done.reason || "The version could not be saved.", 240));
         return { ok: true, applied: { job_id: done.job_id, revision_id: done.revision_id, name: done.name, width: done.width, height: done.height }, note: `kept “${done.name}” as a version; it is open in Edit` };
       }
       case "remove_background": {
         const dev = developBridgeRef.current;
-        if (!dev) return refuse4("image_no_edit_picture", "No picture open in Edit");
-        if (dev.mode() !== "generate" && !dev.setMode("generate")) return refuse4("image_mode_not_ready", "generate is not available now.");
+        if (!dev) return refuse5("image_no_edit_picture", "No picture open in Edit");
+        if (dev.mode() !== "generate" && !dev.setMode("generate")) return refuse5("image_mode_not_ready", "generate is not available now.");
         const done = dev.removeBackground();
-        if (!done.ok) return refuse4("image_edit_not_ready", bridgeText(done.reason || "Remove background could not start.", 240));
+        if (!done.ok) return refuse5("image_edit_not_ready", bridgeText(done.reason || "Remove background could not start.", 240));
         return { ok: true, applied: { started: true }, note: "finding the subject; the layer mask appears in state.develop.generative.layers (operation remove_background)" };
       }
       case "regenerate_layer": {
         const dev = developBridgeRef.current;
-        if (!dev) return refuse4("image_no_edit_picture", "No picture open in Edit");
-        if (dev.mode() !== "generate" && !dev.setMode("generate")) return refuse4("image_mode_not_ready", "generate is not available now.");
+        if (!dev) return refuse5("image_no_edit_picture", "No picture open in Edit");
+        if (dev.mode() !== "generate" && !dev.setMode("generate")) return refuse5("image_mode_not_ready", "generate is not available now.");
         const done = dev.regenerate(p.layer, action.action_id);
-        if (!done.ok) return refuse4("image_edit_not_ready", bridgeText(done.reason || "Regenerate could not start.", 240));
+        if (!done.ok) return refuse5("image_edit_not_ready", bridgeText(done.reason || "Regenerate could not start.", 240));
         return { ok: true, applied: { layer: p.layer, started: true }, note: "started; follow state.develop.generative.job, the same layer gets new variants and stale false" };
       }
       case "set_layer_mask": {
         const dev = developBridgeRef.current;
-        if (!dev) return refuse4("image_no_edit_picture", "No picture open in Edit");
+        if (!dev) return refuse5("image_no_edit_picture", "No picture open in Edit");
         const done = dev.setLayerMask(p.layer, p);
-        if (!done) return refuse4("image_edit_layer_unknown", `Layer ${p.layer} has no layer mask.`);
+        if (!done) return refuse5("image_edit_layer_unknown", `Layer ${p.layer} has no layer mask.`);
         return { ok: true, applied: { layer: p.layer, changed: done.changed, mask: done.mask }, note: null };
       }
       case "set_edit_layer": {
         const dev = developBridgeRef.current;
-        if (!dev) return refuse4("image_no_edit_picture", "No picture open in Edit");
+        if (!dev) return refuse5("image_no_edit_picture", "No picture open in Edit");
         const done = dev.setLayer(p.layer, p);
-        if (!done) return refuse4("image_edit_layer_unknown", `There is no layer ${p.layer}.`);
+        if (!done) return refuse5("image_edit_layer_unknown", `There is no layer ${p.layer}.`);
         return { ok: true, applied: { layer: p.layer, changed: done.changed }, note: null };
       }
       case "set_develop_clipping": {
         const dev = developBridgeRef.current;
-        if (!dev) return refuse4("image_no_edit_picture", "No picture open in Edit");
+        if (!dev) return refuse5("image_no_edit_picture", "No picture open in Edit");
         const was = dev.clip(), next = { shadows: p.shadows === void 0 ? was.shadows : p.shadows, highlights: p.highlights === void 0 ? was.highlights : p.highlights };
         dev.setClip(next);
         return { ok: true, applied: next, note: next.shadows || next.highlights ? "showing clipping on the picture" : "clipping view off" };
       }
       case "set_develop_preset": {
         const dev = developBridgeRef.current;
-        if (!dev) return refuse4("image_no_edit_picture", "No picture open in Edit");
-        if (dev.mode() !== "adjust" && !dev.setMode("adjust")) return refuse4("image_mode_not_ready", "adjust is not available now.");
+        if (!dev) return refuse5("image_no_edit_picture", "No picture open in Edit");
+        if (dev.mode() !== "adjust" && !dev.setMode("adjust")) return refuse5("image_mode_not_ready", "adjust is not available now.");
         const done = dev.setPreset(p);
-        if (!done.ok) return refuse4("image_preset_refused", bridgeText(done.reason || "The preset could not be used.", 240));
+        if (!done.ok) return refuse5("image_preset_refused", bridgeText(done.reason || "The preset could not be used.", 240));
         const applied = { op: p.op, ...done.name ? { name: done.name } : {}, ...typeof done.changed === "boolean" ? { changed: done.changed } : {}, ...done.groups ? { groups: done.groups } : {}, ...done.replaced ? { replaced: true } : {}, ...done.names ? { names: done.names } : {}, ...done.file ? { file: done.file, chars: done.chars } : {}, ...done.renamed ? { renamed: done.renamed } : {}, ...done.document ? { document: done.document } : {} };
         return { ok: true, applied, note: p.op === "export" ? `saved ${done.file} (${done.names.length} preset${done.names.length === 1 ? "" : "s"}) through the app's download` : p.op === "import" ? `imported ${done.names.join(", ")}` : p.op === "preview" ? `previewing “${done.name}” on the picture (no History row; preview_end restores it)` : p.op === "preview_end" ? "preview ended; the picture shows its own settings" : p.op === "copy" ? p.groups ? `copied ${done.groups.join(", ")}; paste puts them on another picture` : "copied every adjustment group; paste puts them on another picture" : p.op === "save" ? `saved “${done.name}” (${done.groups.join(", ")})` : p.op === "delete" ? `deleted “${done.name}”` : done.changed ? p.op === "paste" ? "pasted the copied settings" : `applied “${p.name}”` : null };
       }
       case "set_develop_white_balance": {
         const dev = developBridgeRef.current;
-        if (!dev) return refuse4("image_no_edit_picture", "No picture open in Edit");
-        if (dev.mode() !== "adjust" && !dev.setMode("adjust")) return refuse4("image_mode_not_ready", "adjust is not available now.");
+        if (!dev) return refuse5("image_no_edit_picture", "No picture open in Edit");
+        if (dev.mode() !== "adjust" && !dev.setMode("adjust")) return refuse5("image_mode_not_ready", "adjust is not available now.");
         const done = dev.setWb(p);
-        if (!done.ok) return refuse4("image_white_balance_missed", bridgeText(done.reason || "No white balance there.", 240));
+        if (!done.ok) return refuse5("image_white_balance_missed", bridgeText(done.reason || "No white balance there.", 240));
         if (typeof done.picking === "boolean") return { ok: true, applied: { picking: done.picking }, note: done.picking ? "the picker is on: the artist clicks something grey; state.develop.white_balance follows" : "picker off" };
         return { ok: true, applied: { temp: done.temp, tint: done.tint, changed: Boolean(done.changed), ...done.clamped ? { clamped: true } : {} }, note: done.clamped ? "Temp/Tint reached their end; the spot is not fully neutral" : done.changed ? `Temp ${done.temp}, Tint ${done.tint}` : null };
       }
       case "set_develop_before": {
         const dev = developBridgeRef.current;
-        if (!dev) return refuse4("image_no_edit_picture", "No picture open in Edit");
+        if (!dev) return refuse5("image_no_edit_picture", "No picture open in Edit");
         if (dev.before() === p.on) return { ok: true, applied: { before: p.on }, note: null };
-        if (!dev.setBefore(p.on)) return refuse4("image_nothing_to_compare", "There are no adjustments to compare with.");
+        if (!dev.setBefore(p.on)) return refuse5("image_nothing_to_compare", "There are no adjustments to compare with.");
         return { ok: true, applied: { before: p.on }, note: p.on ? "showing the picture before the adjustments" : "showing the adjustments" };
       }
       case "set_edit_mode": {
         const dev = developBridgeRef.current;
-        if (!dev) return refuse4("image_no_edit_picture", "No picture open in Edit");
+        if (!dev) return refuse5("image_no_edit_picture", "No picture open in Edit");
         if (dev.mode() === p.mode) return { ok: true, applied: { mode: p.mode }, note: null };
-        if (!dev.setMode(p.mode)) return refuse4("image_mode_not_ready", `${p.mode} is not available now.`);
+        if (!dev.setMode(p.mode)) return refuse5("image_mode_not_ready", `${p.mode} is not available now.`);
         return { ok: true, applied: { mode: p.mode }, note: `showed ${p.mode}` };
       }
       case "edit_undo":
       case "edit_redo":
       case "edit_history_jump": {
         const dev = developBridgeRef.current;
-        if (!dev) return refuse4("image_no_edit_picture", "No picture open in Edit");
+        if (!dev) return refuse5("image_no_edit_picture", "No picture open in Edit");
         const moved = action.action === "edit_undo" ? dev.undo() : action.action === "edit_redo" ? dev.redo() : dev.jump(p.at);
         const pos2 = dev.position();
-        if (!moved) return refuse4("image_history_edge", action.action === "edit_history_jump" ? `No History step ${p.at} (0..${pos2.count - 1}), or it is the current one.` : `Nothing to ${action.action === "edit_undo" ? "undo" : "redo"}.`);
+        if (!moved) return refuse5("image_history_edge", action.action === "edit_history_jump" ? `No History step ${p.at} (0..${pos2.count - 1}), or it is the current one.` : `Nothing to ${action.action === "edit_undo" ? "undo" : "redo"}.`);
         return { ok: true, applied: pos2, note: `${action.action === "edit_redo" ? "redid" : action.action === "edit_undo" ? "undid" : "went to"} · ${pos2.label}` };
       }
       case "view_edit": {
         const dev = developBridgeRef.current;
-        if (!dev) return refuse4("image_no_edit_picture", "No picture open in Edit");
+        if (!dev) return refuse5("image_no_edit_picture", "No picture open in Edit");
         const shot = dev.view(p.edge || 1024);
-        if (!shot) return refuse4("image_picture_loading", "The picture is still loading; try again in a moment.");
+        if (!shot) return refuse5("image_picture_loading", "The picture is still loading; try again in a moment.");
         const stored = await rest("/image/bridge/view", { method: "POST", body: { window_id: bridgeWindowId, action_id: action.action_id, data_url: shot.data_url, width: shot.width, height: shot.height }, timeoutMs: 1e4 }).catch(() => null);
-        if (!stored || stored.ok !== true) return refuse4("image_view_failed", "The view could not be handed over.");
+        if (!stored || stored.ok !== true) return refuse5("image_view_failed", "The view could not be handed over.");
         return { ok: true, applied: { width: shot.width, height: shot.height, source_width: shot.source_width, source_height: shot.source_height, rendered: shot.rendered, position: dev.position() }, note: null };
       }
       case "targeted_adjust": {
         const dev = developBridgeRef.current;
-        if (!dev) return refuse4("image_no_edit_picture", "No picture open in Edit");
-        if (dev.mode() !== "adjust" && !dev.setMode("adjust")) return refuse4("image_mode_not_ready", "adjust is not available now.");
+        if (!dev) return refuse5("image_no_edit_picture", "No picture open in Edit");
+        if (dev.mode() !== "adjust" && !dev.setMode("adjust")) return refuse5("image_mode_not_ready", "adjust is not available now.");
         const done = dev.targeted(p);
-        if (!done.ok) return refuse4("image_targeted_refused", bridgeText(done.reason || "The targeted adjustment could not be made.", 240));
+        if (!done.ok) return refuse5("image_targeted_refused", bridgeText(done.reason || "The targeted adjustment could not be made.", 240));
         if (done.group === "mixer") return { ok: true, applied: { group: "mixer", changed: done.changed, property: done.property, bands: done.bands }, note: done.changed ? `${done.property}: ${done.bands.map((b) => `${b.band} ${b.value}`).join(", ")}` : null };
         return { ok: true, applied: { group: done.group, changed: done.changed, channel: done.channel, input: done.input, added: done.added, points: done.points }, note: done.changed ? `${done.channel === "master" ? "RGB" : done.channel} curve at input ${Math.round(done.input * 255)}` : null };
       }
       case "set_canvas": {
         const view = canvasBridgeRef.current;
-        if (!view) return refuse4("image_nothing_to_open", "There is no picture on the canvas.");
+        if (!view) return refuse5("image_nothing_to_open", "There is no picture on the canvas.");
         const out = view.apply(p);
-        if (!out.ok) return refuse4("image_canvas_refused", out.reason);
+        if (!out.ok) return refuse5("image_canvas_refused", out.reason);
         return { ok: true, applied: out.applied, note: "canvas view set" };
       }
       case "start_fresh":
@@ -90768,24 +90944,24 @@ function useImageBridge(ctx) {
         return { ok: true, applied: { cleared: true }, note: "closed the picture" };
       case "add_reference":
       case "remove_reference": {
-        if (p.surface === "box") return refuse4("image_refs_none", "The Box edit model takes no references.");
+        if (p.surface === "box") return refuse5("image_refs_none", "The Box edit model takes no references.");
         const t2 = live2.imageTarget;
         const slot = t2 && t2.descriptor ? refSlot(t2.descriptor, p.slot) : null;
-        if (!slot) return refuse4("image_refs_none", t2 && t2.descriptor ? `No reference slot ${p.slot}.` : "This model takes no references.");
+        if (!slot) return refuse5("image_refs_none", t2 && t2.descriptor ? `No reference slot ${p.slot}.` : "This model takes no references.");
         const rows = t2.media[slot.id] || [];
         const done = action.action === "add_reference" ? addReference(rows, slot, p.job_id, p.role, live2.keptRows || []) : removeReference(rows, p.index - 1);
-        if (!done.ok) return refuse4(done.code, done.why);
+        if (!done.ok) return refuse5(done.code, done.why);
         t2.setMedia(slot.id, done.rows);
         return { ok: true, applied: { slot: slot.id, count: done.rows.length, items: done.rows.map((r) => ({ job_id: r.image_producer_job_id, role: r.role })) }, note: `${slot.label} ${done.rows.length}/${slot.max}` };
       }
       case "set_seed_mode":
       case "set_size":
-        return panelBridgeAction(action.action, p, panelBridgeRef.current, refuse4);
+        return panelBridgeAction(action.action, p, panelBridgeRef.current, refuse5);
       case "set_edit_selection":
       case "set_edit_tool":
       case "refine_edit_selection": {
         const dev = developBridgeRef.current;
-        if (!dev || !dev.selection) return refuse4("image_no_edit_picture", "No picture open in Edit");
+        if (!dev || !dev.selection) return refuse5("image_no_edit_picture", "No picture open in Edit");
         const api = dev.selection;
         return action.action === "set_edit_selection" ? api.select(p) : action.action === "set_edit_tool" ? api.tool(p) : api.refine(p);
       }
@@ -90793,39 +90969,39 @@ function useImageBridge(ctx) {
       case "find_edit_boxes":
       case "run_edit_boxes": {
         const dev = developBridgeRef.current;
-        if (!dev || !dev.box) return refuse4("image_no_edit_picture", "No picture open in Edit");
+        if (!dev || !dev.box) return refuse5("image_no_edit_picture", "No picture open in Edit");
         if (action.action === "set_edit_boxes") {
           const done2 = dev.box.set(p);
-          if (!done2.ok) return refuse4("image_box_refused", bridgeText(done2.reason, 240));
+          if (!done2.ok) return refuse5("image_box_refused", bridgeText(done2.reason, 240));
           return { ok: true, applied: { ...p, ...p.boxes ? { boxes: done2.boxes } : {} }, note: "the Box tool is on; state.edit.boxes lists the boxes" };
         }
         if (action.action === "find_edit_boxes") {
           const done2 = await dev.box.find(p.query);
-          if (!done2.ok) return refuse4("image_box_find_failed", bridgeText(done2.reason, 240));
+          if (!done2.ok) return refuse5("image_box_find_failed", bridgeText(done2.reason, 240));
           return { ok: true, applied: { query: p.query, added: done2.added }, note: `${done2.added} box${done2.added === 1 ? "" : "es"} added` };
         }
         const done = dev.box.run({ ...p, bridgeActionId: action.action_id });
-        if (!done.ok) return refuse4("image_edit_not_ready", bridgeText(done.reason, 240));
+        if (!done.ok) return refuse5("image_edit_not_ready", bridgeText(done.reason, 240));
         return { ok: true, applied: { started: true }, note: 'started; follow state.develop.generative.job, the layer "Box edit" appears in state.develop.generative.layers' };
       }
       case "run_command": {
         const commands = canvasBridgeRef.current && canvasBridgeRef.current.commands;
-        if (!commands) return refuse4("image_command_unavailable", "Image is not on screen.");
+        if (!commands) return refuse5("image_command_unavailable", "Image is not on screen.");
         const row2 = commands.list().find((item) => item.id === p.id);
         const done = commands.run(p.id, action.action_id);
-        if (!done.ok) return refuse4(row2 ? "image_command_refused" : "image_command_unknown", bridgeText(done.why, 240));
+        if (!done.ok) return refuse5(row2 ? "image_command_refused" : "image_command_unknown", bridgeText(done.why, 240));
         return { ok: true, applied: { id: p.id }, note: `ran ${row2 ? row2.label : p.id}` };
       }
       case "compare":
       case "survey": {
         const surface = canvasBridgeRef.current && canvasBridgeRef.current.compare;
-        if (!surface) return refuse4("image_compare_unavailable", "The Image canvas is not on screen.");
+        if (!surface) return refuse5("image_compare_unavailable", "The Image canvas is not on screen.");
         const out = await surface[action.action].apply(p);
-        if (!out.ok) return refuse4(action.action === "compare" ? "image_compare_refused" : "image_survey_refused", bridgeText(out.reason, 240));
+        if (!out.ok) return refuse5(action.action === "compare" ? "image_compare_refused" : "image_survey_refused", bridgeText(out.reason, 240));
         return { ok: true, applied: out.applied, note: out.note };
       }
       default:
-        return refuse4("image_action_unsupported", "This Image action is not supported.");
+        return refuse5("image_action_unsupported", "This Image action is not supported.");
     }
   }, []);
   const handleBridgeAction = useCallback(async (action) => {
@@ -91920,9 +92096,9 @@ function StyleCategories({ cats, filter, setFilter, total }) {
       onPick: () => setFilter(cat.id),
       onRename: (next) => cats.change(renameCategory(cat.id, next)),
       onDelete: async () => {
-        const ok4 = await cats.change(deleteCategory(cat.id));
-        if (ok4 && filter === cat.id) setFilter(ALL);
-        return ok4;
+        const ok5 = await cats.change(deleteCategory(cat.id));
+        if (ok5 && filter === cat.id) setFilter(ALL);
+        return ok5;
       }
     }, cat.id || cat.name)),
     !cats.categories.length && !adding ? jsx81("p", { className: "stb-cats-none", children: "No categories" }, "none") : null,
@@ -94519,7 +94695,7 @@ function FilmSuiteImageModule({ visible, onOpenLarge, onOpenMedia, onOpenJobs, o
   }, compare: cmpSurface.bridge, commands: commandBridge };
   viewerRef.current = canvasView;
   const wsOptions = [
-    // w10-image item 1 (G1 approval 20.10.): the mode row is Create | Edit; ids, testids and agent actions stay.
+    // w10-image item 1 (G1 approval): the mode row is Create | Edit; ids, testids and agent actions stay.
     { id: "result", label: "Create", attrs: { "data-view": "result", "data-ws": "generate" }, title: "Make pictures" },
     { id: "edit", label: "Edit", attrs: { "data-view": "edit", "data-ws": "edit" }, title: "Edit" }
   ];
@@ -96745,7 +96921,7 @@ function useMediaColumn({ ownerScope, feed, page, project, jobs = [], narrow, on
   const soundPath = (item) => item.source === "file" ? item.path : item.kind === "audio" ? takeSoundPath(item.id) : "";
   const picked = sounds && openSong && selected ? byId2(selected) : null;
   const current2 = !sounds || !openSong ? "" : picked && soundPath(picked) === openSong ? picked.id : (base2.find((item) => soundPath(item) === openSong) || {}).id || "";
-  const runningCount = running.filter((job) => job.state === "running" || job.state === "queued").length;
+  const runningCount = running.filter((job) => (job.state === "running" || job.state === "queued") && !job.cancelPending).length;
   const bridge = { visible, bin, types: types2, query: view.query, sort: view.sort, min_rating: view.minRating, count: count3, total: binCounts[bin], selected: selected && ids.includes(selected) ? publicId(byId2(selected)) : null };
   return {
     // w39-face 8 (GEM-212): the feed is still on its first read (no answer, no error): the column draws skeletons.
@@ -96840,7 +97016,7 @@ function useFileDrop({ ownerScope, wake = null, onImported = null }) {
     const desktopPaths = pathsFromDrop(event).filter((path) => !/^https?:/i.test(path));
     const files2 = [...event.dataTransfer && event.dataTransfer.files || []];
     const jobs = desktopPaths.length ? desktopPaths.map((path) => ({ path, name: basename(path) })) : files2.map((file) => ({ file, name: file.name || "file" }));
-    const ok4 = [], skipped = [], failed2 = [];
+    const ok5 = [], skipped = [], failed2 = [];
     for (const job of jobs) {
       const picture = job.path ? isImportPath(job.path) : IMAGE_TYPE.test(job.file.type || "") || isImportPath(job.name);
       if (!picture) {
@@ -96848,16 +97024,16 @@ function useFileDrop({ ownerScope, wake = null, onImported = null }) {
         continue;
       }
       try {
-        ok4.push(await importPicture(ownerScope, job.path ? { path: job.path, wake } : { file: job.file, wake }));
+        ok5.push(await importPicture(ownerScope, job.path ? { path: job.path, wake } : { file: job.file, wake }));
       } catch (error) {
         failed2.push(`${job.name}: ${String(error && error.message || error)}`);
       }
     }
-    if (ok4.length) {
+    if (ok5.length) {
       $mediaFeedStale.set($mediaFeedStale.get() + 1);
-      if (onImported) onImported(ok4);
+      if (onImported) onImported(ok5);
     }
-    const parts = [ok4.length ? `${plural3(ok4.length, "picture")} imported into Imported.` : "", skipped.length ? `Not imported (pictures only): ${skipped.join(", ")}.` : "", ...failed2];
+    const parts = [ok5.length ? `${plural3(ok5.length, "picture")} imported into Imported.` : "", skipped.length ? `Not imported (pictures only): ${skipped.join(", ")}.` : "", ...failed2];
     setNote(parts.filter(Boolean).join(" ") || "That drop carried no readable file.");
   };
   const props = {
@@ -98411,8 +98587,8 @@ function TopView({ set, shot, shots = [], keyName: keyName2, onCamera, onFigure,
         return jsx103("rect", { className: cn37("fpv-p-box", /wall/i.test(b.name) && "is-wall"), "data-testid": "previz-plan-box", x: px2 - b.size[0] * sc / 2, y: py2 - b.size[2] * sc / 2, width: Math.max(1.5, b.size[0] * sc), height: Math.max(1.5, b.size[2] * sc), transform: `rotate(${-(b.yaw || 0)} ${px2} ${py2})` }, "b" + b.id);
       }),
       ...shots.filter((o) => o.camera).map((o) => {
-        const on = o.id === (shot && shot.id), ok4 = on ? k : o.camera.start;
-        const [x0, z0] = on ? [cx, cz] : [ok4.pos[0], ok4.pos[2]], [x1, z1] = on ? [tx2, tz] : [ok4.at[0], ok4.at[2]];
+        const on = o.id === (shot && shot.id), ok5 = on ? k : o.camera.start;
+        const [x0, z0] = on ? [cx, cz] : [ok5.pos[0], ok5.pos[2]], [x1, z1] = on ? [tx2, tz] : [ok5.at[0], ok5.at[2]];
         const [px2, py2] = map.current.toPx(x0, z0), [ax, ay] = map.current.toPx(x1, z1);
         const ang = Math.atan2(ay - py2, ax - px2), half = Math.atan(18 / (Number(o.camera.lens_mm) || 35)), L = Math.max(12, Math.min(on ? 34 : 22, Math.hypot(ax - px2, ay - py2) - 10));
         const pts = [[px2, py2], [px2 + Math.cos(ang - half) * L, py2 + Math.sin(ang - half) * L], [px2 + Math.cos(ang + half) * L, py2 + Math.sin(ang + half) * L]];
@@ -98454,7 +98630,7 @@ function TopView({ set, shot, shots = [], keyName: keyName2, onCamera, onFigure,
     k ? mk("camera", "cam", cx, cz, `Camera ${keyName2 === "end" ? "End" : "Start"} · drag`) : null
   ] });
 }
-function PrevizInspector({ data, plan, scene, pv, shot: shotId, ownerScope, keyName: keyName2, setKeyName, playT, setPlayT, onPlanWrite }) {
+function PrevizInspector({ data, plan, scene, pv, shot: shotId, ownerScope, keyName: keyName2, setKeyName, playT, setPlayT, onPlanWrite, onBlockout = null }) {
   const set = sceneSet(pv, data, scene);
   const cams = pv.doc && pv.doc.cameras || {};
   const shots = sceneShots(data, plan, scene, cams, set);
@@ -98511,6 +98687,15 @@ function PrevizInspector({ data, plan, scene, pv, shot: shotId, ownerScope, keyN
     try {
       const out = await keepFrame({ set, shot, ownerScope, plan, pv, onPlanWrite });
       setNote(out.ok ? "" : out.message || "Not kept");
+    } finally {
+      setBusy(false);
+    }
+  };
+  const blockout = async () => {
+    setBusy(true);
+    try {
+      const out = await onBlockout(shot.id);
+      setNote(out && out.ok ? "" : out && out.message || "Not sent to Video");
     } finally {
       setBusy(false);
     }
@@ -98615,7 +98800,8 @@ function PrevizInspector({ data, plan, scene, pv, shot: shotId, ownerScope, keyN
     ] }) }, "set"),
     jsxs86("div", { className: "fpv-foot", children: [
       // w21-pv item 6: the footer exactly as board 6a: Keep frame (primary) | ✓ Frame kept (secondary, aria-disabled) |
-      // Update frame (primary), More (Keep frame K; Keep depth / Keep pose disabled: No control model), the result line.
+      // Update frame (primary), More (Keep frame K; Use as blockout; Keep depth / Keep pose disabled: No control model),
+      // the result line.
       jsxs86("div", { className: "fpv-foot-row", children: [
         jsxs86("button", {
           type: "button",
@@ -98637,6 +98823,10 @@ function PrevizInspector({ data, plan, scene, pv, shot: shotId, ownerScope, keyN
             setMenu(false);
             if (!fresh) void keep();
           }, children: ["Keep frame", jsx103("span", { className: "fw-menu-k", children: "K" }, "k")] }, "f"),
+          onBlockout ? jsxs86("button", { type: "button", role: "menuitem", className: "fw-menu-i", "data-testid": "previz-blockout", "aria-disabled": busy2 ? "true" : void 0, title: `Send the camera move of ${shot.number} to Video as Reference clip 1, its kept frame as keyframe 1`, onClick: () => {
+            setMenu(false);
+            if (!busy2) void blockout();
+          }, children: ["Use as blockout", jsx103("span", { className: "fw-menu-k", children: "Video" }, "k")] }, "b") : null,
           ...["Keep depth", "Keep pose"].map((t2) => jsxs86("button", { type: "button", role: "menuitem", className: "fw-menu-i", "aria-disabled": "true", title: `${t2} · No control model`, children: [t2, jsx103("span", { className: "fw-menu-k", children: "No control model" }, "k")] }, t2))
         ] }, "menu") : null
       ] }, "row"),
@@ -98719,11 +98909,11 @@ function placeTags(list, rect) {
       { x: f2.head.x0 - 12 - w, y: hy - h / 2, place: "beside" },
       ...[0, 1, 2, 3].map((k) => ({ x: clampX(base2.x), y: rect.y - 6 - h - k * (h + gap), place: "off" }))
     ];
-    const ok4 = (c) => {
+    const ok5 = (c) => {
       const b = box(c, w);
       return (c.place === "off" ? outside(b) : inside(b)) && !done.some((d) => hit2(b, d)) && !heads.some((d) => hit2(b, d));
     };
-    const pick = cands.find(ok4) || cands.find((c) => !done.some((d) => hit2(box(c, w), d))) || base2;
+    const pick = cands.find(ok5) || cands.find((c) => !done.some((d) => hit2(box(c, w), d))) || base2;
     done.push(box(pick, w));
     out.set(f2.id, pick);
   }
@@ -98791,9 +98981,91 @@ var PREVIZ_CSS = `
 @container fss2 (max-width: 900px){.fpv{grid-column:1}}
 `;
 
-// desktop/film-suite/src/planning/previz-wire.js
+// desktop/film-suite/src/planning/previz-blockout.js
+init_previz_eval();
 var ok2 = (applied) => ({ ok: true, reason_code: null, message: null, applied });
 var refuse2 = (reason_code, message) => ({ ok: false, reason_code, message, applied: null });
+var takesClips = (t2) => t2 && t2.mode === "references_to_video" && Array.isArray(t2.controls) && t2.controls.some((c) => c && c.id === "reference_videos");
+async function referencesTarget() {
+  const known = (currentGenerationCatalog() || []).find(takesClips);
+  if (known) return known;
+  const payload = await rest("/generation/catalog", { method: "GET", timeoutMs: 3e4 }).catch(() => null);
+  for (const provider of payload && Array.isArray(payload.providers) ? payload.providers : []) {
+    const hit2 = (Array.isArray(provider && provider.targets) ? provider.targets : []).find(takesClips);
+    if (hit2) return { ...hit2, provider_id: hit2.provider_id || provider.id };
+  }
+  return null;
+}
+function blockoutRefusal({ on, shot, set }) {
+  if (!on) return refuse2("script_previz_closed", "Previz is not open. Open the Script page in the Previz view (script_view {view: previz}) first.");
+  if (!shot || !set) return refuse2("script_shot_unknown", "No such shot in the scene Previz shows.");
+  if (!shot.stored || !shot.camera) return refuse2("previz_no_camera", `This shot has no camera. Set the camera of ${shot.number || "the shot"} in the Previz inspector first.`);
+  const kept = set.kept && set.kept[shot.id];
+  if (!kept || !kept.item) return refuse2("previz_no_kept_frame", `Keep a frame first: Keep frame (K) on ${shot.number || "the shot"} makes the keyframe of the take.`);
+  if (kept.sig !== frameSignature(set, { id: shot.id, camera: shot.camera })) return refuse2("previz_kept_frame_stale", `The kept frame of ${shot.number || "the shot"} no longer shows its camera: Update frame first.`);
+  return null;
+}
+async function useAsBlockout({ on, shot, set, projectRef, ownerScope, renderNormalClip: renderNormalClip2 }) {
+  const refused = blockoutRefusal({ on, shot, set });
+  if (refused) return refused;
+  const target = await referencesTarget();
+  if (!target) return refuse2("previz_no_references_model", "No local model takes reference clips, so Video cannot follow the camera move.");
+  const plan = await blockoutPlan({ target, seconds: shot.dur, aspect: shot.camera.aspect, ask: (url, body2) => rest(url, { method: "POST", timeoutMs: 3e4, body: body2 }) });
+  if (plan.refused) return refuse2(plan.refused.reason_code, plan.refused.message);
+  const clip3 = await renderNormalClip2({ projectRef, set, shot: { id: shot.id, camera: shot.camera }, width: plan.width, height: plan.height, fps_num: plan.fps, fps_den: 1, frames: plan.frames }).catch((e) => ({ ok: false, reason_code: "previz_clip_failed", message: String(e && e.message || e).slice(0, 200) }));
+  if (!clip3 || clip3.ok === false || typeof clip3.path !== "string") return refuse2(clip3 && clip3.reason_code || "previz_clip_failed", clip3 && clip3.message || "The camera clip was not made.");
+  const still = await stageOpeningFrame(ownerScope, set.kept[shot.id].item);
+  if (still.error) return refuse2("previz_kept_frame_unavailable", `The kept frame cannot be used: ${still.error}`);
+  const label2 = `Blockout ${shot.number || ""}`.trim();
+  let settle = () => {
+  };
+  const placed = new Promise((resolve) => {
+    settle = resolve;
+    setTimeout(() => resolve(null), PLACED_WAIT_MS);
+  });
+  $shootControlRequest.set({
+    kind: "camera_reference",
+    path: clip3.path,
+    label: label2,
+    keyframe: still.path,
+    providerId: target.provider_id,
+    targetId: target.id,
+    duration: plan.duration_seconds,
+    length: keptTakeLength(plan),
+    aspect: plan.aspect_ratio,
+    megapixels: plan.megapixels,
+    fragment: clip3.prompt_fragment || null,
+    note: plan.note,
+    holdsShot: plan.holds_shot,
+    blockouts: Array.isArray(clip3.camera_references) ? clip3.camera_references : [],
+    settle,
+    n: Date.now()
+  });
+  const slot = await placed;
+  return ok2({
+    shot: shot.id,
+    clip: clip3.file,
+    target: target.id,
+    reference_clip: 1,
+    keyframe: 1,
+    args: plan.args,
+    duration_seconds: plan.duration_seconds,
+    frames: plan.frames,
+    fps: plan.fps,
+    seconds: plan.seconds,
+    holds_shot: plan.holds_shot,
+    width: plan.width,
+    height: plan.height,
+    aspect_ratio: plan.aspect_ratio,
+    ...plan.note ? { note: plan.note } : {},
+    ...slot || {}
+  });
+}
+var PLACED_WAIT_MS = 15e3;
+
+// desktop/film-suite/src/planning/previz-wire.js
+var ok3 = (applied) => ({ ok: true, reason_code: null, message: null, applied });
+var refuse3 = (reason_code, message) => ({ ok: false, reason_code, message, applied: null });
 function usePrevizWire({ data, plan, live: live2, view, shotSel, setShotSel, caretScene, projectRef, ownerScope, onPlanWrite, liveChanged: liveChanged2 }) {
   const shots = data.derived && data.derived.shots || [];
   const selected = shots.find((s) => s.id === shotSel);
@@ -98821,26 +99093,30 @@ function usePrevizWire({ data, plan, live: live2, view, shotSel, setShotSel, car
   }, [active]);
   const proposal = on ? (pv.doc && pv.doc.proposals || []).filter((p) => p.state === "open").slice(-1)[0] || null : null;
   const review2 = async (action) => {
-    if (!proposal) return refuse2("previz_nothing", "No open Hermes change in this scene.");
+    if (!proposal) return refuse3("previz_nothing", "No open Hermes change in this scene.");
     setBusy(true);
     setError("");
     try {
       const out = await pv.call("review", { action, proposal: proposal.id });
       if (!out || !out.ok) setError(out && out.message || "Not undone.");
-      return out && out.ok ? ok2({ proposal: proposal.id, state: out.state }) : refuse2(out && out.reason_code || "previz_review_failed", out && out.message || "Not undone.");
+      return out && out.ok ? ok3({ proposal: proposal.id, state: out.state }) : refuse3(out && out.reason_code || "previz_review_failed", out && out.message || "Not undone.");
     } finally {
       setBusy(false);
     }
   };
   live2.previzKeep = async (id) => {
-    if (!on) return refuse2("script_previz_closed", "Previz is not the Script view now (script_view {view: previz}).");
+    if (!on) return refuse3("script_previz_closed", "Previz is not the Script view now (script_view {view: previz}).");
     const s = sceneShots(data, plan, scene, pv.doc && pv.doc.cameras || {}, pv.set).find((x) => x.id === id);
-    if (!s || !pv.set) return refuse2("script_shot_unknown", "No such shot in the scene Previz shows.");
+    if (!s || !pv.set) return refuse3("script_shot_unknown", "No such shot in the scene Previz shows.");
     return keepFrame({ set: sceneSet(pv, data, scene), shot: s, ownerScope, plan, pv, onPlanWrite: (changes) => onPlanWrite(changes) });
+  };
+  live2.previzBlockout = async (id) => {
+    const s = on ? sceneShots(data, plan, scene, pv.doc && pv.doc.cameras || {}, pv.set).find((x) => x.id === id) : null;
+    return useAsBlockout({ on, shot: s, set: on ? sceneSet(pv, data, scene) : null, projectRef, ownerScope, renderNormalClip });
   };
   live2.previzNormalClip = async (id, request) => {
     const s = sceneShots(data, plan, scene, pv.doc && pv.doc.cameras || {}, pv.set).find((x) => x.id === id);
-    if (!s || !pv.set) return refuse2("script_shot_unknown", "No such shot in the scene Previz shows.");
+    if (!s || !pv.set) return refuse3("script_shot_unknown", "No such shot in the scene Previz shows.");
     return renderNormalClip({ projectRef, set: sceneSet(pv, data, scene), shot: { id: s.id, camera: s.camera }, ...request });
   };
   useEffect(() => {
@@ -98848,9 +99124,22 @@ function usePrevizWire({ data, plan, live: live2, view, shotSel, setShotSel, car
     liveChanged2();
   }, [on, scene]);
   const centre = (line2) => on ? jsx104(PrevizView, { data, plan, scene, pv, active, onActive: (id) => setShotSel(id), playT, setPlayT, line: line2, onKeep: (id) => live2.previzKeep(id) }, "previz") : null;
-  const inspector = () => jsx104(PrevizInspector, { data, plan, scene, pv, shot: active, ownerScope, keyName: keyName2, setKeyName, playT, setPlayT, onPlanWrite }, "pvi");
+  const inspector = () => jsx104(PrevizInspector, { data, plan, scene, pv, shot: active, ownerScope, keyName: keyName2, setKeyName, playT, setPlayT, onPlanWrite, onBlockout: (id) => live2.previzBlockout(id) }, "pvi");
   const line = proposal ? jsx104(HermesLine, { proposal, busy: busy2, error, onUndo: () => void review2("undo"), onDismiss: () => void review2("dismiss") }, "pvh") : null;
   return { on, scene, active, centre, inspector, line, hasLine: Boolean(proposal) };
+}
+
+// desktop/film-suite/src/script/page/script-previz-actions.js
+var SHOT_PAYLOAD = "shot: a shot id (sh-xxxxxxxx).";
+function previzCommands(live2, refuse5) {
+  const byShot = (handler, p) => typeof p.shot === "string" && handler ? handler(p.shot) : refuse5("script_bad_payload", SHOT_PAYLOAD);
+  return [
+    // w20-plan2: Keep frame, the same handler as the inspector's Keep frame.
+    { id: "previz_keep", agent: true, run: (p) => byShot(live2.previzKeep, p) },
+    // VID-214: Use as blockout, the same handler as Previz > More > Use as blockout. Without the Previz view the live
+    // handler is not set, so the answer says what is missing in the artist's words.
+    { id: "previz_blockout", agent: true, run: (p) => typeof p.shot !== "string" ? refuse5("script_bad_payload", SHOT_PAYLOAD) : live2.previzBlockout ? live2.previzBlockout(p.shot) : refuse5("script_previz_closed", "Previz is not open. Open the Script page in the Previz view (script_view {view: previz}) first.") }
+  ];
 }
 
 // desktop/film-suite/src/script/page/script-hermes-did.js
@@ -98901,8 +99190,8 @@ function useHermesDid({ data, projectRef, ownRest, editorRef, own: own2, query, 
     const e = editorRef.current, base2 = body2.baselines && e && e.sync ? { base_revision: body2.base_revision === void 0 ? e.sync().revision : body2.base_revision } : {};
     const out = await ownRest("/projects/script/review", { method: "POST", body: { project_ref: projectRef, ...body2, ...base2 }, timeoutMs: 3e4 }).catch((e2) => ({ error: { code: e2 && e2.body && e2.body.error && e2.body.error.code || "", message: String(e2 && e2.message || e2), details: e2 && e2.body && e2.body.error && e2.body.error.details || null } }));
     if (!(out && !out.error && out.scenes)) return out;
-    const ok4 = hand ? ep === handEpoch.current : n === asked.current && ep === handEpoch.current && !during && handPending.current === 0;
-    if (ok4) setRecord(out);
+    const ok5 = hand ? ep === handEpoch.current : n === asked.current && ep === handEpoch.current && !during && handPending.current === 0;
+    if (ok5) setRecord(out);
     else stale.current = true;
     return out;
   };
@@ -99379,11 +99668,11 @@ function scriptLiveState() {
   return { current_scene: live.caret.scene || null, element: live.caret.element || "action", focus_mode: live.focus, typewriter: live.typewriter, shots: Boolean(live.shots), inspector: Boolean(live.inspector), hermes_did: live.hermesDid || null, view: live.view, shot: live.shot || null };
 }
 var ALT_DIGIT2 = ["heading", "action", "character", "parenthetical", "dialogue", "transition", "shot"];
-var ok3 = (applied) => ({ ok: true, reason_code: null, message: null, applied });
-var refuse3 = (reason_code, message) => ({ ok: false, reason_code, message, applied: null });
+var ok4 = (applied) => ({ ok: true, reason_code: null, message: null, applied });
+var refuse4 = (reason_code, message) => ({ ok: false, reason_code, message, applied: null });
 function scriptCommands() {
   const ed = () => live.editor;
-  const after = (done) => done === false ? refuse3("script_nothing_done", "Nothing to do there.") : ok3({ caret: { ...live.caret }, done: done !== false });
+  const after = (done) => done === false ? refuse4("script_nothing_done", "Nothing to do there.") : ok4({ caret: { ...live.caret }, done: done !== false });
   const text2 = (v, max = 2e3) => typeof v === "string" && v.length <= max ? v : null;
   const list = ALT_DIGIT2.map((type, i2) => ({ id: "set_element:" + type, action: "set_element", label: ELEMENT_LABEL[type], keys: `Alt+${i2 + 1}`, run: () => after(ed().actions.setElement(type)) }));
   return list.concat([
@@ -99395,76 +99684,76 @@ function scriptCommands() {
     { id: "redo", label: "Redo", keys: modChord("Y"), run: () => after(ed().actions.redo()) },
     { id: "paste_fountain", label: "Paste Fountain as elements", keys: modChord("Shift+V"), palette: async () => {
       const clip3 = typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.readText ? await navigator.clipboard.readText().catch(() => "") : "";
-      return clip3 ? after(ed().actions.pasteFountain(clip3)) : refuse3("script_clipboard_empty", "The clipboard holds no text.");
+      return clip3 ? after(ed().actions.pasteFountain(clip3)) : refuse4("script_clipboard_empty", "The clipboard holds no text.");
     }, run: (p) => {
       const t2 = text2(p.text, 65536);
-      return t2 ? after(ed().actions.pasteFountain(t2)) : refuse3("script_bad_payload", "text: Fountain, up to 65536 characters.");
+      return t2 ? after(ed().actions.pasteFountain(t2)) : refuse4("script_bad_payload", "text: Fountain, up to 65536 characters.");
     } },
     { id: "focus_mode", label: "Focus mode", keys: modChord("Shift+D"), run: (p) => {
       const on = typeof p.on === "boolean" ? p.on : !live.focus;
       live.setFocus(on);
-      return ok3({ focus_mode: on });
+      return ok4({ focus_mode: on });
     } },
     { id: "typewriter", label: "Typewriter scrolling", keys: "", run: (p) => {
       const on = typeof p.on === "boolean" ? p.on : !live.typewriter;
       live.setTypewriter(on);
-      return ok3({ typewriter: on });
+      return ok4({ typewriter: on });
     } },
     // View menu "Shots" (charter decision 5): the shots at the margin on or off (kept per profile).
     { id: "shots", label: "Shots at the margin", keys: "", run: (p) => {
       const on = typeof p.on === "boolean" ? p.on : !live.shots;
       live.setShots(on);
-      return ok3({ shots: on });
+      return ok4({ shots: on });
     } },
     ...["pdf", "fountain", "fdx"].map((format) => ({ id: "export:" + format, action: "export", label: `Export ${EXPORT_LABEL[format]}`, keys: "", run: () => live.exportAs(format) })),
     // Agent-only (they take a value the palette cannot ask for):
     // w20-plan (planning board round 2, variant A): Write | Board, the same handler as the bar's segmented control.
-    { id: "shot", agent: true, run: (p) => typeof p.shot === "string" && live.selectShot ? live.selectShot(p.shot) : refuse3("script_bad_payload", "shot: a shot id (sh-xxxxxxxx).") },
-    { id: "view", agent: true, run: (p) => ["write", "board", "previz"].includes(p.view) ? (live.setView(p.view), ok3({ view: p.view })) : refuse3("script_bad_payload", "view: write, board or previz.") },
-    { id: "previz_keep", agent: true, run: (p) => typeof p.shot === "string" && live.previzKeep ? live.previzKeep(p.shot) : refuse3("script_bad_payload", "shot: a shot id (sh-xxxxxxxx).") },
-    // w20-plan2: Keep frame
+    { id: "shot", agent: true, run: (p) => typeof p.shot === "string" && live.selectShot ? live.selectShot(p.shot) : refuse4("script_bad_payload", "shot: a shot id (sh-xxxxxxxx).") },
+    { id: "view", agent: true, run: (p) => ["write", "board", "previz"].includes(p.view) ? (live.setView(p.view), ok4({ view: p.view })) : refuse4("script_bad_payload", "view: write, board or previz.") },
+    ...previzCommands(live, refuse4),
+    // Previz: Keep frame (w20-plan2), Use as blockout (VID-214); script-previz-actions.js
     {
       id: "inspector",
       /* w17-pgem SCR-075: the same handler as ✕, the bar's icon and Ctrl+[ */
       agent: true,
       run: (p) => {
-        if (p.on !== void 0 && typeof p.on !== "boolean") return refuse3("script_bad_payload", "on: true or false.");
+        if (p.on !== void 0 && typeof p.on !== "boolean") return refuse4("script_bad_payload", "on: true or false.");
         const on = typeof p.on === "boolean" ? p.on : !live.inspector;
         live.setInspector(on);
-        return ok3({ inspector: on });
+        return ok4({ inspector: on });
       }
     },
-    { id: "go_to_scene", agent: true, run: (p) => typeof p.scene === "string" && ed().actions.goToScene(p.scene) ? ok3({ caret: { ...live.caret } }) : refuse3("script_scene_unknown", "No such scene on the page (omitted and aside scenes are not on it).") },
+    { id: "go_to_scene", agent: true, run: (p) => typeof p.scene === "string" && ed().actions.goToScene(p.scene) ? ok4({ caret: { ...live.caret } }) : refuse4("script_scene_unknown", "No such scene on the page (omitted and aside scenes are not on it).") },
     { id: "find_next", agent: true, run: (p) => {
       const q = text2(p.query, 400);
-      return q ? after(ed().actions.findNext(q, p.backwards === true ? -1 : 1)) : refuse3("script_bad_payload", "query: up to 400 characters.");
+      return q ? after(ed().actions.findNext(q, p.backwards === true ? -1 : 1)) : refuse4("script_bad_payload", "query: up to 400 characters.");
     } },
     { id: "replace", agent: true, run: (p) => {
       const q = text2(p.query, 400), r = text2(p.replacement, 400);
-      return q && r !== null ? after(ed().actions.replace(q, r)) : refuse3("script_bad_payload", "query and replacement: up to 400 characters.");
+      return q && r !== null ? after(ed().actions.replace(q, r)) : refuse4("script_bad_payload", "query and replacement: up to 400 characters.");
     } },
-    { id: "frame", agent: true, run: (p) => typeof p.shot === "string" && live.frame ? live.frame(p.shot) : refuse3("script_bad_payload", "shot: a shot id (sh-xxxxxxxx).") },
+    { id: "frame", agent: true, run: (p) => typeof p.shot === "string" && live.frame ? live.frame(p.shot) : refuse4("script_bad_payload", "shot: a shot id (sh-xxxxxxxx).") },
     { id: "replace_all", agent: true, run: (p) => {
       const q = text2(p.query, 400), r = text2(p.replacement, 400);
-      return q && r !== null ? after(ed().actions.replaceAll(q, r)) : refuse3("script_bad_payload", "query and replacement: up to 400 characters.");
+      return q && r !== null ? after(ed().actions.replaceAll(q, r)) : refuse4("script_bad_payload", "query and replacement: up to 400 characters.");
     } },
     // p13-scr (HER-005): the "Hermes did" line's Undo and Dismiss, the same handlers as its two buttons.
     // w14-scr (SCR-071, board D-1 Tafel 1): per change {change: id from script.hermes_did.changes; none = the current one}
     // and all at once; the same handlers as ✕ / ✓ at the change and Undo all / Accept all on the Hermes line.
-    { id: "hermes_undo", agent: true, run: (p) => typeof p.change === "string" || p.change === void 0 ? live.hermesUndo ? live.hermesUndo(p.change, "hermes") : refuse3("script_hermes_nothing", "No Hermes change to undo.") : refuse3("script_bad_payload", "change: an id from script.hermes_did.changes.") },
-    { id: "hermes_accept", agent: true, run: (p) => typeof p.change === "string" || p.change === void 0 ? live.hermesAccept ? live.hermesAccept(p.change) : refuse3("script_hermes_nothing", "No Hermes change to accept.") : refuse3("script_bad_payload", "change: an id from script.hermes_did.changes.") },
-    { id: "hermes_accept_all", agent: true, run: () => live.hermesAcceptAll ? live.hermesAcceptAll() : refuse3("script_hermes_nothing", "No Hermes change to accept.") },
-    { id: "hermes_undo_all", agent: true, run: () => live.hermesUndoAll ? live.hermesUndoAll("hermes") : refuse3("script_hermes_nothing", "No Hermes change to undo.") },
-    { id: "hermes_dismiss", agent: true, run: () => live.hermesDismiss ? live.hermesDismiss() : refuse3("script_hermes_nothing", "No Hermes change to dismiss.") }
+    { id: "hermes_undo", agent: true, run: (p) => typeof p.change === "string" || p.change === void 0 ? live.hermesUndo ? live.hermesUndo(p.change, "hermes") : refuse4("script_hermes_nothing", "No Hermes change to undo.") : refuse4("script_bad_payload", "change: an id from script.hermes_did.changes.") },
+    { id: "hermes_accept", agent: true, run: (p) => typeof p.change === "string" || p.change === void 0 ? live.hermesAccept ? live.hermesAccept(p.change) : refuse4("script_hermes_nothing", "No Hermes change to accept.") : refuse4("script_bad_payload", "change: an id from script.hermes_did.changes.") },
+    { id: "hermes_accept_all", agent: true, run: () => live.hermesAcceptAll ? live.hermesAcceptAll() : refuse4("script_hermes_nothing", "No Hermes change to accept.") },
+    { id: "hermes_undo_all", agent: true, run: () => live.hermesUndoAll ? live.hermesUndoAll("hermes") : refuse4("script_hermes_nothing", "No Hermes change to undo.") },
+    { id: "hermes_dismiss", agent: true, run: () => live.hermesDismiss ? live.hermesDismiss() : refuse4("script_hermes_nothing", "No Hermes change to dismiss.") }
   ]);
 }
 var HERMES_WRITES = { replace: "replaced text", replace_all: "replaced all", paste_fountain: "pasted Fountain" };
 async function runScriptAction(action, payload = {}) {
   const id = String(action || "").replace(/^script_/, "");
-  if (!live.editor || !live.visible) return refuse3("script_not_open", "Open the Script page of a project with a script first.");
+  if (!live.editor || !live.visible) return refuse4("script_not_open", "Open the Script page of a project with a script first.");
   const p = payload && typeof payload === "object" ? payload : {};
   const cmd2 = scriptCommands().find((c) => (c.action || c.id) === id && (!c.action || c.id === `${c.action}:${c.action === "export" ? p.format : p.type}`));
-  if (!cmd2) return refuse3("script_action_unknown", "Unknown Script action or value.");
+  if (!cmd2) return refuse4("script_action_unknown", "Unknown Script action or value.");
   const writes = HERMES_WRITES[id];
   const ed = live.editor, before = writes ? ed.fountain() : null;
   if (writes) {
@@ -99480,7 +99769,7 @@ async function runScriptAction(action, payload = {}) {
     }
     return out;
   } catch (e) {
-    return refuse3("script_action_failed", String(e && e.message || e).slice(0, 240));
+    return refuse4("script_action_failed", String(e && e.message || e).slice(0, 240));
   }
 }
 function paletteRows() {
@@ -99910,9 +100199,9 @@ function ScriptWrite({ project, projectRef, query, title, titleSource = "", visi
   };
   live.frame = (shotId) => {
     const shot = (data.derived && data.derived.shots || []).find((s) => s.id === shotId);
-    if (!shot) return refuse3("script_shot_unknown", "No such shot in the script (continuo_script_read derived.shots).");
-    if (primaryPicture(shotPlan.plan, shotFeed.items || [], shotId, shotPicture)) return refuse3("script_shot_has_picture", "This shot has a picture; + Frame is for a shot without one.");
-    return ok3(startFrame({ data, shot, existing: shotFeed.items || [], order: editorRef.current ? editorRef.current.shots() : null }));
+    if (!shot) return refuse4("script_shot_unknown", "No such shot in the script (continuo_script_read derived.shots).");
+    if (primaryPicture(shotPlan.plan, shotFeed.items || [], shotId, shotPicture)) return refuse4("script_shot_has_picture", "This shot has a picture; + Frame is for a shot without one.");
+    return ok4(startFrame({ data, shot, existing: shotFeed.items || [], order: editorRef.current ? editorRef.current.shots() : null }));
   };
   useEffect(() => {
     storageSet(SHOTS_KEY, shotsOn);
@@ -100078,10 +100367,10 @@ function ScriptWrite({ project, projectRef, query, title, titleSource = "", visi
     const out = await rest("/projects/script/export", { method: "POST", body: { project_ref: projectRef, format }, timeoutMs: 6e4 }).catch((e) => ({ error: { message: String(e && e.message || e) } }));
     if (!out || out.error) {
       onError(out && out.error && out.error.message || "The export did not work.");
-      return refuse3("script_export_failed", "The export did not work.");
+      return refuse4("script_export_failed", "The export did not work.");
     }
     setNote(`${EXPORT_LABEL[format]} exported${out.pages ? ` · ${out.pages} ${out.pages === 1 ? "page" : "pages"}` : ""}`);
-    return ok3({ file: out.file, format, pages: out.pages ?? null, revision: out.revision });
+    return ok4({ file: out.file, format, pages: out.pages ?? null, revision: out.revision });
   };
   live.exportAs = exportAs;
   useEffect(() => {
@@ -100227,7 +100516,7 @@ function ScriptWrite({ project, projectRef, query, title, titleSource = "", visi
     setTab("shot");
     if (!inspShown) setInspector(true);
   };
-  live.selectShot = (id) => (data.derived && data.derived.shots || []).some((s) => s.id === id) ? (selectShot(id), ok3({ shot: id })) : refuse3("script_shot_unknown", "No such shot in the script (continuo_script_read derived.shots).");
+  live.selectShot = (id) => (data.derived && data.derived.shots || []).some((s) => s.id === id) ? (selectShot(id), ok4({ shot: id })) : refuse4("script_shot_unknown", "No such shot in the script (continuo_script_read derived.shots).");
   const synopsis = async (sid, text2) => {
     const out = await ownRest("/projects/script/scene/write", { method: "POST", body: { project_ref: projectRef, expected_revision: Math.max(data.revision, editorRef.current ? editorRef.current.sync().revision : 0), by: "artist", scene: sid, synopsis: text2 }, timeoutMs: 2e4 }).catch((e) => ({ error: { message: String(e && e.message || e) } }));
     if (!out || out.error) {
@@ -100673,9 +100962,9 @@ function ShotPicker({ ownerScope, item, script, onClose, onAssigned }) {
   const assign = async (shot) => {
     setBusy(true);
     setIssue2("");
-    const ok4 = await writeMediaMarks(ownerScope, [{ item_id: item.id, tags: tagsWithShot(item, shot.tag) }]);
+    const ok5 = await writeMediaMarks(ownerScope, [{ item_id: item.id, tags: tagsWithShot(item, shot.tag) }]);
     setBusy(false);
-    if (ok4 === false) {
+    if (ok5 === false) {
       setIssue2("The assignment could not be saved");
       return;
     }
@@ -102016,11 +102305,13 @@ function RunningTile({ job, jobs, now, takeLabels, showNames }) {
   const pct4 = est ? Math.min(99, Math.round(elapsed / est * 100)) : null;
   const label2 = jobDisplayLabel(job, takeLabels);
   const kind = job.module === "shoot" ? "video" : job.module === "voice" || job.module === "music" ? "audio" : "image";
-  return jsx114("li", { className: "fmc-cell is-running", "data-testid": "media-col-running", "data-job-id": job.jobId, "data-state": job.state, title: jobTooltip(job, label2), children: jsxs95("div", { className: "fmc-tile", children: [
+  const pending = job.cancelPending === true;
+  const word = job.state === "queued" ? JOB_STATES.queued.word : clock(elapsed);
+  return jsx114("li", { className: "fmc-cell is-running", "data-testid": "media-col-running", "data-job-id": job.jobId, "data-state": job.state, "data-cancel-pending": pending ? "true" : void 0, title: pending ? `${jobTooltip(job, label2)} · ${WILL_BE_CANCELLED}` : jobTooltip(job, label2), children: jsxs95("div", { className: "fmc-tile", children: [
     jsxs95("span", { className: "fmc-frame is-job", children: [
-      jsx114("span", { className: "fmc-runkind", "data-testid": "media-col-run-kind", "data-kind": kind, "aria-hidden": "true", children: jsx114(Icon, { name: kind }) }, "k"),
-      jsxs95("span", { className: "fmc-badge is-time", children: [jsx114(Icon, { name: "take" }, "i"), job.state === "queued" ? "Waiting" : clock(elapsed)] }, "t"),
-      job.state === "queued" ? null : jsx114("span", { className: cn41("fmc-prog", pct4 == null && "is-open"), role: "progressbar", "aria-label": `${label2} progress`, "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": pct4 == null ? void 0 : pct4, children: jsx114("i", { style: pct4 == null ? void 0 : { width: pct4 + "%" } }) }, "p")
+      pending ? jsx114("span", { className: "fmc-runword", "data-testid": "media-col-run-word", children: WILL_BE_CANCELLED }, "k") : jsx114("span", { className: "fmc-runkind", "data-testid": "media-col-run-kind", "data-kind": kind, "aria-hidden": "true", children: jsx114(Icon, { name: kind }) }, "k"),
+      pending ? null : jsxs95("span", { className: "fmc-badge is-time", "data-testid": "media-col-run-word", children: [jsx114(Icon, { name: "take" }, "i"), word] }, "t"),
+      job.state === "queued" || pending ? null : jsx114("span", { className: cn41("fmc-prog", pct4 == null && "is-open"), role: "progressbar", "aria-label": `${label2} progress`, "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": pct4 == null ? void 0 : pct4, children: jsx114("i", { style: pct4 == null ? void 0 : { width: pct4 + "%" } }) }, "p")
     ] }, "f"),
     // lane p7-jobs (PRJ-016): the result name like the Jobs row (middle-cut); the prompt stays the tooltip.
     showNames ? jsx114("span", { className: "fmc-cap", children: jsx114("span", { className: "fmc-name", "data-user-text": "1", "data-name": job.resultName || void 0, children: jsx114(JobName, { job, label: label2 }) }) }, "c") : null
@@ -102171,7 +102462,7 @@ function MediaColumn({ col, ownerScope, jobs, wake, onImported, script = null, a
           jsx114("h2", { className: "fmc-title", children: "Media" }, "t"),
           jsx114("span", { className: "fmc-grow" }, "g"),
           // GEM-217 (approved) as changed by maintainer review (lane w39-p2-chrome, notes 1 and 2: the hide button
-          // "wandert ganz nach unten", the library opened from two places): the head is Media · Filter (search, show, type,
+          // moves all the way down, the library opened from two places): the head is Media · Filter (search, show, type,
           // rating, sort, view in ONE menu). Show/hide is ONE toggle and the library ONE button, both in the bottom bar
           // (frame-bar.js), never moving; G still opens the library. The drawer (the column OVER the page) keeps its Close (Esc).
           jsx114(IconButton, { icon: "filter", label: "Filter", title: "Filter: search, show, type, rating, view", pressed: pop.open === "filter" || filterActive(col) || Boolean(v.query), testid: "media-col-filter", onClick: () => pop.toggle("filter") }, "f"),
@@ -102322,6 +102613,8 @@ var MEDIA_COLUMN_CSS = `${JOB_NAME_CSS}
 .fmc-frame.is-job{aspect-ratio:16 / 10;width:100%}
 .fmc-runkind{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--ui-text-secondary)}
 .fmc-runkind .fmc-ic{width:var(--fmc-run-ic);height:var(--fmc-run-ic)}
+/* A take that will be cancelled: its words where the kind glyph sits, centred, on as many lines as the tile needs. */
+.fmc-runword{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 6px;text-align:center;color:var(--ui-text-secondary);font-size:var(--fw-fs)}
 .fmc-prog{position:absolute;left:4px;right:4px;bottom:6px;height:var(--fmc-prog);background:var(--fw-line-strong);overflow:hidden}
 .fmc-prog > i{display:block;height:100%;width:0;background:var(--ui-accent)}
 .fmc-prog.is-open > i{width:35%;animation:fmc-run 1.4s ease-in-out infinite}
@@ -102377,6 +102670,7 @@ function fshTakeState(take) {
 }
 function fshStateWord(take) {
   const state = fshTakeState(take);
+  if ((state === "queued" || state === "running") && take.kind === "job" && take.job.cancelPending === true) return WILL_BE_CANCELLED;
   if (state === "queued") return JOB_STATES.queued.word;
   if (state === "sending") return "Sending";
   if (state === "running") return normalizeStatus(take.job.status) === "queued" ? JOB_STATES.queued.word : JOB_STATES.running.word;
@@ -102407,22 +102701,31 @@ function fshFailureLine(code2, job = null) {
   if (typeof code2 !== "string" || !code2) return null;
   return failureLine(code2, job) || (Object.prototype.hasOwnProperty.call(FSH_RUN_FAILURE, code2) ? FSH_RUN_FAILURE[code2] : null);
 }
+var fshCancelPending = (take) => take && take.kind === "job" && take.job && take.job.cancelPending === true;
+function fshLiveLine(wb) {
+  const counted = (wb.activeJobs || []).filter(countsAsLive);
+  const running = counted.filter((job) => job.status !== "waiting").length + (wb.outgoing ? 1 : 0);
+  const waiting = (wb.pending && wb.pending.length || 0) + counted.filter((job) => job.status === "waiting").length;
+  return [running ? `${running} running` : "", waiting ? `${waiting} waiting` : ""].filter(Boolean).join(" · ");
+}
 function fshTileLine(take, wb) {
   const state = fshTakeState(take);
-  if (state === "queued") return take.kind === "job" ? `Waiting${take.job.position ? ` · ${take.job.position}` : ""}` : `${fshStateWord(take)} · ${fshOrdinal(take.position)}`;
+  if ((state === "queued" || state === "running") && fshCancelPending(take)) return WILL_BE_CANCELLED;
+  if (state === "queued") return take.kind === "job" ? waitingLine(take.job.position, take.job.lineTotal) : `${fshStateWord(take)} · ${fshOrdinal(take.position)}`;
   if (state === "sending") return "Sending…";
   if (state === "running" || state === "failed") return fshStateWord(take);
   const measured = fshMeasured(take);
   if (measured) return measured.text;
-  const secs = Number(fshArgs(take).duration_seconds ?? fshArgs(take).duration);
-  return Number.isFinite(secs) ? `${secs} s` : "Done";
+  const secs = argsSeconds(fshArgs(take), FSH_FPS_ASSUMED);
+  return secs !== null ? `${secondsText(secs)} s` : "Done";
 }
 function fshTakeLine(take, now, wb, ahead) {
   const state = fshTakeState(take);
   const since = fshSubmittedAt(take);
   const clock6 = since ? elapsedClock(now - since) : "–";
+  if ((state === "queued" || state === "running") && fshCancelPending(take)) return WILL_BE_CANCELLED;
   if (state === "queued") {
-    if (take.kind === "job") return `Waiting${take.job.position ? ` · ${take.job.position}` : ""}`;
+    if (take.kind === "job") return waitingLine(take.job.position, take.job.lineTotal);
     const after = ahead ? `starts after ${ahead.label}` : wb.heldByRun || wb.outgoing ? "starts after the current take" : `starts in ${elapsedClock(wb.nextSlotMs)}`;
     return `Waiting · ${fshOrdinal(take.position)} · ${after} · ${clock6}`;
   }
@@ -102434,9 +102737,9 @@ function fshTakeLine(take, now, wb, ahead) {
   }
   if (state === "failed") return REASON_LABELS[job.outcome] || "Generation failed";
   const args = fshArgs(take);
-  const secs = Number(args.duration_seconds ?? args.duration);
+  const secs = argsSeconds(args, FSH_FPS_ASSUMED);
   const measured = fshMeasured(take);
-  return [measured ? measured.text : Number.isFinite(secs) ? `${secs} s` : "", generationDurationLabel(job) || (fshMs(job.startedAt) ? relativeTime5(job.startedAt, now) : "")].filter(Boolean).join(" · ");
+  return [measured ? measured.text : secs !== null ? `${secondsText(secs)} s` : "", generationDurationLabel(job) || (fshMs(job.startedAt) ? relativeTime5(job.startedAt, now) : "")].filter(Boolean).join(" · ");
 }
 function fshControlsMatch(wb, entry2) {
   if (!entry2 || !entry2.args) return false;
@@ -103807,10 +104110,10 @@ var VIEW_MODES = [
 ];
 var VIEW_MODE_KEY = "filmSuite.media.layerView";
 var OPACITY_KEY = "filmSuite.media.layerOpacity";
-var readStored2 = (key, fallback, ok4) => {
+var readStored2 = (key, fallback, ok5) => {
   try {
     const v = JSON.parse(window.localStorage.getItem(key) || "null");
-    return ok4(v) ? v : fallback;
+    return ok5(v) ? v : fallback;
   } catch {
     return fallback;
   }
@@ -106801,8 +107104,8 @@ function drawTimeline(ctx, { model, view, rows, music: music2, posters, selected
         let nameX = px2 + 8;
         if (m.by === "hermes") {
           const mx = Math.round(px2 + 8), my = Math.round(row2.y + (row2.h - HERMES_MARK_PX) / 2);
-          const ok4 = drawHermesMark(ctx, mx, my);
-          if (stats && stats.hermesMarkers) stats.hermesMarkers.push({ id: m.id, badge: ok4 ? "mark" : "pending", ...ok4 ? { bx: mx, by: my, variant: canvasMarkVariant() } : {} });
+          const ok5 = drawHermesMark(ctx, mx, my);
+          if (stats && stats.hermesMarkers) stats.hermesMarkers.push({ id: m.id, badge: ok5 ? "mark" : "pending", ...ok5 ? { bx: mx, by: my, variant: canvasMarkVariant() } : {} });
           nameX = px2 + 8 + HERMES_MARK_PX + 4;
         }
         if (m.name) {
@@ -115497,7 +115800,7 @@ function ColourField({ label: label2, value, testid, onCommit }) {
   useEffect(() => {
     setDraft(value);
   }, [value]);
-  const ok4 = (t2) => /^#[0-9A-Fa-f]{6}$/.test(t2);
+  const ok5 = (t2) => /^#[0-9A-Fa-f]{6}$/.test(t2);
   return jsxs123("div", { className: "tlsub-col", "data-testid": testid, children: [
     jsx144("input", { type: "color", className: "tlsub-well", "aria-label": label2, value: value.toLowerCase(), onChange: (e) => onCommit(e.target.value.toUpperCase()) }, "w"),
     jsx144("input", {
@@ -115510,7 +115813,7 @@ function ColourField({ label: label2, value, testid, onCommit }) {
       onChange: (e) => setDraft(e.target.value),
       onBlur: () => {
         const t2 = draft.startsWith("#") ? draft : "#" + draft;
-        if (ok4(t2) && t2.toUpperCase() !== value.toUpperCase()) onCommit(t2.toUpperCase());
+        if (ok5(t2) && t2.toUpperCase() !== value.toUpperCase()) onCommit(t2.toUpperCase());
         else setDraft(value);
       },
       onKeyDown: (e) => {
@@ -117946,7 +118249,7 @@ function StemsTab() {
   const view = useValue32($audioStemsView);
   if (!view) return jsx147("p", { className: "aei-empty", "data-testid": "aud-insp-stems-none", children: null });
   const { track, split, status, model, stems, pct: pct4, kit, note, playing, notReady, measured } = view;
-  const file = fileName(track);
+  const file = fileName2(track);
   const running = status === "running";
   return jsxs126("div", { className: "aei-stems", "data-testid": "aud-insp-stems", "data-state": running ? "running" : stems.length ? "done" : "none", children: [
     jsxs126("div", { className: "aei-kv", children: [jsx147("span", { children: "File" }), jsx147("span", { "data-testid": "aud-insp-stems-file", title: track || void 0, children: file || "—" })] }),
@@ -118018,7 +118321,7 @@ var fileFormat = (name2) => {
   const m = /\.([a-z0-9]{2,5})$/i.exec(String(name2 || ""));
   return m ? m[1].toUpperCase() : "";
 };
-var fileName = (path) => String(path || "").split(/[\\/]/).pop();
+var fileName2 = (path) => String(path || "").split(/[\\/]/).pop();
 var AUDIO_INSP_W_KEY = "filmSuite.music.inspectorWidth";
 var AUDIO_INSP_DEFAULT = 340;
 function useAudioInspWidth(ref) {
@@ -118085,7 +118388,7 @@ function AudioEditInspector({ tab: tab2, onTab, parts, values: values2 = {}, tra
     jsxs126("div", { className: "fw-ins-head", "data-testid": "aud-insp-head", children: [
       // w39-p2-detail2 (decided, rule 3): the song's place reads project-relative (‹Sample film›\\sound\\harbour-pad.mp3) like
       // Deliver's Location; a file outside the project shows its name only, never a full user path on the surface.
-      jsx147("span", { className: "fw-ins-name", "data-testid": "aud-insp-name", title: track ? projectOutputText({ folder: track, projectFolder: projectDir }, projectName) !== String(track).replace(/[\\/]+$/, "") ? projectOutputText({ folder: track, projectFolder: projectDir }, projectName) : fileName(track) : void 0, children: fileName(track) || "—" }, "n"),
+      jsx147("span", { className: "fw-ins-name", "data-testid": "aud-insp-name", title: track ? projectOutputText({ folder: track, projectFolder: projectDir }, projectName) !== String(track).replace(/[\\/]+$/, "") ? projectOutputText({ folder: track, projectFolder: projectDir }, projectName) : fileName2(track) : void 0, children: fileName2(track) || "—" }, "n"),
       fileFormat(track) ? jsx147("span", { className: "fw-ins-meta", children: fileFormat(track) }, "m") : null
     ] }, "head"),
     an ? sec("analysis", "spark", "Analysis", an.value, an.body, an.open !== void 0 ? an.open : !analysed) : null,
@@ -122216,7 +122519,7 @@ function FilmSuiteMusicView({ wb, suite }) {
     // p13-aud item 2: B on the waveform; the bars of the artist's grid (Bar 1 + meter) for the ruler, lines and jumps.
     onBarOneHere: () => gridCorrect("bar_one"),
     // w34-fix item 2 (AUD-155 rest): without the artist's grid the resolved map's bars (meter from the interpretation, e.g.
-    // 4/4 on gem-beat120) still number the lane; never the detector's downbeats, which sat on every beat there.
+    // 4/4 on beat120-sample) still number the lane; never the detector's downbeats, which sat on every beat there.
     bars: state === "ready" && gridLayer && gridLayer.bars.length > 1 ? gridLayer.bars : state === "ready" && savedBars.length > 1 ? savedBars : null,
     beatsPerBar: draftBody?.meter?.mode === "fixed" && Number.isInteger(draftBody.meter.numerator) ? draftBody.meter.numerator : null,
     // w18-aedit item 3 (AUD-133): the named parts of this song, one list for band, Markers and the bridge.
@@ -123413,7 +123716,7 @@ function KeyframeEditor({
   const dropAt = useRef(null);
   const refusalTimer = useRef(0);
   useEffect(() => () => clearTimeout(refusalTimer.current), []);
-  const refuse4 = (text2, frame = dropAt.current) => {
+  const refuse5 = (text2, frame = dropAt.current) => {
     haptic8("error");
     if (frame === null || frame === void 0) {
       onNotice(text2);
@@ -123607,9 +123910,9 @@ function KeyframeEditor({
   for (let second = 1; second * FPS <= maxFrame; second += 1) ticks.push(second);
   const usable = (paths) => {
     const list = paths.filter(Boolean);
-    const ok4 = list.filter((path) => !wrongKind(path, "image"));
-    if (ok4.length < list.length) refuse4(wrongKind(list.find((path) => wrongKind(path, "image")), "image"));
-    return ok4;
+    const ok5 = list.filter((path) => !wrongKind(path, "image"));
+    if (ok5.length < list.length) refuse5(wrongKind(list.find((path) => wrongKind(path, "image")), "image"));
+    return ok5;
   };
   const absorbPaths = (paths, { frame = null, onto = "" } = {}) => {
     const queue = usable(paths);
@@ -123664,7 +123967,7 @@ function KeyframeEditor({
     try {
       const { paths: staged, labels, error } = await stagePickedPictures(strange, ownerScope);
       for (const path of staged) rememberAssetName(path, labels[path]);
-      if (error && !staged.length) refuse4(error);
+      if (error && !staged.length) refuse5(error);
       const map = new Map(strange.map((path, i2) => [path, staged[i2]]));
       return error && staged.length < strange.length ? [...paths.filter(known), ...staged] : paths.map((path) => known(path) ? path : map.get(path)).filter(Boolean);
     } finally {
@@ -123693,7 +123996,7 @@ function KeyframeEditor({
       data = null;
     }
     if (!data || data.kind !== "image" || !IMAGE_JOB_RE2.test(String(data.id || ""))) {
-      refuse4("Only pictures", frame);
+      refuse5("Only pictures", frame);
       return;
     }
     if (!ownerScope || busy2) return;
@@ -123701,7 +124004,7 @@ function KeyframeEditor({
     try {
       const staged = await stageOpeningFrame(ownerScope, data.id);
       if (staged.error) {
-        refuse4(staged.error, frame);
+        refuse5(staged.error, frame);
         return;
       }
       rememberAssetName(staged.path, data.label || "");
@@ -123749,7 +124052,7 @@ function KeyframeEditor({
         return;
       }
       if (types2.includes(FOOTAGE_DRAG2) || types2.includes(TAKE_DRAG2)) {
-        refuse4("Only pictures", frame);
+        refuse5("Only pictures", frame);
         return;
       }
       const picked = pathsFromDrop(event);
@@ -123759,7 +124062,7 @@ function KeyframeEditor({
       }
       const pictures = droppedPictures(event);
       if (!pictures.length) {
-        refuse4(droppedFiles(event).length ? "Only pictures" : "No readable file", frame);
+        refuse5(droppedFiles(event).length ? "Only pictures" : "No readable file", frame);
         return;
       }
       if (!ownerScope || busy2) return;
@@ -123767,7 +124070,7 @@ function KeyframeEditor({
       void stageDroppedPictures(pictures, ownerScope).then(({ paths, labels, error }) => {
         for (const path of paths) rememberAssetName(path, labels[path]);
         if (paths.length) absorbPaths(paths, onto ? { onto } : { frame });
-        else refuse4(error || "No readable file", frame);
+        else refuse5(error || "No readable file", frame);
       }).finally(() => setBusy(false));
     } finally {
       dropAt.current = null;
@@ -126567,15 +126870,17 @@ function runProgress(take, now, etaSeconds) {
 function FshStripTake({ take, ownerScope, current: current2, onPick, now, etaSeconds, roots = [] }) {
   const state = fshTakeState(take);
   const n = takeNumber(take);
-  const p = state === "running" || state === "sending" ? runProgress(take, now, etaSeconds) : null;
-  const word = state === "done" ? "" : state === "queued" ? fshTileLine(take) : fshStateWord(take);
-  const since = state === "running" || state === "sending" ? fshSubmittedAt(take) : null;
-  const runWord = state === "running" || state === "sending" ? since ? `${word} · ${elapsedClock(now - since)}` : word : "";
+  const pending = fshCancelPending(take) && (state === "queued" || state === "running");
+  const p = !pending && (state === "running" || state === "sending") ? runProgress(take, now, etaSeconds) : null;
+  const word = state === "done" ? "" : state === "queued" || pending ? fshTileLine(take) : fshStateWord(take);
+  const since = !pending && (state === "running" || state === "sending") ? fshSubmittedAt(take) : null;
+  const runWord = !pending && (state === "running" || state === "sending") ? since ? `${word} · ${elapsedClock(now - since)}` : word : "";
   return jsxs144("button", {
     type: "button",
-    className: cn63("fsh-st-take fw-b", state === "queued" && "is-wait", current2 && "is-current"),
+    className: cn63("fsh-st-take fw-b", (state === "queued" || pending) && "is-wait", current2 && "is-current"),
     "data-testid": "fsh-take",
     "data-state": state,
+    "data-cancel-pending": pending ? "true" : void 0,
     "data-label": take.label,
     "data-take": take.label,
     "data-job-id": take.id,
@@ -126585,9 +126890,9 @@ function FshStripTake({ take, ownerScope, current: current2, onPick, now, etaSec
     title: word ? `${take.label} · ${word}` : take.label,
     onClick: () => onPick(take.id),
     children: [
-      jsx166("span", { className: "fsh-st-pic", children: state === "done" ? jsx166(FshPoster, { ownerScope, id: take.id, alt: "", file: take.job && take.job.savedPath ? { path: take.job.savedPath, fps: take.job.args && take.job.args.fps, roots } : null }) : state === "queued" ? jsx166("span", { className: "fsh-st-plus", children: word }) : state === "failed" ? jsx166("span", { className: "fsh-st-glyph is-fail", "aria-hidden": "true", children: "✕" }) : jsxs144("span", { className: "fsh-st-run", children: [jsx166("span", { className: "fsh-st-glyph", "aria-hidden": "true", children: jsx166(Spinner, { label: word || "Running", size: "sm" }) }, "g"), runWord ? jsx166("span", { className: "fsh-st-word", "data-testid": "fsh-take-word", children: runWord }, "w") : null] }) }, "p"),
+      jsx166("span", { className: "fsh-st-pic", children: state === "done" ? jsx166(FshPoster, { ownerScope, id: take.id, alt: "", file: take.job && take.job.savedPath ? { path: take.job.savedPath, fps: take.job.args && take.job.args.fps, roots } : null }) : state === "queued" || pending ? jsx166("span", { className: "fsh-st-plus", "data-testid": "fsh-take-word", children: word }) : state === "failed" ? jsx166("span", { className: "fsh-st-glyph is-fail", "aria-hidden": "true", children: "✕" }) : jsxs144("span", { className: "fsh-st-run", children: [jsx166("span", { className: "fsh-st-glyph", "aria-hidden": "true", children: jsx166(Spinner, { label: word || "Running", size: "sm" }) }, "g"), runWord ? jsx166("span", { className: "fsh-st-word", "data-testid": "fsh-take-word", children: runWord }, "w") : null] }) }, "p"),
       jsx166("span", { className: "fsh-st-n", "data-testid": "fsh-take-n", children: n }, "n"),
-      state === "running" || state === "sending" ? jsx166("span", { className: "fsh-st-prog", "data-testid": "fsh-take-progress", "aria-hidden": "true", style: { "--p": p === null ? "0.35" : String(p) }, "data-known": p === null ? "false" : "true" }, "g") : null
+      !pending && (state === "running" || state === "sending") ? jsx166("span", { className: "fsh-st-prog", "data-testid": "fsh-take-progress", "aria-hidden": "true", style: { "--p": p === null ? "0.35" : String(p) }, "data-known": p === null ? "false" : "true" }, "g") : null
     ]
   });
 }
@@ -128394,9 +128699,9 @@ function useKeyframeFolders(wb) {
     if (!folders.length) return true;
     setKfAdding(true);
     try {
-      const ok4 = await wb.commitApprovedRoots([...wb.approvedRoots, ...folders], { audit: () => folders.forEach((root) => wb.recordMediaAudit("added", root)) });
-      if (ok4) wb.note(`Added the folder ${basename(folders[0]) || folders[0]}${folders.length > 1 ? ` and ${folders.length - 1} more` : ""} to your folders so Video can send the keyframes.`);
-      return ok4;
+      const ok5 = await wb.commitApprovedRoots([...wb.approvedRoots, ...folders], { audit: () => folders.forEach((root) => wb.recordMediaAudit("added", root)) });
+      if (ok5) wb.note(`Added the folder ${basename(folders[0]) || folders[0]}${folders.length > 1 ? ` and ${folders.length - 1} more` : ""} to your folders so Video can send the keyframes.`);
+      return ok5;
     } finally {
       setKfAdding(false);
     }
@@ -128493,14 +128798,14 @@ function FshSoundSection({ wb, target }) {
     }
     return roots.length ? wb.commitApprovedRoots([...wb.approvedRoots, ...roots]) : true;
   };
-  const refuse4 = (paths) => {
+  const refuse5 = (paths) => {
     const wrong = paths.map(soundWrongKind).find(Boolean);
     if (wrong) wb.note(wrong, "warn");
     return Boolean(wrong);
   };
   const addAudios = async (paths, span2 = {}, role = "voice_of") => {
     const clean3 = paths.map((path) => String(path || "").trim()).filter(Boolean);
-    if (!clean3.length || refuse4(clean3) || !await approve(clean3)) return;
+    if (!clean3.length || refuse5(clean3) || !await approve(clean3)) return;
     const fresh = clean3.filter((path) => !sound2.audios.some((item) => item.source === path && item.start === (span2.start ?? null) && item.end === (span2.end ?? null)));
     if (fresh.length < clean3.length) wb.note(`${basename(clean3[0])} is already in Voice & sound.`, "warn");
     if (!fresh.length) return;
@@ -128515,7 +128820,7 @@ function FshSoundSection({ wb, target }) {
   };
   const setTrack = async (path, span2 = {}) => {
     const source = String(path || "").trim();
-    if (!source || refuse4([source]) || !await approve([source])) return;
+    if (!source || refuse5([source]) || !await approve([source])) return;
     wb.setCatalogSound((current2) => ({ ...current2, track: { source, start: span2.start ?? null, end: span2.end ?? null } }));
   };
   const pick = async (multiple) => pickPaths({ filters: [{ name: "Sound", extensions: SOUND_EXTS }], multiple, title: multiple ? "Choose voice or music files" : "Choose a sound track" });
@@ -128554,7 +128859,7 @@ function FshSoundSection({ wb, target }) {
     const base2 = Math.max(5, Math.round((/^\d+$/.test(durationText2.trim()) ? Number(durationText2) : 5) * 24));
     return base2 + ((5 - base2) % 17 + 17) % 17;
   })();
-  const shot = answer && Number.isFinite(Number(answer.shot_seconds)) ? Number(answer.shot_seconds) : frames / 24;
+  const shot = answer && Number.isFinite(Number(answer.shot_seconds)) ? Number(answer.shot_seconds) : wb.takeLength ? wb.takeLength.seconds : frames / 24;
   const total = answer && Number.isFinite(Number(answer.total_seconds)) ? Number(answer.total_seconds) : null;
   const problem = answer && answer.problem && answer.problem_field !== "duration_seconds" ? answer.problem : "";
   const overBy = total !== null && total > 15 + 1e-6 ? `${(Math.round((total - 15) * 10) / 10).toFixed(1)} s too long` : "";
@@ -129034,8 +129339,8 @@ function FilmSuiteShootView({ wb, suite }) {
     if (!canGenerate) return;
     if (kfFolders.length) {
       kfGenerate.current = true;
-      void addKeyframeFolders(kfFolders).then((ok4) => {
-        if (!ok4) kfGenerate.current = false;
+      void addKeyframeFolders(kfFolders).then((ok5) => {
+        if (!ok5) kfGenerate.current = false;
       });
       return;
     }
@@ -129125,7 +129430,11 @@ function FilmSuiteShootView({ wb, suite }) {
   const matches2 = stageEntry ? fshControlsMatch(wb, stageEntry) : false;
   const useSettings2 = (job) => {
     wb.editInCreate(job);
-    if (job && job.entry && isH3x({ provider_id: job.entry.providerId, id: job.entry.targetId })) setTimeout(() => wb.setH3x(h3xFromArgs(job.entry.args || {})), 0);
+    if (job && job.entry && isH3x({ provider_id: job.entry.providerId, id: job.entry.targetId })) setTimeout(() => {
+      wb.setH3x(h3xFromArgs(job.entry.args || {}));
+      const kept = keptFromArgs(job.entry.args, modelFps);
+      if (kept) wb.setTakeLength(kept);
+    }, 0);
   };
   const heldN = wb.heldQueue.length, queuedN = wb.pending.length;
   const moreSummary = [queuedN ? `${queuedN} waiting` : "", heldN ? `${heldN} need${heldN === 1 ? "s" : ""} your OK` : ""].filter(Boolean).join(" · ");
@@ -129338,6 +129647,9 @@ function FilmSuiteShootView({ wb, suite }) {
     const t2 = setTimeout(() => setDoneNote(null), 8e3);
     return () => clearTimeout(t2);
   }, [doneNote2]);
+  useEffect(() => {
+    if (wb.status.tone === "done" && wb.status.text) setDoneNote({ text: wb.status.text, n: Date.now() });
+  }, [wb.status]);
   const say = (text2, tone) => {
     if (tone === "warn" || tone === "error") wb.note(text2, tone);
     else setDoneNote({ text: text2, n: Date.now() });
@@ -129390,16 +129702,16 @@ function FilmSuiteShootView({ wb, suite }) {
   const recorded = foreign ? mediaSubline(foreign) : [
     stageEntry && stageEntry.targetLabel,
     relationLine(stageJob, takes),
-    state === "done" && fshMeasured(stage) ? fshMeasured(stage).text : Number.isFinite(Number(stageArgs.duration_seconds ?? stageArgs.duration)) ? `${state === "done" ? "" : "requested "}${Number(stageArgs.duration_seconds ?? stageArgs.duration)} s` : "",
+    state === "done" && fshMeasured(stage) ? fshMeasured(stage).text : argsSeconds(stageArgs, modelFps) !== null ? `${state === "done" ? "" : "requested "}${secondsText(argsSeconds(stageArgs, modelFps))} s` : "",
     stageJob && generationDurationMilliseconds(stageJob) !== null ? `took ${elapsedClock(generationDurationMilliseconds(stageJob))}` : ""
   ].filter(Boolean).join(" · ");
   const capFull = Boolean(stageActions.length);
   const caption = state !== "empty" ? jsx176("div", { className: "fsh-caption", "data-testid": "fsh-caption", children: [stageActions.length ? jsx176("div", { className: "fsh-actions", children: stageActions }, "a") : null] }, "cap") : null;
   const numOr = (v, unit2) => v !== "" && v !== null && v !== void 0 && Number(v) > 0 ? `${Number(v)} ${unit2}` : "";
-  const shotSpec = [numOr(isCat ? wb.catalogValue("duration_seconds") : wb.durationRaw ? wb.durationSeconds : "", "s"), String((isCat ? wb.catalogValue("aspect_ratio") || wb.catalogValue("ratio") : wb.aspectRatio !== "auto" && wb.aspectRatio) || "").replace(/\s*\(.*\)$/, ""), numOr(isCat ? wb.catalogValue("megapixels") : "", "MP")].filter(Boolean).join(" · ");
+  const shotSpec = [wb.takeLength ? `${secondsText(wb.takeLength.seconds)} s` : numOr(isCat ? wb.catalogValue("duration_seconds") : wb.durationRaw ? wb.durationSeconds : "", "s"), String((isCat ? wb.catalogValue("aspect_ratio") || wb.catalogValue("ratio") : wb.aspectRatio !== "auto" && wb.aspectRatio) || "").replace(/\s*\(.*\)$/, ""), numOr(isCat ? wb.catalogValue("megapixels") : "", "MP")].filter(Boolean).join(" · ");
   const shotHead = state === "empty" ? jsxs154("span", { className: "fsh-vtitle", "data-testid": "fsh-vhead", "data-doc-title": "", children: [
     jsx176("span", { className: "fsh-showing", "data-testid": "fsh-vhead-shot", title: shotCtx && shotCtx.label || "Shot", children: shotCtx && shotCtx.label || "Shot" }, "s"),
-    shotSpec ? jsx176("span", { className: "fsh-recorded", "data-testid": "fsh-vhead-spec", title: `${shotSpec} · ${modelFps} fps`, children: shotSpec }, "p") : null
+    shotSpec ? jsx176("span", { className: "fsh-recorded", "data-testid": "fsh-vhead-spec", title: `${shotSpec} · ${modelFps} fps${wb.takeLength ? ` · ${wb.takeLength.frames} frames${wb.takeLength.note ? ". " + wb.takeLength.note : ""}` : ""}`, children: shotSpec }, "p") : null
   ] }) : null;
   const showName = foreign ? "Video from Media" : stage && stage.label;
   const showing = state !== "empty" && (stage || foreign) ? jsxs154("span", { className: "fsh-vtitle", "data-doc-title": "", children: [
@@ -129482,7 +129794,7 @@ function FilmSuiteShootView({ wb, suite }) {
   const metaRows = foreign ? [["Made", mediaSubline(foreign)]] : stage ? [
     ["State", state === "media" ? stateWord2.media : fshStateWord(stage) || stateWord2[state] || ""],
     stageEntry && stageEntry.targetLabel ? ["Model", stageEntry.targetLabel] : null,
-    fshMeasured(stage) ? ["Length", `${fshMeasured(stage).text} · ${fshMeasured(stage).frames} f`] : Number.isFinite(Number(stageArgs.duration_seconds ?? stageArgs.duration)) && (stageArgs.duration_seconds ?? stageArgs.duration) !== "" ? ["Length", `${Number(stageArgs.duration_seconds ?? stageArgs.duration)} s`] : null,
+    fshMeasured(stage) ? ["Length", `${fshMeasured(stage).text} · ${fshMeasured(stage).frames} f`] : argsSeconds(stageArgs, modelFps) !== null && (stageArgs.duration_seconds ?? stageArgs.duration) !== "" ? ["Length", `${secondsText(argsSeconds(stageArgs, modelFps))} s`] : null,
     stageArgs.resolution ? ["Resolution", String(stageArgs.resolution)] : null,
     stageArgs.aspect_ratio || stageArgs.ratio ? ["Aspect", catalogOptionText({ id: "ratio" }, String(stageArgs.aspect_ratio || stageArgs.ratio))] : null,
     stageArgs.seed !== void 0 && stageArgs.seed !== null && String(stageArgs.seed) !== "" ? ["Seed", String(stageArgs.seed)] : null,
@@ -129691,7 +130003,7 @@ function FilmSuiteShootView({ wb, suite }) {
         showing || shotHead,
         // w33-design GEM-201 point 2: Undo / Redo directly after the document name (the shared pair; Video's settings history)
         jsx176(UndoRedoPair, { undo: { can: Boolean(lastOwn), what: lastOwn ? lastOwn.what || "the last change" : "", run: () => shotHistory.undo(lastOwn), testid: "fsh-tool-undo" }, redo: { can: false, testid: "fsh-tool-redo" } }, "undo"),
-        jsx176("span", { className: "fw-faint fsh-live", "data-testid": "fsh-live", children: [wb.activeJobs.filter((job) => job.status !== "waiting").length || wb.outgoing ? `${wb.activeJobs.filter((job) => job.status !== "waiting").length + (wb.outgoing ? 1 : 0)} running` : "", wb.pending.length + wb.activeJobs.filter((job) => job.status === "waiting").length ? `${wb.pending.length + wb.activeJobs.filter((job) => job.status === "waiting").length} waiting` : ""].filter(Boolean).join(" · ") }, "live"),
+        jsx176("span", { className: "fw-faint fsh-live", "data-testid": "fsh-live", children: fshLiveLine(wb) }, "live"),
         jsx176("span", { className: "fw-grow" }, "g"),
         workMode && takes.length ? jsx176(FwSeg, {
           label: "Show",
@@ -130497,8 +130809,8 @@ function FrameIcon({ name: name2 }) {
   return jsx179("svg", { className: "fsb-ic", viewBox: "0 0 24 24", "aria-hidden": "true", focusable: "false", dangerouslySetInnerHTML: { __html: FRAME_ICONS[name2] || "" } });
 }
 function jobsSummary(jobs, now) {
-  const running = jobs.filter((j) => j.state === "running" && !j.resentBy);
-  const waiting = jobs.filter((j) => j.state === "queued" && !j.resentBy).length;
+  const running = jobs.filter((j) => j.state === "running" && !j.resentBy && !j.cancelPending);
+  const waiting = jobs.filter((j) => j.state === "queued" && !j.resentBy && !j.cancelPending).length;
   const failed2 = jobs.filter((j) => j.state === "failed" && !j.resentBy && !j.interrupted).length;
   const startOf = (j) => {
     if (j.startedAt) return j.startedAt;
@@ -131554,7 +131866,7 @@ var FOLDERS = {
   comfy_models: { title: "Models folder", miss: "no model folders" }
 };
 var PLACEHOLDER = "Auto";
-var samePath = (a, b) => {
+var samePath2 = (a, b) => {
   const n = (v) => String(v || "").trim().replace(/\\/g, "/").replace(/\/+$/, "").toLowerCase();
   return Boolean(n(a)) && n(a) === n(b);
 };
@@ -131564,11 +131876,11 @@ function folderSegments(key, field, shown = "") {
   if (!field.folder) return [field.reason || ""];
   if (field.reason && /network/.test(field.reason)) return [field.reason];
   const state = field.looks_like ? [] : [field.exists ? spec.miss : "not found"];
-  return [samePath(shown, field.folder) ? "" : field.folder, ...state];
+  return [samePath2(shown, field.folder) ? "" : field.folder, ...state];
 }
 function otherFolders(field, shown = "") {
   if (!field || !Array.isArray(field.folders)) return [];
-  return field.folders.filter((f2) => f2 && f2.path && !samePath(f2.path, field.folder) && !samePath(f2.path, shown));
+  return field.folders.filter((f2) => f2 && f2.path && !samePath2(f2.path, field.folder) && !samePath2(f2.path, shown));
 }
 function folderList(testid, folders) {
   if (!folders.length) return null;
@@ -132007,7 +132319,7 @@ var runtime_default = {
           run: () => host8.navigate(FILM_SUITE_PATH)
         }
       },
-      // R2 (B3 revised 20.10.): Hermes' status bar shows only the running job; the project
+      // R2 (B3 revised): Hermes' status bar shows only the running job; the project
       // lives in the suite's own bar at the bottom (page/frame/frame-bar.js).
       { id: "status", area: "statusBar.right", order: 135, render: () => jsx183(FilmSuiteStatusItem, {}) }
     ]);

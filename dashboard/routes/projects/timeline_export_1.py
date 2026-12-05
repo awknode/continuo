@@ -368,7 +368,7 @@ async def projects_timeline_export(request: TimelineExportRequest) -> Any:
                 "range": None if request.range is None else {"in_frame": request.range.in_frame, "out_frame": request.range.out_frame},
                 "files": files,
                 "media_files": sum(1 for key in result.manifest["files"] if key.startswith("media:")),
-                # Lane w24-rest (CUT-006 05.11.): the package's own files on disk (film, sound, timeline files; media copies
+                # Lane w24-rest (CUT-006): the package's own files on disk (film, sound, timeline files; media copies
                 # excluded), the size each Render queue card shows (Resolve / Media Encoder list the output size per job).
                 "bytes": sum(int(entry.get("bytes") or 0) for key, entry in result.manifest["files"].items() if not key.startswith("media:")),
                 "total_frames": result.manifest["total_frames"],

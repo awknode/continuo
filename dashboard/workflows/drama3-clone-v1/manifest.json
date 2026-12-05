@@ -122,7 +122,7 @@
   "key": "audio",
   "extension": ".flac"
  },
- "source": "PedroMarinhoDev/ComfyUI-Drama3 live (object_info 21.10.); graph = example_workflows/drama3_voice_clone.json without Qwen3-ASR (no ASR weights installed); loader = artist's NTU_VO_v06b (fp8, in RAM, cache 2 GB, 22 expert layers in VRAM); sampling = pack defaults (temp 1.0, top_p 0.9, top_k 0). Drama 3 has no keep_model_loaded input: ComfyUI's cache holds it until /free.",
+ "source": "PedroMarinhoDev/ComfyUI-Drama3, read from a live ComfyUI's object_info; graph = example_workflows/drama3_voice_clone.json without Qwen3-ASR (no ASR weights installed); loader = artist's NTU_VO_v06b (fp8, in RAM, cache 2 GB, 22 expert layers in VRAM); sampling = pack defaults (temp 1.0, top_p 0.9, top_k 0). Drama 3 has no keep_model_loaded input: ComfyUI's cache holds it until /free.",
  "policy": {
   "graph_mutation": "declared_pointers_only",
   "custom_node_install": "never",

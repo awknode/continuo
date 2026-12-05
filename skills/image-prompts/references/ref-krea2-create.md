@@ -168,15 +168,15 @@ negative. Raw is slower (52 steps), more varied, and in ComfyUI often "baked" or
   0.8 `[official template]`.
 - **Trigger placement.** Krea's own example puts the trigger phrase at the end: `"A deer grazing in the forest,
   monochrome ink wash style"`. The Comfy-Org template appends `, <trigger>` to the prompt `[official]`. Some
-  community triggers are made-up tokens (`crtvaporwave`, `DCVSTEXP.` with its full stop, `YFG-Fwshn`,
-  `@imperfecta`, `yasya_style`). Copy them exactly from `continuo_image_lora_info` or the LoRA card.
+  community triggers are made-up tokens: a run-together word, an `@` prefix, a closing full stop that belongs
+  to the trigger. Copy them exactly from `continuo_image_lora_info` or the LoRA card.
 - **Keep the rest of the prompt about content.** A prompt that asks for "photorealistic" while a tarot LoRA
   pushes tarot art makes the LoRA "do nothing" `[community]`. Drop your own style words, or make them agree
   with the LoRA.
 - **Scene fit.** A LoRA looks weakest on subjects it never saw. Pick a subject close to the card's examples
   for a first test `[hypothesis, house tests]`.
-- Some builder tiles carry no trigger text for LoRAs whose trainers list one (Midjourney-style
-  `midjourney`, IMPERFECTA `@imperfecta`, Yasya `yasya_style`) `[local]`. Type the trigger yourself when you
+- Some builder tiles carry no trigger text for LoRAs whose trainers list one 
+  `[local]`. Type the trigger yourself when you
   want the trained look.
 - Stacking: no official guidance. Two LoRAs at their card strengths can overcook; lower each by 0.2 first
   `[hypothesis]`. Several practitioners report that some LoRAs "destroy prompt adherence and make details

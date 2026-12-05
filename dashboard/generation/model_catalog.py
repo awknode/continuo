@@ -1043,7 +1043,7 @@ def _subscription_state() -> dict[str, Any]:
     """Whether Hermes' openai-codex image provider is connected (w6-gptimage); never raises.
 
     Asking Hermes imports its image providers, and gateway/platforms/base.py prepends the Hermes root
-    to sys.path on import. In the host and in tests that reorders every later import (24.10.: spawned
+    to sys.path on import. In the host and in tests that reorders every later import (seen once: spawned
     children found Hermes' own ``tests`` package). The catalog is a read: hand sys.path back unchanged."""
     import sys
     saved = list(sys.path)

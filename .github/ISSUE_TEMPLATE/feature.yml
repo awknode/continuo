@@ -1,0 +1,35 @@
+name: Feature request
+description: Something Continuo should do
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: A change you would see on a page also needs a design proposal before code (CONTRIBUTING.md).
+  - type: dropdown
+    id: page
+    attributes:
+      label: Page
+      options: ["Script", "Audio", "Image", "Video", "Cut", "Deliver", "Media", "Jobs", "Other or several"]
+    validations:
+      required: true
+  - type: textarea
+    id: want
+    attributes:
+      label: What you want to do
+      description: Describe the task, not the button.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How you do it today
+      description: In Continuo or in another program (for example Final Draft, DaVinci Resolve, Photoshop).
+  - type: dropdown
+    id: who
+    attributes:
+      label: By hand, by Hermes, or both
+      options: ["By hand", "By Hermes", "Both"]
+  - type: input
+    id: build
+    attributes:
+      label: Continuo build (`source_commit` in `BUILD-INFO.json` of the plugin folder)

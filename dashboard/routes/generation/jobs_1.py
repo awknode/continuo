@@ -681,9 +681,32 @@ async def jobs_list(request: JobsListRequest) -> dict[str, Any]:
         waiting_total = int(globals()["_vq_waiting_total"](request.project_id))
     except Exception:  # noqa: BLE001 - an unreadable line: the listed rows still answer
         waiting_total = None
-    if waiting_total is not None:
-        for job in jobs:
-            if job.get("module") == "shoot" and job.get("raw_state") == "waiting":
-                job["waiting_total"] = waiting_total  # a waiting row reads "<position> of <total>"
+    # The engine has one line for every project and a row's position is its place on it, so the length a row is read
+    # against ("Waiting · 3 of 12") is counted over those same takes; waiting_total stays this scope's own count.
+    try:
+        line_total = int(globals()["_vq_count"](in_line=True))
+    except Exception:  # noqa: BLE001 - an unreadable line: the rows keep their place without a length
+        line_total = None
+    for job in jobs:
+        if job.get("module") == "shoot" and job.get("raw_state") == "waiting":
+            if waiting_total is not None:
+                job["waiting_total"] = waiting_total
+            if line_total is not None and isinstance(job.get("position"), int):
+                # A take that joined between the two reads is counted too, so the place never exceeds the length.
+                job["line_total"] = max(line_total, job["position"])
+    # A take whose cancel is not settled (still being started, or started with its engine cancel pending) will be
+    # cancelled: it carries the cancel answer's mark and sentence, and no place in the line.
+    try:
+        pending = {row["studio_job_id"] for row in globals()["_vq_read"](
+            "SELECT studio_job_id, seq FROM video_line WHERE cancel_requested IN (1, 3)", ())}
+    except Exception:  # noqa: BLE001 - an unreadable line: the rows answer as listed
+        pending = set()
+    for job in jobs:
+        if job.get("module") == "shoot" and job.get("job_id") in pending and job.get("state") in ("queued", "running"):
+            kind = "waiting" if job["state"] == "queued" else "running"
+            if not job.get("dismissed") and counts.get(kind, 0) > 0:
+                counts[kind] -= 1  # it will be cancelled: neither waiting nor running work
+            job.update(cancel_pending=True, reason_text=globals()["_VQ_CANCEL_PENDING_TEXT"], position=None)
+            job.pop("line_total", None)
     return {"schema": _JOBS_LIST_SCHEMA, "owner_scope": request.owner_scope, "jobs": jobs, "sources": sources, "counts": counts,
             "waiting_total": waiting_total, **({"collect": collect} if collect else {})}

@@ -121,7 +121,7 @@ None of the three targets accepts reference audio in Continuo `[code]`. Measure 
 ## 8. Sources (accessed 2026-11-12)
 
 - `[code]` Continuo release candidate 9f7510c0: `dashboard/music_gen/targets.py`, `workflows/{sa3-small-music-v1,yue2-song-v1,foundation1-loop-v1}/`, `agent_tools.py` (continuo_music_gen_*), `dashboard/routes/music/generate_1.py`.
-- `[local]` ComfyUI core (commit of 2026-11-05): `comfy_extras/nodes_yue2.py`, `comfy/text_encoders/yue2.py`, `comfy/model_base.py` (StableAudio3), templates `audio_yue2_text2music`, `audio_yue2_music_cover`, `audio_stable_audio_3_medium`.
+- `[local]` ComfyUI core (commit 2f8943324): `comfy_extras/nodes_yue2.py`, `comfy/text_encoders/yue2.py`, `comfy/model_base.py` (StableAudio3), templates `audio_yue2_text2music`, `audio_yue2_music_cover`, `audio_stable_audio_3_medium`.
 - `[official]` Stable Audio 3: HF card stabilityai/stable-audio-3-small-music; github.com/Stability-AI/stable-audio-3 README, `docs/guides/prompting.md`, `docs/workflows/inference.md`, `stable_audio_3/interface/reprompt.py`; tech report arXiv 2605.17991 (§3 prompt preparation, §5 prefix); stability.ai/guides/stable-audio-3-prompt-guide.
 - `[official]` YuE2: HF card m-a-p/YuE2-3B, `yue2_generation_config.json`, `examples/tonight-awake.json`, `assets/audio/examples.json`; github.com/multimodal-art-projection/YuE `docs/generation.md`, `examples/song.json`, `skills/yue2-music/` (SKILL.md, references/abc-editing.md, generation-and-covers.md, editing-workflows.md, instrumental/); paper arXiv 2609.33757; docs.comfy.org/tutorials/audio/yue2/yue2.
 - `[official]` Foundation-1: HF card RoyalCities/Foundation-1, `Master_Tag_Reference.md`, `training_dataset_info.md`.

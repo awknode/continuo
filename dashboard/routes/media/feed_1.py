@@ -529,7 +529,7 @@ _TAKE_SHA: dict[tuple[str, int, int], str] = {}  # sha256 per (path, size, mtime
 
 
 def _project_take(studio_job_id: str, project_id: str) -> Any:
-    """p8-cut/b (CUT-104/VID-106; project decision 2, 29.10.): the Video state's ready row (savedPath inside the project or an
+    """p8-cut/b (CUT-104/VID-106; project decision 2, last line): the Video state's ready row (savedPath inside the project or an
     approved folder, its recipe naming the id), or no row: the recipe alone. Sidecar self_id = sha256. Else not_found."""
     missing = _comfy_job_store_module.JobNotFoundError
     try:
