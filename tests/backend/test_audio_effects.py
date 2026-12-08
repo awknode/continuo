@@ -190,6 +190,15 @@ def test_settings_keep_chain_default_off_and_target_apart(api):
         fx.settings("target", -9.0, row)  # only the listed targets
 
 
+def test_ceiling_check_allows_ffmpeg_true_peak_overread(api, monkeypatch, tmp_path):
+    fx = api._audio_effects_module
+    monkeypatch.setattr(fx, "probe", lambda path, ffmpeg: {"seconds": 4.0, "channels": 2, "sample_rate": 48000})
+    effective = {"loudness": "off", "target_lufs": None, "ceiling_dbtp": -1.0}
+    for peak, held in ((-0.5, True), (-1.0, True), (-0.3, False)):
+        monkeypatch.setattr(fx, "loudness_of", lambda path, ffmpeg, p=peak: (-16.0, p))
+        assert fx.measure(tmp_path / "x.flac", {"seconds": 4.0, "channels": 2}, effective, "ffmpeg")["ceiling_held"] is held
+
+
 def test_readiness_names_each_state(api):
     fx = api._audio_effects_module
     rows = fx.chain_rows({"chains": [{"name": "a", "revision": "r1-a", "runnable": True}, {"name": "b", "revision": "r1-b", "runnable": False, "reason": "missing plugin"},

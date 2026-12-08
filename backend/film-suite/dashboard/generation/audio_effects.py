@@ -50,6 +50,9 @@ LOUDNESS_MODES = ("chain", "off", "target")
 # Loudness below this is silence or too short for an integrated value (BS.1770 gating floor).
 NOT_MEASURABLE_LUFS = -70.0
 TARGET_TOLERANCE_LU = 0.5
+# ffmpeg ebur128 true peak (4x) can read about 0.5 dB above a 16x reading on extreme signals (an fs/4 tone read
+# -0.5 dBTP where the pack held -1.0), so the post-check allows that much rather than failing at exactly the ceiling.
+TRUE_PEAK_TOLERANCE_DB = 0.6
 
 
 class EffectsError(RuntimeError):
@@ -227,7 +230,7 @@ def measure(path: Path, source: Mapping[str, Any], effective: Mapping[str, Any],
             "source_seconds": source.get("seconds"), "source_channels": source.get("channels"),
             "longer_by_seconds": round(max(0.0, info["seconds"] - float(source.get("seconds") or 0.0)), 3),
             "lufs": lufs, "true_peak_dbtp": true_peak, "loudness_status": status,
-            "ceiling_held": None if true_peak is None else true_peak <= ceiling + 0.1}
+            "ceiling_held": None if true_peak is None else true_peak <= ceiling + TRUE_PEAK_TOLERANCE_DB}
 
 
 def _engine_error(done: Mapping[str, Any]) -> str:
