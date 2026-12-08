@@ -1,6 +1,6 @@
 {
   "schema": "studio.source-baseline/1",
-  "captured_at": "2026-12-07",
+  "captured_at": "2026-12-08",
   "installed_plugin_id": "film-suite",
   "sources": {
     "desktop": {
@@ -61,7 +61,7 @@
     "model_sources": {
       "repository_path": "workflows/model-sources.json",
       "live_path_relative_to_hermes_home": "plugins/film-suite/dashboard/workflows/model-sources.json",
-      "sha256": "b9c94dec37bfbc746a0c50e351bd827d763d89a02dae37d4c05c57887e35050f"
+      "sha256": "797f5e4aa99c7c07ba8d255c39e2f3c4a1e2494a1584770d3a1d99171b835dd0"
     },
     "skill_continuo": {
       "repository_path": "backend/film-suite/skills/continuo/SKILL.md",
@@ -524,7 +524,7 @@
       "repository_directory": "backend/film-suite/dashboard/generation",
       "files": {
         "__init__.py": "266b604d5450f5218de067728e8ae08c0ba4af688c2482e69c6e5bf0baa6eff4",
-        "audio_effects.py": "6100ac41c5c7b66c57426d6cd8cf43e679e62c4bc088fd815b55d5a8d8a09889",
+        "audio_effects.py": "e44185cf52b3b1628afdb02367173875b522aac4d58e4ebdc2e56b06a4b78ae9",
         "audio_stems.py": "e3b0438eb02a0f32fce3fd4b7a7dd17547235446f75922be9c1b68dbc0712d57",
         "bounded_download.py": "31e0e95b57b9076347232c5125e63878612ab736d5230f8042975cf3298e5a32",
         "catalog_create_workflow_adapter.py": "40402078d03ddc0e06cb59ca0ded3d2dca2565d6666b19fe87efb459b2726c95",
