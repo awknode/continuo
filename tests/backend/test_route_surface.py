@@ -1502,8 +1502,10 @@ def test_extracted_declarations_are_ast_identical_to_generic_image_admission():
     # /sound, /to-media (one agent tool each). Body changed: generation/jobs_audio_1.py _AUDIO_JOB_TABLES (Effects rows in
     # the Jobs list). The work lives in the new generation/audio_effects.py and the pinned graph workflows/audio-effects-v1.
     # 2020 -> 2053; b7dd5539.. -> d869a3e6..
+    # Audio page effects: body changed _audio_effects_start_sync (the chain-changed refusal states the fact instead of an
+    # instruction). Declaration count unchanged. d869a3e6.. -> 088f4634..
     assert hashlib.sha256(canonical.encode()).hexdigest() == (
-        'd869a3e697ee9471a25c37ac2fe04351ce31f7cff4b580a5349f2ebbcda0efed'
+        '088f4634bf4831793989367a6642e61dc2bd934fce2b73402e9227c07acac5d8'
     )
 
 
