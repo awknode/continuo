@@ -104,6 +104,11 @@ def test_route_surface_matches_c599f7f():
         # Audio page stems (lane w3-audio): separate on the local engine (job start / status / stop), read, listen, add to Media.
         ['POST', '/audio/stems/start'], ['POST', '/audio/stems/status'], ['POST', '/audio/stems/stop'],
         ['POST', '/audio/stems/read'], ['POST', '/audio/stems/sound'], ['POST', '/audio/stems/to-media'],
+        # Audio page effects: a saved VST3 chain by name on the local engine (job start / status / stop), the chain list
+        # and readiness from the node pack's own route, read, listen (result or source for A/B), add to Media.
+        ['POST', '/audio/effects/chains'], ['POST', '/audio/effects/read'], ['POST', '/audio/effects/start'],
+        ['POST', '/audio/effects/status'], ['POST', '/audio/effects/stop'], ['POST', '/audio/effects/sound'],
+        ['POST', '/audio/effects/to-media'],
         # Audio page takes (lane w4-audio): a recording as a take of a line.
         ['POST', '/voice/take/import'], ['POST', '/voice/take/words'], ['POST', '/voice/take/recut'],
         ['POST', '/voice/history/read'], ['POST', '/voice/history/add'],
@@ -1100,7 +1105,7 @@ def test_extracted_declarations_are_ast_identical_to_generic_image_admission():
     # Take length (VID-214): new generation/take_length_1.py +7 (_load_take_length_module, _take_length_module,
     # TakeLengthRequest, _take_length_manifest, _take_length_named_rules, _take_length_answer and the route
     # generation_take_length). No existing declaration changed. 2013 -> 2020.
-    assert len(declarations) == 2020
+    assert len(declarations) == 2053
     # Lane p13c-safe item 1: body changed: recipe_stamp (_rebase_pending_refusal before the confinement; the
     # refusal answers reason_code project_rebase_pending), _stamp_v4_take (the published take at the old place).
     # 1445 unchanged; sha 42cbdc54.. -> 3cb8bcfb..
@@ -1489,8 +1494,16 @@ def test_extracted_declarations_are_ast_identical_to_generic_image_admission():
     # off-grid frames is a length problem in words); generation/recipe_1.py _studio_recipe_envelope and
     # _manifest_effective_frames (the recipe records the frames a grid take was rendered at). No declaration added;
     # count stays 2020. Merged on top of the jobs surfaces: 3553eb45.. -> b7dd5539..
+    # Audio page effects: +33 in the new audio/effects_1.py (loaded after audio/stems_1.py): _audio_effects_load,
+    # _audio_effects_module, _AUDIO_EFFECTS_JOBS/_LOCK/_KEEP/_CHAIN, the request models AudioEffectsChainsRequest/Request/
+    # StartRequest/JobRequest/ResultRequest/SoundRequest/ToMediaRequest, _AudioEffectsEngine (the voice runner's client plus
+    # the node pack's read-only routes), _audio_effects_engine/_dir/_error/_source/_inspect/_kept_for/_public/_run/
+    # _start_sync/_result/_sound_sync/_to_media_sync and the routes /audio/effects/chains, /read, /start, /status, /stop,
+    # /sound, /to-media (one agent tool each). Body changed: generation/jobs_audio_1.py _AUDIO_JOB_TABLES (Effects rows in
+    # the Jobs list). The work lives in the new generation/audio_effects.py and the pinned graph workflows/audio-effects-v1.
+    # 2020 -> 2053; b7dd5539.. -> d869a3e6..
     assert hashlib.sha256(canonical.encode()).hexdigest() == (
-        'b7dd5539206ae154a69e199a21bbb50a7800983a2ecf325958473a49fca8b6c7'
+        'd869a3e697ee9471a25c37ac2fe04351ce31f7cff4b580a5349f2ebbcda0efed'
     )
 
 

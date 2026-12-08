@@ -42,6 +42,13 @@ config_schema:
 # Every tool register() registers (Hermes docs, developer-guide/plugins/index.md: "List every tool your
 # register() registers in provides_tools"; `hermes plugins validate` checks it). Lane w19-g1fresh.
 provides_tools:
+  - continuo_audio_effects_chains
+  - continuo_audio_effects_read
+  - continuo_audio_effects_sound
+  - continuo_audio_effects_start
+  - continuo_audio_effects_status
+  - continuo_audio_effects_stop
+  - continuo_audio_effects_to_media
   - continuo_audio_stems_read
   - continuo_audio_stems_sound
   - continuo_audio_stems_start
