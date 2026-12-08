@@ -41,7 +41,7 @@
     "plugin_manifest": {
       "repository_path": "backend/film-suite/plugin.yaml",
       "live_path_relative_to_hermes_home": "plugins/film-suite/plugin.yaml",
-      "sha256": "49216f872848a1567bd17632cdc7575d6d12760d60ecb97d726f54b63e38a95b"
+      "sha256": "6e2996e3f48089676bb4567804077d6303bb65ceb70554275c261c334beb2cb9"
     },
     "dashboard_manifest": {
       "repository_path": "backend/film-suite/dashboard/manifest.json",
