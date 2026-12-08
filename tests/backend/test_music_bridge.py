@@ -326,6 +326,21 @@ class MusicBridgeStoreTests(unittest.TestCase):
             with self.subTest(name=name, payload=payload), self.assertRaises(self.bridge.MusicBridgeValidationError):
                 enq(name, payload)
 
+    def test_effects_actions_are_bounded(self) -> None:
+        # The Effects section for the agent: the same functions as its buttons; a chain is a name, never a path or JSON.
+        window_id = "win_" + "b" * 32
+        self.store.write_snapshot(window_id, self.snapshot())
+        enq = lambda name, payload: self.store.enqueue_action(window_id, name, payload, None, None)["payload"]
+        for ok in ({"do": "chain", "chain": "warm-master"}, {"do": "loudness", "loudness": "-16"}, {"do": "loudness", "loudness": "off"},
+                   {"do": "apply"}, {"do": "apply", "chain": "big-room", "loudness": "chain"}, {"do": "stop"}, {"do": "play"},
+                   {"do": "play_source"}, {"do": "to_media"}):
+            self.assertEqual(enq("effects", ok), ok)
+        for bad in ({"do": "cancel"}, {"do": "chain"}, {"do": "loudness"}, {"do": "chain", "chain": "C:/chains/x.json"},
+                    {"do": "chain", "chain": '[{"builtin": "Gain"}]'}, {"do": "chain", "chain": "../x"}, {"do": "loudness", "loudness": "-9"},
+                    {"do": "loudness", "loudness": -14}, {"do": "apply", "path": "C:/x"}, {"do": "apply", "chain": 3}, {}):
+            with self.subTest(payload=bad), self.assertRaises(self.bridge.MusicBridgeValidationError):
+                enq("effects", bad)
+
     def test_music_markers_block_is_optional_and_bounded(self) -> None:
         # fs-music4 S4: the snapshot lists this song's Timeline markers (kind music) and hot cues.
         window_id = "win_" + "c" * 32
