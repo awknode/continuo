@@ -97,7 +97,7 @@ ACTION_PAYLOADS: dict[str, tuple[tuple[str, bool, str], ...]] = {
     "set_audio_mode": (("mode", True, "create|edit"),),
     "stems": (("do", True, "separate|stop|play|to_media|solo|mute|split"), ("split", False, "vocals_rest|four"),
               ("stem", False, "vocals|drums|bass|other|rest"), ("on", False, "bool")),
-    "effects": (("do", True, "apply|stop|play|play_source|to_media|chain|loudness"), ("chain", False, "a chain name from continuo_audio_effects_chains"), ("loudness", False, "chain|off|-14|-16|-23")),
+    "effects": (("do", True, "apply|stop|play|play_source|to_media|chain|loudness"), ("chain", False, "name (a chain from continuo_audio_effects_chains)"), ("loudness", False, "chain|off|-14|-16|-23")),
     "set_snap": (("enabled", True, "bool"),),
     "add_marker": (("snap", False, "bool"),),
     "set_cue": (("n", True, "1-9"),),

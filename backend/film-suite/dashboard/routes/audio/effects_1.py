@@ -214,7 +214,7 @@ def _audio_effects_start_sync(request: AudioEffectsStartRequest) -> dict[str, An
         raise _audio_effects_module.EffectsError("effects_not_ready", state["reason"] or "The engine is not ready")
     row = next(r for r in inspected["chains"] if r["name"] == request.chain)
     if row["revision"] != request.revision:
-        raise _audio_effects_module.EffectsError("effects_chain_changed", f"{request.chain} changed since it was listed; list the chains again")
+        raise _audio_effects_module.EffectsError("effects_chain_changed", f"{request.chain} changed since it was listed: the listed revision is out of date")
     effective = _audio_effects_module.settings(request.loudness, request.target_lufs, row)
     key = _audio_effects_module.render_key(revision=row["revision"], source_digest=digest, effective=effective, engine=engine.origin)
     kept = _audio_effects_module.stored(_audio_effects_dir(key))

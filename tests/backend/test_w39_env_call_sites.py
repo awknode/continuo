@@ -288,7 +288,9 @@ def test_every_process_the_plugin_starts_gets_the_minimal_environment():
     # 75 since w45 (CUT-207): timeline_export/render_film.py check_segment_parameters reads each segment with ffprobe.
     # 74 since w45-s19 item 3: that probe runs through resolver.probe_output (count_frames' cancellable Popen, its env
     # unchanged), so render_film's own subprocess.run is gone; no start without its env.
-    assert sites == 74, sites
+    # 77 with audio effects (issue #14): ffprobe + ebur128 in generation/audio_effects.py, the source-to-FLAC copy in
+    # routes/audio/effects_1.py; each with its env.
+    assert sites == 77, sites
 
 
 def test_only_the_helper_reads_the_whole_environment():
