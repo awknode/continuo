@@ -21,7 +21,7 @@
     "music_bridge": {
       "repository_path": "backend/film-suite/dashboard/music_bridge.py",
       "live_path_relative_to_hermes_home": "plugins/film-suite/dashboard/music_bridge.py",
-      "sha256": "f981650564d05938db1f1381aadc1c98a7e90da18228371a190f9df7f501eeec"
+      "sha256": "4cc3af54312de92d4b2e985fff541759015ad1565d4c8f26d22ac851d76b532e"
     },
     "music_analysis": {
       "repository_path": "backend/film-suite/dashboard/music_analysis.py",
@@ -683,7 +683,7 @@
         ".gitattributes": "90e28c8311f6a6fb71c75c2002d290441f4cc04cf57aea3f384b767fe1374db0",
         "__init__.py": "a63924deecae3f6ba089bcfecc4a3b5b1f61416e2c2249b9f2e0f131ddf6989c",
         "audio/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "audio/effects_1.py": "294fca6a9b5c94826651ce8233c527bb2d1d7c3d900eea7f20d92e89dfd785b7",
+        "audio/effects_1.py": "8a2f380be67c3a81dbb6539e0ae0688ab315ec1f8f8d90cdd6b61eed35db939e",
         "audio/stems_1.py": "cb4fd90099ab671df387c4a182c2accc4e90cd773d3c876e43f51762163d6ff1",
         "audio/takes_1.py": "33d6a9869cd798ebc03fceea41523cd6e4e6b46ca1c03ce535bc7b064ee48381",
         "generation/README.md": "9ae3cfe86e75fc0696e5b4f029c255023d76e5e84d73229eee62ca8b8bd4f90b",
