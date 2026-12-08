@@ -1,4 +1,5 @@
 import { LYRICS_CSS, LyricsField, lyricsValue } from "./lyrics-section.js";
+import { $audioEffectsView, AUDIO_EFFECTS_CSS, EffectsSection, effectsValue } from "./audio-effects.js";
 // Audio page, Edit (lane w4-audio item 4, board E15 ② ⑥): the left tool column (Select · Range · Marker · Beat here)
 // and the inspector. Lane w17-ainsp item 1 (GEM-088 Audio, AUD-077; board D-2 Tafel 2a/2b, kit variants-d2.js D2.s2a
 // `songSecs`, on the Tafel 4 grammar of src/shared/ui/components/inspector.js; reference: the Image inspector, its ✕
@@ -173,6 +174,7 @@ function AudioEditInspector({ tab, onTab, parts, values = {}, track = '', projec
   $audioEditRef.current = projectRef
   const opened = useValue($audioInspSecs) || {}
   const stems = useValue($audioStemsView)
+  const effects = useValue($audioEffectsView)
   const an = parts && parts.analysis
   const analysed = an ? an.state === 'done' : false
   const tim = parts && parts.timing
@@ -203,6 +205,8 @@ function AudioEditInspector({ tab, onTab, parts, values = {}, track = '', projec
     // w24-rest AUD-066: the lyrics the Words lane is aligned to (the recognizer's draft until corrected).
     values.lyrics ? sec('lyrics', 'focus-text', 'Lyrics', lyricsValue(values.lyrics.body && values.lyrics.body.lyrics), jsx(LyricsField, { body: values.lyrics.body, onEdit: values.lyrics.onEdit }), false) : null,
     sec('stems', 'wave', 'Stems', stems ? (stems.status === 'running' ? `${stems.pct} %` : stemCount ? `${stemCount} stems` : 'none') : 'none', stems ? jsx(StemsTab, {}) : null, false),
+    // A saved chain of the artist's own VST3 plugins on the open file (audio-effects.js); the source is never changed.
+    sec('effects', 'plug', 'Effects', effectsValue(effects), effects ? jsx(EffectsSection, {}) : null, false),
     // w35-ui item B (critic run 3, Audio Edit): a fact row only when there is a map ("N of M lanes"); without one no dead
     // "Song map · none" row (the lanes on the canvas are the map; Analyse makes it)
     (parts && parts.songMap) || values.songMap ? sec('map', 'layers', 'Song map', (parts && parts.songMap) || values.songMap, null, false) : null
@@ -251,7 +255,7 @@ const AUDIO_INSP_BLOCKS_CSS = FW_CSS.split('\n')
 
 // The shared grip's own rules (FW_CSS .fw-split*, as Script takes them, script-panes.js), placed on the inspector's left edge.
 const AUDIO_SPLIT_CSS = FW_CSS.split('\n').filter(line => line.startsWith('.fw-split')).join('\n')
-const AUDIO_EDIT_INSPECTOR_CSS = AUDIO_INSP_BLOCKS_CSS + LYRICS_CSS + AUDIO_SPLIT_CSS + HISTORY_ROW_CSS + `
+const AUDIO_EDIT_INSPECTOR_CSS = AUDIO_INSP_BLOCKS_CSS + LYRICS_CSS + AUDIO_EFFECTS_CSS + AUDIO_SPLIT_CSS + HISTORY_ROW_CSS + `
 /* w32-fix5 GEM-203: the inspector's width and its drag grip (left edge, over the 1 px line). */
 .mpro .mpro-aside.aei,.mpro .aei.mpro-aside{position:relative;overflow:visible}
 .mpro-aside.aei[style]{flex:0 0 var(--aei-w);width:var(--aei-w)}

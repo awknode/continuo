@@ -25,7 +25,8 @@ import { AudioModeSeg, useAudioMode } from "../../audio/audio-mode.js";
 import { AudioCreate } from "../../audio/audio-create.js";
 import { AUDIO_EDIT_HEAD_CSS, AudioEditHead, audioKeyText } from "../../audio/audio-edit-head.js";
 import { AUDIO_STEMS_CSS, AudioStems } from "../../audio/audio-stems.js";
-import { $audioOpenSong, $audioStemsApi } from "../../audio/audio-mode.js";
+import { $audioEffectsApi, $audioOpenSong, $audioStemsApi } from "../../audio/audio-mode.js";
+import { AudioEffects } from "../../audio/audio-effects.js";
 import { $audioOpenRequest, SOUND_DRAG, droppedSoundPath } from "./audio-open-request.js";
 import { musicTimingWriteFence } from "../timing/music-timing-preview-debounce-ms.js";
 import { lyricsSaved } from "../../audio/lyrics-section.js";
@@ -424,6 +425,7 @@ function FilmSuiteMusicView({ wb, suite }) {
       }, 'tl'),
       // w3-audio (E15 ⑤ ⑧): stems under the waveform (Separate stems, then one lane per stem with S / M).
       musicTrack ? jsx(AudioStems, { track: musicTrack, approvedRoots, project: activeProject || null, visible: visible && !creating, api: $audioStemsApi }, 'stems') : null,
+      musicTrack ? jsx(AudioEffects, { track: musicTrack, approvedRoots, project: activeProject || null, visible: visible && !creating, api: $audioEffectsApi }, 'effects') : null,
       state === 'none'
         // AUD-055: the empty surface takes a dropped song; no system file picker on the page.
         ? jsx(EmptySurface, { skin: 'music', className: 'fmu-empty', 'data-testid': 'fmu-empty' }, 'empty')

@@ -1,5 +1,5 @@
 // Stage F3a: useMusicTimelineBridge; preserve call position and hook order.
-import { $audioStemsApi, setAudioMode } from "../../../audio/audio-mode.js";
+import { $audioEffectsApi, $audioStemsApi, setAudioMode } from "../../../audio/audio-mode.js";
 import { audioActor, setAudioInspOpen } from "../../../audio/audio-edit-inspector.js";
 import { usePluginEvent, usePollInterval, usePushMode } from "../../../shared/api/plugin-events.js";
 import { rest } from "../../../shared/api/runtime.js";
@@ -255,6 +255,18 @@ export function useMusicTimelineBridge(ctx) {
           const out = p.do === 'separate' ? await kit.separate(p.split || undefined) : p.do === 'stop' ? await kit.stop() : p.do === 'play' ? await kit.play()
             : p.do === 'to_media' ? await kit.toMedia() : p.do === 'solo' || p.do === 'mute' ? kit.setStem(p.stem, p.do, p.on !== false) : { ok: true }
           result = out && out.ok ? { ok: true, applied: { ...out, stems: kit.state } } : reject((out && out.reason_code) || 'stems_failed', (out && out.message) || 'The stems action failed.')
+          break
+        }
+        // The Effects section (the same functions as its buttons); chain / loudness choose, then apply as asked.
+        case 'effects': {
+          const kit = $audioEffectsApi.current
+          const p = action.payload || {}
+          if (!kit) { result = reject('effects_unavailable', 'Open a sound file in Audio Edit first.'); break }
+          const pre = p.chain ? kit.setChain(p.chain) : { ok: true }
+          const set = pre.ok && p.loudness ? kit.setLoudness(p.loudness) : pre
+          const out = !set.ok || p.do === 'chain' || p.do === 'loudness' ? set : p.do === 'apply' ? await kit.apply({ chain: p.chain, loudness: p.loudness }) : p.do === 'stop' ? await kit.stop()
+            : p.do === 'play' ? await kit.play() : p.do === 'play_source' ? await kit.playSource() : p.do === 'to_media' ? await kit.toMedia() : { ok: true }
+          result = out && out.ok ? { ok: true, applied: { ...out, effects: kit.state } } : reject((out && out.reason_code) || 'effects_failed', (out && out.message) || 'The effects action failed.')
           break
         }
         // fs-inout: Alt+X for the agent (no IN-OUT: the whole song).

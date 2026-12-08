@@ -117,7 +117,7 @@ module.exports = PL => async () => {
       PL.step(m.rowH === 36 && m.hideInRow, `${at}: tab row 36 px with the Hide ✕ at its right end (row ${m.rowH}, ✕ in row ${m.hideInRow})`)
       // Changed by w24-rest (AUD-066): the Lyrics section (draft / the artist's lines) sits after Markers; same exact list.
       // Design change w35-ui B (not a weakened check): Song map is a row only when the song has a map (this boot has none)
-      PL.step(JSON.stringify(m.sections.filter(x => x !== 'map')) === JSON.stringify(['analysis', 'tempo', 'meter', 'bar1', 'markers', 'lyrics', 'stems']) && !m.sections.includes('map') && m.icons.every(Boolean), `${at}: sections Analysis · Tempo · Meter · Bar 1 · Markers · Lyrics · Stems · Song map, each with its icon (${JSON.stringify(m.sections)})`)
+      PL.step(JSON.stringify(m.sections.filter(x => x !== 'map')) === JSON.stringify(['analysis', 'tempo', 'meter', 'bar1', 'markers', 'lyrics', 'stems', 'effects']) && !m.sections.includes('map') && m.icons.every(Boolean), `${at}: sections Analysis · Tempo · Meter · Bar 1 · Markers · Lyrics · Stems · Effects (a saved VST3 chain, below Stems) · Song map, each with its icon (${JSON.stringify(m.sections)})`)
       PL.step(m.analysisIn && m.engineGroup === 'Local', `${at}: the Analysis section holds the model select (group ${m.engineGroup}) and the analyse box`)
       PL.step(m.oldTabs.length === 0, `${at}: no Timing / Stems tabs (${JSON.stringify(m.oldTabs)})`)
       PL.step(m.footGo && m.footSrc && m.goH === 36 && m.footBottom !== null && Math.abs(m.footBottom) <= 1, `${at}: footer pinned at the bottom with Source and Use in Cut 36 px (go ${m.footGo}, src ${m.footSrc}, h ${m.goH}, gap ${m.footBottom})`)

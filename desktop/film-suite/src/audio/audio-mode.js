@@ -15,6 +15,8 @@ const storedMode = () => { const saved = storageGet(AUDIO_MODE_KEY, 'edit'); ret
 
 // The stems panel's functions for the agent bridge (the same ones its buttons call); a plain ref object.
 const $audioStemsApi = { current: null }
+// The Effects section's functions for the agent bridge, the same way.
+const $audioEffectsApi = { current: null }
 
 function setAudioMode(mode) {
   if (!AUDIO_MODES.includes(mode)) return false
@@ -41,4 +43,4 @@ function AudioModeSeg({ mode, onMode }) {
   ] }, 'seg')]
 }
 
-export { $audioMode, $audioOpenSong, $audioStemsApi, AUDIO_MODE_CSS, AUDIO_MODES, AudioModeSeg, setAudioMode, useAudioMode }
+export { $audioEffectsApi, $audioMode, $audioOpenSong, $audioStemsApi, AUDIO_MODE_CSS, AUDIO_MODES, AudioModeSeg, setAudioMode, useAudioMode }
