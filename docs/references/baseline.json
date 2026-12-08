@@ -1,17 +1,17 @@
 {
   "schema": "studio.source-baseline/1",
-  "captured_at": "2026-12-05",
+  "captured_at": "2026-12-07",
   "installed_plugin_id": "film-suite",
   "sources": {
     "desktop": {
       "repository_path": "desktop/film-suite/plugin.js",
       "live_path_relative_to_hermes_home": "desktop-plugins/film-suite/plugin.js",
-      "sha256": "0d71e994663c557e80847c60d5863b4dfcfba574b2730678f56eb3d9f411fd3e"
+      "sha256": "4a4521b98c7b3fae2a7c3429a5f898c7233049f8ee888958ce53ad5f8b57cc4c"
     },
     "backend_api": {
       "repository_path": "backend/film-suite/dashboard/plugin_api.py",
       "live_path_relative_to_hermes_home": "plugins/film-suite/dashboard/plugin_api.py",
-      "sha256": "7c4a6725b0dd6c60b37ff09411cdf4d7a5bda361570a489880b5c17aae2d4e83"
+      "sha256": "66d036c0918eebe6e729f3d98899ceef4a910c0e743ea6df14731fa09c571259"
     },
     "agent_plugin": {
       "repository_path": "backend/film-suite/__init__.py",
@@ -21,7 +21,7 @@
     "music_bridge": {
       "repository_path": "backend/film-suite/dashboard/music_bridge.py",
       "live_path_relative_to_hermes_home": "plugins/film-suite/dashboard/music_bridge.py",
-      "sha256": "3f9063a732eb35aeed0d5d51634270549181c626a9a4b54467e896295003346d"
+      "sha256": "f981650564d05938db1f1381aadc1c98a7e90da18228371a190f9df7f501eeec"
     },
     "music_analysis": {
       "repository_path": "backend/film-suite/dashboard/music_analysis.py",
@@ -41,7 +41,7 @@
     "plugin_manifest": {
       "repository_path": "backend/film-suite/plugin.yaml",
       "live_path_relative_to_hermes_home": "plugins/film-suite/plugin.yaml",
-      "sha256": "99efd0bf0d6f72fad0f88529649628a16a9e47571d18752b5b49cff0d84297f1"
+      "sha256": "49216f872848a1567bd17632cdc7575d6d12760d60ecb97d726f54b63e38a95b"
     },
     "dashboard_manifest": {
       "repository_path": "backend/film-suite/dashboard/manifest.json",
@@ -51,7 +51,7 @@
     "agent_route_tools": {
       "repository_path": "backend/film-suite/agent_tools.py",
       "live_path_relative_to_hermes_home": "plugins/film-suite/agent_tools.py",
-      "sha256": "e8e4c4aa4eddb54c0aeac5a6e8595ee37f42c7d34469c9f5e2fb9ec21f54e445"
+      "sha256": "2b54d8e7e9a6447367bd9174281e67af66972ffd6ad9740328371e25341d1340"
     },
     "film_events": {
       "repository_path": "backend/film-suite/dashboard/film_events.py",
@@ -61,12 +61,12 @@
     "model_sources": {
       "repository_path": "workflows/model-sources.json",
       "live_path_relative_to_hermes_home": "plugins/film-suite/dashboard/workflows/model-sources.json",
-      "sha256": "be13f3bf03140c19e97242f2ca4fc7bc93cbdd725107d8c5707e0a6321735b16"
+      "sha256": "b9c94dec37bfbc746a0c50e351bd827d763d89a02dae37d4c05c57887e35050f"
     },
     "skill_continuo": {
       "repository_path": "backend/film-suite/skills/continuo/SKILL.md",
       "live_path_relative_to_hermes_home": "plugins/film-suite/skills/continuo/SKILL.md",
-      "sha256": "6a47b5f46f91a63b3c01dbf80ab8bd9cd5f75416e754b2e2a9c7f84f61bea5f4"
+      "sha256": "41b5ed53799c0be04e0e33f656b1ddc7082f61e4e67cfaddb46b15433549803b"
     },
     "skill_image_prompts": {
       "repository_path": "backend/film-suite/skills/image-prompts/SKILL.md",
@@ -486,6 +486,14 @@
     "minimax_h3_image_create_v1__workflow_api": {
       "repository_path": "workflows/minimax-h3-image-create-v1/workflow-api.json",
       "sha256": "9e3d58d2c84512aee2e353620c8b70652f12c7daa7ede272a095cb7d979d37b0"
+    },
+    "audio_effects_v1__apply": {
+      "repository_path": "workflows/audio-effects-v1/apply.json",
+      "sha256": "aa7be7b5123fa7c8254186f38178e097ac12f0e0612d8b977b9b38a277d7fe02"
+    },
+    "audio_effects_v1__manifest": {
+      "repository_path": "workflows/audio-effects-v1/manifest.json",
+      "sha256": "852d80ce59585cc326e058ba984101c0fdeec11146be011f449fa895bd4c44f8"
     }
   },
   "packages": {
@@ -516,6 +524,7 @@
       "repository_directory": "backend/film-suite/dashboard/generation",
       "files": {
         "__init__.py": "266b604d5450f5218de067728e8ae08c0ba4af688c2482e69c6e5bf0baa6eff4",
+        "audio_effects.py": "6100ac41c5c7b66c57426d6cd8cf43e679e62c4bc088fd815b55d5a8d8a09889",
         "audio_stems.py": "e3b0438eb02a0f32fce3fd4b7a7dd17547235446f75922be9c1b68dbc0712d57",
         "bounded_download.py": "31e0e95b57b9076347232c5125e63878612ab736d5230f8042975cf3298e5a32",
         "catalog_create_workflow_adapter.py": "40402078d03ddc0e06cb59ca0ded3d2dca2565d6666b19fe87efb459b2726c95",
@@ -674,6 +683,7 @@
         ".gitattributes": "90e28c8311f6a6fb71c75c2002d290441f4cc04cf57aea3f384b767fe1374db0",
         "__init__.py": "a63924deecae3f6ba089bcfecc4a3b5b1f61416e2c2249b9f2e0f131ddf6989c",
         "audio/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "audio/effects_1.py": "294fca6a9b5c94826651ce8233c527bb2d1d7c3d900eea7f20d92e89dfd785b7",
         "audio/stems_1.py": "cb4fd90099ab671df387c4a182c2accc4e90cd773d3c876e43f51762163d6ff1",
         "audio/takes_1.py": "33d6a9869cd798ebc03fceea41523cd6e4e6b46ca1c03ce535bc7b064ee48381",
         "generation/README.md": "9ae3cfe86e75fc0696e5b4f029c255023d76e5e84d73229eee62ca8b8bd4f90b",
@@ -690,7 +700,7 @@
         "generation/job_causes_1.py": "a202ba5e2a8388894e1063203108984bdec3432e07a7cf78a02008b0d1e32dd5",
         "generation/job_names_1.py": "9b04921c8501b576ee9e0037f438a5cdcbbbfa870e03c8e298b3eff00de1b350",
         "generation/jobs_1.py": "cef1635cc86b779addf76fc4f999617135ad0d5d0a703e127e4aedccddf7d079",
-        "generation/jobs_audio_1.py": "0a54f45f08dd86ab5b119adec69a78010331fba09cd53be82faece0e2f4970fa",
+        "generation/jobs_audio_1.py": "f5c33ceaf158b0eac82c2cb2148fab9cef934e9dd35c54cba033d9ec4ffe46a0",
         "generation/jobs_dismiss_1.py": "01b517b944b6c6fcea830d0cfb4903bc084f19bab1536f28056efcfe44be5a2f",
         "generation/lifecycle_1.py": "f3f06d9a6b9c881dd76a6f51e80f226175f3900c65720cd3c6dea76f03fff5fd",
         "generation/lineage_1.py": "3bfb35a8f49b9f6277535e6675bf660bf3e86293fabede01c5d98ae4c165d2a9",
