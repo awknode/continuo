@@ -107,7 +107,7 @@ module.exports = PL => async () => {
     await page.selectOption(SH + '[data-testid="aud-fx-chain"] select', 'big-room')
     await until(s => /big-room/.test((document.querySelector(s + '[data-testid="aud-fx-about"]') || {}).textContent || ''), SH)
     const r1 = await read()
-    PL.step(JSON.stringify(r1.loud) === '["Off","−14","−16","−23","−18*^"]', `AE ${W}: big-room's own −18 joins the choices as chain default (${JSON.stringify(r1.loud)})`)
+    PL.step(JSON.stringify(r1.loud) === '["Off","−14","−16","−18*^","−23"]', `AE ${W}: big-room's own −18 joins the choices in loudness order, as chain default (${JSON.stringify(r1.loud)})`)
 
     // Apply, held: % and Stop; Stop keeps nothing.
     await page.evaluate(() => { window.__fx.hold = true })
@@ -132,8 +132,8 @@ module.exports = PL => async () => {
     await page.click(SH + '[data-testid="aud-fx-apply"]')
     await state('done')
     const r4 = await read()
-    PL.step(/long-song · big-room/.test(r4.result) && r4.measured === '−18.0 LUFS · −1.2 dBTP · stereo · +2.4 s' && r4.head === 'big-room' && r4.apply.label === 'Apply again' && r4.media,
-      `AE ${W}: done: "${r4.measured}" (a reverb tail is longer and says so); head ${r4.head}`)
+    PL.step(/long-song · big-room/.test(r4.result) && r4.measured === '−18.0\u00a0LUFS · −1.2\u00a0dBTP · stereo · +2.4\u00a0s' && r4.head === 'big-room' && r4.apply.label === 'Apply again' && r4.media,
+      `AE ${W}: done: "${r4.measured}" (a reverb tail is longer and says so; each number keeps its unit on its line); head ${r4.head}`)
     await PL.shot(`audio-effects-done-${W}`)
     await page.click(SH + '[data-testid="aud-fx-play"]')
     await until(() => window.__fx.calls.some(c => c.url === '/audio/effects/sound' && c.body.which === 'result'))

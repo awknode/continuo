@@ -117993,8 +117993,8 @@ var failure2 = (out) => out && out.error && (out.error.message || out.error) || 
 var minus2 = (n) => String(n).replace("-", "−");
 var fileName2 = (path) => String(path || "").split(/[\\/]/).pop();
 function loudnessOptions(chainTarget) {
-  const ids = ["off", ...TARGETS.map(String)];
-  if (typeof chainTarget === "number" && !TARGETS.includes(chainTarget)) ids.push(String(chainTarget));
+  const targets = typeof chainTarget === "number" && !TARGETS.includes(chainTarget) ? [...TARGETS, chainTarget] : TARGETS;
+  const ids = ["off", ...[...targets].sort((a, b) => b - a).map(String)];
   return ids.map((id) => ({ id, label: id === "off" ? "Off" : minus2(id) }));
 }
 function loudnessId(setting, chainTarget) {
@@ -118010,9 +118010,9 @@ function loudnessSetting(id, chainTarget) {
 }
 function measuredText(m) {
   if (!m) return "";
-  const loud = m.lufs == null ? "not measurable" : `${minus2(m.lufs.toFixed(1))} LUFS`;
-  const peak = m.true_peak_dbtp == null ? "" : ` · ${minus2(m.true_peak_dbtp.toFixed(1))} dBTP`;
-  const longer = m.longer_by_seconds > 0.05 ? ` · +${m.longer_by_seconds.toFixed(1)} s` : "";
+  const loud = m.lufs == null ? "not measurable" : `${minus2(m.lufs.toFixed(1))} LUFS`;
+  const peak = m.true_peak_dbtp == null ? "" : ` · ${minus2(m.true_peak_dbtp.toFixed(1))} dBTP`;
+  const longer = m.longer_by_seconds > 0.05 ? ` · +${m.longer_by_seconds.toFixed(1)} s` : "";
   return `${loud}${peak} · ${m.channels === 1 ? "mono" : "stereo"}${longer}`;
 }
 function AudioEffects({ track, approvedRoots, project: given = null, visible = true, api = null }) {

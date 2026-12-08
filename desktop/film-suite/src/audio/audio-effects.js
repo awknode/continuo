@@ -19,10 +19,10 @@ const failure = out => (out && out.error && (out.error.message || out.error)) ||
 const minus = n => String(n).replace('-', '−')
 const fileName = path => String(path || '').split(/[\\/]/).pop()
 
-/** The loudness choices: Off and the three targets, plus the chain's own target when it is none of them. */
+/** The loudness choices: Off, then the three targets and the chain's own target (when it is none of them), loudest first. */
 function loudnessOptions(chainTarget) {
-  const ids = ['off', ...TARGETS.map(String)]
-  if (typeof chainTarget === 'number' && !TARGETS.includes(chainTarget)) ids.push(String(chainTarget))
+  const targets = typeof chainTarget === 'number' && !TARGETS.includes(chainTarget) ? [...TARGETS, chainTarget] : TARGETS
+  const ids = ['off', ...[...targets].sort((a, b) => b - a).map(String)]
   return ids.map(id => ({ id, label: id === 'off' ? 'Off' : minus(id) }))
 }
 /** The selected choice of a setting ({loudness, target}) for a chain whose own target is chainTarget. */
@@ -38,12 +38,13 @@ function loudnessSetting(id, chainTarget) {
   const n = Number(id)
   return TARGETS.includes(n) ? { loudness: 'target', target: n } : { loudness: 'chain', target: null }
 }
-/** The measured facts of a result as one value: loudness (or "not measurable"), true peak, channels, length. */
+/** The measured facts of a result as one value: loudness (or "not measurable"), true peak, channels, length.
+ *  A number and its unit are joined by a no-break space, so a narrow row never leaves a unit alone on a line. */
 function measuredText(m) {
   if (!m) return ''
-  const loud = m.lufs == null ? 'not measurable' : `${minus(m.lufs.toFixed(1))} LUFS`
-  const peak = m.true_peak_dbtp == null ? '' : ` · ${minus(m.true_peak_dbtp.toFixed(1))} dBTP`
-  const longer = m.longer_by_seconds > 0.05 ? ` · +${m.longer_by_seconds.toFixed(1)} s` : ''
+  const loud = m.lufs == null ? 'not measurable' : `${minus(m.lufs.toFixed(1))}\u00a0LUFS`
+  const peak = m.true_peak_dbtp == null ? '' : ` · ${minus(m.true_peak_dbtp.toFixed(1))}\u00a0dBTP`
+  const longer = m.longer_by_seconds > 0.05 ? ` · +${m.longer_by_seconds.toFixed(1)}\u00a0s` : ''
   return `${loud}${peak} · ${m.channels === 1 ? 'mono' : 'stereo'}${longer}`
 }
 
