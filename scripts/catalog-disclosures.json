@@ -92,6 +92,7 @@
   "workflow_purposes": {
     "note": "What each workflow of workflows/model-sources.json is for, as the catalog README's model table says it; build-catalog.py fails when a workflow has no entry. 'in progress' = not yet proven in the app.",
     "anima-turbo-create-v1": "Image › Create (Anima Turbo)",
+    "audio-effects-v1": "Audio: run a sound through your own VST3 plugins",
     "audio-stems-v1": "Audio: split a song into stems",
     "drama3-clone-v1": "Audio: a voice from a reference recording (in progress)",
     "flux2-klein-9b-kv-edit-v1": "Image › Edit (FLUX.2 Klein 9B)",
