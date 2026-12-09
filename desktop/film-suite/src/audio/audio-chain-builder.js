@@ -43,12 +43,17 @@ function stageBody(stage) {
 
 const movedText = knobs => { const n = Object.keys(knobs || {}).length; return n ? `${n} knob${n === 1 ? '' : 's'} moved` : null }
 
+/** A typed name as a chain name: spaces become -, characters a chain name cannot hold are dropped. */
+const chainName = text => String(text || '').replace(/\s+/g, '-').replace(/[^\w.-]/g, '').replace(/^[^A-Za-z0-9]+/, '').slice(0, 80)
+
 /** Why Save cannot run now (null when it can). */
 function saveReason({ name, stages, base, busy }) {
   if (busy) return 'Save · Saving'
+  if (base && base.reading) return 'Save · Reading the chain'
   if (base && !base.editable) return 'Save · This chain names files by path; edit it on the engine'
-  if (!CHAIN_NAME.test(name)) return 'Save · Name: letters, digits, . _ -'
   if (!stages.length) return 'Save · Add a plugin'
+  if (!name) return 'Save · Name the chain'
+  if (!CHAIN_NAME.test(name)) return 'Save · Name: letters, digits, . _ -'
   if (stages.length > 32) return 'Save · At most 32 stages'
   return null
 }
@@ -117,7 +122,7 @@ function ChainBuilder({ onSaved }) {
     if (stages[i] && stages[i].key === picked) setPicked(null)
     setStages(list_ => list_.filter((_s, k) => k !== i))
   }
-  const why = saveReason({ name, stages, base: open.mode === 'edit' ? base || { editable: false } : null, busy })
+  const why = saveReason({ name, stages, base: open.mode === 'edit' ? base || (note ? { editable: false } : { reading: true }) : null, busy })
   const save = async () => {
     if (why) return
     setBusy(true); setNote('')
@@ -146,7 +151,7 @@ function ChainBuilder({ onSaved }) {
   ] })
   const chain = jsxs('div', { className: 'aei-cb-col', 'data-testid': 'aud-cb-chain', children: [
     jsxs('div', { className: 'fw-dlg-row', children: [jsx('span', { className: 'fw-lbl', children: 'Name' }, 'l'),
-      jsx(Input, { 'data-testid': 'aud-cb-name', 'aria-label': 'Chain name', value: name, spellCheck: false, maxLength: 80, onChange: event => setName(event.target.value) }, 'i')] }, 'name'),
+      jsx(Input, { 'data-testid': 'aud-cb-name', 'aria-label': 'Chain name', value: name, placeholder: 'warm-vocal', spellCheck: false, maxLength: 80, onChange: event => setName(chainName(event.target.value)) }, 'i')] }, 'name'),
     jsxs('div', { className: 'fw-dlg-row', children: [jsx('span', { className: 'fw-lbl', children: 'About' }, 'l'),
       jsx(Input, { 'data-testid': 'aud-cb-about', 'aria-label': 'What the chain does', value: description, maxLength: 300, onChange: event => setDescription(event.target.value) }, 'i')] }, 'about'),
     stages.length
@@ -173,6 +178,7 @@ function ChainBuilder({ onSaved }) {
           : jsx('div', { className: 'aei-cb-col aei-cb-empty', 'data-testid': 'aud-cb-noknobs', children: 'No stage chosen' }, 'k')] }, 'b'),
       note ? jsx('p', { className: 'aei-note', role: 'status', 'data-testid': 'aud-cb-note', children: note }, 'note') : null,
       jsxs(DialogFooter, { children: [
+        why ? jsx('span', { className: 'aei-cb-why', 'data-testid': 'aud-cb-why', children: why.replace(/^Save · /, '') }, 'w') : null,
         jsx(FwButton, { variant: 'secondary', onClick: closeChainBuilder, 'data-testid': 'aud-cb-cancel', children: 'Cancel' }, 'c'),
         jsx(FwButton, { variant: 'primary', disabled: Boolean(why), disabledReason: why || '', onClick: () => void save(), 'data-testid': 'aud-cb-save', children: 'Save chain' }, 's')
       ] }, 'f')
@@ -183,6 +189,7 @@ const CHAIN_BUILDER_CSS = CHAIN_KNOBS_CSS + `
 [data-slot="dialog-content"].aei-cb{width:min(1240px,95vw);max-width:95vw}
 .aei-cb{${FW_TOKENS}}
 .aei-cb-filter{display:flex;flex:none}
+.aei-cb-why{margin-right:auto;align-self:center;color:var(--fw-t3,var(--ui-text-secondary))}
 .aei-cb-body{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1fr) minmax(0,1.3fr);gap:16px;min-height:min(460px,60vh)}
 .aei-cb-stage[data-picked=true]{outline:1px solid var(--fw-accent,var(--ui-accent,currentColor))}
 .aei-cb-col{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
@@ -200,4 +207,4 @@ const CHAIN_BUILDER_CSS = CHAIN_KNOBS_CSS + `
 .aei-cb-empty{color:var(--fw-t3,var(--ui-text-secondary));padding:8px}
 `
 
-export { $chainBuilder, CHAIN_BUILDER_CSS, ChainBuilder, closeChainBuilder, matchPlugins, openChainBuilder, saveReason, stageBody }
+export { $chainBuilder, CHAIN_BUILDER_CSS, ChainBuilder, chainName, closeChainBuilder, matchPlugins, openChainBuilder, saveReason, stageBody }

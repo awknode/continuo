@@ -118170,11 +118170,14 @@ var movedText = (knobs) => {
   const n = Object.keys(knobs || {}).length;
   return n ? `${n} knob${n === 1 ? "" : "s"} moved` : null;
 };
+var chainName = (text2) => String(text2 || "").replace(/\s+/g, "-").replace(/[^\w.-]/g, "").replace(/^[^A-Za-z0-9]+/, "").slice(0, 80);
 function saveReason({ name: name2, stages, base: base2, busy: busy2 }) {
   if (busy2) return "Save · Saving";
+  if (base2 && base2.reading) return "Save · Reading the chain";
   if (base2 && !base2.editable) return "Save · This chain names files by path; edit it on the engine";
-  if (!CHAIN_NAME.test(name2)) return "Save · Name: letters, digits, . _ -";
   if (!stages.length) return "Save · Add a plugin";
+  if (!name2) return "Save · Name the chain";
+  if (!CHAIN_NAME.test(name2)) return "Save · Name: letters, digits, . _ -";
   if (stages.length > 32) return "Save · At most 32 stages";
   return null;
 }
@@ -118255,7 +118258,7 @@ function ChainBuilder({ onSaved }) {
     if (stages[i2] && stages[i2].key === picked) setPicked(null);
     setStages((list_) => list_.filter((_s, k) => k !== i2));
   };
-  const why = saveReason({ name: name2, stages, base: open.mode === "edit" ? base2 || { editable: false } : null, busy: busy2 });
+  const why = saveReason({ name: name2, stages, base: open.mode === "edit" ? base2 || (note ? { editable: false } : { reading: true }) : null, busy: busy2 });
   const save = async () => {
     if (why) return;
     setBusy(true);
@@ -118303,7 +118306,7 @@ function ChainBuilder({ onSaved }) {
   const chain = jsxs126("div", { className: "aei-cb-col", "data-testid": "aud-cb-chain", children: [
     jsxs126("div", { className: "fw-dlg-row", children: [
       jsx147("span", { className: "fw-lbl", children: "Name" }, "l"),
-      jsx147(Input4, { "data-testid": "aud-cb-name", "aria-label": "Chain name", value: name2, spellCheck: false, maxLength: 80, onChange: (event) => setName(event.target.value) }, "i")
+      jsx147(Input4, { "data-testid": "aud-cb-name", "aria-label": "Chain name", value: name2, placeholder: "warm-vocal", spellCheck: false, maxLength: 80, onChange: (event) => setName(chainName(event.target.value)) }, "i")
     ] }, "name"),
     jsxs126("div", { className: "fw-dlg-row", children: [
       jsx147("span", { className: "fw-lbl", children: "About" }, "l"),
@@ -118344,6 +118347,7 @@ function ChainBuilder({ onSaved }) {
     ] }, "b"),
     note ? jsx147("p", { className: "aei-note", role: "status", "data-testid": "aud-cb-note", children: note }, "note") : null,
     jsxs126(DialogFooter, { children: [
+      why ? jsx147("span", { className: "aei-cb-why", "data-testid": "aud-cb-why", children: why.replace(/^Save · /, "") }, "w") : null,
       jsx147(FwButton, { variant: "secondary", onClick: closeChainBuilder, "data-testid": "aud-cb-cancel", children: "Cancel" }, "c"),
       jsx147(FwButton, { variant: "primary", disabled: Boolean(why), disabledReason: why || "", onClick: () => void save(), "data-testid": "aud-cb-save", children: "Save chain" }, "s")
     ] }, "f")
@@ -118353,6 +118357,7 @@ var CHAIN_BUILDER_CSS = CHAIN_KNOBS_CSS + `
 [data-slot="dialog-content"].aei-cb{width:min(1240px,95vw);max-width:95vw}
 .aei-cb{${FW_TOKENS}}
 .aei-cb-filter{display:flex;flex:none}
+.aei-cb-why{margin-right:auto;align-self:center;color:var(--fw-t3,var(--ui-text-secondary))}
 .aei-cb-body{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1fr) minmax(0,1.3fr);gap:16px;min-height:min(460px,60vh)}
 .aei-cb-stage[data-picked=true]{outline:1px solid var(--fw-accent,var(--ui-accent,currentColor))}
 .aei-cb-col{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}

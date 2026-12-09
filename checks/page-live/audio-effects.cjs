@@ -196,7 +196,12 @@ module.exports = PL => async () => {
       PL.step(k1 && k1.body.plugin === 'Ember' && JSON.stringify(b1.knobs) === '["stage_mix=100%","drive=60%!","mode=Warm!"]' && /^Ember\*: .*2 knobs moved/.test(b1.stages[0]),
         `AE builder: an added plugin shows its knobs; moved knobs show the plugin's own text ${JSON.stringify(b1)}`)
       await PL.shot('audio-chain-builder-1600')
-      await page.fill(CB + '[data-testid="aud-cb-name"]', 'my-chain')
+      const why0 = await page.evaluate(c => (document.querySelector(c + '[data-testid="aud-cb-why"]') || {}).textContent || '', CB)
+      await page.fill(CB + '[data-testid="aud-cb-name"]', 'my chain!')
+      const typed = await page.evaluate(c => ({ value: document.querySelector(c + '[data-testid="aud-cb-name"]').value, why: !!document.querySelector(c + '[data-testid="aud-cb-why"]'),
+        off: document.querySelector(c + '[data-testid="aud-cb-save"]').getAttribute('aria-disabled') }), CB)
+      PL.step(why0 === 'Name the chain' && typed.value === 'my-chain' && !typed.why && typed.off !== 'true',
+        `AE builder: why Save is off is said in words; a typed name with a space becomes a chain name and Save turns on (${why0} → ${JSON.stringify(typed)})`)
       await page.click(CB + '[data-testid="aud-cb-save"]')
       await until(c => !document.querySelector(c.trim()), CB)
       const sv = await last('/audio/effects/chain/save')
