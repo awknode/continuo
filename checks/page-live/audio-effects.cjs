@@ -325,6 +325,60 @@ module.exports = PL => async () => {
       const stopped = await until(s => (document.querySelector(s + '[data-testid="aud-fx-preview"]') || {}).getAttribute?.('aria-pressed') === 'false', SH)
       PL.step(pv && JSON.stringify(pv.body.preview) === '{"start":0,"end":15}' && pv.body.automation && /^Preview .*looping · loudness off$/.test(pvNote) && stopped,
         `AE preview: 0:00–0:15 from the playhead with the lanes, looped, then stopped ${JSON.stringify({ preview: pv && pv.body.preview, pvNote })}`)
+      // Range, bend, box, pattern fill, repeat, copy / paste, remove.
+      const laneObj = () => page.evaluate(() => { const k = Object.keys(window.__storage || {}).find(x => /fxAutomation/.test(x)); const v = k ? window.__storage[k] : null
+        const row = v && Object.values(typeof v === 'string' ? JSON.parse(v) : v)[0]; return row ? row.lanes[0] : null })
+      const lastAuto = () => page.evaluate(() => { const c = window.__fx.calls.filter(x => x.url === '/audio/effects/read' && x.body.automation).slice(-1)[0]; return c ? c.body.automation[0].points : null })
+      await page.click(G + '[data-testid="fxa-lane-head"]')
+      await until(c => !!document.querySelector(c + '[data-testid="fxa-range-max"]'), G)
+      await page.fill(G + '[data-testid="fxa-range-max"]', '50')
+      await page.keyboard.press('Enter')
+      await until(() => { const k = Object.keys(window.__storage || {}).find(x => /fxAutomation/.test(x)); const v = k && window.__storage[k]; const all = typeof v === 'string' ? JSON.parse(v) : v
+        return all && Object.values(all)[0].lanes[0].max === 0.5 })
+      await until(() => window.__fx.calls.some(x => x.url === '/audio/effects/read' && x.body.automation && x.body.automation[0].points[0][1] === 0.3))
+      const scaled = await lastAuto()
+      PL.step(scaled && scaled[0][1] === 0.3 && scaled.every(p => p[1] <= 0.5), `AE automation: a lane's range (0–50 %) scales what the engine gets ${JSON.stringify(scaled)}`)
+      // Bend the 2 s -> 8 s stretch up: the point turns into a curve; the engine gets straight steps, never "curve".
+      const bend = page.locator(G + '[data-testid="fxa-lane"] [data-testid="fxa-bend"]').nth(1)  // the 2 s -> 8 s stretch (the first is 0 -> 2 s)
+      const bb = await bend.boundingBox()
+      await page.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2)
+      await page.mouse.down()
+      await page.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2 - 12, { steps: 3 })
+      await page.mouse.up()
+      const bent = (await laneObj()).points.find(p => p[0] === 8)
+      await until(() => { const c = window.__fx.calls.filter(x => x.url === '/audio/effects/read' && x.body.automation).slice(-1)[0]; return c && c.body.automation[0].points.length > 10 })
+      const baked = await lastAuto()
+      PL.step(bent && bent[2] === 'curve' && bent[3] < 0 && baked.length > 10 && !JSON.stringify(baked).includes('curve') && baked.filter(p => p[0] > 2 && p[0] < 8).every(p => p[1] > 0.1 + (p[0] - 2) / 6 * 0.3 - 0.001),
+        `AE automation: dragging the middle handle bends the stretch; the engine gets it as straight steps above the old line ${JSON.stringify({ bent, steps: baked.length })}`)
+      // Select tool: a box over 10–14 s and 20–80 %, then a sine fill at 1 s: four smooth cycles inside the box.
+      await page.click(G + '[data-testid="fxa-tool"] [data-id="select"]')
+      let lb = await page.locator(LA).boundingBox()
+      await page.mouse.move(lb.x + lb.width * (10 / 30), lb.y + lb.height * 0.2)
+      await page.mouse.down()
+      await page.mouse.move(lb.x + lb.width * (14 / 30), lb.y + lb.height * 0.8, { steps: 5 })
+      await page.mouse.up()
+      await until(c => /0:10\.0–0:14\.0/.test((document.querySelector(c + '[data-testid="fxa-sel-text"]') || {}).textContent || ''), G)
+      await page.click(G + '[data-testid="fxa-fill"] [data-id="sine"]')
+      const filled = (await laneObj()).points.filter(p => p[0] >= 10 && p[0] <= 14)
+      PL.step(filled.length === 9 && filled.every((p, i) => p[1] === (i % 2 ? 0.8 : 0.2)) && filled.slice(1).every(p => p[2] === 'smooth') && filled[2][0] === 11,
+        `AE automation: a box and Fill · Sine put four smooth cycles inside it ${JSON.stringify(filled)}`)
+      // Ctrl+B repeats the stretch right after itself and moves on (Ctrl+D is the host's); Ctrl+C then Ctrl+V lays it at the playhead (0:00).
+      await page.keyboard.press('Control+b')
+      await until(c => /0:14\.0–0:18\.0/.test((document.querySelector(c + '[data-testid="fxa-sel-text"]') || {}).textContent || ''), G)
+      const rep = (await laneObj()).points.filter(p => p[0] > 14 && p[0] <= 18)
+      await page.keyboard.press('Control+c')
+      await page.keyboard.press('Control+v')
+      await until(c => /0:00\.0–0:04\.0/.test((document.querySelector(c + '[data-testid="fxa-sel-text"]') || {}).textContent || ''), G)
+      const pasted = (await laneObj()).points.filter(p => p[0] >= 0 && p[0] <= 4)
+      await page.keyboard.press('Delete')
+      const removed = (await laneObj()).points.filter(p => p[0] > 0 && p[0] < 4)
+      await page.click(SH + '[data-testid="aud-undo-b"]')
+      const back = (await laneObj()).points.filter(p => p[0] >= 0 && p[0] <= 4)
+      PL.step(rep.length === 8 && rep[1][0] === 15 && pasted.length === 9 && pasted[0][1] === 0.2 && removed.length === 0 && back.length === 9,
+        `AE automation: Ctrl+B repeats after itself, Ctrl+C / Ctrl+V lay it at the playhead, Delete removes the stretch, Undo brings it back ${JSON.stringify({ rep: rep.length, pasted: pasted.length, removed: removed.length, back: back.length })}`)
+      await PL.shot('audio-automation-tools-1600')
+      await page.keyboard.press('Escape')
+      await page.click(G + '[data-testid="fxa-tool"] [data-id="point"]')
       await page.selectOption(SH + '[data-testid="aud-fx-chain"] select', 'warm-master')
 
       // A chain edited between the list and Apply: refused, the reason shown, the list read again.

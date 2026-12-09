@@ -57073,6 +57073,8 @@ var FW_CSS = FW_SPIN_CSS + FW_FORMAT_CSS + HERMES_MARK_CSS + `
 .fw .fw-input:focus,.fw .fw-input:focus-visible{outline:none;border-color:color-mix(in srgb,var(--ui-base) 46%,transparent)}
 .fw-select{appearance:none;-webkit-appearance:none;padding-right:28px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23b5b5ba' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center}
 .fw-select option{background:var(--fw-s3);color:var(--fw-t1)}
+/* The host keeps color-scheme: light on :root in dark mode too, so the native option list drew light (white text on white). */
+:root.dark select,.dark select{color-scheme:dark}
 .fw-num{display:inline-flex;align-items:stretch;flex:none;width:96px;height:var(--fw-ctl-h);border-radius:var(--fw-r1);border:1px solid var(--fw-line-2);background:var(--fw-s0);overflow:hidden;box-shadow:var(--dt-input-inset,none)}
 .fw-num:focus-within{outline:2px solid var(--fw-accent-ring);outline-offset:0}
 .fw-num input{flex:1 1 auto;width:100%;min-width:0;height:auto;margin:0;border:0;border-radius:0;background:transparent;color:var(--fw-t1);padding:0 6px;font:inherit;font-size:var(--fw-fs,.75rem);text-align:right;font-variant-numeric:tabular-nums;outline:none;box-shadow:none}
@@ -63979,7 +63981,7 @@ function FshSigmaCurve({ control, value, extension, steps, scheduler, shift: shi
   const n = drawn ? drawn.length : ghost ? ghost.length : 0;
   const fits = drawn && ghost && drawn.length === ghost.length;
   const set = (next) => setValue("sigmas", next);
-  const valueAt3 = (event) => {
+  const valueAt4 = (event) => {
     const r = svgRef.current.getBoundingClientRect();
     const y = (event.clientY - r.top) / r.height * H;
     return 1 - (y - PAD) / (H - 2 * PAD);
@@ -64005,10 +64007,10 @@ function FshSigmaCurve({ control, value, extension, steps, scheduler, shift: shi
     setSel2(i2);
     svgRef.current.focus();
     event.currentTarget.setPointerCapture && event.currentTarget.setPointerCapture(event.pointerId);
-    set(placeSigma(drawn, i2, valueAt3(event)));
+    set(placeSigma(drawn, i2, valueAt4(event)));
   };
   const move2 = (event) => {
-    if (dragRef.current >= 0 && drawn) set(placeSigma(drawn, dragRef.current, valueAt3(event)));
+    if (dragRef.current >= 0 && drawn) set(placeSigma(drawn, dragRef.current, valueAt4(event)));
   };
   const up = () => {
     dragRef.current = -1;
@@ -80678,13 +80680,13 @@ function useMaskRange({ doc: doc2, sel, comp, kAt, patchK, gestureRef, on, sourc
     const band2 = info.box ? [v[0], v[1]] : [Math.max(0, v[0] - 0.1), Math.min(1, v[1] + 0.1)];
     setBand(band2.map((x) => Math.round(x * 1e4) / 1e4), "click");
   };
-  const valueAt3 = (event) => {
+  const valueAt4 = (event) => {
     const r = barRef.current.getBoundingClientRect();
     return Math.min(1, Math.max(0, (event.clientX - r.left) / Math.max(1, r.width)));
   };
   const onDown = (event) => {
     if (!barRef.current || event.button !== 0) return;
-    const v = valueAt3(event), [lo, hi] = comp.range;
+    const v = valueAt4(event), [lo, hi] = comp.range;
     const r = barRef.current.getBoundingClientRect(), px2 = Math.abs(v - lo) * r.width, qx = Math.abs(v - hi) * r.width;
     const id = Math.min(px2, qx) <= 12 ? px2 <= qx ? "lo" : "hi" : v > lo && v < hi ? "band" : v <= lo ? "lo" : "hi";
     const jump = Math.min(px2, qx) > 12 && id !== "band";
@@ -80698,7 +80700,7 @@ function useMaskRange({ doc: doc2, sel, comp, kAt, patchK, gestureRef, on, sourc
   const onMove = (event) => {
     const d = dragRef.current;
     if (!d) return;
-    const v = valueAt3(event);
+    const v = valueAt4(event);
     let band2;
     const dv = v - d.v0;
     if (d.id === "lo") band2 = [Math.min(Math.max(0, d.lo + dv), d.hi), d.hi];
@@ -116096,7 +116098,7 @@ function FilmSuiteTimelineModule({ visible = true, project = null, ownerScope = 
         return true;
       }
       if (intent.type === "paste") {
-        pasteAt(transport.frame);
+        pasteAt2(transport.frame);
         return true;
       }
       if (intent.type === "match") {
@@ -116200,7 +116202,7 @@ function FilmSuiteTimelineModule({ visible = true, project = null, ownerScope = 
       }
     });
   };
-  const pasteAt = (frame) => {
+  const pasteAt2 = (frame) => {
     const plan = pasteOps(model, frame);
     if (plan.refuse) {
       edit.say(plan.refuse);
@@ -116356,7 +116358,7 @@ function FilmSuiteTimelineModule({ visible = true, project = null, ownerScope = 
       return;
     }
     if (it.run === "paste") {
-      pasteAt(transport.frame);
+      pasteAt2(transport.frame);
       return;
     }
     if (it.run === "match") {
@@ -118457,14 +118459,125 @@ var AUDIO_UNDO_CSS = UNDO_REDO_CSS + `
 .aud-undo .fw-btn{min-width:var(--fw-ctl-h,1.75rem);min-height:var(--fw-ctl-h,1.75rem);border-radius:var(--fw-r0,2px)}
 `;
 
+// desktop/film-suite/src/audio/audio-automation-edit.js
+var TENSION_LIMIT = 0.98;
+var BAKE_STEPS = 24;
+var MAX_POINTS = 5e3;
+var clamp014 = (x) => Math.max(0, Math.min(1, x));
+var curveExponent = (tension) => Math.pow(8, Math.max(-TENSION_LIMIT, Math.min(TENSION_LIMIT, Number(tension) || 0)));
+function segmentValue(x0, x1, shape, tension, u) {
+  if (shape === "hold") return u >= 1 ? x1 : x0;
+  if (shape === "smooth") return x0 + (x1 - x0) * (1 - Math.cos(Math.PI * u)) / 2;
+  if (shape === "curve") return x0 + (x1 - x0) * Math.pow(Math.max(0, u), curveExponent(tension));
+  return x0 + (x1 - x0) * u;
+}
+function valueAt3(points, t2) {
+  if (!points.length) return 0;
+  if (t2 <= points[0][0]) return points[0][1];
+  for (let i2 = 1; i2 < points.length; i2++) {
+    const p = points[i2];
+    if (t2 < p[0]) {
+      const q = points[i2 - 1];
+      return segmentValue(q[1], p[1], p[2], p[3], p[0] > q[0] ? (t2 - q[0]) / (p[0] - q[0]) : 1);
+    }
+  }
+  return points[points.length - 1][1];
+}
+function tensionFor(q, p, mid) {
+  const span2 = p[1] - q[1];
+  if (Math.abs(span2) < 1e-6) return 0;
+  const r = Math.max(0.02, Math.min(0.98, (mid - q[1]) / span2));
+  const tension = Math.log(Math.log(r) / Math.log(0.5)) / Math.log(8);
+  return Math.round(Math.max(-TENSION_LIMIT, Math.min(TENSION_LIMIT, tension)) * 1e3) / 1e3;
+}
+function withShape(point2, shape, tension = 0) {
+  if (shape === "curve") return Math.abs(tension) < 0.01 ? [point2[0], point2[1]] : [point2[0], point2[1], "curve", tension];
+  return shape && shape !== "linear" ? [point2[0], point2[1], shape] : [point2[0], point2[1]];
+}
+function bakeLane(points) {
+  const curved = points.filter((p) => p[2] === "curve").length;
+  const steps = curved ? Math.max(4, Math.min(BAKE_STEPS, Math.floor((MAX_POINTS - points.length) / curved))) : 0;
+  const out = [];
+  points.forEach((p, i2) => {
+    if (p[2] === "curve" && i2 > 0) {
+      const q = points[i2 - 1];
+      for (let k = 1; k < steps; k++) {
+        const u = k / steps;
+        out.push([Math.round((q[0] + (p[0] - q[0]) * u) * 1e3) / 1e3, Math.round(segmentValue(q[1], p[1], "curve", p[3], u) * 1e4) / 1e4]);
+      }
+      out.push([p[0], p[1]]);
+    } else out.push(p[2] && p[2] !== "linear" && p[2] !== "curve" ? [p[0], p[1], p[2]] : [p[0], p[1]]);
+  });
+  return out.filter((p, i2) => i2 === 0 || p[0] >= out[i2 - 1][0]);
+}
+function scaleLane(points, min = 0, max = 1) {
+  if (min === 0 && max === 1) return points;
+  return points.map((p) => [p[0], Math.round(clamp014(min + p[1] * (max - min)) * 1e4) / 1e4, ...p.slice(2)]);
+}
+function copyRange(points, from, to) {
+  const span2 = Math.max(0, to - from);
+  const inner = points.filter((p) => p[0] > from && p[0] < to).map((p) => [Math.round((p[0] - from) * 1e3) / 1e3, ...p.slice(1)]);
+  return { span: Math.round(span2 * 1e3) / 1e3, points: [[0, valueAt3(points, from)], ...inner, [Math.round(span2 * 1e3) / 1e3, valueAt3(points, to)]] };
+}
+function pasteAt(points, clip3, at2, seconds2 = Infinity) {
+  const end2 = at2 + clip3.span;
+  const laid = clip3.points.map((p) => [Math.round((p[0] + at2) * 1e3) / 1e3, ...p.slice(1)]).filter((p) => p[0] <= seconds2);
+  return [...points.filter((p) => p[0] < at2 || p[0] > end2), ...laid].sort((a, b) => a[0] - b[0]).slice(0, MAX_POINTS);
+}
+function removeRange(points, from, to) {
+  const kept = points.filter((p) => p[0] < from || p[0] > to);
+  return kept.length ? kept : [[from, valueAt3(points, from)]];
+}
+function beatClock(beats) {
+  const b = (beats || []).filter(Number.isFinite);
+  if (b.length < 2) return { toBeat: (t2) => t2, toTime: (n) => n, real: false };
+  const step0 = b[1] - b[0], stepN = b[b.length - 1] - b[b.length - 2];
+  const toBeat = (t2) => {
+    if (t2 <= b[0]) return (t2 - b[0]) / step0;
+    if (t2 >= b[b.length - 1]) return b.length - 1 + (t2 - b[b.length - 1]) / stepN;
+    let lo = 0, hi = b.length - 1;
+    while (hi - lo > 1) {
+      const mid = lo + hi >> 1;
+      if (b[mid] <= t2) lo = mid;
+      else hi = mid;
+    }
+    return lo + (t2 - b[lo]) / (b[hi] - b[lo]);
+  };
+  const toTime = (n) => {
+    if (n <= 0) return b[0] + n * step0;
+    if (n >= b.length - 1) return b[b.length - 1] + (n - (b.length - 1)) * stepN;
+    const i2 = Math.floor(n);
+    return b[i2] + (b[i2 + 1] - b[i2]) * (n - i2);
+  };
+  return { toBeat, toTime, real: true };
+}
+function fillPattern(points, { from, to, lo, hi }, kind, periodBeats, beats) {
+  const clock7 = beatClock(beats);
+  const b0 = clock7.toBeat(from), b1 = clock7.toBeat(to);
+  const cycles = Math.max(1, Math.round((b1 - b0) / Math.max(0.0625, periodBeats)));
+  const at2 = (k) => Math.round(clock7.toTime(b0 + (b1 - b0) * k / cycles) * 1e3) / 1e3;
+  const half = (k) => Math.round(clock7.toTime(b0 + (b1 - b0) * (k + 0.5) / cycles) * 1e3) / 1e3;
+  const out = [];
+  if (kind === "sine") {
+    out.push([at2(0), lo]);
+    for (let k = 0; k < cycles; k++) out.push([half(k), hi, "smooth"], [at2(k + 1), lo, "smooth"]);
+  } else if (kind === "saw") {
+    for (let k = 0; k < cycles; k++) out.push([at2(k), lo], [at2(k + 1), hi]);
+  } else {
+    out.push([at2(0), hi]);
+    for (let k = 0; k < cycles; k++) out.push([half(k), lo, "hold"], ...k + 1 < cycles ? [[at2(k + 1), hi, "hold"]] : [[at2(k + 1), lo]]);
+  }
+  return [...points.filter((p) => p[0] < from || p[0] > to), ...out].sort((a, b) => a[0] - b[0]).slice(0, MAX_POINTS);
+}
+
 // desktop/film-suite/src/audio/audio-automation.js
 import { jsx as jsx149, jsxs as jsxs127 } from "react/jsx-runtime";
 var LANES_KEY = "filmSuite.fxAutomation.v1";
 var KEEP_SONGS = 40;
-var MAX_POINTS = 5e3;
+var MAX_POINTS2 = 5e3;
 var DRAW_TOLERANCE = 8e-3;
 var SHAPES2 = ["linear", "smooth", "hold"];
-var SHAPE_WORD = { linear: "Straight", smooth: "Smooth", hold: "Hold" };
+var SHAPE_WORD = { linear: "Straight", smooth: "Smooth", hold: "Hold", curve: "Bent" };
 var LANE_COLORS = [
   "var(--ui-yellow,#d8b545)",
   "var(--ui-purple,#a07ce8)",
@@ -118512,10 +118625,14 @@ function useLanes(key) {
 }
 function lanesForEngine(lanes, stageNames) {
   const usable = (lanes || []).filter((l) => l.points && l.points.length && (!stageNames || stageNames[l.stage] === l.stageName));
-  return usable.length ? usable.map((l) => ({ stage: l.stage, param: l.param, points: l.points.map((p) => p[2] && p[2] !== "linear" ? [p[0], p[1], p[2]] : [p[0], p[1]]) })) : null;
+  return usable.length ? usable.map((l) => ({
+    stage: l.stage,
+    param: l.param,
+    points: scaleLane(bakeLane(l.points), Number.isFinite(l.min) ? l.min : 0, Number.isFinite(l.max) ? l.max : 1)
+  })) : null;
 }
 var $automation = atom34(null);
-var $automationUi = atom34({ armed: null, tool: "point", snap: "beat", shown: true });
+var $automationUi = atom34({ armed: null, tool: "point", snap: "beat", shown: true, sel: null });
 var setAutomationUi = (patch) => $automationUi.set({ ...$automationUi.get(), ...patch });
 var clock3 = (s) => {
   const t2 = Math.max(0, Number(s) || 0);
@@ -118581,28 +118698,31 @@ function lanePath(points, viewStart, viewEnd) {
   const X = (t2) => (t2 - viewStart) / span2 * 1e3, Y = (x) => (1 - x) * 100;
   const d = [`M${Math.min(0, X(points[0][0]))} ${Y(points[0][1])}`, `L${X(points[0][0])} ${Y(points[0][1])}`];
   for (let i2 = 1; i2 < points.length; i2++) {
-    const [t0, x0] = points[i2 - 1], [t1, x1, shape] = points[i2];
+    const [t0, x0] = points[i2 - 1], [t1, x1, shape, tension] = points[i2];
     if (t1 < viewStart || t0 > viewEnd) {
       d.push(`L${X(t1)} ${Y(shape === "hold" ? x0 : x1)}`, `L${X(t1)} ${Y(x1)}`);
       continue;
     }
     if (shape === "hold") d.push(`L${X(t1)} ${Y(x0)}`, `L${X(t1)} ${Y(x1)}`);
-    else if (shape === "smooth") for (let k = 1; k <= 24; k++) {
-      const f2 = k / 24, e = (1 - Math.cos(Math.PI * f2)) / 2;
-      d.push(`L${X(t0 + (t1 - t0) * f2)} ${Y(x0 + (x1 - x0) * e)}`);
+    else if (shape === "smooth" || shape === "curve") for (let k = 1; k <= 24; k++) {
+      const f2 = k / 24;
+      d.push(`L${X(t0 + (t1 - t0) * f2)} ${Y(segmentValue(x0, x1, shape, tension, f2))}`);
     }
     else d.push(`L${X(t1)} ${Y(x1)}`);
   }
   d.push(`L${Math.max(1e3, X(points[points.length - 1][0]))} ${Y(points[points.length - 1][1])}`);
   return d.join(" ");
 }
-function AutomationCurve({ lane, viewStart, viewEnd, seconds: seconds2, grid, tool = "point", editable: editable2 = true, color, onCommit, faint = false, testid = "fxa-area" }) {
+function AutomationCurve({ lane, viewStart, viewEnd, seconds: seconds2, grid, tool = "point", editable: editable2 = true, color, onCommit, faint = false, testid = "fxa-area", sel = null, onSelect = null }) {
   const area2 = useRef(null);
   const drag = useRef(null);
   const [draft, setDraft] = useState(null);
+  const [box, setBox] = useState(null);
   const [focus, setFocus] = useState(null);
   const points = draft || lane.points;
   const span2 = Math.max(1e-6, viewEnd - viewStart);
+  const lo = Number.isFinite(lane.min) ? lane.min : 0, hi = Number.isFinite(lane.max) ? lane.max : 1;
+  const text2 = (x) => knobText(lane.knob || {}, lo + x * (hi - lo));
   const at2 = (event, free = false) => {
     const r = area2.current.getBoundingClientRect();
     const fx = (event.clientX - r.left) / Math.max(1, r.width), fy = (event.clientY - r.top) / Math.max(1, r.height);
@@ -118611,11 +118731,12 @@ function AutomationCurve({ lane, viewStart, viewEnd, seconds: seconds2, grid, to
     return { t: t2, x: Math.round(Math.max(0, Math.min(1, 1 - fy)) * 1e4) / 1e4, left: event.clientX - r.left, top: event.clientY - r.top };
   };
   const put2 = (list, idx, t2, x) => {
-    const lo = idx > 0 ? list[idx - 1][0] : 0, hi = idx < list.length - 1 ? list[idx + 1][0] : seconds2;
+    const before = idx > 0 ? list[idx - 1][0] : 0, after = idx < list.length - 1 ? list[idx + 1][0] : seconds2;
     const next = list.slice();
-    next[idx] = [Math.max(lo, Math.min(hi, t2)), x, ...list[idx][2] ? [list[idx][2]] : []];
+    next[idx] = [Math.max(before, Math.min(after, t2)), x, ...list[idx].slice(2)];
     return next;
   };
+  const selected = sel ? points.map((q) => q[0] >= sel.from - 1e-9 && q[0] <= sel.to + 1e-9) : points.map(() => false);
   const commit = (next, label2) => {
     setDraft(null);
     if (onCommit) onCommit(next, label2);
@@ -118623,14 +118744,21 @@ function AutomationCurve({ lane, viewStart, viewEnd, seconds: seconds2, grid, to
   const down = (event) => {
     if (!editable2 || event.button !== 0) return;
     event.stopPropagation();
+    const boxing = tool === "select" || event.ctrlKey || event.metaKey;
     const p = at2(event, tool === "draw");
     area2.current.setPointerCapture(event.pointerId);
+    if (boxing) {
+      drag.current = { box: true, t0: p.t, x0: p.x };
+      setBox({ from: p.t, to: p.t, lo: p.x, hi: p.x });
+      return;
+    }
+    if (sel && onSelect) onSelect(null);
     if (tool === "draw") {
       drag.current = { draw: true, from: p.t, samples: [[p.t, p.x]], base: lane.points };
       setDraft(lane.points);
       return;
     }
-    if (lane.points.length >= MAX_POINTS) return;
+    if (lane.points.length >= MAX_POINTS2) return;
     let idx = lane.points.findIndex((q) => q[0] > p.t);
     if (idx < 0) idx = lane.points.length;
     drag.current = { idx, label: "Add point" };
@@ -118642,11 +118770,27 @@ function AutomationCurve({ lane, viewStart, viewEnd, seconds: seconds2, grid, to
     const p = at2(event, Boolean(d && d.draw));
     setFocus(p);
     if (!d) return;
+    if (d.box) {
+      setBox({ from: Math.min(d.t0, p.t), to: Math.max(d.t0, p.t), lo: Math.min(d.x0, p.x), hi: Math.max(d.x0, p.x) });
+      return;
+    }
     if (d.draw) {
       d.samples.push([p.t, p.x]);
-      const lo = Math.min(d.from, p.t), hi = Math.max(d.from, p.t);
-      const drawn = d.samples.filter((s) => s[0] >= lo && s[0] <= hi).sort((a, b) => a[0] - b[0]);
-      setDraft([...d.base.filter((q) => q[0] < lo || q[0] > hi), ...drawn].sort((a, b) => a[0] - b[0]));
+      const a = Math.min(d.from, p.t), b = Math.max(d.from, p.t);
+      const drawn = d.samples.filter((q) => q[0] >= a && q[0] <= b).sort((x, y) => x[0] - y[0]);
+      setDraft([...d.base.filter((q) => q[0] < a || q[0] > b), ...drawn].sort((x, y) => x[0] - y[0]));
+      return;
+    }
+    if (d.bend) {
+      const list = lane.points.slice(), q = list[d.bend - 1];
+      list[d.bend] = withShape(list[d.bend], "curve", tensionFor(q, list[d.bend], p.x));
+      setDraft(list);
+      return;
+    }
+    if (d.group) {
+      const dt = Math.max(d.minDt, Math.min(d.maxDt, p.t - d.t0)), dx = p.x - d.x0;
+      setDraft(lane.points.map((q, i2) => i2 >= d.i0 && i2 <= d.i1 ? [Math.round((q[0] + dt) * 1e3) / 1e3, Math.round(Math.max(0, Math.min(1, q[1] + dx)) * 1e4) / 1e4, ...q.slice(2)] : q));
+      d.dt = dt;
       return;
     }
     setDraft((cur) => put2(cur || lane.points, d.idx, p.t, p.x));
@@ -118654,24 +118798,54 @@ function AutomationCurve({ lane, viewStart, viewEnd, seconds: seconds2, grid, to
   const up = () => {
     const d = drag.current;
     drag.current = null;
+    if (d && d.box) {
+      const b = box;
+      setBox(null);
+      if (onSelect) onSelect(b && b.to - b.from > 1e-3 ? { lane: laneId(lane), ...b, ...b.hi - b.lo < 0.05 ? { lo: 0, hi: 1 } : {} } : null);
+      return;
+    }
     if (!d || !draft) {
       setDraft(null);
       return;
     }
     if (d.draw) {
-      const times = d.samples.map((s) => s[0]), lo = Math.min(...times), hi = Math.max(...times);
-      const sorted = d.samples.slice().sort((a, b) => a[0] - b[0]).filter((s, i2, all) => i2 === 0 || s[0] > all[i2 - 1][0]);
-      commit([...d.base.filter((q) => q[0] < lo || q[0] > hi), ...simplifyStroke(sorted)].sort((a, b) => a[0] - b[0]).slice(0, MAX_POINTS), "Draw");
+      const times = d.samples.map((q) => q[0]), a = Math.min(...times), b = Math.max(...times);
+      const sorted = d.samples.slice().sort((x, y) => x[0] - y[0]).filter((q, i2, all) => i2 === 0 || q[0] > all[i2 - 1][0]);
+      commit([...d.base.filter((q) => q[0] < a || q[0] > b), ...simplifyStroke(sorted)].sort((x, y) => x[0] - y[0]).slice(0, MAX_POINTS2), "Draw");
       return;
     }
-    commit(draft, d.label || "Move point");
+    if (d.group) {
+      commit(draft, "Move selection");
+      if (onSelect && sel && d.dt) onSelect({ ...sel, from: Math.round((sel.from + d.dt) * 1e3) / 1e3, to: Math.round((sel.to + d.dt) * 1e3) / 1e3 });
+      return;
+    }
+    commit(draft, d.bend ? "Bend" : d.label || "Move point");
   };
   const grab = (event, idx) => {
-    if (!editable2 || event.button !== 0 || tool === "draw") return;
+    if (!editable2 || event.button !== 0 || tool === "draw" || tool === "select" || event.ctrlKey || event.metaKey) return;
     event.stopPropagation();
     area2.current.setPointerCapture(event.pointerId);
-    drag.current = { idx, label: "Move point" };
+    const p = at2(event);
+    if (selected[idx]) {
+      const idxs = lane.points.map((_q, i2) => i2).filter((i2) => selected[i2]), i0 = idxs[0], i1 = idxs[idxs.length - 1];
+      const minDt = (i0 > 0 ? lane.points[i0 - 1][0] : 0) - lane.points[i0][0];
+      const maxDt = (i1 < lane.points.length - 1 ? lane.points[i1 + 1][0] : seconds2) - lane.points[i1][0];
+      drag.current = { group: true, i0, i1, t0: p.t, x0: p.x, minDt, maxDt, dt: 0 };
+    } else drag.current = { idx, label: "Move point" };
     setDraft(lane.points);
+  };
+  const bendGrab = (event, idx) => {
+    if (!editable2 || event.button !== 0) return;
+    event.stopPropagation();
+    area2.current.setPointerCapture(event.pointerId);
+    drag.current = { bend: idx };
+    setDraft(lane.points);
+  };
+  const unbend = (event, idx) => {
+    event.stopPropagation();
+    const list = lane.points.slice();
+    list[idx] = withShape(list[idx], "linear");
+    commit(list, "Straight");
   };
   const remove2 = (idx) => {
     if (lane.points.length > 1) commit(lane.points.filter((_q, k) => k !== idx), "Remove point");
@@ -118682,15 +118856,16 @@ function AutomationCurve({ lane, viewStart, viewEnd, seconds: seconds2, grid, to
     const p = at2({ clientX: event.clientX, clientY: event.clientY, shiftKey: true });
     const j = lane.points.findIndex((q) => q[0] > p.t);
     if (j <= 0) return;
-    const shape = lane.points[j][2] || "linear", next = SHAPES2[(SHAPES2.indexOf(shape) + 1) % SHAPES2.length];
+    const shape = lane.points[j][2] === "curve" ? "hold" : lane.points[j][2] || "linear", next = SHAPES2[(SHAPES2.indexOf(shape) + 1) % SHAPES2.length];
     const list = lane.points.slice();
-    list[j] = [list[j][0], list[j][1], ...next === "linear" ? [] : [next]];
+    list[j] = withShape(list[j], next);
     commit(list, SHAPE_WORD[next]);
   };
   const key = (event, idx) => {
     const step2 = grid && !Array.isArray(grid) ? grid.step : 0.1;
     const q = lane.points[idx];
     if (event.key === "Delete" || event.key === "Backspace") {
+      if (sel) return;
       event.preventDefault();
       remove2(idx);
     } else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
@@ -118702,6 +118877,24 @@ function AutomationCurve({ lane, viewStart, viewEnd, seconds: seconds2, grid, to
     }
   };
   const inView = (t2) => t2 >= viewStart - 1e-9 && t2 <= viewEnd + 1e-9;
+  const xPct = (t2) => `${(t2 - viewStart) / span2 * 100}%`;
+  const shownBox = box || (sel && sel.lane === laneId(lane) ? sel : null);
+  const handles2 = editable2 && tool !== "draw" ? points.map((p, i2) => {
+    if (i2 === 0 || p[2] === "hold" || Math.abs(p[1] - points[i2 - 1][1]) < 0.02) return null;
+    const q = points[i2 - 1], mt = (q[0] + p[0]) / 2;
+    if (!inView(mt) || (p[0] - q[0]) / span2 < 0.012) return null;
+    return jsx149("span", {
+      role: "button",
+      tabIndex: -1,
+      className: "fxa-bend",
+      "data-testid": "fxa-bend",
+      "data-bent": p[2] === "curve" ? "true" : "false",
+      style: { left: xPct(mt), top: `${(1 - segmentValue(q[1], p[1], p[2], p[3], 0.5)) * 100}%` },
+      "aria-label": `Bend the stretch into point ${i2 + 1}`,
+      onPointerDown: (e) => bendGrab(e, i2),
+      onDoubleClick: (e) => unbend(e, i2)
+    }, `b${i2}`);
+  }) : [];
   return jsxs127("div", {
     ref: area2,
     className: `fxa-area${faint ? " is-faint" : ""}${editable2 ? " is-editable" : ""}`,
@@ -118718,19 +118911,27 @@ function AutomationCurve({ lane, viewStart, viewEnd, seconds: seconds2, grid, to
     },
     onContextMenu: editable2 ? reshape : void 0,
     children: [
+      shownBox ? jsx149("span", {
+        className: "fxa-band",
+        "data-testid": "fxa-sel",
+        style: { left: xPct(shownBox.from), width: `${(shownBox.to - shownBox.from) / span2 * 100}%` },
+        children: jsx149("i", { className: "fxa-band-box", style: { top: `${(1 - shownBox.hi) * 100}%`, height: `${(shownBox.hi - shownBox.lo) * 100}%` } })
+      }, "sel") : null,
       jsxs127("svg", { className: "fxa-svg", viewBox: "0 0 1000 100", preserveAspectRatio: "none", "aria-hidden": "true", children: [
         jsx149("path", { d: lanePath(points, viewStart, viewEnd), className: "fxa-halo" }, "h"),
         // a dark edge, so the line reads over the waveform
         jsx149("path", { d: lanePath(points, viewStart, viewEnd), className: "fxa-curve", "data-testid": "fxa-curve" }, "c")
       ] }, "svg"),
+      ...handles2,
       ...editable2 ? points.map((q, i2) => inView(q[0]) ? jsx149("span", {
         role: "button",
         tabIndex: 0,
         className: "fxa-pt",
         "data-testid": "fxa-point",
         "data-shape": q[2] || "linear",
-        style: { left: `${(q[0] - viewStart) / span2 * 100}%`, top: `${(1 - q[1]) * 100}%` },
-        "aria-label": `Point ${i2 + 1} · ${clock3(q[0])} · ${knobText(lane.knob || {}, q[1])} · ${SHAPE_WORD[q[2] || "linear"]}`,
+        "data-sel": selected[i2] ? "true" : void 0,
+        style: { left: xPct(q[0]), top: `${(1 - q[1]) * 100}%` },
+        "aria-label": `Point ${i2 + 1} · ${clock3(q[0])} · ${text2(q[1])} · ${SHAPE_WORD[q[2] === "curve" ? "curve" : q[2] || "linear"]}`,
         onPointerDown: (event) => grab(event, i2),
         onKeyDown: (event) => key(event, i2),
         onContextMenu: (event) => {
@@ -118743,7 +118944,7 @@ function AutomationCurve({ lane, viewStart, viewEnd, seconds: seconds2, grid, to
         className: "fxa-tip",
         "data-testid": "fxa-lane-value",
         style: { left: `${Math.round(focus.left) + 10}px`, top: `${Math.max(0, Math.round(focus.top) - 18)}px` },
-        children: `${knobText(lane.knob || {}, focus.x)} · ${clock3(focus.t)}`
+        children: `${text2(focus.x)} · ${clock3(focus.t)}`
       }, "tip") : null
     ]
   });
@@ -118761,6 +118962,12 @@ var AUTOMATION_CURVE_CSS = `
 .fxa-pt[data-shape=hold]{border-radius:2px}
 .fxa-pt:hover{transform:scale(1.25)}
 .fxa-pt:focus-visible{outline:2px solid var(--ui-text-primary,#fff);outline-offset:1px}
+.fxa-bend{position:absolute;box-sizing:border-box;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;border:1.5px solid var(--fxa-c);background:var(--ui-bg-editor,#16181c);cursor:ns-resize;z-index:1;opacity:.75}
+.fxa-bend[data-bent=true],.fxa-bend:hover{opacity:1;background:color-mix(in srgb,var(--fxa-c) 35%,var(--ui-bg-editor,#16181c))}
+.fxa-pt[data-sel=true]{box-shadow:0 0 0 2px var(--ui-text-primary,#fff)}
+.fxa-band{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--fxa-c) 10%,transparent);border-left:1px solid color-mix(in srgb,var(--fxa-c) 70%,transparent);border-right:1px solid color-mix(in srgb,var(--fxa-c) 70%,transparent);pointer-events:none}
+.fxa-band-box{position:absolute;left:0;right:0;border-top:1px dashed color-mix(in srgb,var(--fxa-c) 60%,transparent);border-bottom:1px dashed color-mix(in srgb,var(--fxa-c) 60%,transparent)}
+.fxa-area.is-editable[data-tool=select]{cursor:text}
 .fxa-tip{position:absolute;z-index:2;pointer-events:none;white-space:nowrap;padding:1px 5px;border-radius:3px;font-size:.6875rem;font-variant-numeric:tabular-nums;color:var(--ui-text-primary);background:color-mix(in srgb,var(--ui-bg-chrome,#111) 88%,transparent);border:1px solid color-mix(in srgb,var(--fxa-c) 60%,transparent)}
 `;
 
@@ -118798,7 +119005,7 @@ var clockText2 = (s) => {
   const t2 = Math.max(0, Number(s) || 0);
   return `${Math.floor(t2 / 60)}:${(t2 % 60).toFixed(1).padStart(4, "0")}`;
 };
-function AudioEffects({ track, approvedRoots, project: given = null, visible = true, api = null, seconds: songSeconds = 0, beats = null, range = null, playheadRef = null }) {
+function AudioEffects({ track, approvedRoots, project: given = null, visible = true, api = null, seconds: songSeconds = 0, beats = null, range = null, playheadRef = null, beatsPerBar = 4 }) {
   const context = useValue35($shootContext);
   const project = context && context.project || given;
   const [chain, setChainState] = useState(null);
@@ -118860,8 +119067,8 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
     if (track && visible) void read2();
   }, [track, chain, setting.loudness, setting.target, visible && "v", reread, autoSig]);
   useEffect(() => {
-    $automation.set(track && chain && row2 && visible && fileSeconds > 0 ? { key: laneKey(project, track, chain), chain, revision: row2.revision, seconds: fileSeconds, beats: beats || [] } : null);
-  }, [track, chain, row2 ? row2.revision : "", visible, fileSeconds, beats ? beats.length : 0, project ? project.project_id : ""]);
+    $automation.set(track && chain && row2 && visible && fileSeconds > 0 ? { key: laneKey(project, track, chain), chain, revision: row2.revision, seconds: fileSeconds, beats: beats || [], beatsPerBar, playheadRef } : null);
+  }, [track, chain, row2 ? row2.revision : "", visible, fileSeconds, beats ? beats.length : 0, project ? project.project_id : "", beatsPerBar]);
   useEffect(() => () => $automation.set(null), []);
   useEffect(() => () => {
     stopSound2();
@@ -123090,12 +123297,24 @@ import { useValue as useValue40 } from "@hermes/plugin-sdk";
 import { Tip as Tip8, useValue as useValue39 } from "@hermes/plugin-sdk";
 import { jsx as jsx158, jsxs as jsxs136 } from "react/jsx-runtime";
 var HEAD_ROW_H = 30;
+var SUB_ROW_H2 = 28;
 var LANE_ROW_H = 44;
+var clockText3 = (s) => {
+  const t2 = Math.max(0, Number(s) || 0);
+  return `${Math.floor(t2 / 60)}:${(t2 % 60).toFixed(1).padStart(4, "0")}`;
+};
+var FILL_EVERY_BEATS = [{ id: "1", label: "1 beat", beats: 1 }, { id: "half", label: "½ bar", bars: 0.5 }, { id: "bar", label: "1 bar", bars: 1 }, { id: "2bar", label: "2 bars", bars: 2 }];
+var FILL_EVERY_SECONDS = [{ id: "0.5", label: "½ s", beats: 0.5 }, { id: "1", label: "1 s", beats: 1 }, { id: "2", label: "2 s", beats: 2 }, { id: "4", label: "4 s", beats: 4 }];
+var isField = (t2) => {
+  const tag = t2 && typeof t2.tagName === "string" ? t2.tagName.toUpperCase() : "";
+  return ["INPUT", "TEXTAREA", "SELECT"].includes(tag) || t2 && t2.isContentEditable;
+};
 var tip = (label2, el) => label2 ? jsx158(Tip8, { label: label2, children: el }) : el;
 function useAutomationHeight() {
   const ctx = useValue39($automation), ui = useValue39($automationUi);
   const lanes = useLanes(ctx && ui.shown ? ctx.key : null);
-  return ctx && ui.shown ? HEAD_ROW_H + lanes.length * LANE_ROW_H : 0;
+  const sub = Boolean(lanes.find((l) => laneId(l) === ui.armed) || ui.sel && lanes.some((l) => laneId(l) === ui.sel.lane));
+  return ctx && ui.shown ? HEAD_ROW_H + (sub ? SUB_ROW_H2 : 0) + lanes.length * LANE_ROW_H : 0;
 }
 function useStages(ctx) {
   const [stages, setStages] = useState(null);
@@ -123177,10 +123396,107 @@ function AddLane({ ctx, lanes, stages }) {
   ] });
 }
 var seg = (testid, value, options, onPick) => jsx158("span", { className: "fxa-seg", role: "group", "data-testid": testid, children: options.map((o) => jsx158(Tip8, { label: o.title || o.label, children: jsx158("button", { type: "button", className: "fxa-segb", "aria-pressed": value === o.id, "data-id": o.id, onClick: () => onPick(o.id), children: o.label }) }, o.id)) });
+function RangeFields({ ctx, lanes, lane }) {
+  const pct4 = (v) => Math.round((Number.isFinite(v) ? v : 0) * 1e3) / 10;
+  const set = (which, value) => {
+    const v = Math.max(0, Math.min(100, Number(value))) / 100;
+    if (!Number.isFinite(v)) return;
+    const min = which === "min" ? Math.min(v, Number.isFinite(lane.max) ? lane.max : 1) : Number.isFinite(lane.min) ? lane.min : 0;
+    const max = which === "max" ? Math.max(v, Number.isFinite(lane.min) ? lane.min : 0) : Number.isFinite(lane.max) ? lane.max : 1;
+    editLanes(ctx.key, lanes.map((l) => l === lane ? { ...l, min, max } : l), `${lane.label} range`);
+  };
+  const field = (which, value) => jsx158("input", {
+    type: "number",
+    className: "fw-num fxa-num",
+    "data-testid": `fxa-range-${which}`,
+    "aria-label": `${lane.label} range ${which === "min" ? "low" : "high"} end (%)`,
+    min: 0,
+    max: 100,
+    step: 1,
+    defaultValue: pct4(value),
+    key: `${which}${pct4(value)}`,
+    onBlur: (e) => set(which, e.target.value),
+    onKeyDown: (e) => {
+      if (e.key === "Enter") e.currentTarget.blur();
+    }
+  });
+  return jsxs136("span", { className: "fxa-range", children: [
+    jsx158("i", { className: "fxa-dot", style: { "--fxa-c": laneColor(lane.stage) }, "aria-hidden": "true" }, "d"),
+    jsx158("span", { children: `${lane.label} range` }, "l"),
+    field("min", Number.isFinite(lane.min) ? lane.min : 0),
+    jsx158("span", { children: "–" }, "s"),
+    field("max", Number.isFinite(lane.max) ? lane.max : 1),
+    jsx158("span", { children: "%" }, "u")
+  ] });
+}
+function useLaneTools(ctx, lanes, ui) {
+  const target = ui.sel && lanes.find((l) => laneId(l) === ui.sel.lane) || lanes.find((l) => laneId(l) === ui.armed) || null;
+  const seconds2 = Math.max(0.1, Number(ctx && ctx.seconds) || 0);
+  const change = (next, label2) => editLanes(ctx.key, lanes.map((l) => l === target ? { ...l, points: next } : l), `${target.label} · ${label2}`);
+  const sel = ui.sel && target && ui.sel.lane === laneId(target) ? ui.sel : null;
+  const playhead = () => Math.max(0, Math.min(seconds2, Number(ctx && ctx.playheadRef && ctx.playheadRef.current) || 0));
+  const tools = {
+    target,
+    sel,
+    copy: () => {
+      if (sel) setAutomationUi({ clip: copyRange(target.points, sel.from, sel.to) });
+    },
+    paste: () => {
+      const clip3 = $automationUi.get().clip;
+      if (!target || !clip3) return;
+      const at2 = Math.round(playhead() * 1e3) / 1e3;
+      change(pasteAt(target.points, clip3, at2, seconds2), "Paste");
+      setAutomationUi({ sel: { lane: laneId(target), from: at2, to: Math.min(seconds2, at2 + clip3.span), lo: 0, hi: 1 } });
+    },
+    repeat: () => {
+      if (!sel || sel.to >= seconds2) return;
+      const clip3 = copyRange(target.points, sel.from, sel.to);
+      change(pasteAt(target.points, clip3, sel.to, seconds2), "Repeat");
+      setAutomationUi({ sel: { ...sel, from: sel.to, to: Math.min(seconds2, Math.round((sel.to + clip3.span) * 1e3) / 1e3) }, clip: clip3 });
+    },
+    remove: () => {
+      if (sel) {
+        change(removeRange(target.points, sel.from, sel.to), "Remove stretch");
+        setAutomationUi({ sel: null });
+      }
+    },
+    fill: (kind) => {
+      if (!sel) return;
+      const choices = ctx.beats && ctx.beats.length > 1 ? FILL_EVERY_BEATS : FILL_EVERY_SECONDS;
+      const every = choices.find((c) => c.id === ui.every) || choices[ctx.beats && ctx.beats.length > 1 ? 2 : 1];
+      const beats = every.beats || every.bars * (ctx.beatsPerBar || 4);
+      change(fillPattern(target.points, sel, kind, beats, ctx.beats), `${kind[0].toUpperCase()}${kind.slice(1)} fill`);
+    }
+  };
+  return tools;
+}
+function useLaneKeys(tools, on) {
+  useEffect(() => {
+    if (!on) return void 0;
+    const onKey = (e) => {
+      if (e.defaultPrevented || isField(e.target)) return;
+      const k = String(e.key || "").toLowerCase(), mod2 = e.ctrlKey || e.metaKey;
+      const run = (fn) => {
+        e.preventDefault();
+        e.stopPropagation();
+        fn();
+      };
+      if (mod2 && k === "c" && tools.sel) run(tools.copy);
+      else if (mod2 && k === "v" && $automationUi.get().clip && tools.target) run(tools.paste);
+      else if (mod2 && k === "b" && tools.sel) run(tools.repeat);
+      else if ((k === "delete" || k === "backspace") && tools.sel) run(tools.remove);
+      else if (k === "escape" && tools.sel) run(() => setAutomationUi({ sel: null }));
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  });
+}
 function AutomationLanes({ viewStart = 0, viewEnd = 0 }) {
   const ctx = useValue39($automation), ui = useValue39($automationUi);
   const lanes = useLanes(ctx && ui.shown ? ctx.key : null);
   const stages = useStages(ui.shown ? ctx : null);
+  const tools = useLaneTools(ctx, lanes, ui);
+  useLaneKeys(tools, Boolean(ctx && ui.shown && (tools.sel || ui.clip)));
   if (!ctx || !ui.shown) return null;
   const seconds2 = Math.max(0.1, Number(ctx.seconds) || 0);
   const choices = snapChoices(ctx.beats);
@@ -123188,16 +123504,43 @@ function AutomationLanes({ viewStart = 0, viewEnd = 0 }) {
   const grid = snapGrid(ctx.beats, snap, seconds2);
   const names = stages ? Object.fromEntries(stages.map((s) => [s.index, s.name])) : null;
   const commit = (idx, label2) => (points, what) => editLanes(ctx.key, lanes.map((l, k) => k === idx ? { ...l, points } : l), `${label2} · ${what}`);
+  const armedLane = lanes.find((l) => laneId(l) === ui.armed) || null;
+  const everyChoices = ctx.beats && ctx.beats.length > 1 ? FILL_EVERY_BEATS : FILL_EVERY_SECONDS;
+  const every = everyChoices.some((c) => c.id === ui.every) ? ui.every : everyChoices[ctx.beats && ctx.beats.length > 1 ? 2 : 1].id;
+  const small = (testid, label2, run, why = "") => tip(why || label2, jsx158("button", { type: "button", className: "fw-btn fw-btn-ghost fxa-btn", "data-testid": testid, "aria-disabled": why ? "true" : void 0, onClick: () => {
+    if (!why) run();
+  }, children: label2.split(" (")[0] }));
   return jsxs136("section", { className: "fxa-group", "data-testid": "fxa-group", "aria-label": "Automation", children: [
     jsxs136("div", { className: "mpro-trk fxa-row is-head", children: [
       jsx158("div", { className: "mpro-hd", "data-testid": "trk-head", "data-id": "automation", "aria-label": `Automation · ${ctx.chain}`, children: jsx158("span", { className: "mpro-hd-name", children: jsx158("span", { className: "mpro-hd-full", children: "Automation" }) }) }, "hd"),
       jsxs136("div", { className: "fxa-bar", children: [
         jsx158(AddLane, { ctx, lanes, stages }, "add"),
-        seg("fxa-tool", ui.tool, [{ id: "point", label: "Points", title: "Click adds a point, drag moves it" }, { id: "draw", label: "Draw", title: "Paint the curve" }], (id) => setAutomationUi({ tool: id })),
+        seg("fxa-tool", ui.tool, [
+          { id: "point", label: "Points", title: "Click adds a point, drag moves it · Ctrl+drag chooses a stretch" },
+          { id: "select", label: "Select", title: "Drag a box: the stretch to copy, repeat, remove or fill" },
+          { id: "draw", label: "Draw", title: "Paint the curve" }
+        ], (id) => setAutomationUi({ tool: id })),
         seg("fxa-snap", snap, choices.map((c) => ({ ...c, title: c.id === "off" ? "No snap" : `Snap to ${c.label}` })), (id) => setAutomationUi({ snap: id })),
-        jsx158("span", { className: "fxa-hint", children: lanes.length ? "Click a lane name to edit it on the waveform · right-click a point removes it, the curve changes its shape · Shift: no snap" : `Knobs of ${ctx.chain} that move over the song` }, "h")
+        jsx158("span", { className: "fxa-hint", children: lanes.length ? "Click a lane name to edit it on the waveform · drag a round middle handle to bend · right-click a point removes it, the curve changes its shape · Shift: no snap" : `Knobs of ${ctx.chain} that move over the song` }, "h")
       ] }, "bar")
     ] }, "head"),
+    // The second line: the edited lane's range, and what can be done with the chosen stretch.
+    armedLane || tools.sel ? jsxs136("div", { className: "mpro-trk fxa-row is-sub", "data-testid": "fxa-sub", children: [
+      jsx158("div", { className: "mpro-hd", "aria-hidden": "true" }, "hd"),
+      jsxs136("div", { className: "fxa-bar", children: [
+        armedLane ? jsx158(RangeFields, { ctx, lanes, lane: armedLane }, `r${laneId(armedLane)}`) : null,
+        tools.sel ? jsxs136("span", { className: "fxa-seltools", "data-testid": "fxa-seltools", style: { "--fxa-c": laneColor(tools.target.stage) }, children: [
+          jsx158("span", { className: "fxa-selt", "data-testid": "fxa-sel-text", children: `${tools.target.label} · ${clockText3(tools.sel.from)}–${clockText3(tools.sel.to)}` }, "t"),
+          small("fxa-copy", "Copy (Ctrl+C)", tools.copy),
+          small("fxa-paste", "Paste at the playhead (Ctrl+V)", tools.paste, ui.clip ? "" : "Paste · nothing copied"),
+          small("fxa-repeat", "Repeat after itself (Ctrl+B)", tools.repeat),
+          small("fxa-remove", "Remove the points (Delete)", tools.remove),
+          jsx158("span", { className: "fxa-fill-l", children: "Fill" }, "fl"),
+          seg("fxa-fill", "", [{ id: "sine", label: "∿ Sine", title: "Smooth swings inside the box" }, { id: "saw", label: "⩘ Saw", title: "Ramps up, then drops" }, { id: "square", label: "⊓ Square", title: "High, then low" }], (id) => tools.fill(id)),
+          seg("fxa-every", every, everyChoices.map((c) => ({ ...c, title: `One cycle every ${c.label}` })), (id) => setAutomationUi({ every: id }))
+        ] }, "sel") : ui.clip && armedLane ? small("fxa-paste", "Paste at the playhead (Ctrl+V)", tools.paste) : jsx158("span", { className: "fxa-hint", children: "Select tool or Ctrl+drag: choose a stretch to copy, repeat or fill" }, "h")
+      ] }, "bar")
+    ] }, "sub") : null,
     ...lanes.map((lane, i2) => {
       const id = laneId(lane), armed = ui.armed === id;
       const stale = names && names[lane.stage] !== lane.stageName;
@@ -123236,7 +123579,18 @@ function AutomationLanes({ viewStart = 0, viewEnd = 0 }) {
             ]
           })
         ),
-        jsx158("div", { className: "fxa-body", children: jsx158(AutomationCurve, { lane, viewStart, viewEnd, seconds: seconds2, grid, tool: ui.tool, color, onCommit: commit(i2, lane.label) }) }, "b")
+        jsx158("div", { className: "fxa-body", children: jsx158(AutomationCurve, {
+          lane,
+          viewStart,
+          viewEnd,
+          seconds: seconds2,
+          grid,
+          tool: ui.tool,
+          color,
+          onCommit: commit(i2, lane.label),
+          sel: ui.sel && ui.sel.lane === id ? ui.sel : null,
+          onSelect: (next) => setAutomationUi({ sel: next })
+        }) }, "b")
       ] }, id);
     })
   ] });
@@ -123269,18 +123623,26 @@ function AutomationOverlay({ viewStart = 0, viewEnd = 0 }) {
       tool: ui.tool,
       color: laneColor(armedLane.stage),
       testid: "fxa-over-area",
+      sel: ui.sel && ui.sel.lane === laneId(armedLane) ? ui.sel : null,
+      onSelect: (next) => setAutomationUi({ sel: next }),
       onCommit: (points, what) => editLanes(ctx.key, lanes.map((l, k) => k === idx ? { ...l, points } : l), `${armedLane.label} · ${what}`)
     }, "armed") : null,
     armedLane ? jsxs136("span", { className: "fxa-chip", style: { "--fxa-c": laneColor(armedLane.stage) }, "data-testid": "fxa-over-chip", children: [
       jsx158("i", { className: "fxa-dot", "aria-hidden": "true" }, "d"),
       `${armedLane.stageName} · ${armedLane.label}`,
-      jsx158("button", { type: "button", className: "fxa-x", "data-testid": "fxa-over-done", "aria-label": "Done editing on the waveform (Esc)", onClick: () => setAutomationUi({ armed: null }), children: "×" }, "x")
+      tip("Stop editing on the waveform (Esc). The lane stays in its row under the waveform; click its name to edit it again.", jsx158("button", { type: "button", className: "fxa-done", "data-testid": "fxa-over-done", onClick: () => setAutomationUi({ armed: null }), children: "Done" }))
     ] }, "chip") : null
   ] });
 }
 var AUTOMATION_LANES_CSS = AUTOMATION_CURVE_CSS + `
 .fxa-group{display:block}
 .fxa-row{height:${LANE_ROW_H}px;border-bottom:1px solid var(--fw-line);background:var(--ui-bg-editor,var(--ui-bg-chrome))}
+.fxa-done{margin-left:4px;padding:0 6px;height:18px;border:1px solid color-mix(in srgb,var(--fxa-c,#fff) 50%,transparent);border-radius:4px;background:transparent;color:inherit;font:inherit;font-size:.6875rem;cursor:pointer}
+.fxa-row.is-sub{height:${SUB_ROW_H2}px;background:color-mix(in srgb,var(--ui-bg-chrome) 40%,var(--ui-bg-editor,var(--ui-bg-chrome)))}
+.fxa-range,.fxa-seltools{display:inline-flex;align-items:center;gap:6px;flex:none}
+.fxa-bar .fxa-num{flex:none;width:54px;min-width:54px;max-width:54px;height:20px;padding:0 4px;font-size:.75rem}
+.fxa-selt{font-variant-numeric:tabular-nums;color:var(--ui-text-primary)}
+.fxa-fill-l{margin-left:6px;color:var(--ui-text-secondary)}
 .fxa-row.is-head{height:${HEAD_ROW_H}px;background:color-mix(in srgb,var(--ui-bg-chrome) 60%,var(--ui-bg-editor,var(--ui-bg-chrome)))}
 .fxa-row.is-stale{opacity:.45}
 .fxa-row.is-armed{background:color-mix(in srgb,var(--fxa-c) 7%,var(--ui-bg-editor,var(--ui-bg-chrome)))}
@@ -123296,8 +123658,8 @@ var AUTOMATION_LANES_CSS = AUTOMATION_CURVE_CSS + `
 .fxa-x{flex:none;width:18px;height:18px;padding:0;border:0;border-radius:3px;background:none;color:var(--ui-text-secondary);font-size:14px;line-height:1;cursor:pointer;opacity:.6}
 .fxa-x:hover{opacity:1;background:var(--fw-hover,rgba(255,255,255,.06))}
 .fxa-bar{position:absolute;inset:0;display:flex;align-items:center;gap:10px;padding:0 8px;font-size:.75rem;min-width:0;overflow:hidden}
-.fxa-add{display:inline-flex;align-items:center;gap:4px;flex:none}
-.fxa-sel{height:22px;min-height:22px;padding:0 20px 0 6px;font-size:.75rem;max-width:180px}
+.fxa-add{display:inline-flex;align-items:center;gap:4px;flex:none;min-width:max-content}
+.fxa-bar .fxa-sel{flex:none;width:132px;min-width:132px;max-width:132px;height:22px;min-height:22px;padding:0 20px 0 6px;font-size:.75rem}
 .fxa-btn{height:22px;min-height:22px;padding:0 8px;font-size:.75rem}
 .fxa-seg{display:inline-flex;flex:none;border:1px solid var(--fw-line);border-radius:4px;overflow:hidden}
 .fxa-segb{height:20px;padding:0 8px;border:0;background:none;color:var(--ui-text-secondary);font-size:.75rem;cursor:pointer}
@@ -123912,7 +124274,7 @@ function FilmSuiteMusicView({ wb, suite }) {
           }, "tl"),
           // w3-audio (E15 ⑤ ⑧): stems under the waveform (Separate stems, then one lane per stem with S / M).
           musicTrack ? jsx160(AudioStems, { track: musicTrack, approvedRoots, project: activeProject || null, visible: visible && !creating, api: $audioStemsApi }, "stems") : null,
-          musicTrack ? jsx160(AudioEffects, { track: musicTrack, approvedRoots, project: activeProject || null, seconds: songSeconds || 0, beats: fxBeats, range: artistRange, playheadRef: musicPlayheadRef, visible: visible && !creating, api: $audioEffectsApi }, "effects") : null,
+          musicTrack ? jsx160(AudioEffects, { track: musicTrack, approvedRoots, project: activeProject || null, seconds: songSeconds || 0, beats: fxBeats, range: artistRange, playheadRef: musicPlayheadRef, beatsPerBar: Number.isInteger(draftBody?.meter?.numerator) ? draftBody.meter.numerator : 4, visible: visible && !creating, api: $audioEffectsApi }, "effects") : null,
           state === "none" ? jsx160(EmptySurface, { skin: "music", className: "fmu-empty", "data-testid": "fmu-empty" }, "empty") : null
         ] }, "work")
       ] }, "main")

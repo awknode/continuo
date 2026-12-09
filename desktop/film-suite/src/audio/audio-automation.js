@@ -8,6 +8,7 @@ import { storageGet, storageSet } from "../shared/api/storage.js";
 import { useRef, useState } from "../shared/util/react.js";
 import { knobText } from "./audio-chain-knobs.js";
 import { pushAudioUndo } from "./audio-undo.js";
+import { bakeLane, scaleLane, segmentValue, tensionFor, withShape } from "./audio-automation-edit.js";
 import { jsx, jsxs } from "react/jsx-runtime";
 
 const LANES_KEY = 'filmSuite.fxAutomation.v1'
@@ -15,7 +16,7 @@ const KEEP_SONGS = 40          // lane sets kept (oldest go first)
 const MAX_POINTS = 5000        // per lane, as the engine takes
 const DRAW_TOLERANCE = 0.008   // a drawn stroke keeps the points it needs to stay within 0.8 % of knob travel
 const SHAPES = ['linear', 'smooth', 'hold']
-const SHAPE_WORD = { linear: 'Straight', smooth: 'Smooth', hold: 'Hold' }
+const SHAPE_WORD = { linear: 'Straight', smooth: 'Smooth', hold: 'Hold', curve: 'Bent' }
 // One colour per effect (stage), in chain order; the lanes of one effect share it. The first ones stand apart from the
 // waveform's own blue-grey, since the curves are drawn over it.
 const LANE_COLORS = ['var(--ui-yellow,#d8b545)', 'var(--ui-purple,#a07ce8)', 'var(--ui-orange,#e08a43)', 'var(--ui-green,#5fb36f)',
@@ -47,16 +48,19 @@ function editLanes(key, next, label) {
 }
 function useLanes(key) { useValue($laneVersion); return key ? lanesOf(key) : [] }
 
-/** The lanes as Apply sends them: only lanes whose stage is still the same plugin at that place in the chain. */
+/** The lanes as Apply sends them: only lanes whose stage is still the same plugin at that place in the chain; bent
+ * stretches as short straight steps and positions inside the lane's range (the engine knows straight, smooth, hold). */
 function lanesForEngine(lanes, stageNames) {
   const usable = (lanes || []).filter(l => l.points && l.points.length && (!stageNames || stageNames[l.stage] === l.stageName))
-  return usable.length ? usable.map(l => ({ stage: l.stage, param: l.param, points: l.points.map(p => (p[2] && p[2] !== 'linear' ? [p[0], p[1], p[2]] : [p[0], p[1]])) })) : null
+  return usable.length ? usable.map(l => ({ stage: l.stage, param: l.param,
+    points: scaleLane(bakeLane(l.points), Number.isFinite(l.min) ? l.min : 0, Number.isFinite(l.max) ? l.max : 1) })) : null
 }
 
 // The Effects context the lanes edit (set by Effects): { key, chain, stages: [{ index, name, bypass }], seconds, beats }.
 const $automation = atom(null)
-// The editing state: the lane edited on the waveform (its id), the tool, the snap and whether the lanes show.
-const $automationUi = atom({ armed: null, tool: 'point', snap: 'beat', shown: true })
+// The editing state: the lane edited on the waveform (its id), the tool, the snap, whether the lanes show, and the
+// chosen stretch of one lane ({ lane, from, to, lo, hi }: the box's time and height).
+const $automationUi = atom({ armed: null, tool: 'point', snap: 'beat', shown: true, sel: null })
 const setAutomationUi = patch => $automationUi.set({ ...$automationUi.get(), ...patch })
 
 // ---- Time and snapping -------------------------------------------------------------------------------------------
@@ -116,26 +120,31 @@ function lanePath(points, viewStart, viewEnd) {
   const X = t => ((t - viewStart) / span) * 1000, Y = x => (1 - x) * 100
   const d = [`M${Math.min(0, X(points[0][0]))} ${Y(points[0][1])}`, `L${X(points[0][0])} ${Y(points[0][1])}`]
   for (let i = 1; i < points.length; i++) {
-    const [t0, x0] = points[i - 1], [t1, x1, shape] = points[i]
+    const [t0, x0] = points[i - 1], [t1, x1, shape, tension] = points[i]
     if (t1 < viewStart || t0 > viewEnd) { d.push(`L${X(t1)} ${Y(shape === 'hold' ? x0 : x1)}`, `L${X(t1)} ${Y(x1)}`); continue }
     if (shape === 'hold') d.push(`L${X(t1)} ${Y(x0)}`, `L${X(t1)} ${Y(x1)}`)
-    else if (shape === 'smooth') for (let k = 1; k <= 24; k++) { const f = k / 24, e = (1 - Math.cos(Math.PI * f)) / 2; d.push(`L${X(t0 + (t1 - t0) * f)} ${Y(x0 + (x1 - x0) * e)}`) }
+    else if (shape === 'smooth' || shape === 'curve') for (let k = 1; k <= 24; k++) { const f = k / 24; d.push(`L${X(t0 + (t1 - t0) * f)} ${Y(segmentValue(x0, x1, shape, tension, f))}`) }
     else d.push(`L${X(t1)} ${Y(x1)}`)
   }
   d.push(`L${Math.max(1000, X(points[points.length - 1][0]))} ${Y(points[points.length - 1][1])}`)
   return d.join(' ')
 }
 
-/** One lane's curve, editable when `editable`: click adds a (snapped) point, drag moves it, right-click on a point removes
- * it, right-click on the curve between two points changes that stretch's shape, the Draw tool paints a stretch; Shift: no
- * snap. Arrow keys move a focused point, Delete removes it. A gesture is committed (and one Undo step) when it ends. */
-function AutomationCurve({ lane, viewStart, viewEnd, seconds, grid, tool = 'point', editable = true, color, onCommit, faint = false, testid = 'fxa-area' }) {
+/** One lane's curve, editable when `editable`. Points tool: click adds a (snapped) point, drag moves it (a selected one
+ * moves the whole selection), right-click on a point removes it, right-click on the curve cycles straight / smooth /
+ * hold, the round handle in the middle of a stretch bends it (double-click: straight again). Select tool, or Ctrl+drag:
+ * a box chooses a stretch (its height is the range a pattern fill uses). Draw tool: paint. Shift: no snap. A gesture is
+ * committed (one Undo step) when it ends. */
+function AutomationCurve({ lane, viewStart, viewEnd, seconds, grid, tool = 'point', editable = true, color, onCommit, faint = false, testid = 'fxa-area', sel = null, onSelect = null }) {
   const area = useRef(null)
   const drag = useRef(null)
   const [draft, setDraft] = useState(null)     // the points while a gesture runs
+  const [box, setBox] = useState(null)         // the box while it is drawn
   const [focus, setFocus] = useState(null)     // { t, x, left, top } shown beside the pointer
   const points = draft || lane.points
   const span = Math.max(1e-6, viewEnd - viewStart)
+  const lo = Number.isFinite(lane.min) ? lane.min : 0, hi = Number.isFinite(lane.max) ? lane.max : 1
+  const text = x => knobText(lane.knob || {}, lo + x * (hi - lo))   // the knob's own words at the lane's range
   const at = (event, free = false) => {
     const r = area.current.getBoundingClientRect()
     const fx = (event.clientX - r.left) / Math.max(1, r.width), fy = (event.clientY - r.top) / Math.max(1, r.height)
@@ -144,16 +153,20 @@ function AutomationCurve({ lane, viewStart, viewEnd, seconds, grid, tool = 'poin
     return { t, x: Math.round(Math.max(0, Math.min(1, 1 - fy)) * 10000) / 10000, left: event.clientX - r.left, top: event.clientY - r.top }
   }
   const put = (list, idx, t, x) => {
-    const lo = idx > 0 ? list[idx - 1][0] : 0, hi = idx < list.length - 1 ? list[idx + 1][0] : seconds
-    const next = list.slice(); next[idx] = [Math.max(lo, Math.min(hi, t)), x, ...(list[idx][2] ? [list[idx][2]] : [])]
+    const before = idx > 0 ? list[idx - 1][0] : 0, after = idx < list.length - 1 ? list[idx + 1][0] : seconds
+    const next = list.slice(); next[idx] = [Math.max(before, Math.min(after, t)), x, ...list[idx].slice(2)]
     return next
   }
+  const selected = sel ? points.map(q => q[0] >= sel.from - 1e-9 && q[0] <= sel.to + 1e-9) : points.map(() => false)
   const commit = (next, label) => { setDraft(null); if (onCommit) onCommit(next, label) }
   const down = event => {
     if (!editable || event.button !== 0) return
     event.stopPropagation()
+    const boxing = tool === 'select' || event.ctrlKey || event.metaKey
     const p = at(event, tool === 'draw')  // a drawn stroke follows the hand, never the grid
     area.current.setPointerCapture(event.pointerId)
+    if (boxing) { drag.current = { box: true, t0: p.t, x0: p.x }; setBox({ from: p.t, to: p.t, lo: p.x, hi: p.x }); return }
+    if (sel && onSelect) onSelect(null)
     if (tool === 'draw') { drag.current = { draw: true, from: p.t, samples: [[p.t, p.x]], base: lane.points }; setDraft(lane.points); return }
     if (lane.points.length >= MAX_POINTS) return
     let idx = lane.points.findIndex(q => q[0] > p.t); if (idx < 0) idx = lane.points.length
@@ -165,11 +178,23 @@ function AutomationCurve({ lane, viewStart, viewEnd, seconds, grid, tool = 'poin
     const p = at(event, Boolean(d && d.draw))
     setFocus(p)
     if (!d) return
+    if (d.box) { setBox({ from: Math.min(d.t0, p.t), to: Math.max(d.t0, p.t), lo: Math.min(d.x0, p.x), hi: Math.max(d.x0, p.x) }); return }
     if (d.draw) {
       d.samples.push([p.t, p.x])
-      const lo = Math.min(d.from, p.t), hi = Math.max(d.from, p.t)
-      const drawn = d.samples.filter(s => s[0] >= lo && s[0] <= hi).sort((a, b) => a[0] - b[0])
-      setDraft([...d.base.filter(q => q[0] < lo || q[0] > hi), ...drawn].sort((a, b) => a[0] - b[0]))
+      const a = Math.min(d.from, p.t), b = Math.max(d.from, p.t)
+      const drawn = d.samples.filter(q => q[0] >= a && q[0] <= b).sort((x, y) => x[0] - y[0])
+      setDraft([...d.base.filter(q => q[0] < a || q[0] > b), ...drawn].sort((x, y) => x[0] - y[0]))
+      return
+    }
+    if (d.bend) {  // the handle follows the pointer: the stretch's middle sits at the pointer's height
+      const list = lane.points.slice(), q = list[d.bend - 1]
+      list[d.bend] = withShape(list[d.bend], 'curve', tensionFor(q, list[d.bend], p.x))
+      setDraft(list); return
+    }
+    if (d.group) {
+      const dt = Math.max(d.minDt, Math.min(d.maxDt, p.t - d.t0)), dx = p.x - d.x0
+      setDraft(lane.points.map((q, i) => (i >= d.i0 && i <= d.i1 ? [Math.round((q[0] + dt) * 1000) / 1000, Math.round(Math.max(0, Math.min(1, q[1] + dx)) * 10000) / 10000, ...q.slice(2)] : q)))
+      d.dt = dt
       return
     }
     setDraft(cur => put(cur || lane.points, d.idx, p.t, p.x))
@@ -177,22 +202,47 @@ function AutomationCurve({ lane, viewStart, viewEnd, seconds, grid, tool = 'poin
   const up = () => {
     const d = drag.current
     drag.current = null
-    if (!d || !draft) { setDraft(null); return }
-    if (d.draw) {
-      const times = d.samples.map(s => s[0]), lo = Math.min(...times), hi = Math.max(...times)
-      const sorted = d.samples.slice().sort((a, b) => a[0] - b[0]).filter((s, i, all) => i === 0 || s[0] > all[i - 1][0])
-      commit([...d.base.filter(q => q[0] < lo || q[0] > hi), ...simplifyStroke(sorted)].sort((a, b) => a[0] - b[0]).slice(0, MAX_POINTS), 'Draw')
+    if (d && d.box) {
+      const b = box
+      setBox(null)
+      if (onSelect) onSelect(b && b.to - b.from > 1e-3 ? { lane: laneId(lane), ...b, ...(b.hi - b.lo < 0.05 ? { lo: 0, hi: 1 } : {}) } : null)
       return
     }
-    commit(draft, d.label || 'Move point')
+    if (!d || !draft) { setDraft(null); return }
+    if (d.draw) {
+      const times = d.samples.map(q => q[0]), a = Math.min(...times), b = Math.max(...times)
+      const sorted = d.samples.slice().sort((x, y) => x[0] - y[0]).filter((q, i, all) => i === 0 || q[0] > all[i - 1][0])
+      commit([...d.base.filter(q => q[0] < a || q[0] > b), ...simplifyStroke(sorted)].sort((x, y) => x[0] - y[0]).slice(0, MAX_POINTS), 'Draw')
+      return
+    }
+    if (d.group) {
+      commit(draft, 'Move selection')
+      if (onSelect && sel && d.dt) onSelect({ ...sel, from: Math.round((sel.from + d.dt) * 1000) / 1000, to: Math.round((sel.to + d.dt) * 1000) / 1000 })
+      return
+    }
+    commit(draft, d.bend ? 'Bend' : d.label || 'Move point')
   }
   const grab = (event, idx) => {
-    if (!editable || event.button !== 0 || tool === 'draw') return
+    if (!editable || event.button !== 0 || tool === 'draw' || tool === 'select' || event.ctrlKey || event.metaKey) return
     event.stopPropagation()
     area.current.setPointerCapture(event.pointerId)
-    drag.current = { idx, label: 'Move point' }
+    const p = at(event)
+    if (selected[idx]) {  // the whole selection moves, between the points around it
+      const idxs = lane.points.map((_q, i) => i).filter(i => selected[i]), i0 = idxs[0], i1 = idxs[idxs.length - 1]
+      const minDt = (i0 > 0 ? lane.points[i0 - 1][0] : 0) - lane.points[i0][0]
+      const maxDt = (i1 < lane.points.length - 1 ? lane.points[i1 + 1][0] : seconds) - lane.points[i1][0]
+      drag.current = { group: true, i0, i1, t0: p.t, x0: p.x, minDt, maxDt, dt: 0 }
+    } else drag.current = { idx, label: 'Move point' }
     setDraft(lane.points)
   }
+  const bendGrab = (event, idx) => {
+    if (!editable || event.button !== 0) return
+    event.stopPropagation()
+    area.current.setPointerCapture(event.pointerId)
+    drag.current = { bend: idx }
+    setDraft(lane.points)
+  }
+  const unbend = (event, idx) => { event.stopPropagation(); const list = lane.points.slice(); list[idx] = withShape(list[idx], 'linear'); commit(list, 'Straight') }
   const remove = idx => { if (lane.points.length > 1) commit(lane.points.filter((_q, k) => k !== idx), 'Remove point') }
   const reshape = event => {
     event.preventDefault()
@@ -200,31 +250,45 @@ function AutomationCurve({ lane, viewStart, viewEnd, seconds, grid, tool = 'poin
     const p = at({ clientX: event.clientX, clientY: event.clientY, shiftKey: true })
     const j = lane.points.findIndex(q => q[0] > p.t)
     if (j <= 0) return
-    const shape = lane.points[j][2] || 'linear', next = SHAPES[(SHAPES.indexOf(shape) + 1) % SHAPES.length]
-    const list = lane.points.slice(); list[j] = [list[j][0], list[j][1], ...(next === 'linear' ? [] : [next])]
+    const shape = lane.points[j][2] === 'curve' ? 'hold' : lane.points[j][2] || 'linear', next = SHAPES[(SHAPES.indexOf(shape) + 1) % SHAPES.length]
+    const list = lane.points.slice(); list[j] = withShape(list[j], next)
     commit(list, SHAPE_WORD[next])
   }
   const key = (event, idx) => {
     const step = grid && !Array.isArray(grid) ? grid.step : 0.1
     const q = lane.points[idx]
-    if (event.key === 'Delete' || event.key === 'Backspace') { event.preventDefault(); remove(idx) }
+    if (event.key === 'Delete' || event.key === 'Backspace') { if (sel) return; event.preventDefault(); remove(idx) }
     else if (event.key === 'ArrowUp' || event.key === 'ArrowDown') { event.preventDefault(); commit(put(lane.points, idx, q[0], Math.round(Math.max(0, Math.min(1, q[1] + (event.key === 'ArrowUp' ? 0.01 : -0.01))) * 10000) / 10000), 'Move point') }
     else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); commit(put(lane.points, idx, Math.round((q[0] + (event.key === 'ArrowRight' ? step : -step)) * 1000) / 1000, q[1]), 'Move point') }
   }
   const inView = t => t >= viewStart - 1e-9 && t <= viewEnd + 1e-9
+  const xPct = t => `${((t - viewStart) / span) * 100}%`
+  const shownBox = box || (sel && sel.lane === laneId(lane) ? sel : null)
+  // A bend handle in the middle of every stretch that rises or falls (a held stretch has none).
+  const handles = editable && tool !== 'draw' ? points.map((p, i) => {
+    if (i === 0 || p[2] === 'hold' || Math.abs(p[1] - points[i - 1][1]) < 0.02) return null
+    const q = points[i - 1], mt = (q[0] + p[0]) / 2
+    if (!inView(mt) || (p[0] - q[0]) / span < 0.012) return null
+    return jsx('span', { role: 'button', tabIndex: -1, className: 'fxa-bend', 'data-testid': 'fxa-bend', 'data-bent': p[2] === 'curve' ? 'true' : 'false',
+      style: { left: xPct(mt), top: `${(1 - segmentValue(q[1], p[1], p[2], p[3], 0.5)) * 100}%` }, 'aria-label': `Bend the stretch into point ${i + 1}`,
+      onPointerDown: e => bendGrab(e, i), onDoubleClick: e => unbend(e, i) }, `b${i}`)
+  }) : []
   return jsxs('div', { ref: area, className: `fxa-area${faint ? ' is-faint' : ''}${editable ? ' is-editable' : ''}`, 'data-tool': tool, 'data-testid': testid, 'data-lane': laneId(lane), style: { '--fxa-c': color },
     onPointerDown: down, onPointerMove: editable ? move : undefined, onPointerUp: up, onPointerCancel: up,
     onPointerLeave: () => { if (!drag.current) setFocus(null) }, onContextMenu: editable ? reshape : undefined, children: [
+      shownBox ? jsx('span', { className: 'fxa-band', 'data-testid': 'fxa-sel', style: { left: xPct(shownBox.from), width: `${((shownBox.to - shownBox.from) / span) * 100}%` },
+        children: jsx('i', { className: 'fxa-band-box', style: { top: `${(1 - shownBox.hi) * 100}%`, height: `${(shownBox.hi - shownBox.lo) * 100}%` } }) }, 'sel') : null,
       jsxs('svg', { className: 'fxa-svg', viewBox: '0 0 1000 100', preserveAspectRatio: 'none', 'aria-hidden': 'true', children: [
         jsx('path', { d: lanePath(points, viewStart, viewEnd), className: 'fxa-halo' }, 'h'),  // a dark edge, so the line reads over the waveform
         jsx('path', { d: lanePath(points, viewStart, viewEnd), className: 'fxa-curve', 'data-testid': 'fxa-curve' }, 'c')] }, 'svg'),
-      ...(editable ? points.map((q, i) => (inView(q[0]) ? jsx('span', { role: 'button', tabIndex: 0, className: 'fxa-pt', 'data-testid': 'fxa-point', 'data-shape': q[2] || 'linear',
-        style: { left: `${((q[0] - viewStart) / span) * 100}%`, top: `${(1 - q[1]) * 100}%` },
-        'aria-label': `Point ${i + 1} · ${clock(q[0])} · ${knobText(lane.knob || {}, q[1])} · ${SHAPE_WORD[q[2] || 'linear']}`,
+      ...handles,
+      ...(editable ? points.map((q, i) => (inView(q[0]) ? jsx('span', { role: 'button', tabIndex: 0, className: 'fxa-pt', 'data-testid': 'fxa-point', 'data-shape': q[2] || 'linear', 'data-sel': selected[i] ? 'true' : undefined,
+        style: { left: xPct(q[0]), top: `${(1 - q[1]) * 100}%` },
+        'aria-label': `Point ${i + 1} · ${clock(q[0])} · ${text(q[1])} · ${SHAPE_WORD[q[2] === 'curve' ? 'curve' : q[2] || 'linear']}`,
         onPointerDown: event => grab(event, i), onKeyDown: event => key(event, i),
         onContextMenu: event => { event.preventDefault(); event.stopPropagation(); remove(i) } }, `p${i}`) : null)) : []),
       editable && focus ? jsx('span', { className: 'fxa-tip', 'data-testid': 'fxa-lane-value', style: { left: `${Math.round(focus.left) + 10}px`, top: `${Math.max(0, Math.round(focus.top) - 18)}px` },
-        children: `${knobText(lane.knob || {}, focus.x)} · ${clock(focus.t)}` }, 'tip') : null
+        children: `${text(focus.x)} · ${clock(focus.t)}` }, 'tip') : null
     ] })
 }
 
@@ -241,6 +305,12 @@ const AUTOMATION_CURVE_CSS = `
 .fxa-pt[data-shape=hold]{border-radius:2px}
 .fxa-pt:hover{transform:scale(1.25)}
 .fxa-pt:focus-visible{outline:2px solid var(--ui-text-primary,#fff);outline-offset:1px}
+.fxa-bend{position:absolute;box-sizing:border-box;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;border:1.5px solid var(--fxa-c);background:var(--ui-bg-editor,#16181c);cursor:ns-resize;z-index:1;opacity:.75}
+.fxa-bend[data-bent=true],.fxa-bend:hover{opacity:1;background:color-mix(in srgb,var(--fxa-c) 35%,var(--ui-bg-editor,#16181c))}
+.fxa-pt[data-sel=true]{box-shadow:0 0 0 2px var(--ui-text-primary,#fff)}
+.fxa-band{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--fxa-c) 10%,transparent);border-left:1px solid color-mix(in srgb,var(--fxa-c) 70%,transparent);border-right:1px solid color-mix(in srgb,var(--fxa-c) 70%,transparent);pointer-events:none}
+.fxa-band-box{position:absolute;left:0;right:0;border-top:1px dashed color-mix(in srgb,var(--fxa-c) 60%,transparent);border-bottom:1px dashed color-mix(in srgb,var(--fxa-c) 60%,transparent)}
+.fxa-area.is-editable[data-tool=select]{cursor:text}
 .fxa-tip{position:absolute;z-index:2;pointer-events:none;white-space:nowrap;padding:1px 5px;border-radius:3px;font-size:.6875rem;font-variant-numeric:tabular-nums;color:var(--ui-text-primary);background:color-mix(in srgb,var(--ui-bg-chrome,#111) 88%,transparent);border:1px solid color-mix(in srgb,var(--fxa-c) 60%,transparent)}
 `
 

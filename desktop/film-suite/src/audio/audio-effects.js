@@ -57,7 +57,7 @@ function measuredText(m) {
 const clockText = s => { const t = Math.max(0, Number(s) || 0); return `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}` }
 
 /** The effects state of the open file. `api` (a ref) receives the same functions for the agent bridge. */
-function AudioEffects({ track, approvedRoots, project: given = null, visible = true, api = null, seconds: songSeconds = 0, beats = null, range = null, playheadRef = null }) {
+function AudioEffects({ track, approvedRoots, project: given = null, visible = true, api = null, seconds: songSeconds = 0, beats = null, range = null, playheadRef = null, beatsPerBar = 4 }) {
   const context = useValue($shootContext)
   const project = (context && context.project) || given
   const [chain, setChainState] = useState(null)
@@ -101,8 +101,8 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
   useEffect(() => { settle(); setResult(null); setPreview(null); setJob(null); setNote(''); stopSound(); if (track && visible) void read() }, [track, chain, setting.loudness, setting.target, visible && 'v', reread, autoSig])
   // The lanes on the timeline edit this song and chain.
   useEffect(() => {
-    $automation.set(track && chain && row && visible && fileSeconds > 0 ? { key: laneKey(project, track, chain), chain, revision: row.revision, seconds: fileSeconds, beats: beats || [] } : null)
-  }, [track, chain, row ? row.revision : '', visible, fileSeconds, beats ? beats.length : 0, project ? project.project_id : ''])
+    $automation.set(track && chain && row && visible && fileSeconds > 0 ? { key: laneKey(project, track, chain), chain, revision: row.revision, seconds: fileSeconds, beats: beats || [], beatsPerBar, playheadRef } : null)
+  }, [track, chain, row ? row.revision : '', visible, fileSeconds, beats ? beats.length : 0, project ? project.project_id : '', beatsPerBar])
   useEffect(() => () => $automation.set(null), [])
   useEffect(() => () => { stopSound(); settle() }, [])
   useEffect(() => { if (!visible) stopSound() }, [visible])

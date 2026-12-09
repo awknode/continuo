@@ -442,7 +442,7 @@ function FilmSuiteMusicView({ wb, suite }) {
       }, 'tl'),
       // w3-audio (E15 ⑤ ⑧): stems under the waveform (Separate stems, then one lane per stem with S / M).
       musicTrack ? jsx(AudioStems, { track: musicTrack, approvedRoots, project: activeProject || null, visible: visible && !creating, api: $audioStemsApi }, 'stems') : null,
-      musicTrack ? jsx(AudioEffects, { track: musicTrack, approvedRoots, project: activeProject || null, seconds: songSeconds || 0, beats: fxBeats, range: artistRange, playheadRef: musicPlayheadRef, visible: visible && !creating, api: $audioEffectsApi }, 'effects') : null,
+      musicTrack ? jsx(AudioEffects, { track: musicTrack, approvedRoots, project: activeProject || null, seconds: songSeconds || 0, beats: fxBeats, range: artistRange, playheadRef: musicPlayheadRef, beatsPerBar: Number.isInteger(draftBody?.meter?.numerator) ? draftBody.meter.numerator : 4, visible: visible && !creating, api: $audioEffectsApi }, 'effects') : null,
       state === 'none'
         // AUD-055: the empty surface takes a dropped song; no system file picker on the page.
         ? jsx(EmptySurface, { skin: 'music', className: 'fmu-empty', 'data-testid': 'fmu-empty' }, 'empty')
