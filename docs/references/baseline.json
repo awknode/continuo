@@ -41,7 +41,7 @@
     "plugin_manifest": {
       "repository_path": "backend/film-suite/plugin.yaml",
       "live_path_relative_to_hermes_home": "plugins/film-suite/plugin.yaml",
-      "sha256": "6e2996e3f48089676bb4567804077d6303bb65ceb70554275c261c334beb2cb9"
+      "sha256": "11dcb7183d792a4ff912cefb28d8a08e834990b054cd25bb0142bad8fa889383"
     },
     "dashboard_manifest": {
       "repository_path": "backend/film-suite/dashboard/manifest.json",
@@ -51,7 +51,7 @@
     "agent_route_tools": {
       "repository_path": "backend/film-suite/agent_tools.py",
       "live_path_relative_to_hermes_home": "plugins/film-suite/agent_tools.py",
-      "sha256": "2b54d8e7e9a6447367bd9174281e67af66972ffd6ad9740328371e25341d1340"
+      "sha256": "1363cdf849284142bffbceb7e79b4b2b66ff1df3fe1fd4e1c5a5ded65b9a71fa"
     },
     "film_events": {
       "repository_path": "backend/film-suite/dashboard/film_events.py",
