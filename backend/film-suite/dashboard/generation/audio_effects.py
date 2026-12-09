@@ -151,6 +151,48 @@ def chain_rows(answer: Any) -> list[dict[str, Any]]:
     return rows
 
 
+# A plugin is named the way the pack names it (its installed bundle name): never a folder or a path.
+PLUGIN_NAME = r"[^/\\:\x00-\x1f]{1,120}"
+BUILTIN_NAME = r"[A-Za-z][A-Za-z0-9]{0,39}"
+PLUGIN_KINDS = ("effect", "instrument", "unknown")
+
+
+def plugin_list(answer: Any) -> dict[str, Any]:
+    """The pack's plugin list (GET /vst_chain/plugins, pack 0.3+), reduced to name, kind and vendor; anything that looks
+    like a path is dropped. Built-in effects are listed apart."""
+    if not isinstance(answer, Mapping) or not isinstance(answer.get("plugins"), list):
+        raise EffectsError("effects_browser_unavailable", "The engine's VST chain pack cannot list plugins: update it to 0.3 or later")
+    rows = []
+    for row in answer["plugins"]:
+        if not isinstance(row, Mapping) or not isinstance(row.get("name"), str) or not re.fullmatch(PLUGIN_NAME, row["name"]):
+            continue
+        vendor = row.get("vendor")
+        rows.append({"name": row["name"], "kind": row.get("kind") if row.get("kind") in PLUGIN_KINDS else "unknown",
+                     "vendor": vendor[:80] if isinstance(vendor, str) and re.fullmatch(PLUGIN_NAME, vendor) else None})
+    builtins = [b for b in (answer.get("builtins") or []) if isinstance(b, str) and re.fullmatch(BUILTIN_NAME, b)]
+    return {"plugins": rows[:5000], "builtins": builtins[:64]}
+
+
+def chain_detail(answer: Any) -> dict[str, Any]:
+    """One chain's stages as the chain builder shows them (GET /vst_chain/chain): kind, name, bypass, mix, a short text
+    of its kept settings; editable is false for a chain written by hand with paths."""
+    if not isinstance(answer, Mapping) or not isinstance(answer.get("stages"), list) or not isinstance(answer.get("name"), str):
+        raise EffectsError("effects_browser_unavailable", "The engine's VST chain pack cannot read chains: update it to 0.3 or later")
+    stages = []
+    for row in answer["stages"][:32]:
+        if not isinstance(row, Mapping):
+            continue
+        mix = row.get("stage_mix")
+        stages.append({"index": int(row.get("index", len(stages))) if isinstance(row.get("index"), int) else len(stages),
+                       "kind": "builtin" if row.get("kind") == "builtin" else "plugin", "name": str(row.get("name") or "?")[:120],
+                       "bypass": row.get("bypass") is True,
+                       "stage_mix": float(mix) if isinstance(mix, (int, float)) and not isinstance(mix, bool) else 1.0,
+                       "settings": str(row.get("settings") or "")[:120]})
+    return {"name": answer["name"], "revision": str(answer.get("revision") or "")[:80], "description": str(answer.get("description") or "")[:300],
+            "editable": answer.get("editable") is True, "example": answer.get("example") is True, "runnable": answer.get("runnable") is True,
+            "reason": str(answer["reason"])[:300] if answer.get("reason") else None, "stages": stages}
+
+
 def readiness(*, reachable: bool, object_info: Mapping[str, Any] | None, pack_health: Mapping[str, Any] | None,
               chains: list[dict[str, Any]] | None, chain: str | None = None) -> dict[str, Any]:
     """One state the page and Hermes can name: engine_unreachable, pack_missing, engine_not_ready, no_chains,

@@ -72,6 +72,41 @@ class AudioEffectsToMediaRequest(AudioEffectsResultRequest):
     project_ref: ProjectReference
 
 
+# --- Chain builder: the engine's installed plugins, one chain's stages, saving a chain by plugin NAMES -------------
+_AUDIO_EFFECTS_PLUGIN = r"^[^/\\:\x00-\x1f]{1,120}$"
+
+
+class AudioEffectsPluginsRequest(BaseModel):
+    pass
+
+
+class AudioEffectsChainRequest(BaseModel):
+    name: str = Field(pattern=_AUDIO_EFFECTS_CHAIN)
+
+
+class AudioEffectsStage(BaseModel):
+    # Exactly one of: an installed plugin by name, a built-in effect, or a stage of the chain being edited (by index,
+    # kept with every setting it has).
+    plugin: str | None = Field(default=None, pattern=_AUDIO_EFFECTS_PLUGIN)
+    builtin: str | None = Field(default=None, pattern=r"^[A-Za-z][A-Za-z0-9]{0,39}$")
+    keep: int | None = Field(default=None, ge=0, le=31)
+    bypass: bool | None = None
+    stage_mix: float | None = Field(default=None, ge=0.0, le=1.0)
+
+
+class AudioEffectsChainBase(BaseModel):
+    name: str = Field(pattern=_AUDIO_EFFECTS_CHAIN)
+    revision: str = Field(min_length=1, max_length=80, pattern=r"^[A-Za-z0-9-]+$")
+
+
+class AudioEffectsSaveRequest(BaseModel):
+    name: str = Field(pattern=_AUDIO_EFFECTS_CHAIN)
+    stages: list[AudioEffectsStage] = Field(min_length=1, max_length=32)
+    base: AudioEffectsChainBase | None = None
+    description: str | None = Field(default=None, max_length=300)
+    replace: bool = False
+
+
 class _AudioEffectsEngine:
     """The configured local engine: the voice runner's loopback client (upload, queue, submit, history, view) plus the
     node pack's read-only routes and the engine's own facts, each answered without queueing anything."""
@@ -111,6 +146,25 @@ class _AudioEffectsEngine:
     def chains(self) -> dict[str, Any] | None:
         code, answer = self._get("/vst_chain/chains")
         return answer if code == 200 and isinstance(answer, dict) else None
+
+    def plugins(self) -> dict[str, Any] | None:
+        code, answer = self._get("/vst_chain/plugins")
+        return answer if code == 200 and isinstance(answer, dict) else None
+
+    def chain(self, name: str) -> tuple[int, Any]:
+        from urllib.parse import quote
+        return self._get("/vst_chain/chain?name=" + quote(name, safe=""))
+
+    def save_chain(self, doc: Mapping[str, Any]) -> tuple[int, Any]:
+        import urllib.error
+        body = json.dumps(doc).encode("utf-8")
+        try:
+            return 200, self.http._json("POST", "/vst_chain/chain", body, {"Content-Type": "application/json"})
+        except urllib.error.HTTPError as exc:
+            try:
+                return exc.code, json.loads(exc.read(1 << 20).decode("utf-8"))
+            except ValueError:
+                return exc.code, None
 
     def is_local(self) -> bool:
         return bool(_comfy_endpoint_module.is_loopback_host(urlparse(self.origin).hostname))
@@ -242,6 +296,82 @@ async def audio_effects_chains(request: AudioEffectsChainsRequest):
         inspected = await asyncio.to_thread(_audio_effects_inspect, _audio_effects_engine())
         return {"ok": True, **inspected}
     except Exception as exc:  # noqa: BLE001 - finite boundary
+        return _audio_effects_error(exc)
+
+
+def _audio_effects_engine_up() -> Any:
+    engine = _audio_effects_engine()
+    if not engine.reachable():
+        raise _audio_effects_module.EffectsError("effects_not_ready", "The engine is not reachable")
+    return engine
+
+
+def _audio_effects_engine_refusal(code: int, answer: Any, fallback: str) -> Any:
+    # The pack's own words for a refused chain (they never carry a path); a pack without these routes is older than 0.3.
+    if code == 404 and not (isinstance(answer, Mapping) and answer.get("error")):
+        return _audio_effects_module.EffectsError("effects_browser_unavailable", "The engine's VST chain pack cannot build chains: update it to 0.3 or later")
+    message = str(answer.get("error"))[:300] if isinstance(answer, Mapping) and answer.get("error") else fallback
+    return _audio_effects_module.EffectsError("effects_chain_refused" if code in (400, 404, 413, 422) else "effects_not_ready", message)
+
+
+def _audio_effects_plugins_sync() -> dict[str, Any]:
+    return {"ok": True, **_audio_effects_module.plugin_list(_audio_effects_engine_up().plugins())}
+
+
+def _audio_effects_chain_sync(request: AudioEffectsChainRequest) -> dict[str, Any]:
+    code, answer = _audio_effects_engine_up().chain(request.name)
+    if code != 200:
+        raise _audio_effects_engine_refusal(code, answer, "That chain could not be read")
+    return {"ok": True, "chain": _audio_effects_module.chain_detail(answer)}
+
+
+def _audio_effects_save_sync(request: AudioEffectsSaveRequest) -> dict[str, Any]:
+    stages = []
+    for n, stage in enumerate(request.stages, 1):
+        kinds = [k for k in ("plugin", "builtin", "keep") if getattr(stage, k) is not None]
+        if len(kinds) != 1:
+            raise _audio_effects_module.EffectsError("effects_chain_refused", f"Stage {n} is one plugin, one built-in effect or one kept stage")
+        if kinds == ["keep"] and request.base is None:
+            raise _audio_effects_module.EffectsError("effects_chain_refused", f"Stage {n} keeps a stage, but no chain is being edited")
+        stages.append(stage.model_dump(exclude_none=True))
+    doc = {"name": request.name, "stages": stages, "replace": request.replace,
+           **({"base": request.base.model_dump()} if request.base else {}),
+           **({"description": request.description} if request.description is not None else {})}
+    code, answer = _audio_effects_engine_up().save_chain(doc)
+    if code != 200 or not isinstance(answer, Mapping) or answer.get("saved") != request.name:
+        raise _audio_effects_engine_refusal(code, answer, "The chain could not be saved")
+    row = _audio_effects_module.chain_rows({"chains": [answer.get("chain")]})
+    return {"ok": True, "saved": request.name, "replaced": answer.get("replaced") is True, "chain": row[0] if row else None}
+
+
+@router.post("/audio/effects/plugins")
+async def audio_effects_plugins(request: AudioEffectsPluginsRequest):
+    """The engine's installed VST3 plugins (name, effect / instrument / unknown, vendor; never a path) and its built-in
+    effects, for the chain builder. Read from the node pack's own route, never a queue job."""
+    try:
+        return await asyncio.to_thread(_audio_effects_plugins_sync)
+    except Exception as exc:  # noqa: BLE001 - finite boundary
+        return _audio_effects_error(exc)
+
+
+@router.post("/audio/effects/chain")
+async def audio_effects_chain(request: AudioEffectsChainRequest):
+    """One saved chain's stages for the chain builder: kind, name, bypass, mix and its kept settings in words, its
+    revision (a save that edits it sends that back) and whether it can be edited here."""
+    try:
+        return await asyncio.to_thread(_audio_effects_chain_sync, request)
+    except Exception as exc:  # noqa: BLE001
+        return _audio_effects_error(exc)
+
+
+@router.post("/audio/effects/chain/save")
+async def audio_effects_chain_save(request: AudioEffectsSaveRequest):
+    """Save a chain on the engine from installed plugins by NAME, built-in effects and kept stages of the chain being
+    edited (base: its name and the revision it was read at; a chain changed since is refused). A name in use needs
+    replace; the engine keeps the replaced chain. Only when the artist asks."""
+    try:
+        return await asyncio.to_thread(_audio_effects_save_sync, request)
+    except Exception as exc:  # noqa: BLE001
         return _audio_effects_error(exc)
 
 

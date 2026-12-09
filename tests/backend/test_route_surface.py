@@ -109,6 +109,8 @@ def test_route_surface_matches_c599f7f():
         ['POST', '/audio/effects/chains'], ['POST', '/audio/effects/read'], ['POST', '/audio/effects/start'],
         ['POST', '/audio/effects/status'], ['POST', '/audio/effects/stop'], ['POST', '/audio/effects/sound'],
         ['POST', '/audio/effects/to-media'],
+        # Audio page effects, chain builder: the engine's plugins, one chain's stages, saving a chain by plugin names.
+        ['POST', '/audio/effects/plugins'], ['POST', '/audio/effects/chain'], ['POST', '/audio/effects/chain/save'],
         # Audio page takes (lane w4-audio): a recording as a take of a line.
         ['POST', '/voice/take/import'], ['POST', '/voice/take/words'], ['POST', '/voice/take/recut'],
         ['POST', '/voice/history/read'], ['POST', '/voice/history/add'],
@@ -1105,7 +1107,7 @@ def test_extracted_declarations_are_ast_identical_to_generic_image_admission():
     # Take length (VID-214): new generation/take_length_1.py +7 (_load_take_length_module, _take_length_module,
     # TakeLengthRequest, _take_length_manifest, _take_length_named_rules, _take_length_answer and the route
     # generation_take_length). No existing declaration changed. 2013 -> 2020.
-    assert len(declarations) == 2053
+    assert len(declarations) == 2067
     # Lane p13c-safe item 1: body changed: recipe_stamp (_rebase_pending_refusal before the confinement; the
     # refusal answers reason_code project_rebase_pending), _stamp_v4_take (the published take at the old place).
     # 1445 unchanged; sha 42cbdc54.. -> 3cb8bcfb..
@@ -1504,8 +1506,13 @@ def test_extracted_declarations_are_ast_identical_to_generic_image_admission():
     # 2020 -> 2053; b7dd5539.. -> d869a3e6..
     # Audio page effects: body changed _audio_effects_start_sync (the chain-changed refusal states the fact instead of an
     # instruction). Declaration count unchanged. d869a3e6.. -> 088f4634..
+    # Audio page effects, chain builder: +14 in audio/effects_1.py: _AUDIO_EFFECTS_PLUGIN, the request models
+    # AudioEffectsPluginsRequest/ChainRequest/Stage/ChainBase/SaveRequest, _audio_effects_engine_up/_engine_refusal/
+    # _plugins_sync/_chain_sync/_save_sync and the routes /audio/effects/plugins, /chain, /chain/save (one agent tool
+    # each); body changed _AudioEffectsEngine (plugins, chain, save_chain on the node pack's 0.3 routes). The checks live
+    # in generation/audio_effects.py (plugin_list, chain_detail). 2053 -> 2067; 088f4634.. -> e1fdba26..
     assert hashlib.sha256(canonical.encode()).hexdigest() == (
-        '088f4634bf4831793989367a6642e61dc2bd934fce2b73402e9227c07acac5d8'
+        'e1fdba26370caba3338bee8dca059569892896cd74f38665e3e120779afc35f9'
     )
 
 

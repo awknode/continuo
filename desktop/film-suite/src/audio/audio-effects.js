@@ -11,6 +11,7 @@ import { FwButton, FwSelect, FwSeg } from "../shared/ui/primitives/slider.js";
 import { $shootContext } from "../shared/api/state.js";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { requestContext } from "../project/context/request-context.js";
+import { CHAIN_BUILDER_CSS, ChainBuilder, openChainBuilder } from "./audio-chain-builder.js";
 
 // What the inspector's Effects section reads (null = no sound file open in Edit).
 const $audioEffectsView = atom(null)
@@ -59,6 +60,7 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
   const [job, setJob] = useState(null)
   const [note, setNote] = useState('')
   const [playing, setPlaying] = useState('')
+  const [reread, setReread] = useState(0)  // a chain saved in the chain builder: read the list again
   const audio = useRef(null)
   // The Jobs list entry of the run in progress: settled whenever the run leaves this page's view, never left open.
   const settleRef = useRef(null)
@@ -82,7 +84,7 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
     if (!chain) { const first = (out.chains || []).find(c => c.runnable) || (out.chains || [])[0]; if (first) setChainState(first.name) }
   }
   const stopSound = () => { if (audio.current) { audio.current.pause(); URL.revokeObjectURL(audio.current.src) } audio.current = null; setPlaying('') }
-  useEffect(() => { settle(); setResult(null); setJob(null); setNote(''); stopSound(); if (track && visible) void read() }, [track, chain, setting.loudness, setting.target, visible && 'v'])
+  useEffect(() => { settle(); setResult(null); setJob(null); setNote(''); stopSound(); if (track && visible) void read() }, [track, chain, setting.loudness, setting.target, visible && 'v', reread])
   useEffect(() => () => { stopSound(); settle() }, [])
   useEffect(() => { if (!visible) stopSound() }, [visible])
   useEffect(() => {
@@ -166,7 +168,9 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
   const running = Boolean(job && job.status === 'running')
   const state = { chain, loudness: setting.loudness, target_lufs: setting.target, status: job ? job.status : result ? 'done' : 'none', progress: job ? job.progress : result ? 1 : 0,
     result_id: result ? result.result_id : null, measured: result ? result.measured : null, ready: readiness ? readiness.ready : null, state: readiness ? readiness.state : null }
-  const kit = { apply, stop, play: () => play('result'), playSource: () => play('source'), toMedia, setChain, setLoudness, state }
+  // A chain the builder just saved is chosen even before the list is read again (the read follows the choice).
+  const chainSaved = name => { if (job && job.status === 'running') return; setChainState(name); setReread(n => n + 1) }
+  const kit = { apply, stop, play: () => play('result'), playSource: () => play('source'), toMedia, setChain, setLoudness, chainSaved, state }
   if (api) api.current = kit
 
   const viewKey = `${track}|${chain}|${setting.loudness}|${setting.target}|${job ? job.status : ''}|${job ? Math.round((job.progress || 0) * 100) : ''}|${result ? result.result_id : ''}|${note}|${playing}|${readiness ? readiness.state : ''}|${chains.map(c => c.name + c.revision).join()}`
@@ -200,6 +204,8 @@ function EffectsSection() {
   const notReady = readiness && !readiness.ready && readiness.state !== 'chain_unavailable'
   const target = row && row.defaults ? row.defaults.target_lufs : null
   const why = applyReason(view)
+  // Building needs the pack on a reachable engine; a chain list with nothing runnable yet is exactly when it helps.
+  const canBuild = Boolean(readiness && ['ready', 'chain_unavailable', 'no_chains'].includes(readiness.state))
   // The inspector's one row grammar (label column, control column), as Analysis and Markers.
   const prow = (label, ctl, key, testid) => jsxs('div', { className: 'fw-prow', children: [jsx('span', { className: 'fw-lbl', children: label }, 'l'),
     jsx('div', { className: 'fw-pctl aei-fx-ctl', 'data-testid': testid, children: ctl }, 'c')] }, key)
@@ -208,6 +214,12 @@ function EffectsSection() {
     prow('Engine', engine ? `${engine.label}${engine.local ? ' · Local' : ''}${notReady ? ' · not ready' : ''}` : '—', 'engine', 'aud-fx-engine'),
     notReady ? prow('Reason', readiness.reason, 'reason', 'aud-fx-reason') : null,
     prow('Chain', chains.length ? jsx(FwSelect, { label: 'Chain', value: chain || '', options: chains.map(c => c.name), onChange: name => kit.setChain(name) }) : 'No chains', 'chain', chains.length ? 'aud-fx-chain' : 'aud-fx-chain-none'),
+    // The chain builder: a new chain from the engine's plugins, or the chosen one edited (the dialog saves on the engine).
+    prow('Build', [
+      jsx(FwButton, { variant: 'secondary', icon: 'plus', disabled: !canBuild, disabledReason: !canBuild ? 'New chain · the engine is not ready' : '', onClick: () => openChainBuilder({ mode: 'new' }), 'data-testid': 'aud-fx-new-chain', children: 'New chain' }, 'n'),
+      jsx(FwButton, { variant: 'secondary', icon: 'pencil', disabled: notReady || !row, disabledReason: notReady || !row ? 'Edit chain · no chain chosen' : '', onClick: () => openChainBuilder({ mode: 'edit', name: chain }), 'data-testid': 'aud-fx-edit-chain', children: 'Edit' }, 'e')
+    ], 'build', 'aud-fx-build'),
+    jsx(ChainBuilder, { onSaved: name => kit.chainSaved(name) }, 'builder'),
     // The full name, what it does and its stages stay visible (no tooltip carries them).
     row ? jsx('p', { className: 'aei-fx-about', 'data-testid': 'aud-fx-about', children: [row.name, row.description, row.stages.join(' → ')].filter(Boolean).join(' · ') }, 'about') : null,
     prow('Loudness', jsx(FwSeg, { label: 'Loudness', testid: 'aud-fx-loudness', value: loudnessId(setting, target), onChange: id => kit.setLoudness(id), fill: true,
@@ -236,7 +248,7 @@ function effectsValue(view) {
   return view.result ? view.result.chain : 'none'
 }
 
-const AUDIO_EFFECTS_CSS = `
+const AUDIO_EFFECTS_CSS = CHAIN_BUILDER_CSS + `
 .aei-fx{display:flex;flex-direction:column;gap:8px;min-width:0;padding:4px 12px 12px}
 .aei-fx-ctl{display:flex;align-items:center;gap:4px;min-width:0}
 .aei-fx-ctl .fw-select,.aei-fx-ctl .fw-seg{flex:1 1 auto;min-width:0;max-width:100%}
