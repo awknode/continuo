@@ -702,7 +702,7 @@
    "node_packages": [
     {
      "repo": "https://github.com/awknode/comfyui-vst-chain",
-     "commit": "8ee77ddf4ff86c230cbe52f2d84d063e932c9e98"
+     "commit": "fd232a05e630a184f714229c0eeaaeb1228a438b"
     }
    ]
   },
