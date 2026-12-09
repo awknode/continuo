@@ -70,7 +70,7 @@ const START_CSS = `
 .fss-tile.is-missing .fss-name{color:var(--ui-text-secondary)}
 .fss-tile.is-missing .fss-sub{color:var(--ui-text-primary)}
 .fss-tile.is-missing .fss-noimg{color:var(--ui-red)}
-.fss .fss-gear{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;justify-content:center;width:28px;aspect-ratio:1;padding:0;border:0;background:transparent;color:var(--ui-text-secondary);cursor:pointer}
+.fss .fss-gear{align-self:center;display:inline-flex;align-items:center;justify-content:center;width:28px;aspect-ratio:1;padding:0;border:0;background:transparent;color:var(--ui-text-secondary);cursor:pointer}
 .fss .fss-gear:hover{color:var(--ui-text-primary)}
 .fss .fss-gear .fw-ic{width:var(--fss-ic);height:var(--fss-ic);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .fss-status{display:flex;align-items:center;gap:10px;margin:16px 0 0;color:var(--ui-text-primary)}
@@ -394,9 +394,16 @@ function ProjectStartScreen({ onDropFiles = null } = {}) {
     jsx('p', { className: 'fss-kicker', 'data-testid': 'start-kicker', children: 'Film Suite' }, 'k'),
     jsx('h1', { className: 'fss-word wordmark', 'data-testid': 'start-wordmark', children: 'Continuo' }, 'w')
   ] }, 'lock')
+  // Lane w46-eg G-b (FRM-048): a quiet gear to Continuo's own page in Hermes Settings > Plugins; a host whose SDK
+  // has no settings link shows none. Lane 1.2.6 (FRM-050, issue #18): the gear is the LAST button of the actions row, no
+  // longer the screen's top right corner, which Hermes' self-drawn window buttons cover in its new look. Lane w47-q4 item 3: `fw-b` classifies it for the design gate (line 13) like New/Open; the class
+  // carries no style, so the gear keeps Hermes' ghost Button look.
+  const settingsHref = typeof pluginSettingsHref === 'function' && host && typeof host.navigate === 'function' ? pluginSettingsHref(ID) : ''
+  const gear = settingsHref ? jsx(Tip, { label: 'Continuo settings', children: jsx(Button, { type: 'button', variant: 'ghost', className: 'fw-b fss-gear', 'data-testid': 'start-settings', 'aria-label': 'Continuo settings', onClick: () => host.navigate(settingsHref), children: jsx(FwIcon, { name: 'gear' }) }) }, 'gear') : null
   const actions = jsxs('div', { className: 'fss-bar', 'data-testid': 'start-actions', children: [
     jsx(Tip, { label: 'Pick a folder for a new project', children: jsx(Button, { type: 'button', className: 'fw-b fss-primary', onClick: guarded(() => openDirectory(true)), children: jsxs('span', { className: 'fss-act', children: [jsx(FwIcon, { name: 'plus' }, 'i'), 'New project…'] }) }) }, 'new'),
-    jsx(Tip, { label: 'Open a folder that already holds a project', children: jsx(Button, { type: 'button', variant: 'secondary', className: 'fw-b', onClick: guarded(() => openDirectory(false)), children: jsxs('span', { className: 'fss-act', children: [jsx(FwIcon, { name: 'folder' }, 'i'), 'Open folder…'] }) }) }, 'open')
+    jsx(Tip, { label: 'Open a folder that already holds a project', children: jsx(Button, { type: 'button', variant: 'secondary', className: 'fw-b', onClick: guarded(() => openDirectory(false)), children: jsxs('span', { className: 'fss-act', children: [jsx(FwIcon, { name: 'folder' }, 'i'), 'Open folder…'] }) }) }, 'open'),
+    gear
   ] }, 'bar')
   const sample = (!decided && !recent.some(project => project.available !== false)) || recent.some(project => project.available === false && /^Sample film(?: \d+)?$/.test(project.name || '')) || chooser.error === SAMPLE_INTERRUPTED
   const grid = jsxs('section', { className: 'fss-recent', style: { '--fss-n': shown.length + (sample ? 2 : 1) }, 'aria-labelledby': 'fss-recent-h', 'data-testid': 'start-recent', children: [
@@ -410,12 +417,6 @@ function ProjectStartScreen({ onDropFiles = null } = {}) {
       jsx(LooseTile, { current: looseNow, onPick: pickLoose }, 'loose')
     ] }, 'g')
   ] }, 'recent')
-
-  // Lane w46-eg G-b (FRM-048): a quiet gear to Continuo's own page in Hermes Settings > Plugins; a host whose SDK
-  // has no settings link shows none. Lane w47-q4 item 3: `fw-b` classifies it for the design gate (line 13) like New/Open; the class
-  // carries no style, so the gear keeps Hermes' ghost Button look.
-  const settingsHref = typeof pluginSettingsHref === 'function' && host && typeof host.navigate === 'function' ? pluginSettingsHref(ID) : ''
-  const gear = settingsHref ? jsx(Tip, { label: 'Continuo settings', children: jsx(Button, { type: 'button', variant: 'ghost', className: 'fw-b fss-gear', 'data-testid': 'start-settings', 'aria-label': 'Continuo settings', onClick: () => host.navigate(settingsHref), children: jsx(FwIcon, { name: 'gear' }) }) }, 'gear') : null
 
   let body
   if (restoring && !slow) body = [lockup, opening]
@@ -432,7 +433,6 @@ function ProjectStartScreen({ onDropFiles = null } = {}) {
     ...dropProps,
     children: [
       jsx('style', { children: START_CSS }, 'css'),
-      gear,
       jsxs('div', { className: 'fss-in', children: [
         ...body,
         !create && chooser.error ? jsxs('p', { className: 'fss-error', role: 'alert', children: [chooser.error, chooser.errorCode ? jsx('small', { children: ` (${chooser.errorCode})` }) : null] }, 'error') : null,

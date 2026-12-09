@@ -32,7 +32,8 @@ module.exports = PL => async () => {
     const k = root.querySelector('[data-testid="start-kicker"]'), w = root.querySelector('[data-testid="start-wordmark"]')
     if (!k || !w) return { missing: 'lockup', h1: [...document.querySelectorAll('[data-testid="film-suite-page"] h1')].map(h => h.textContent) }
     const kc = getComputedStyle(k), wc = getComputedStyle(w)
-    const btns = [...root.querySelectorAll('[data-testid="start-actions"] button')].map(b => ({ t: b.textContent.trim(), primary: b.dataset.variant !== 'secondary' && b.dataset.variant !== 'ghost' }))
+    // Lane 1.2.6: the gear is the row's last button now (FRM-050); the actions it counts are the text buttons.
+    const btns = [...root.querySelectorAll('[data-testid="start-actions"] button:not([data-testid="start-settings"])')].map(b => ({ t: b.textContent.trim(), primary: b.dataset.variant !== 'secondary' && b.dataset.variant !== 'ghost' }))
     const tiles = [...root.querySelectorAll('.fss-tile')].map(t => { const pic = t.querySelector('.fss-pic'); const pr = pic.getBoundingClientRect()
       return { id: t.dataset.testid, name: (t.querySelector('.fss-name') || {}).textContent, sub: (t.querySelector('.fss-sub') || {}).textContent || '', ratio: Math.round((pr.width / pr.height) * 100) / 100, rad: parseFloat(getComputedStyle(pic).borderTopLeftRadius), x: Math.round(pr.left), y: Math.round(pr.top), img: Boolean(pic.querySelector('img')) } })
     const lines = [...root.querySelectorAll('p')].filter(p => p.getClientRects().length && !p.closest('.fss-tile') && !p.closest('[data-testid="start-lockup"]')).map(p => p.textContent.trim())
@@ -72,16 +73,24 @@ module.exports = PL => async () => {
       PL.step(ratio !== null && ratio >= 0.12 && ratio <= 0.25, `${at} ${W} ${mode}: the kicker sits ${gap} px above the wordmark's ink (${ratio && ratio.toFixed(2)} of its ${big && big[1] - big[0] + 1} px height; C-lockup A: 0.17) ${JSON.stringify(runs)}`)
       PL.step(s && s.kicker === 'Film Suite' && s.word === 'Continuo' && s.wordTag === 'H1' && s.kUpper === 'uppercase' && s.wUpper === 'uppercase' && s.kAbove && s.axis <= 1.5 && s.wPx >= 4 * s.kPx && s.kSpacing >= 0.25 && JSON.stringify(s.h1) === '["Continuo"]',
         `${at} ${W} ${mode}: lockup A: FILM SUITE (${s && s.kPx} px, spacing ${s && s.kSpacing.toFixed(2)} em) above CONTINUO (${s && s.wPx} px, the only heading), centred on one axis (${s && s.axis.toFixed(1)} px)`)
-      // Lane w46-eg G-b (FRM-048): one quiet gear at the top right, outside the two actions, names Continuo settings.
+      // Lane w46-eg G-b (FRM-048): one quiet gear, names Continuo settings.
+      // Design change (not a weakened check): lane 1.2.6 (FRM-050, issue #18, approved 9 Dec) moves the gear from the
+      // screen's top right corner (under Hermes' self-drawn window buttons in its new look) to the LAST button of the
+      // actions row, after New project… and Open folder…; was "top right (<= 24 px from the corner), outside New/Open".
+      // Everything else is kept: Hermes' ghost Button, its radius, >= 24 px, the glyph, >= 3:1; now also: 28 px as
+      // before, vertically centred on the two buttons, right of them in the same row, and nothing in the corner.
       const g = await page.evaluate(s => { const b = document.querySelector(s + ' [data-testid="start-settings"]'); if (!b) return null; const r = b.getBoundingClientRect(), root = document.querySelector(s).getBoundingClientRect(), cs = getComputedStyle(b)
-        return { label: b.getAttribute('aria-label'), variant: b.dataset.variant, inBar: Boolean(b.closest('[data-testid="start-actions"]')), right: Math.round(root.right - r.right), top: Math.round(r.top - root.top), w: Math.round(r.width), h: Math.round(r.height), rad: parseFloat(cs.borderTopLeftRadius), svg: Boolean(b.querySelector('svg.fw-ic')),
+        const bar = b.closest('[data-testid="start-actions"]'), all = bar ? [...bar.querySelectorAll('button')] : [], text = all.filter(x => x !== b).map(x => x.getBoundingClientRect())
+        const mid = x => x.top + x.height / 2
+        return { label: b.getAttribute('aria-label'), variant: b.dataset.variant, inBar: Boolean(bar), last: all[all.length - 1] === b, text: b.textContent.trim(), right: Math.round(root.right - r.right), top: Math.round(r.top - root.top), w: Math.round(r.width), h: Math.round(r.height), rad: parseFloat(cs.borderTopLeftRadius), svg: Boolean(b.querySelector('svg.fw-ic')),
+          centred: text.length === 2 && text.every(t => Math.abs(mid(t) - mid(r)) <= 1), afterOpen: text.length === 2 && r.left >= Math.max(...text.map(t => t.right)),
           // the glyph's stroke against the composited page background (non-text contrast, WCAG 1.4.11: >= 3:1)
           contrast: (() => { const rgb = v => (v.match(/[\d.]+/g) || []).map(Number); const lum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]) }
             let bg = [255, 255, 255]; const chain = []; for (let n = b.parentElement; n; n = n.parentElement) chain.push(n); for (const n of chain.reverse()) { const c = rgb(getComputedStyle(n).backgroundColor); if (c.length >= 3) { const a = c.length > 3 ? c[3] : 1; bg = bg.map((v, i) => v * (1 - a) + c[i] * a) } }
             const ink = rgb(getComputedStyle(b.querySelector('svg')).stroke), a = ink.length > 3 ? ink[3] : 1, fg = bg.map((v, i) => v * (1 - a) + ink[i] * a)
             return Math.round(((Math.max(lum(fg), lum(bg)) + 0.05) / (Math.min(lum(fg), lum(bg)) + 0.05)) * 100) / 100 })() } }, START)
-      PL.step(g && g.label === 'Continuo settings' && g.variant === 'ghost' && !g.inBar && g.right <= 24 && g.top <= 24 && g.h >= 24 && g.w >= 24 && g.svg && g.contrast >= 3,
-        `${at} ${W} ${mode}: a quiet gear (Hermes' ghost Button, its radius; ${g && g.w}x${g && g.h}, contrast ${g && g.contrast}:1) sits top right, outside New/Open, labelled "Continuo settings" ${JSON.stringify(g)}`)
+      PL.step(g && g.label === 'Continuo settings' && g.variant === 'ghost' && g.inBar && g.last && g.text === '' && g.centred && g.afterOpen && !(g.right <= 24 && g.top <= 24) && g.w === 28 && g.h === 28 && g.svg && g.contrast >= 3,
+        `${at} ${W} ${mode}: a quiet gear (Hermes' ghost Button, its radius; ${g && g.w}x${g && g.h}, contrast ${g && g.contrast}:1), icon only, is the last button of the actions row after New/Open, centred on them, not in the corner, labelled "Continuo settings" ${JSON.stringify(g)}`)
       PL.step(s && s.lines.length === 0 && JSON.stringify(s.btns.map(b => b.t)) === '["New project…","Open folder…"]' && s.btns.filter(b => b.primary).length === 1,
         `${at} ${W} ${mode}: one line and exactly two buttons, New project… the one primary ${JSON.stringify(s && { lines: s.lines, btns: s.btns })}`)
       const projects = s ? s.tiles.filter(t => t.id === 'project-recent') : []
