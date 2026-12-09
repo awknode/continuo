@@ -338,6 +338,25 @@ const FILM_SUITE_PAGE_CSS = FW_SPIN_CSS + `
 .fsp-film-details{color:var(--ui-text-secondary);font-size:var(--fw-fs,.75rem)}
 .fsp-film-details code{display:block;white-space:pre-wrap;word-break:break-all;font-size:var(--fw-fs,.75rem)}
 .fsp-film-acts{display:flex;gap:16px;align-items:center}
+/* Lane 1.2.6 (issue #18): room under Hermes' self-drawn window buttons. The page root carries data-wc-room (and the
+   lengths --fsp-wc-top / --fsp-wc-right, from its own edges) only while Hermes publishes html[data-window-controls-end]
+   AND its block [data-window-controls] lies over this page (page/window-controls-room.js); never in the classic look,
+   on macOS, in a browser host or in a split tile away from the corner. Each frame page's top-right element makes room
+   once, here: a right column starts below the buttons, a full-width top bar ends before them. A page narrower than
+   Hermes' compact breakpoint (data-wc-room=below) starts below the buttons as a whole. */
+.fsp[data-wc-room=below]{box-sizing:border-box;padding-top:var(--fsp-wc-top)}
+.fsp[data-wc-room=side] .fw.is-right>.fw-insp,.fsp[data-wc-room=side] .fw.fsh>.fw-insp,.fsp[data-wc-room=side] .tlv-main>.tli,.fsp[data-wc-room=side] .tlv-over,
+.fsp[data-wc-room=side] .fim.fmu[data-aei=docked] .aei.mpro-aside,.fsp[data-wc-room=side] .tldp:not(.is-compact) .tldq{padding-top:var(--fsp-wc-top)}
+.fsp[data-wc-room=side] .fss2-top,.fsp[data-wc-room=side] .fw.no-controls .fw-bar,.fsp[data-wc-room=side] .tlv-main:not(:has(>.tli)) .tlv-bar,
+.fsp[data-wc-room=side] .fim.fmu:not([data-aei=docked])>.fmu-head,.fsp[data-wc-room=side] .tldp.is-compact .tldp-cuthead{padding-right:var(--fsp-wc-right)}
+/* Script: the inspector column and the narrow drawers start under the page's own top bar. */
+.fsp[data-wc-room=side] .fss2-insp{padding-top:max(0px,calc(var(--fsp-wc-top) - var(--fw-bar-h,36px)))}
+@container fim (max-width:899px){
+  /* Image and Video below 900 px: the bar is the top row up to the right edge; an open side sheet covers the page. */
+  .fsp[data-wc-room=side] .fw .fw-bar{padding-right:var(--fsp-wc-right)}
+  .fsp[data-wc-room=side] .fw.is-right>.fw-insp,.fsp[data-wc-room=side] .fw.fsh>.fw-insp{padding-top:0}
+  .fsp[data-wc-room=side] .fw[data-sheet]:not([data-ws=edit][data-sheet=controls])>.fw-insp,.fsp[data-wc-room=side] .fw[data-sheet=dock]>.fw-dock{padding-top:var(--fsp-wc-top)}
+}
 `
 
 const FILM_SUITE_PAGE_CSS_ALL = FILM_SUITE_PAGE_CSS + EMPTY_WELL_CSS // w33-design GEM-201 point 11: the shared empty well on every page

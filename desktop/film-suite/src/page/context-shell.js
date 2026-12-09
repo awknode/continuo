@@ -25,6 +25,7 @@ import { usePluginEventsSession } from "../shared/api/plugin-events.js";
 import { rest } from "../shared/api/runtime.js";
 import { storageGet, storageSet } from "../shared/api/storage.js";
 import { useCallback, useEffect, useRef, useState } from "../shared/util/react.js";
+import { useWindowControlsRoom } from "./window-controls-room.js";
 import { shootMediaApi, shootRetryApi, shootWorkState } from "../shoot/workbench.js";
 import { ShootWorkspace } from "../shoot/workspace/shoot-workspace.js";
 import { FILM_SUITE_MODULE_KEY, FILM_SUITE_WIDE_PX, markResent, mergeRefusedTakes, useFilmSuiteJobs } from "./jobs/film-suite-path.js";
@@ -288,6 +289,8 @@ function FilmSuiteWorkspace({ startOpen, chooser, decision, windowId }) {
   const [mounted, setMounted] = useState(() => ({ script: module === 'script', image: module === 'image', shoot: shootSideOf(module), timeline: module === 'timeline' }))
   const [shootTab, setShootTab] = useState(() => ({ tab: module === 'music' ? 'music' : 'create', n: 1 }))
   const rootRef = useRef(null)
+  // Lane 1.2.6 (issue #18): the page root makes room under Hermes' self-drawn window buttons (window-controls-room.js).
+  useWindowControlsRoom(rootRef)
   const [wide, setWide] = useState(false)
   // The Media column docks only while the page beside it keeps its full layout (>= 900 px, the
   // modules' own narrow line); below that it is the drawer over the page, as at 496 (board E3-spalte).

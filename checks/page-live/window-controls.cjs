@@ -10,7 +10,9 @@
 // page (Start, Script, Audio, Image, Video, Cut, Deliver) at 2560, 1456, 1100 and 800 px and in the 496 px split tile:
 // - new look (data-shell=portal + data-window-controls-end + the variables + the block): no visible Continuo
 //   control (button, [role=tab], a[href], input, select) has its centre under the block (elementFromPoint at the
-//   centre returns the control or its child)
+//   centre returns the control or its child), and making room loses none: every control the person reaches without
+//   the attribute (scrolling its scroller where it has one) is still reached (not clipped by a narrower bar, not
+//   pushed out of a page that does not scroll)
 // - classic: Hermes also sets data-window-controls-end there whenever the window has caption buttons
 //   (use-touch-titlebar.ts 100-105 does not look at the shell), but draws them in its own 34 px band, so the page
 //   must not move: the layout box of every control with only data-window-controls-end (no data-shell), and after
@@ -54,16 +56,30 @@ module.exports = PL => async () => {
     document.body.appendChild(b)
   }, look)
 
-  // Every visible control of the suite page: its box, and whether its centre is under the block.
+  // Every visible control of the suite page: its box, whether its centre is under the block, and whether the person
+  // can reach it (scrolled into view where it sits in a scroller, its centre then reaches it with the block left out;
+  // every scroll position is put back afterwards).
   const controls = () => page.evaluate(() => {
     const root = document.querySelector('[data-testid="film-suite-page"]'); if (!root) return null
     const blk = document.querySelector('body > [data-window-controls]'), w = blk && blk.getBoundingClientRect()
-    return [...root.querySelectorAll('button, [role=tab], a[href], input, select')].filter(e => e.getClientRects().length && !e.closest('[hidden]') && getComputedStyle(e).visibility !== 'hidden').map((e, i) => {
+    const list = [...root.querySelectorAll('button, [role=tab], a[href], input, select')].filter(e => e.getClientRects().length && !e.closest('[hidden]') && getComputedStyle(e).visibility !== 'hidden')
+    const rows = list.map((e, i) => {
       const r = e.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2
       const under = Boolean(w && r.width && r.height && cx >= w.left && cx <= w.right && cy >= w.top && cy <= w.bottom)
       const hit = under ? document.elementFromPoint(cx, cy) : null
       return { id: e.getAttribute('data-testid') || e.getAttribute('aria-label') || e.textContent.trim().slice(0, 24) || e.tagName + i, box: [r.left, r.top, r.width, r.height].map(v => Math.round(v * 10) / 10), covered: under && !(hit && (hit === e || e.contains(hit))) }
     })
+    const scrolled = [document.scrollingElement, ...document.querySelectorAll('*')].filter(n => n && (n.scrollTop || n.scrollLeft)).map(n => [n, n.scrollTop, n.scrollLeft])
+    list.forEach((e, i) => {
+      e.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+      const r = e.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2
+      const top = cx >= 0 && cy >= 0 && cx < innerWidth && cy < innerHeight ? document.elementsFromPoint(cx, cy).find(n => !n.closest('body > [data-window-controls]')) : null
+      rows[i].reach = Boolean(top && (top === e || e.contains(top)))
+      if (!rows[i].reach) rows[i].by = top ? (top.getAttribute('data-testid') || String(top.className || top.tagName).slice(0, 40)) : 'outside'
+    })
+    for (const n of document.querySelectorAll('*')) if (n.scrollTop || n.scrollLeft) { n.scrollTop = 0; n.scrollLeft = 0 }
+    for (const [n, t, l] of scrolled) { n.scrollTop = t; n.scrollLeft = l }
+    return rows
   })
   // Boxes stable over two animation frames (a page that reacts to the attribute re-renders first).
   const stable = () => page.waitForFunction(() => new Promise(done => {
@@ -116,6 +132,20 @@ module.exports = PL => async () => {
       table[tag] = covered
       PL.step(ready > 0 && now && now.length > 0 && JSON.stringify(blk) === JSON.stringify([vw - 145, 7, 138, 48]) && covered.length === 0,
         `${at} ${tag} new look: no Continuo control under Hermes' window buttons (block ${JSON.stringify(blk)}, ${now && now.length} controls) covered ${JSON.stringify(covered)}`)
+      // Making room loses nothing: every control the person reaches without the attribute (scrolling where the page
+      // scrolls) is still reached in the new look (not clipped by a narrower bar, not pushed out of a fixed page).
+      const ids = list => new Set((list || []).filter(c => c.reach).map(c => c.id))
+      // In the split tile in the window's corner the whole page starts below the buttons (data-wc-room=below), so it has
+      // the height a tile that much shorter has: compare with that tile (same width, the block's bottom less height).
+      let ref = before
+      if (tile) {
+        await hermes('none'); await page.evaluate(d => { document.getElementById('page').style.height = (parseFloat(document.getElementById('page').style.height) - d) + 'px' }, 55)
+        await stable(); ref = await controls()
+        await page.evaluate(d => { document.getElementById('page').style.height = (parseFloat(document.getElementById('page').style.height) + d) + 'px' }, 55)
+        await hermes('portal'); await stable()
+      }
+      const lost = [...ids(ref)].filter(x => !ids(now).has(x))
+      PL.step(before && before.length > 0 && lost.length === 0, `${at} ${tag} new look: every control reached without the window buttons is still reached with them (${ids(before).size}) lost ${JSON.stringify(lost.map(x => [x, ((before || []).find(c => c.id === x) || {}).box, ((now || []).find(c => c.id === x) || {}).box, ((now || []).find(c => c.id === x) || {}).by]))}`)
       if (id === 'start') await PL.shot(`wc-start-${w}`)
       if (['timeline', 'image', 'script', 'music'].includes(id) && (w === 2560 || w === 1100)) await PL.shot(`wc-${id}-${w}`)
       // Classic: the attribute alone (no data-shell) and then nothing at all leave every box where it was.
