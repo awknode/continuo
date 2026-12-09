@@ -315,8 +315,9 @@ function EffectsSection() {
          why && playing !== 'preview'
            ? jsx(FwButton, { variant: 'secondary', icon: 'play', disabled: true, disabledReason: why.replace('Apply chain', 'Preview'), 'data-testid': 'aud-fx-preview', children: 'Preview' }, 'pv')
            : jsx(Tip, { label: playing === 'preview' ? 'Stop the preview' : `Preview ${previewText}, looped · loudness off`, children: jsx(FwButton, { variant: 'secondary', icon: playing === 'preview' ? 'stop' : 'play',
-               'aria-pressed': playing === 'preview', onClick: () => void kit.preview(), 'data-testid': 'aud-fx-preview', children: playing === 'preview' ? 'Stop' : 'Preview' }) }, 'pv'),
-         result ? jsx(FwButton, { variant: 'secondary', onClick: () => void kit.toMedia(), 'data-testid': 'aud-fx-to-media', children: 'Add to Media' }, 'm') : null], 'run'),
+               'aria-pressed': playing === 'preview', onClick: () => void kit.preview(), 'data-testid': 'aud-fx-preview', children: playing === 'preview' ? 'Stop' : 'Preview' }) }, 'pv')], 'run'),
+    // Its own row: beside Apply and Preview it ran past the inspector's edge.
+    result && !running ? prow('Media', jsx(FwButton, { variant: 'secondary', className: 'mti-fill', onClick: () => void kit.toMedia(), 'data-testid': 'aud-fx-to-media', children: 'Add to Media' }), 'media') : null,
     note ? jsx('p', { className: 'aei-note', role: 'status', 'data-testid': 'aud-fx-note', children: note }, 'note') : null
   ] })
 }

@@ -119398,9 +119398,10 @@ function EffectsSection() {
         onClick: () => void kit.preview(),
         "data-testid": "aud-fx-preview",
         children: playing === "preview" ? "Stop" : "Preview"
-      }) }, "pv"),
-      result ? jsx150(FwButton, { variant: "secondary", onClick: () => void kit.toMedia(), "data-testid": "aud-fx-to-media", children: "Add to Media" }, "m") : null
+      }) }, "pv")
     ], "run"),
+    // Its own row: beside Apply and Preview it ran past the inspector's edge.
+    result && !running ? prow2("Media", jsx150(FwButton, { variant: "secondary", className: "mti-fill", onClick: () => void kit.toMedia(), "data-testid": "aud-fx-to-media", children: "Add to Media" }), "media") : null,
     note ? jsx150("p", { className: "aei-note", role: "status", "data-testid": "aud-fx-note", children: note }, "note") : null
   ] });
 }
