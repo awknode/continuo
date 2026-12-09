@@ -110,7 +110,7 @@ function StageKnobs({ stage, baseName, edits, onEdit }) {
 const CHAIN_KNOBS_CSS = `
 .aei-cb-khead{display:flex;align-items:baseline;gap:8px;min-width:0}
 .aei-cb-klist{list-style:none;margin:0;padding:0;overflow:auto;max-height:min(420px,52vh);display:flex;flex-direction:column;gap:2px}
-.aei-cb-knob{display:grid;grid-template-columns:minmax(0,9em) minmax(60px,1fr) 6.5em auto;align-items:center;gap:6px;min-height:28px;padding:0 4px;border-radius:var(--fw-r1,4px)}
+.aei-cb-knob{display:grid;grid-template-columns:minmax(0,9em) minmax(60px,1fr) 6.5em auto;align-items:center;gap:6px;min-height:var(--fw-ctl-h);padding:0 4px;border-radius:var(--fw-r1,4px)}
 .aei-cb-knob[data-edited=true]{background:var(--fw-s2,transparent)}
 .aei-cb-knob[data-edited=true] .aei-cb-klabel{font-weight:600}
 .aei-cb-klabel{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

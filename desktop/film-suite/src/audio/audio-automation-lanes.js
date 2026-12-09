@@ -255,10 +255,10 @@ function AutomationOverlay({ viewStart = 0, viewEnd = 0 }) {
 const AUTOMATION_LANES_CSS = AUTOMATION_CURVE_CSS + AUTOMATION_RACK_CSS + `
 .fxa-group{display:block}
 .fxa-row{height:${LANE_ROW_H}px;border-bottom:1px solid var(--fw-line);background:var(--ui-bg-editor,var(--ui-bg-chrome))}
-.fxa-done{margin-left:4px;padding:0 6px;height:18px;border:1px solid color-mix(in srgb,var(--fxa-c,#fff) 50%,transparent);border-radius:4px;background:transparent;color:inherit;font:inherit;font-size:.6875rem;cursor:pointer}
+.fxa-done{margin-left:4px;padding:0 6px;height:var(--fxa-btn);border:1px solid color-mix(in srgb,var(--fxa-c,#fff) 50%,transparent);border-radius:var(--fw-r2,4px);background:transparent;color:inherit;font:inherit;font-size:.6875rem;cursor:pointer}
 .fxa-row.is-sub{height:${SUB_ROW_H}px;background:color-mix(in srgb,var(--ui-bg-chrome) 40%,var(--ui-bg-editor,var(--ui-bg-chrome)))}
 .fxa-range,.fxa-seltools{display:inline-flex;align-items:center;gap:6px;flex:none}
-.fxa-bar .fxa-num{flex:none;width:54px;min-width:54px;max-width:54px;height:20px;padding:0 4px;font-size:.75rem}
+.fxa-bar .fxa-num{flex:none;width:54px;min-width:54px;max-width:54px;height:var(--fxa-ctl);padding:0 4px;font-size:.75rem}
 .fxa-selt{font-variant-numeric:tabular-nums;color:var(--ui-text-primary)}
 .fxa-fill-l{margin-left:6px;color:var(--ui-text-secondary)}
 .fxa-row.is-head{height:${HEAD_ROW_H}px;background:color-mix(in srgb,var(--ui-bg-chrome) 60%,var(--ui-bg-editor,var(--ui-bg-chrome)))}
@@ -272,20 +272,20 @@ const AUTOMATION_LANES_CSS = AUTOMATION_CURVE_CSS + AUTOMATION_RACK_CSS + `
 .fxa-hd-t>b,.fxa-hd-t>small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fxa-hd-t>b{font-weight:600}
 .fxa-hd-t>small{font-weight:400;font-size:.6875rem!important;color:var(--ui-text-tertiary,var(--ui-text-secondary))}
-.fxa-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--fxa-c)}
-.fxa-x{flex:none;width:18px;height:18px;padding:0;border:0;border-radius:3px;background:none;color:var(--ui-text-secondary);font-size:14px;line-height:1;cursor:pointer;opacity:.6}
+.fxa-dot{flex:none;width:var(--fxa-dot);height:var(--fxa-dot);border-radius:var(--fxa-round);background:var(--fxa-c)}
+.fxa-x{flex:none;width:var(--fxa-btn);height:var(--fxa-btn);padding:0;border:0;border-radius:var(--fw-r1,3px);background:none;color:var(--ui-text-secondary);font-size:var(--fw-fs-title,.875rem);line-height:1;cursor:pointer;opacity:.6}
 .fxa-x:hover{opacity:1;background:var(--fw-hover,rgba(255,255,255,.06))}
 .fxa-bar{position:absolute;inset:0;display:flex;align-items:center;gap:10px;padding:0 8px;font-size:.75rem;min-width:0;overflow:hidden}
 .fxa-add{display:inline-flex;align-items:center;gap:4px;flex:none;min-width:max-content}
-.fxa-bar .fxa-sel{flex:none;width:132px;min-width:132px;max-width:132px;height:22px;min-height:22px;padding:0 20px 0 6px;font-size:.75rem}
-.fxa-btn{height:22px;min-height:22px;padding:0 8px;font-size:.75rem}
+.fxa-bar .fxa-sel{flex:none;width:132px;min-width:132px;max-width:132px;height:var(--fxa-row);min-height:var(--fxa-row);padding:0 20px 0 6px;font-size:.75rem}
+.fxa-btn{height:var(--fxa-row);min-height:var(--fxa-row);padding:0 8px;font-size:.75rem}
 /* + Lane and Rack read as buttons at a glance: a filled face and a border, lit while the rack is open. */
-.fxa-bar .fxa-cta{flex:none;padding:0 10px;font-weight:600;border:1px solid color-mix(in srgb,var(--ui-text-primary,#fff) 28%,transparent);background:color-mix(in srgb,var(--ui-text-primary,#fff) 10%,transparent);color:var(--ui-text-primary,inherit);border-radius:5px;cursor:pointer}
+.fxa-bar .fxa-cta{flex:none;padding:0 10px;font-weight:600;border:1px solid color-mix(in srgb,var(--ui-text-primary,#fff) 28%,transparent);background:color-mix(in srgb,var(--ui-text-primary,#fff) 10%,transparent);color:var(--ui-text-primary,inherit);border-radius:var(--fw-r2,4px);cursor:pointer}
 .fxa-bar .fxa-cta:hover{background:color-mix(in srgb,var(--ui-text-primary,#fff) 18%,transparent);border-color:color-mix(in srgb,var(--ui-text-primary,#fff) 45%,transparent)}
 .fxa-bar .fxa-cta[aria-pressed=true]{border-color:var(--ui-accent,#4c8dff);background:color-mix(in srgb,var(--ui-accent,#4c8dff) 22%,transparent)}
 .fxa-bar .fxa-cta[aria-disabled=true]{opacity:.5;cursor:default}
-.fxa-seg{display:inline-flex;flex:none;border:1px solid var(--fw-line);border-radius:4px;overflow:hidden}
-.fxa-segb{height:20px;padding:0 8px;border:0;background:none;color:var(--ui-text-secondary);font-size:.75rem;cursor:pointer}
+.fxa-seg{display:inline-flex;flex:none;border:1px solid var(--fw-line);border-radius:var(--fw-r2,4px);overflow:hidden}
+.fxa-segb{height:var(--fxa-ctl);padding:0 8px;border:0;background:none;color:var(--ui-text-secondary);font-size:.75rem;cursor:pointer}
 .fxa-segb+.fxa-segb{border-left:1px solid var(--fw-line)}
 .fxa-segb[aria-pressed=true]{background:var(--fw-row-sel,rgba(255,255,255,.08));color:var(--ui-text-primary)}
 .fxa-hint{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ui-text-tertiary,var(--ui-text-secondary))}
@@ -294,7 +294,7 @@ const AUTOMATION_LANES_CSS = AUTOMATION_CURVE_CSS + AUTOMATION_RACK_CSS + `
 .fxa-over>.fxa-area{position:absolute;inset:0}
 .fxa-over>.fxa-area.is-editable{pointer-events:auto}
 .fxa-over.is-armed>.fxa-area.is-faint{opacity:.5}
-.fxa-chip{position:absolute;left:6px;top:-2px;z-index:3;display:inline-flex;align-items:center;gap:6px;padding:1px 2px 1px 7px;border-radius:4px;pointer-events:auto;font-size:.6875rem;color:var(--ui-text-primary);background:color-mix(in srgb,var(--ui-bg-chrome,#111) 85%,transparent);border:1px solid color-mix(in srgb,var(--fxa-c) 55%,transparent)}
+.fxa-chip{position:absolute;left:6px;top:-2px;z-index:3;display:inline-flex;align-items:center;gap:6px;padding:1px 2px 1px 7px;border-radius:var(--fw-r2,4px);pointer-events:auto;font-size:.6875rem;color:var(--ui-text-primary);background:color-mix(in srgb,var(--ui-bg-chrome,#111) 85%,transparent);border:1px solid color-mix(in srgb,var(--fxa-c) 55%,transparent)}
 `
 
 export { FILL_EVERY_BEATS, AUTOMATION_LANES_CSS, AutomationLanes, AutomationOverlay, useAutomationHeight }

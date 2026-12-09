@@ -293,6 +293,8 @@ function AutomationCurve({ lane, viewStart, viewEnd, seconds, grid, tool = 'poin
 }
 
 const AUTOMATION_CURVE_CSS = `
+/* Automation sizes (DESIGN.md §1 size/radius): lane rows are event lanes (22); dots and pucks are round. */
+.fmu{--fxa-row:22px;--fxa-ctl:20px;--fxa-btn:18px;--fxa-slider:16px;--fxa-tag-lh:14px;--fxa-pt:10px;--fxa-dot:8px;--fxa-track:3px;--fxa-round:50%}
 .fxa-area{position:relative;height:100%;width:100%;touch-action:none;user-select:none}
 .fxa-area.is-editable{cursor:crosshair}
 .fxa-area.is-editable[data-tool=draw]{cursor:cell}
@@ -301,17 +303,17 @@ const AUTOMATION_CURVE_CSS = `
 .fxa-halo{fill:none;stroke:var(--ui-bg-editor,#16181c);stroke-width:4;opacity:.7;vector-effect:non-scaling-stroke}
 .fxa-area.is-faint .fxa-curve{stroke-width:1.5;opacity:.7}
 .fxa-area.is-faint .fxa-halo{stroke-width:3;opacity:.45}
-.fxa-pt{position:absolute;box-sizing:border-box;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:2px solid var(--ui-bg-editor,#16181c);background:var(--fxa-c);cursor:grab;z-index:1}
-.fxa-pt[data-shape=hold]{border-radius:2px}
+.fxa-pt{position:absolute;box-sizing:border-box;width:var(--fxa-pt);height:var(--fxa-pt);margin:-5px 0 0 -5px;border-radius:var(--fxa-round);border:2px solid var(--ui-bg-editor,#16181c);background:var(--fxa-c);cursor:grab;z-index:1}
+.fxa-pt[data-shape=hold]{border-radius:var(--fw-r0,2px)}
 .fxa-pt:hover{transform:scale(1.25)}
 .fxa-pt:focus-visible{outline:2px solid var(--ui-text-primary,#fff);outline-offset:1px}
-.fxa-bend{position:absolute;box-sizing:border-box;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;border:1.5px solid var(--fxa-c);background:var(--ui-bg-editor,#16181c);cursor:ns-resize;z-index:1;opacity:.75}
+.fxa-bend{position:absolute;box-sizing:border-box;width:var(--fxa-dot);height:var(--fxa-dot);margin:-4px 0 0 -4px;border-radius:var(--fxa-round);border:1.5px solid var(--fxa-c);background:var(--ui-bg-editor,#16181c);cursor:ns-resize;z-index:1;opacity:.75}
 .fxa-bend[data-bent=true],.fxa-bend:hover{opacity:1;background:color-mix(in srgb,var(--fxa-c) 35%,var(--ui-bg-editor,#16181c))}
 .fxa-pt[data-sel=true]{box-shadow:0 0 0 2px var(--ui-text-primary,#fff)}
 .fxa-band{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--fxa-c) 10%,transparent);border-left:1px solid color-mix(in srgb,var(--fxa-c) 70%,transparent);border-right:1px solid color-mix(in srgb,var(--fxa-c) 70%,transparent);pointer-events:none}
 .fxa-band-box{position:absolute;left:0;right:0;border-top:1px dashed color-mix(in srgb,var(--fxa-c) 60%,transparent);border-bottom:1px dashed color-mix(in srgb,var(--fxa-c) 60%,transparent)}
 .fxa-area.is-editable[data-tool=select]{cursor:text}
-.fxa-tip{position:absolute;z-index:2;pointer-events:none;white-space:nowrap;padding:1px 5px;border-radius:3px;font-size:.6875rem;font-variant-numeric:tabular-nums;color:var(--ui-text-primary);background:color-mix(in srgb,var(--ui-bg-chrome,#111) 88%,transparent);border:1px solid color-mix(in srgb,var(--fxa-c) 60%,transparent)}
+.fxa-tip{position:absolute;z-index:2;pointer-events:none;white-space:nowrap;padding:1px 5px;border-radius:var(--fw-r1,3px);font-size:.6875rem;font-variant-numeric:tabular-nums;color:var(--ui-text-primary);background:color-mix(in srgb,var(--ui-bg-chrome,#111) 88%,transparent);border:1px solid color-mix(in srgb,var(--fxa-c) 60%,transparent)}
 `
 
 export { $automation, $automationUi, AUTOMATION_CURVE_CSS, AutomationCurve, editLanes, laneColor, laneId, laneKey, lanePath, lanesForEngine, lanesOf, setAutomationUi,
