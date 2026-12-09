@@ -444,7 +444,7 @@ def _engine_error(done: Mapping[str, Any]) -> str:
 def run(*, source: Path, source_info: Mapping[str, Any], source_digest: str, chain: str, revision: str, effective: Mapping[str, Any], comfy: Any, out_dir: Path,
         ffmpeg: str | os.PathLike[str], on_progress: Callable[[float, str], None] = lambda _f, _s: None,
         should_stop: Callable[[], bool] = lambda: False, clock: Callable[[], float] = time.monotonic,
-        sleep: Callable[[float], None] = time.sleep, automation: Mapping[str, Any] | None = None, trim_head: float = 0.0) -> dict[str, Any]:
+        sleep: Callable[[float], None] = time.sleep, automation: Mapping[str, Any] | None = None, trim_head: float = 0.0, keep_seconds: float | None = None) -> dict[str, Any]:
     """One chain on one file, blocking. Returns the kept result; on stop or error nothing is kept."""
     started = clock()
     entry, _graph = load_apply()
@@ -481,9 +481,10 @@ def run(*, source: Path, source_info: Mapping[str, Any], source_digest: str, cha
     try:
         result_file = staging / "result.flac"
         result_file.write_bytes(comfy.view(files[0]))
-        if trim_head > 0:  # a preview's run-up is cut off: the result starts at IN
+        if trim_head > 0 or keep_seconds:  # a preview is exactly IN -> OUT: the run-up and the engine's tail are cut off, so it loops cleanly
             cut = staging / "cut.flac"
-            done_cut = subprocess.run([str(ffmpeg), "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{trim_head:.3f}", "-i", str(result_file), "-c:a", "flac", str(cut)],
+            length = ["-t", f"{keep_seconds:.3f}"] if keep_seconds else []
+            done_cut = subprocess.run([str(ffmpeg), "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{trim_head:.3f}", "-i", str(result_file), *length, "-c:a", "flac", str(cut)],
                                       capture_output=True, text=True, timeout=300, check=False, env=child_env())
             if done_cut.returncode != 0:
                 raise EffectsError("effects_measure_failed", "The preview could not be cut to IN")

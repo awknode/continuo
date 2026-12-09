@@ -1528,8 +1528,10 @@ def test_extracted_declarations_are_ast_identical_to_generic_image_admission():
     # changed: AudioEffectsStartRequest (preview), _audio_effects_start_sync (the window, loudness off, the lanes on the
     # window's clock) and _audio_effects_run (the cut input, the run-up trimmed). The work lives in generation/
     # audio_effects.py (automation_window, lane_position, cut_source). 2072 -> 2073; 859513f7.. -> 288beaff..
+    # Body changed: _audio_effects_start_sync and _audio_effects_run (a preview keeps exactly IN -> OUT: the engine's
+    # tail is cut too, so it loops without a gap). Declaration count unchanged. 288beaff.. -> 1bd521b9..
     assert hashlib.sha256(canonical.encode()).hexdigest() == (
-        '288beaff9c6ce8eab65fe0728e35642404f286841882b42614a20326f51a01b7'
+        '1bd521b9a10318ad1b162d00c6271814839775088555baa6f41618abd498070c'
     )
 
 

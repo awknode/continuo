@@ -105,7 +105,8 @@ class FakeEngine:
         gain = self.chain_defs[graph["2"]["inputs"]["chain"]]["gain_db"]
         out = self.scratch / f"engine-{prompt_id}.flac"
         # Mono comes back stereo, as the pack does; SaveAudio writes 16-bit FLAC.
-        _ff("-i", str(src), "-af", f"volume={gain}dB", "-ac", "2", "-c:a", "flac", "-sample_fmt", "s16", str(out))
+        pad = f",apad=pad_dur={self.tail}" if getattr(self, "tail", 0) else ""
+        _ff("-i", str(src), "-af", f"volume={gain}dB{pad}", "-ac", "2", "-c:a", "flac", "-sample_fmt", "s16", str(out))
         return out.read_bytes()
 
 
@@ -385,6 +386,7 @@ def test_automation_needs_a_pack_that_can_move_knobs(env):
 def test_a_preview_renders_in_to_out_with_its_run_up_cut_off_and_the_lanes_on_its_own_clock(env):
     env.engine.health = {"ok": True, "missing": [], "pack_version": "0.4.0"}
     lane = [{"stage": 0, "param": "wet_level", "points": [[0, 0.0], [2.0, 1.0], [3.5, 0.2, "hold"]]}]
+    env.engine.tail = 1.5  # the engine renders a tail past the input (a reverb's): the preview still ends at OUT
     done = env.wait(env.apply("big-room", automation=lane, loudness="target", target_lufs=-14, preview={"start": 2.5, "end": 3.5})["data"]["job_id"])
     result = done["result"]
     assert abs(result["measured"]["seconds"] - 1.0) < 0.05                        # IN -> OUT only, the run-up is cut

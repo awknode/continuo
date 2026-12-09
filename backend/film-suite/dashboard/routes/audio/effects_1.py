@@ -309,7 +309,7 @@ def _audio_effects_run(job: dict[str, Any], engine: Any, source: Path, source_in
         result = _audio_effects_module.run(source=source, source_info=source_info, source_digest=digest, chain=job["chain"], revision=job["revision"],
                                            effective=job["settings"], comfy=engine, out_dir=_audio_effects_dir(job["key"]), ffmpeg=FFMPEG_PATH,
                                            on_progress=progress, should_stop=lambda: job["stop"], automation=job.get("automation"),
-                                           trim_head=window["run_up"] if window else 0.0)
+                                           trim_head=window["run_up"] if window else 0.0, keep_seconds=window["keep"] if window else None)
         job["result"] = result
         job["status"], job["progress"], job["stage"] = "done", 1.0, "done"
     except _audio_effects_module.EffectsError as exc:
@@ -349,7 +349,7 @@ def _audio_effects_start_sync(request: AudioEffectsStartRequest) -> dict[str, An
             effective["automation"] = _audio_effects_module.automation_facts(automation)
         effective["preview"] = {"start": start, "end": end}
         automation = _audio_effects_module.automation_window(automation, start - run_up, end - start + run_up)
-        window = {"from": round(start - run_up, 3), "seconds": round(end - start + run_up, 3), "run_up": round(run_up, 3)}
+        window = {"from": round(start - run_up, 3), "seconds": round(end - start + run_up, 3), "run_up": round(run_up, 3), "keep": round(end - start, 3)}
     key = _audio_effects_module.render_key(revision=row["revision"], source_digest=digest, effective=effective, engine=engine.origin)
     kept = _audio_effects_module.stored(_audio_effects_dir(key))
     if kept is not None:
