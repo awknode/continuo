@@ -18,7 +18,8 @@ module.exports = PL => async () => {
       ...(S.saved || []).map(c => ({ name: c.name, description: '', stages: c.stages.map(st => st.plugin || st.builtin || 'kept'), defaults: { target_lufs: null }, revision: 'r1-' + 'e'.repeat(32), runnable: true, reason: null })),
       { name: 'plugin-example', description: 'Template.', stages: ['YourSaturator'], defaults: { target_lufs: -16 }, revision: rev('plugin-example', 1), runnable: false, reason: "YourSaturator: plugin 'YourSaturator' is not installed in a VST3 folder" }]
     const readiness = () => S.ready ? { ready: true, state: 'ready', reason: null } : { ready: false, state: 'pack_missing', reason: 'The VST chain node pack is not installed on the engine' }
-    const key = b => `${b.chain}|${b.loudness}|${b.target_lufs ?? ''}|${b.preview ? JSON.stringify(b.preview) : ''}`
+    // As the backend: the lanes are part of what a render was made with (their digest is in the render key).
+    const key = b => `${b.chain}|${b.loudness}|${b.target_lufs ?? ''}|${b.preview ? JSON.stringify(b.preview) : ''}|${b.automation ? JSON.stringify(b.automation) : ''}`
     const result = b => ({ result_id: (b.chain === 'big-room' ? 'b' : 'a').repeat(64), chain: b.chain, revision: chains().find(c => c.name === b.chain).revision,
       settings: { loudness: b.loudness, target_lufs: b.target_lufs ?? null, ceiling_dbtp: -1, ...(b.preview ? { preview: b.preview } : {}) },
       measured: { lufs: b.loudness === 'off' ? -19.4 : (b.target_lufs ?? chains().find(c => c.name === b.chain).defaults.target_lufs), true_peak_dbtp: -1.2, channels: 2, seconds: 30, longer_by_seconds: b.chain === 'big-room' ? 2.4 : 0, loudness_status: b.loudness === 'off' ? 'off' : 'target_met', ceiling_held: true } })
@@ -158,7 +159,8 @@ module.exports = PL => async () => {
     await page.click(SH + '[data-testid="aud-fx-source"]')
     await until(() => window.__fx.calls.some(c => c.url === '/audio/effects/sound' && c.body.which === 'source'))
     const sounds = await page.evaluate(() => window.__fx.calls.filter(c => c.url === '/audio/effects/sound').map(c => `${c.body.which}:${c.body.result_id[0]}`))
-    PL.step(JSON.stringify(sounds.slice(0, 2)) === '["result:b","source:b"]', `AE ${W}: Play and Source ask for the auditioned result and its source (A/B) ${JSON.stringify(sounds)}`)
+    // The timeline's live voice asks for the result too (Hear · Effects): Play and Source are the last two asks.
+    PL.step(JSON.stringify(sounds.slice(-2)) === '["result:b","source:b"]', `AE ${W}: Play and Source ask for the auditioned result and its source (A/B) ${JSON.stringify(sounds)}`)
     await page.click(SH + '[data-testid="aud-fx-to-media"]')
     await noteIs(/In Media/)
     const r5 = await read()
@@ -377,6 +379,16 @@ module.exports = PL => async () => {
       PL.step(rep.length === 8 && rep[1][0] === 15 && pasted.length === 9 && pasted[0][1] === 0.2 && removed.length === 0 && back.length === 9,
         `AE automation: Ctrl+B repeats after itself, Ctrl+C / Ctrl+V lay it at the playhead, Delete removes the stretch, Undo brings it back ${JSON.stringify({ rep: rep.length, pasted: pasted.length, removed: removed.length, back: back.length })}`)
       await PL.shot('audio-automation-tools-1600')
+      // Live: a lane edit renders by itself after a short quiet (no Apply), and the Hear row says when it is in.
+      await page.click(G + '[data-testid="fxa-tool"] [data-id="point"]')
+      const startsBefore = await page.evaluate(() => window.__fx.calls.filter(c => c.url === '/audio/effects/start').length)
+      const lb2 = await page.locator(LA).boundingBox()
+      await page.mouse.click(lb2.x + lb2.width * (27 / 30), lb2.y + lb2.height * 0.3)
+      const autoStart = await until(n => window.__fx.calls.filter(c => c.url === '/audio/effects/start').length > n, startsBefore, 8000)
+      const autoBody = await last('/audio/effects/start')
+      const upToDate = await until(s => /Up to date/.test((document.querySelector(s + '[data-testid="aud-fx-hear-state"]') || {}).textContent || ''), SH, 12000)
+      PL.step(autoStart && autoBody && !autoBody.body.preview && autoBody.body.automation && autoBody.body.automation[0].points.some(p => Math.abs(p[0] - 27) < 0.6) && upToDate,
+        `AE live: a lane edit renders by itself (no Apply) and the Hear row says Up to date when it is in ${JSON.stringify({ autoStart, upToDate, points: autoBody && autoBody.body.automation && autoBody.body.automation[0].points.length })}`)
       // The rack: a card per stage (built-in or VST3), its values, a lane button per knob, Save into the chain.
       await page.keyboard.press('Escape')
       await page.click(G + '[data-testid="fxa-rack"]')

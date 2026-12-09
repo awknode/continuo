@@ -14,6 +14,7 @@ import { requestContext } from "../project/context/request-context.js";
 import { CHAIN_BUILDER_CSS, ChainBuilder, openChainBuilder } from "./audio-chain-builder.js";
 import { shootMediaApi } from "../shoot/workbench.js";
 import { $automation, $automationUi, laneKey, lanesForEngine, lanesOf, setAutomationUi, useLanes } from "./audio-automation.js";
+import { $hear, useLiveVoice } from "./audio-effects-live.js";
 
 // What the inspector's Effects section reads (null = no sound file open in Edit).
 const $audioEffectsView = atom(null)
@@ -69,6 +70,10 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
   const [note, setNote] = useState('')
   const [playing, setPlaying] = useState('')
   const [reread, setReread] = useState(0)  // a chain saved in the chain builder: read the list again
+  const [heard, setHeard] = useState(null)  // the latest render of this song and chain: the timeline's Play hears it
+  const [readSig, setReadSig] = useState('')  // the settings the last read answered for
+  const failedSig = useRef('')  // an automatic render refused for these settings is not tried again
+  const hear = useValue($hear)
   const audio = useRef(null)
   // The Jobs list entry of the run in progress: settled whenever the run leaves this page's view, never left open.
   const settleRef = useRef(null)
@@ -84,9 +89,12 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
   const autoSig = automation ? JSON.stringify(automation) : ''
   const fileSeconds = Number(info && info.source && info.source.seconds) || Number(songSeconds) || 0
   if (automation) body.automation = automation
+  // Everything a render depends on: a render for other settings is older, never shown as this one's result.
+  const sig = [track, chain, row ? row.revision : '', setting.loudness, setting.target, autoSig].join('|')
 
   const read = async () => {
     if (!track) return
+    const asked = sig
     const out = await rest('/audio/effects/read', { method: 'POST', body, timeoutMs: 30_000 }).catch(() => null)
     if (!out || !out.ok) {  // the reason stays on Apply, never an endless "reading"
       const message = failure(out)
@@ -96,10 +104,13 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
     }
     setInfo(out)
     setResult(out.result || null)
+    setReadSig(asked)
     if (!chain) { const first = (out.chains || []).find(c => c.runnable) || (out.chains || [])[0]; if (first) setChainState(first.name) }
   }
   const stopSound = () => { if (audio.current) { audio.current.pause(); URL.revokeObjectURL(audio.current.src) } audio.current = null; setPlaying('') }
-  useEffect(() => { settle(); setResult(null); setPreview(null); setJob(null); setNote(''); stopSound(); if (track && visible) void read() }, [track, chain, setting.loudness, setting.target, visible && 'v', reread, autoSig])
+  // An automatic render for the same song and chain keeps running through an edit: it is heard until the next is in.
+  const keepJob = j => Boolean(j && j.status === 'running' && j.auto && j.sig.startsWith(`${track}|${chain}|`))
+  useEffect(() => { if (!keepJob(jobRef.current)) { settle(); setJob(null) } setResult(null); setPreview(null); setNote(''); stopSound(); if (track && visible) void read() }, [track, chain, setting.loudness, setting.target, visible && 'v', reread, autoSig])
   // The lanes on the timeline edit this song and chain.
   useEffect(() => {
     $automation.set(track && chain && row && visible && fileSeconds > 0 ? { key: laneKey(project, track, chain), chain, revision: row.revision, seconds: fileSeconds, beats: beats || [], beatsPerBar, playheadRef,
@@ -116,12 +127,38 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
       if (!live || !out) return
       if (!out.ok) { setJob(null); settle(); return }
       setJob(j => ({ ...j, ...out }))
-      if (out.status === 'done') { if (job.kind === 'preview') { setPreview(out.result); void loop(out.result) } else setResult(out.result); settle() }
-      if (out.status === 'error') { setNote(failure(out)); settle() }
+      if (out.status === 'done') {
+        if (job.kind === 'preview') { setPreview(out.result); void loop(out.result) }
+        else if (job.sig === sigRef.current) setResult(out.result)
+        else if (job.sig.startsWith(`${sigRef.current.split('|').slice(0, 2).join('|')}|`)) setHeard(out.result)  // older settings: heard until the newer render is in
+        settle()
+      }
+      if (out.status === 'error') { setNote(failure(out)); if (job.auto) failedSig.current = job.sig; settle() }
       if (out.status === 'stopped') { setNote('Stopped; nothing was kept.'); settle() }
     }, 1000)
     return () => { live = false; clearInterval(t) }
   }, [job && job.job_id, job && job.status])
+
+  const sigRef = useRef(sig)
+  sigRef.current = sig
+  const jobRef = useRef(job)
+  jobRef.current = job
+  // What the timeline's Play hears: the latest render of this song and chain (kept while a newer one renders).
+  useEffect(() => { setHeard(null) }, [track, chain])
+  useEffect(() => { if (result) setHeard(result) }, [result ? result.result_id : ''])
+  useLiveVoice({ key: visible && heard ? heard.result_id : null, on: hear === 'effects', load: async () => {
+    const out = await rest('/audio/effects/sound', { method: 'POST', body: { ...base, result_id: heard.result_id, which: 'result' }, timeoutMs: 120_000 }).catch(() => null)
+    return out && out.ok ? new Blob([Uint8Array.from(atob(out.data_b64), c => c.charCodeAt(0))], { type: out.mime }) : null
+  } })
+  // Live: once the song has effects to hear (a render, or lanes), settings with no render of their own render by
+  // themselves after a short quiet, so drawing a lane or moving a rack knob is heard without pressing Apply.
+  const busy = Boolean(job && job.status === 'running')
+  useEffect(() => {
+    if (hear !== 'effects' || !visible || !track || !row || !row.runnable || busy || result || readSig !== sig || failedSig.current === sig) return undefined
+    if (!heard && !lanes.length) return undefined
+    const t = setTimeout(() => { void kitRef.current.apply({ auto: true }) }, 1200)
+    return () => clearTimeout(t)
+  }, [sig, readSig, busy, result ? result.result_id : '', hear, visible, heard ? heard.result_id : '', lanes.length])
 
   // The bridge may choose a chain or loudness in the same call: those arrive here, never through not-yet-rendered state.
   const apply = async (over = {}) => {
@@ -134,11 +171,12 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
     const lanesUsed = use.name === chain ? automation : lanesForEngine(lanesOf(laneKey(project, track, use.name)), use.stages)
     const sent = { ...base, chain: use.name, revision: use.revision, loudness: set.loudness, ...(set.loudness === 'target' ? { target_lufs: set.target } : {}), ...(lanesUsed ? { automation: lanesUsed } : {}),
       ...(over.preview ? { preview: over.preview } : {}) }
-    const kind = over.preview ? 'preview' : 'apply' 
+    const kind = over.preview ? 'preview' : 'apply'
     const out = await rest('/audio/effects/start', { method: 'POST', body: sent, timeoutMs: 60_000 }).catch(() => null)
     if (!out || !out.ok) {
       const message = failure(out)
       setNote(message)
+      if (over.auto) failedSig.current = sig
       if (out && out.error && out.error.code === 'effects_chain_changed') void read()  // show the chain as it is now
       return { ok: false, reason_code: (out && out.error && out.error.code) || 'effects_unavailable', message }
     }
@@ -147,8 +185,8 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
       return { ok: true, status: 'done', job_id: null, result_id: out.result.result_id }
     }
     settle()
-    frameJob('music', kind === 'preview' ? 'Effects preview' : 'Effects', () => new Promise(resolve => { settleRef.current = resolve })).catch(() => {})
-    setJob({ ...out, kind })
+    if (!over.auto) frameJob('music', kind === 'preview' ? 'Effects preview' : 'Effects', () => new Promise(resolve => { settleRef.current = resolve })).catch(() => {})
+    setJob({ ...out, kind, sig, auto: Boolean(over.auto) })
     return { ok: true, status: out.status, job_id: out.job_id }
   }
   const stop = async () => {
@@ -241,8 +279,9 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
     const w = previewWindow()
     $audioEffectsView.set(track && visible ? { track, chain, row, chains, setting, info, result, running, runKind: job ? job.kind : '', pct: running ? Math.round((job.progress || 0) * 100) : 0, note, playing, kit,
       previewText: range && range.end > range.start ? `IN–OUT · ${clockText(w.start)}–${clockText(w.end)}` : `${clockText(w.start)}–${clockText(w.end)} from the playhead`,
-      automation: { lanes: automation ? automation.length : 0, drawn: lanes.length, seconds: fileSeconds } } : null)
-  }, [viewKey, visible, autoSig, lanes.length, fileSeconds, range ? `${range.start}-${range.end}` : ''])
+      automation: { lanes: automation ? automation.length : 0, drawn: lanes.length, seconds: fileSeconds },
+      live: { hear, heard: Boolean(heard), auto: Boolean(job && job.auto && job.status === 'running') } } : null)
+  }, [viewKey, visible, autoSig, lanes.length, fileSeconds, range ? `${range.start}-${range.end}` : '', hear, heard ? heard.result_id : ''])
   useEffect(() => () => $audioEffectsView.set(null), [])
   return null
 }
@@ -263,7 +302,7 @@ function applyReason(view) {
 function EffectsSection() {
   const view = useValue($audioEffectsView)
   if (!view) return null
-  const { track, chain, row, chains, setting, info, result, running, runKind, pct, note, playing, kit, automation, previewText } = view
+  const { track, chain, row, chains, setting, info, result, running, runKind, pct, note, playing, kit, automation, previewText, live } = view
   const lanesShown = useValue($automationUi).shown
   const file = fileName(track)
   const readiness = info && info.readiness
@@ -294,6 +333,12 @@ function EffectsSection() {
         onClick: () => setAutomationUi({ shown: !lanesShown, armed: null }), 'data-testid': 'aud-fx-automate', children: lanesShown ? 'Hide lanes' : 'Show lanes' }, 'a'),
       jsx('span', { className: 'aei-fx-meta', 'data-testid': 'aud-fx-lanes', children: automation.lanes ? `${automation.lanes} lane${automation.lanes === 1 ? '' : 's'}${automation.drawn > automation.lanes ? ` · ${automation.drawn - automation.lanes} for stages that moved` : ''}` : 'None' }, 'n')
     ], 'automate', 'aud-fx-automate-row'),
+    // What the timeline's Play hears: the effects (the latest render, made again by itself after each edit) or the song.
+    prow('Hear', [
+      jsx(FwSeg, { label: 'Hear on the timeline', testid: 'aud-fx-hear', value: live.hear, onChange: id => $hear.set(id), options: [{ id: 'effects', label: 'Effects' }, { id: 'original', label: 'Original' }] }, 's'),
+      jsx('span', { className: 'aei-fx-meta', role: 'status', 'data-testid': 'aud-fx-hear-state', children: live.hear !== 'effects' ? 'The song as it is'
+        : live.auto ? `Rendering · ${pct} %` : result ? 'Up to date' : live.heard ? 'The last render' : 'No render' }, 't')
+    ], 'hear', 'aud-fx-hear-row'),
     jsx(ChainBuilder, { onSaved: name => kit.chainSaved(name) }, 'builder'),
     // The full name, what it does and its stages stay visible (no tooltip carries them).
     row ? jsx('p', { className: 'aei-fx-about', 'data-testid': 'aud-fx-about', children: [row.name, row.description, row.stages.join(' → ')].filter(Boolean).join(' · ') }, 'about') : null,

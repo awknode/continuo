@@ -16,6 +16,7 @@ import { musicLengthBounds, musicSelectionOptions, musicTransportSelectionSnapsh
 import { MusicOverview, MusicWaveform } from "../waveform/draw-music-envelope.js";
 import { musicShortcut, musicShortcutStep } from "../transport/music-shortcuts.js";
 import { musicMarkerKey } from "../markers/music-marker-keys.js";
+import { musicAudio } from "../transport/music-audio-el.js";
 import { musicSelectionMutation } from "../transport/music-transport-transition.js";
 import { Button, CopyButton, EmptyState, Input } from "@hermes/plugin-sdk";
 import React from "react";
@@ -64,6 +65,8 @@ function MusicTimeline({
   const [followSuspended, setFollowSuspended] = useState(false)
   const [loopSelection, setLoopSelection] = useState(false)
   const audioRef = useRef(null)
+  // Effects follows this element's clock to play its render in time (audio/audio-effects-live.js).
+  useEffect(() => { const el = audioRef.current; musicAudio.current = el; return () => { if (musicAudio.current === el) musicAudio.current = null } })
   const transportRef = useRef(transport)
   const duration = musicEvidenceDuration(analysis)
   // L5-02: in the pro surface IN -> OUT is any range of the song (to loop, to mark);
