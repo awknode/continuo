@@ -283,6 +283,8 @@ const FW_CSS = FW_SPIN_CSS + FW_FORMAT_CSS + HERMES_MARK_CSS /* w33-design GEM-2
 .fw .fw-input:focus,.fw .fw-input:focus-visible{outline:none;border-color:color-mix(in srgb,var(--ui-base) 46%,transparent)}
 .fw-select{appearance:none;-webkit-appearance:none;padding-right:28px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23b5b5ba' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center}
 .fw-select option{background:var(--fw-s3);color:var(--fw-t1)}
+/* The host keeps color-scheme: light on :root in dark mode too, so the native option list drew light (white text on white). */
+:root.dark select,.dark select{color-scheme:dark}
 .fw-num{display:inline-flex;align-items:stretch;flex:none;width:96px;height:var(--fw-ctl-h);border-radius:var(--fw-r1);border:1px solid var(--fw-line-2);background:var(--fw-s0);overflow:hidden;box-shadow:var(--dt-input-inset,none)}
 .fw-num:focus-within{outline:2px solid var(--fw-accent-ring);outline-offset:0}
 .fw-num input{flex:1 1 auto;width:100%;min-width:0;height:auto;margin:0;border:0;border-radius:0;background:transparent;color:var(--fw-t1);padding:0 6px;font:inherit;font-size:var(--fw-fs,.75rem);text-align:right;font-variant-numeric:tabular-nums;outline:none;box-shadow:none}
