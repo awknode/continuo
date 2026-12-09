@@ -77,6 +77,7 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
   const body = { ...base, ...(chain ? { chain } : {}), loudness: setting.loudness, ...(setting.loudness === 'target' ? { target_lufs: setting.target } : {}) }
   const chains = (info && info.chains) || []
   const row = chains.find(c => c.name === chain) || null
+  const savedRef = useRef(() => {})
   // Automation lanes of this song and chain: sent with the read (the kept render of this drawing) and with Apply.
   const lanes = useLanes(track && chain ? laneKey(project, track, chain) : null)
   const automation = lanesForEngine(lanes, row ? row.stages : null)
@@ -101,8 +102,9 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
   useEffect(() => { settle(); setResult(null); setPreview(null); setJob(null); setNote(''); stopSound(); if (track && visible) void read() }, [track, chain, setting.loudness, setting.target, visible && 'v', reread, autoSig])
   // The lanes on the timeline edit this song and chain.
   useEffect(() => {
-    $automation.set(track && chain && row && visible && fileSeconds > 0 ? { key: laneKey(project, track, chain), chain, revision: row.revision, seconds: fileSeconds, beats: beats || [], beatsPerBar, playheadRef } : null)
-  }, [track, chain, row ? row.revision : '', visible, fileSeconds, beats ? beats.length : 0, project ? project.project_id : '', beatsPerBar])
+    $automation.set(track && chain && row && visible && fileSeconds > 0 ? { key: laneKey(project, track, chain), chain, revision: row.revision, seconds: fileSeconds, beats: beats || [], beatsPerBar, playheadRef,
+      project, track, names: chains.map(c => c.name), saved: name => savedRef.current(name) } : null)
+  }, [track, chain, row ? row.revision : '', visible, fileSeconds, beats ? beats.length : 0, project ? project.project_id : '', beatsPerBar, chains.map(c => c.name).join('|')])
   useEffect(() => () => $automation.set(null), [])
   useEffect(() => () => { stopSound(); settle() }, [])
   useEffect(() => { if (!visible) stopSound() }, [visible])
@@ -223,6 +225,7 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
     result_id: result ? result.result_id : null, measured: result ? result.measured : null, ready: readiness ? readiness.ready : null, state: readiness ? readiness.state : null }
   // A chain the builder just saved is chosen even before the list is read again (the read follows the choice).
   const chainSaved = name => { if (job && job.status === 'running') return; setChainState(name); setReread(n => n + 1) }
+  savedRef.current = chainSaved  // the rack saves a chain from the timeline; Effects then reads the chains again
   const kit = { apply, stop, play: () => play('result'), playSource: () => play('source'), preview: previewRun, toMedia, setChain, setLoudness, chainSaved, state }
   if (api) api.current = kit
   const kitRef = useRef(kit)

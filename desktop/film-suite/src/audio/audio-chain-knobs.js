@@ -28,6 +28,11 @@ function knobSpec(stage, baseName) {
   return stage.kind === 'builtin' ? { builtin: stage.name } : { plugin: stage.name }
 }
 
+/** Drops the kept answers for a chain's stages (after it is saved, its knobs rest elsewhere). */
+function forgetKnobs(chain) {
+  for (const key of [...knobCache.keys()]) { try { if (JSON.parse(key).chain === chain) knobCache.delete(key) } catch { /* not a chain stage */ } }
+}
+
 function trimNumber(value) {
   const abs = Math.abs(value)
   return abs >= 1000 ? value.toFixed(0) : abs >= 100 ? value.toFixed(1) : abs >= 10 ? value.toFixed(2) : value.toFixed(3)
@@ -112,4 +117,4 @@ const CHAIN_KNOBS_CSS = `
 .aei-cb-ktext{font-variant-numeric:tabular-nums;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--fw-t2,inherit)}
 `
 
-export { CHAIN_KNOBS_CSS, StageKnobs, knobSpec, knobText, matchKnobs, readKnobs }
+export { CHAIN_KNOBS_CSS, StageKnobs, forgetKnobs, knobSpec, knobText, matchKnobs, readKnobs }

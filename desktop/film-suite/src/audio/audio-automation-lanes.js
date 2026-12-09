@@ -8,6 +8,7 @@ import { useEffect, useState } from "../shared/util/react.js";
 import { $automation, $automationUi, AUTOMATION_CURVE_CSS, AutomationCurve, editLanes, laneColor, laneId, setAutomationUi, snapChoices, snapGrid, useLanes } from "./audio-automation.js";
 import { readKnobs } from "./audio-chain-knobs.js";
 import { copyRange, fillPattern, pasteAt, removeRange } from "./audio-automation-edit.js";
+import { AUTOMATION_RACK_CSS, AutomationRack, RACK_H, laneFor } from "./audio-automation-rack.js";
 import { jsx, jsxs } from "react/jsx-runtime";
 
 const HEAD_ROW_H = 30, SUB_ROW_H = 28, LANE_ROW_H = 44
@@ -24,17 +25,17 @@ function useAutomationHeight() {
   const ctx = useValue($automation), ui = useValue($automationUi)
   const lanes = useLanes(ctx && ui.shown ? ctx.key : null)
   const sub = Boolean(lanes.find(l => laneId(l) === ui.armed) || (ui.sel && lanes.some(l => laneId(l) === ui.sel.lane)))
-  return ctx && ui.shown ? HEAD_ROW_H + (sub ? SUB_ROW_H : 0) + lanes.length * LANE_ROW_H : 0
+  return ctx && ui.shown ? HEAD_ROW_H + (ui.rack ? RACK_H : 0) + (sub ? SUB_ROW_H : 0) + lanes.length * LANE_ROW_H : 0
 }
 
-/** The stages of the chosen chain ({ index, name, bypass }), read once per chain revision. */
-function useStages(ctx) {
+/** The chosen chain ({ stages: [{ index, name, kind, bypass, stage_mix }], example }), read once per chain revision. */
+function useChain(ctx) {
   const [stages, setStages] = useState(null)
   useEffect(() => {
     if (!ctx || !ctx.chain) { setStages(null); return undefined }
     let live = true
     void rest('/audio/effects/chain', { method: 'POST', body: { name: ctx.chain }, timeoutMs: 30_000 }).catch(() => null)
-      .then(out => { if (live) setStages(out && out.ok ? out.chain.stages : []) })
+      .then(out => { if (live) setStages(out && out.ok ? out.chain : { stages: [] }) })
     return () => { live = false }
   }, [ctx && ctx.chain, ctx && ctx.revision])
   return stages
@@ -59,9 +60,7 @@ function AddLane({ ctx, lanes, stages }) {
   const add = () => {
     const st = usable.find(s => String(s.index) === pick)
     if (!chosen || !st) return
-    const knob = { param: chosen.param, label: chosen.label, ...(chosen.table ? { table: chosen.table } : {}), ...(chosen.steps ? { steps: chosen.steps } : {}),
-      ...(chosen.range ? { range: chosen.range, scale: chosen.scale } : {}) }
-    editLanes(ctx.key, [...lanes, { stage: st.index, stageName: st.name, param: chosen.param, label: chosen.label, knob, points: [[0, chosen.position]] }], `Add ${chosen.label}`)
+    editLanes(ctx.key, [...lanes, laneFor(st, chosen)], `Add ${chosen.label}`)
     setAutomationUi({ armed: `${st.index}:${chosen.param}` })
   }
   const why = !usable.length ? 'Add lane · no effect to automate' : !knobs ? 'Add lane · reading the knobs' : !chosen ? 'Add lane · every knob of this effect has a lane' : ''
@@ -156,7 +155,8 @@ function useLaneKeys(tools, on) {
 function AutomationLanes({ viewStart = 0, viewEnd = 0 }) {
   const ctx = useValue($automation), ui = useValue($automationUi)
   const lanes = useLanes(ctx && ui.shown ? ctx.key : null)
-  const stages = useStages(ui.shown ? ctx : null)
+  const info = useChain(ui.shown ? ctx : null)
+  const stages = info ? info.stages : null
   const tools = useLaneTools(ctx, lanes, ui)
   useLaneKeys(tools, Boolean(ctx && ui.shown && (tools.sel || ui.clip)))
   if (!ctx || !ui.shown) return null
@@ -178,9 +178,12 @@ function AutomationLanes({ viewStart = 0, viewEnd = 0 }) {
         seg('fxa-tool', ui.tool, [{ id: 'point', label: 'Points', title: 'Click adds a point, drag moves it · Ctrl+drag chooses a stretch' },
           { id: 'select', label: 'Select', title: 'Drag a box: the stretch to copy, repeat, remove or fill' }, { id: 'draw', label: 'Draw', title: 'Paint the curve' }], id => setAutomationUi({ tool: id })),
         seg('fxa-snap', snap, choices.map(c => ({ ...c, title: c.id === 'off' ? 'No snap' : `Snap to ${c.label}` })), id => setAutomationUi({ snap: id })),
+        tip(ui.rack ? 'Hide the rack' : 'Show the rack: every effect of the chain with its values, its Mix and a lane button per knob',
+          jsx('button', { type: 'button', className: 'fw-btn fw-btn-ghost fxa-btn', 'data-testid': 'fxa-rack', 'aria-pressed': Boolean(ui.rack), onClick: () => setAutomationUi({ rack: !ui.rack }), children: 'Rack' })),
         jsx('span', { className: 'fxa-hint', children: lanes.length ? 'Click a lane name to edit it on the waveform · drag a round middle handle to bend · right-click a point removes it, the curve changes its shape · Shift: no snap' : `Knobs of ${ctx.chain} that move over the song` }, 'h')
       ] }, 'bar')
     ] }, 'head'),
+    ui.rack ? jsx(AutomationRack, { ctx: { ...ctx, example: Boolean(info && info.example) }, stages }, 'rack') : null,
     // The second line: the edited lane's range, and what can be done with the chosen stretch.
     armedLane || tools.sel ? jsxs('div', { className: 'mpro-trk fxa-row is-sub', 'data-testid': 'fxa-sub', children: [
       jsx('div', { className: 'mpro-hd', 'aria-hidden': 'true' }, 'hd'),
@@ -248,7 +251,7 @@ function AutomationOverlay({ viewStart = 0, viewEnd = 0 }) {
   ] })
 }
 
-const AUTOMATION_LANES_CSS = AUTOMATION_CURVE_CSS + `
+const AUTOMATION_LANES_CSS = AUTOMATION_CURVE_CSS + AUTOMATION_RACK_CSS + `
 .fxa-group{display:block}
 .fxa-row{height:${LANE_ROW_H}px;border-bottom:1px solid var(--fw-line);background:var(--ui-bg-editor,var(--ui-bg-chrome))}
 .fxa-done{margin-left:4px;padding:0 6px;height:18px;border:1px solid color-mix(in srgb,var(--fxa-c,#fff) 50%,transparent);border-radius:4px;background:transparent;color:inherit;font:inherit;font-size:.6875rem;cursor:pointer}

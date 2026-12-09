@@ -377,6 +377,34 @@ module.exports = PL => async () => {
       PL.step(rep.length === 8 && rep[1][0] === 15 && pasted.length === 9 && pasted[0][1] === 0.2 && removed.length === 0 && back.length === 9,
         `AE automation: Ctrl+B repeats after itself, Ctrl+C / Ctrl+V lay it at the playhead, Delete removes the stretch, Undo brings it back ${JSON.stringify({ rep: rep.length, pasted: pasted.length, removed: removed.length, back: back.length })}`)
       await PL.shot('audio-automation-tools-1600')
+      // The rack: a card per stage (built-in or VST3), its values, a lane button per knob, Save into the chain.
+      await page.keyboard.press('Escape')
+      await page.click(G + '[data-testid="fxa-rack"]')
+      const RK = G + '[data-testid="fxr-row"] '
+      await until(c => document.querySelectorAll(c + '[data-testid="fxr-knob"]').length >= 3, RK)
+      const rk1 = await page.evaluate(c => ({ cards: document.querySelectorAll(c + '[data-testid="fxr-card"]').length, kind: (document.querySelector(c + '[data-testid="fxr-kind"]') || {}).textContent,
+        knobs: [...document.querySelectorAll(c + '[data-testid="fxr-knob"]')].map(k => `${k.dataset.param}=${k.querySelector('[data-testid="fxr-value"]').textContent}:${k.querySelector('[data-testid="fxr-lane"]').getAttribute('aria-pressed')}`) }), RK)
+      PL.step(rk1.cards === 1 && rk1.kind === 'VST3' && rk1.knobs.join(' ') === 'stage_mix=100%:false drive=60%:true mode=Clean:false',
+        `AE rack: a card per stage says VST3 or Built-in and shows Mix and the knobs with their values; Drive's lane button is lit ${JSON.stringify(rk1)}`)
+      const lanesBefore = await page.evaluate(c => document.querySelectorAll(c + '[data-testid="fxa-lane"]').length, G)
+      await page.click(RK + '[data-testid="fxr-knob"][data-param="mode"] [data-testid="fxr-lane"]')
+      await until((c, n) => document.querySelectorAll(c + '[data-testid="fxa-lane"]').length === n + 1, G, 5000)
+      const rk2 = await page.evaluate(c => ({ chip: (document.querySelector(c + '[data-testid="fxa-over-chip"]') || {}).textContent || '', lit: document.querySelector(c + '[data-testid="fxr-knob"][data-param="mode"] [data-testid="fxr-lane"]').getAttribute('aria-pressed') }), SH)
+      PL.step(rk2.lit === 'true' && /Mode/.test(rk2.chip), `AE rack: a knob's lane button makes its lane and opens it on the waveform ${JSON.stringify({ lanesBefore, ...rk2 })}`)
+      await page.keyboard.press('Escape')
+      await page.locator(RK + '[data-testid="fxr-knob"][data-param="mode"] input[type=range]').fill('0.5')
+      await until(c => /1 moved/.test((document.querySelector(c + '[data-testid="fxr-moved"]') || {}).textContent || ''), RK)
+      const rk3 = await page.evaluate(c => document.querySelector(c + '[data-testid="fxr-knob"][data-param="mode"] [data-testid="fxr-value"]').textContent, RK)
+      const savesBefore = await page.evaluate(() => window.__fx.calls.filter(c => c.url === '/audio/effects/chain/save').length)
+      await page.click(RK + '[data-testid="fxr-save"]')
+      await until(n => window.__fx.calls.filter(c => c.url === '/audio/effects/chain/save').length > n, savesBefore)
+      const sv2 = await last('/audio/effects/chain/save')
+      await until(c => !document.querySelector(c + '[data-testid="fxr-save"]'), RK)
+      PL.step(rk3 === 'Warm' && sv2 && sv2.body.replace === true && sv2.body.base && sv2.body.base.name === sv2.body.name && JSON.stringify(sv2.body.stages) === '[{"keep":0,"knobs":{"mode":0.5}}]',
+        `AE rack: a moved knob shows its value at once and Save writes only it into the chain, keeping the rest ${JSON.stringify({ rk3, body: sv2 && sv2.body })}`)
+      await PL.shot('audio-automation-rack-1600')
+      await page.click(G + '[data-testid="fxa-rack"]')
+      await page.click(G + '[data-testid="fxa-lane"][data-param="mode"] [data-testid="fxa-lane-remove"]')
       await page.keyboard.press('Escape')
       await page.click(G + '[data-testid="fxa-tool"] [data-id="point"]')
       await page.selectOption(SH + '[data-testid="aud-fx-chain"] select', 'warm-master')
