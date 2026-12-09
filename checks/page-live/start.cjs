@@ -74,7 +74,7 @@ module.exports = PL => async () => {
       PL.step(s && s.kicker === 'Film Suite' && s.word === 'Continuo' && s.wordTag === 'H1' && s.kUpper === 'uppercase' && s.wUpper === 'uppercase' && s.kAbove && s.axis <= 1.5 && s.wPx >= 4 * s.kPx && s.kSpacing >= 0.25 && JSON.stringify(s.h1) === '["Continuo"]',
         `${at} ${W} ${mode}: lockup A: FILM SUITE (${s && s.kPx} px, spacing ${s && s.kSpacing.toFixed(2)} em) above CONTINUO (${s && s.wPx} px, the only heading), centred on one axis (${s && s.axis.toFixed(1)} px)`)
       // Lane w46-eg G-b (FRM-048): one quiet gear, names Continuo settings.
-      // Design change (not a weakened check): lane 1.2.6 (FRM-050, issue #18, approved 9 Dec) moves the gear from the
+      // Design change (not a weakened check): lane 1.2.6 (FRM-050, issue #18, approved by the artist) moves the gear from the
       // screen's top right corner (under Hermes' self-drawn window buttons in its new look) to the LAST button of the
       // actions row, after New project… and Open folder…; was "top right (<= 24 px from the corner), outside New/Open".
       // Everything else is kept: Hermes' ghost Button, its radius, >= 24 px, the glyph, >= 3:1; now also: 28 px as

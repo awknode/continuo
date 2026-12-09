@@ -1,12 +1,12 @@
 {
   "schema": "studio.source-baseline/1",
-  "captured_at": "2026-12-08",
+  "captured_at": "2026-12-09",
   "installed_plugin_id": "film-suite",
   "sources": {
     "desktop": {
       "repository_path": "desktop/film-suite/plugin.js",
       "live_path_relative_to_hermes_home": "desktop-plugins/film-suite/plugin.js",
-      "sha256": "3cfbc5677fb7e66be2793bd90d0797ffc72503c99d00d7d6e87c3e46aca839fb"
+      "sha256": "b8d30c0cec372f2b81aaef21df3eaa67514e8525980e88bb43478fe2b91a0aed"
     },
     "backend_api": {
       "repository_path": "backend/film-suite/dashboard/plugin_api.py",
