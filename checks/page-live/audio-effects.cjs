@@ -18,9 +18,9 @@ module.exports = PL => async () => {
       ...(S.saved || []).map(c => ({ name: c.name, description: '', stages: c.stages.map(st => st.plugin || st.builtin || 'kept'), defaults: { target_lufs: null }, revision: 'r1-' + 'e'.repeat(32), runnable: true, reason: null })),
       { name: 'plugin-example', description: 'Template.', stages: ['YourSaturator'], defaults: { target_lufs: -16 }, revision: rev('plugin-example', 1), runnable: false, reason: "YourSaturator: plugin 'YourSaturator' is not installed in a VST3 folder" }]
     const readiness = () => S.ready ? { ready: true, state: 'ready', reason: null } : { ready: false, state: 'pack_missing', reason: 'The VST chain node pack is not installed on the engine' }
-    const key = b => `${b.chain}|${b.loudness}|${b.target_lufs ?? ''}`
+    const key = b => `${b.chain}|${b.loudness}|${b.target_lufs ?? ''}|${b.preview ? JSON.stringify(b.preview) : ''}`
     const result = b => ({ result_id: (b.chain === 'big-room' ? 'b' : 'a').repeat(64), chain: b.chain, revision: chains().find(c => c.name === b.chain).revision,
-      settings: { loudness: b.loudness, target_lufs: b.target_lufs ?? null, ceiling_dbtp: -1 },
+      settings: { loudness: b.loudness, target_lufs: b.target_lufs ?? null, ceiling_dbtp: -1, ...(b.preview ? { preview: b.preview } : {}) },
       measured: { lufs: b.loudness === 'off' ? -19.4 : (b.target_lufs ?? chains().find(c => c.name === b.chain).defaults.target_lufs), true_peak_dbtp: -1.2, channels: 2, seconds: 30, longer_by_seconds: b.chain === 'big-room' ? 2.4 : 0, loudness_status: b.loudness === 'off' ? 'off' : 'target_met', ceiling_held: true } })
     const base = window.fakeRest
     window.fakeRest = async (url, opts = {}) => {
@@ -247,51 +247,84 @@ module.exports = PL => async () => {
       await page.click(CB + '[data-testid="aud-cb-cancel"]')
       await until(c => !document.querySelector(c.trim()), CB)
 
-      // Automation: a lane per knob of the chosen chain; click adds a snapped point, drag moves it, a double-click on a
-      // segment changes its curve, right-click removes a point; Apply sends the lanes with the chain.
-      const FA = '[data-testid="fxa"] '
-      await page.click(SH + '[data-testid="aud-fx-automate"]')
-      await until(c => { const s = document.querySelector(c + 'select[aria-label="Knob"]'); return s && s.options.length > 1 }, FA)
-      await page.selectOption(FA + 'select[aria-label="Knob"]', 'drive')
-      await page.click(FA + '[data-testid="fxa-add"]')
-      await until(c => document.querySelectorAll(c + '[data-testid="fxa-lane"]').length === 1, FA)
-      const box = await page.locator(FA + '[data-testid="fxa-area"]').boundingBox()
-      await page.mouse.click(box.x + box.width * 0.5 + 3, box.y + box.height * 0.25)       // 15.1 s -> snaps to 15 s, 75 %
-      await until(c => document.querySelectorAll(c + '[data-testid="fxa-point"]').length === 2, FA)
+      // Automation on the timeline: an Automation row under the waveform (effect + knob + "+ Lane", Points / Draw, snap)
+      // and one row per lane, coloured by its effect; the new lane is armed, so it is edited over the waveform too.
+      // Click adds a snapped point, drag moves it, right-click on the curve changes its shape, right-click on a point
+      // removes it; every gesture is one step of the page's Undo; Draw keeps only the points the stroke needs; Esc disarms.
+      const G = SH + '[data-testid="fxa-group"] '
+      await until(c => { const s = document.querySelector(c + '[data-testid="fxa-knob"]'); return s && s.options.length > 1 }, G)
+      await page.selectOption(G + '[data-testid="fxa-knob"]', 'drive')
+      await page.click(G + '[data-testid="fxa-add"]')
+      await until(c => document.querySelectorAll(c + '[data-testid="fxa-lane"]').length === 1, G)
       const lane = () => page.evaluate(() => { const k = Object.keys(window.__storage || {}).find(x => /fxAutomation/.test(x)); const all = k ? window.__storage[k] : null
         const row = all && Object.values(typeof all === 'string' ? JSON.parse(all) : all)[0]; return row ? row.lanes[0].points : null })
+      const armed = await page.evaluate(s => ({ head: (document.querySelector(s + '[data-testid="fxa-lane-head"]') || {}).getAttribute?.('aria-pressed'),
+        chip: ((document.querySelector(s + '[data-testid="fxa-over-chip"]') || {}).textContent || ''), color: getComputedStyle(document.querySelector(s + '[data-testid="fxa-lane"]')).getPropertyValue('--fxa-c').trim() }), SH)
+      const LA = G + '[data-testid="fxa-lane"] [data-testid="fxa-area"]'
+      const box = await page.locator(LA).boundingBox()
+      await page.mouse.move(box.x + box.width * 0.5 + 3, box.y + box.height * 0.25)
+      await page.mouse.down(); await page.mouse.up()                                   // 15.1 s -> snaps to 15 s, 75 %
+      await until(() => document.querySelectorAll('[data-testid="fxa-lane"] [data-testid="fxa-point"]').length === 2)
       const p1 = await lane()
-      const v1 = await page.evaluate(c => document.querySelector(c + '[data-testid="fxa-lane-value"]').textContent, FA)
-      // Drag the new point to 20 s (snapped), 50 %.
-      const pt = await page.locator(FA + '[data-testid="fxa-point"]').nth(1).boundingBox()
+      const v1 = await page.evaluate(c => (document.querySelector(c + '[data-testid="fxa-lane-value"]') || {}).textContent || '', G)
+      const pt = await page.locator(G + '[data-testid="fxa-lane"] [data-testid="fxa-point"]').nth(1).boundingBox()
       await page.mouse.move(pt.x + pt.width / 2, pt.y + pt.height / 2)
       await page.mouse.down()
       await page.mouse.move(box.x + box.width * (20 / 30) - 2, box.y + box.height * 0.5, { steps: 4 })
       await page.mouse.up()
       const p2 = await lane()
-      // A right-click on the curve before it: smooth.
       await page.mouse.click(box.x + box.width * 0.3, box.y + box.height * 0.9, { button: 'right' })
       const p3 = await lane()
-      PL.step(JSON.stringify(p1) === '[[0,0.6],[15,0.75]]' && /^75% · 0:15\.0$/.test(v1) && JSON.stringify(p2) === '[[0,0.6],[20,0.5]]' && JSON.stringify(p3) === '[[0,0.6],[20,0.5,"smooth"]]',
-        `AE automation: a lane starts at the knob's own setting; click adds a point snapped to 1 s with the plugin's own text, drag moves it, right-click on the curve makes it smooth ${JSON.stringify({ p1, v1, p2, p3 })}`)
+      PL.step(armed.head === 'true' && /Ember · Drive/.test(armed.chip) && armed.color !== ''
+        && JSON.stringify(p1) === '[[0,0.6],[15,0.75]]' && /^75% · 0:15\.0$/.test(v1) && JSON.stringify(p2) === '[[0,0.6],[20,0.5]]' && JSON.stringify(p3) === '[[0,0.6],[20,0.5,"smooth"]]',
+        `AE automation: a lane row under the waveform in its effect's colour, armed on the waveform; click adds a snapped point with the plugin's own text, drag moves it, right-click on the curve makes it smooth ${JSON.stringify({ armed, p1, v1, p2, p3 })}`)
+      // Undo / Redo of the page take lane edits one gesture at a time.
+      await page.click(SH + '[data-testid="aud-undo-b"]')
+      const u1 = await lane()
+      await page.click(SH + '[data-testid="aud-redo-b"]')
+      const r1 = await lane()
+      PL.step(JSON.stringify(u1) === '[[0,0.6],[20,0.5]]' && JSON.stringify(r1) === '[[0,0.6],[20,0.5,"smooth"]]',
+        `AE automation: Undo takes back the last lane gesture and Redo makes it again ${JSON.stringify({ u1, r1 })}`)
+      // Over the waveform: the armed lane is edited on top of the sound (a click there adds a point, not a selection).
+      const OA = SH + '[data-testid="fxa-over-area"]'
+      const ov = await page.locator(OA).boundingBox()
+      await page.mouse.click(ov.x + ov.width * 0.8, ov.y + ov.height * 0.1)
+      await until(() => { const k = Object.keys(window.__storage || {}).find(x => /fxAutomation/.test(x)); const v = k && window.__storage[k]; const all = typeof v === 'string' ? JSON.parse(v) : v
+        const row = all && Object.values(all)[0]; return row && row.lanes[0].points.length === 3 })
+      const p4 = await lane()
       await PL.shot('audio-automation-1600')
-      // Right-click removes a point (never the last one).
-      await page.click(FA + '[data-testid="fxa-point"] >> nth=1', { button: 'right' })
-      await until(c => document.querySelectorAll(c + '[data-testid="fxa-point"]').length === 1, FA)
-      await page.mouse.click(box.x + box.width * 0.5, box.y + box.height * 0.5)
-      await until(c => document.querySelectorAll(c + '[data-testid="fxa-point"]').length === 2, FA)
-      await page.click(FA + '[data-testid="fxa-done"]')
-      await until(c => !document.querySelector(c.trim()), FA)
+      // Draw: a straight stroke from 2 s to 8 s keeps only its two ends.
+      await page.click(G + '[data-testid="fxa-tool"] [data-id="draw"]')
+      await page.mouse.move(box.x + box.width * (2 / 30), box.y + box.height * 0.8)
+      await page.mouse.down()
+      for (let i = 1; i <= 30; i++) await page.mouse.move(box.x + box.width * ((2 + 6 * i / 30) / 30), box.y + box.height * (0.8 - 0.6 * i / 30))
+      await page.mouse.up()
+      const p5 = await lane()
+      await page.click(G + '[data-testid="fxa-tool"] [data-id="point"]')
+      await page.keyboard.press('Escape')
+      const disarmed = await page.evaluate(s => !document.querySelector(s + '[data-testid="fxa-over-area"]') && Boolean(document.querySelector(s + '[data-testid="fxa-over-curve"]')), SH)
+      const drawn = p5 ? p5.filter(p => p[0] >= 1.9 && p[0] <= 8.1) : []
+      PL.step(JSON.stringify(p4) === '[[0,0.6],[20,0.5,"smooth"],[24,0.9]]' && drawn.length === 2 && p5.length === 5 && disarmed,
+        `AE automation: a click over the waveform adds to the armed lane; a drawn straight stroke keeps ${drawn.length} points; Esc ends editing on the waveform ${JSON.stringify({ p4, p5 })}`)
+      // Apply and the read of the kept render send the lanes; the inspector counts them.
       await until(s => /1 lane/.test((document.querySelector(s + '[data-testid="aud-fx-lanes"]') || {}).textContent || ''), SH)
       const lanesText = await page.evaluate(s => document.querySelector(s + '[data-testid="aud-fx-lanes"]').textContent, SH)
       const rd = await last('/audio/effects/read')
       await page.click(SH + '[data-testid="aud-fx-apply"]')
-      await until(() => window.__fx.calls.some(c => c.url === '/audio/effects/start' && c.body.automation))
+      await until(() => window.__fx.calls.some(c => c.url === '/audio/effects/start' && c.body.automation && !c.body.preview))
       const st = await last('/audio/effects/start')
-      PL.step(lanesText === '1 lane' && rd && JSON.stringify(rd.body.automation) === JSON.stringify(st.body.automation)
-        && JSON.stringify(st.body.automation) === '[{"stage":0,"param":"drive","points":[[0,0.6],[15,0.5]]}]',
+      PL.step(lanesText === '1 lane' && rd && JSON.stringify(rd.body.automation) === JSON.stringify(st.body.automation) && st.body.automation[0].param === 'drive' && st.body.automation[0].points.length === p5.length,
         `AE automation: the lane count shows in Effects and Apply (and the read of the kept render) send the lanes ${JSON.stringify(st && st.body.automation)}`)
       await state('done')
+      // Preview: without IN-OUT, 15 s from the playhead, rendered alone and played looped; the button then stops it.
+      await page.click(SH + '[data-testid="aud-fx-preview"]')
+      await until(s => (document.querySelector(s + '[data-testid="aud-fx-preview"]') || {}).getAttribute?.('aria-pressed') === 'true', SH)
+      const pv = await page.evaluate(() => window.__fx.calls.filter(c => c.url === '/audio/effects/start' && c.body.preview).slice(-1)[0] || null)
+      const pvNote = await page.evaluate(s => (document.querySelector(s + '[data-testid="aud-fx-note"]') || {}).textContent || '', SH)
+      await page.click(SH + '[data-testid="aud-fx-preview"]')
+      const stopped = await until(s => (document.querySelector(s + '[data-testid="aud-fx-preview"]') || {}).getAttribute?.('aria-pressed') === 'false', SH)
+      PL.step(pv && JSON.stringify(pv.body.preview) === '{"start":0,"end":15}' && pv.body.automation && /^Preview .*looping · loudness off$/.test(pvNote) && stopped,
+        `AE preview: 0:00–0:15 from the playhead with the lanes, looped, then stopped ${JSON.stringify({ preview: pv && pv.body.preview, pvNote })}`)
       await page.selectOption(SH + '[data-testid="aud-fx-chain"] select', 'warm-master')
 
       // A chain edited between the list and Apply: refused, the reason shown, the list read again.

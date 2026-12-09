@@ -379,3 +379,34 @@ def test_automation_needs_a_pack_that_can_move_knobs(env):
     env.engine.health = {"ok": True, "missing": [], "pack_version": "0.2.1"}
     out = env.apply("big-room", automation=LANES)
     assert out["ok"] is False and "0.3" in json.dumps(out) and submits(env.engine) == 0
+
+
+# ---- Preview: only IN -> OUT, with a run-up the result never holds --------------------------------------------------
+def test_a_preview_renders_in_to_out_with_its_run_up_cut_off_and_the_lanes_on_its_own_clock(env):
+    env.engine.health = {"ok": True, "missing": [], "pack_version": "0.4.0"}
+    lane = [{"stage": 0, "param": "wet_level", "points": [[0, 0.0], [2.0, 1.0], [3.5, 0.2, "hold"]]}]
+    done = env.wait(env.apply("big-room", automation=lane, loudness="target", target_lufs=-14, preview={"start": 2.5, "end": 3.5})["data"]["job_id"])
+    result = done["result"]
+    assert abs(result["measured"]["seconds"] - 1.0) < 0.05                        # IN -> OUT only, the run-up is cut
+    assert result["settings"]["preview"] == {"start": 2.5, "end": 3.5} and result["settings"]["loudness"] == "off"
+    sent = json.loads(env.engine.graphs[-1]["2"]["inputs"]["automation"])["lanes"][0]["points"]
+    # The engine's clock starts 2 s before IN (the run-up): 0.5 s into the song the lane is at 0.25, at 2 s it is 1.
+    assert sent[0] == [0.0, 0.25] and sent[1] == [1.5, 1.0] and sent[-1] == [3.0, 0.2]
+    again = env.apply("big-room", automation=lane, preview={"start": 2.5, "end": 3.5})["data"]
+    assert again["stage"] == "stored"
+    full = env.wait(env.apply("big-room", automation=lane)["data"]["job_id"])     # a preview is never the song's render
+    assert full["result"]["result_id"] != result["result_id"] and "preview" not in full["result"]["settings"]
+
+
+@pytest.mark.parametrize("window", [{"start": 3.0, "end": 3.1}, {"start": 3.9, "end": 9.0}, {"start": 5, "end": 6}])
+def test_a_preview_is_a_short_stretch_inside_the_song(env, window):
+    out = env.apply("big-room", preview=window)
+    assert out["ok"] is False and submits(env.engine) == 0
+
+
+def test_lane_position_follows_the_packs_curves(api):
+    fx = api._audio_effects_module
+    pts = [[1.0, 0.0], [3.0, 1.0, "smooth"], [4.0, 0.0, "hold"]]
+    assert fx.lane_position(pts, 0.0) == 0.0 and fx.lane_position(pts, 2.0) == pytest.approx(0.5)
+    assert fx.lane_position(pts, 1.5) == pytest.approx((1 - __import__("math").cos(__import__("math").pi * 0.25)) / 2)
+    assert fx.lane_position(pts, 3.99) == 1.0 and fx.lane_position(pts, 4.0) == 0.0 and fx.lane_position(pts, 9) == 0.0

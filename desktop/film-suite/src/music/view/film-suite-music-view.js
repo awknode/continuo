@@ -36,6 +36,7 @@ import { TRANSPORT_CSS } from "../../timeline/preview/timeline-transport-bar.js"
 import { useValue } from "@hermes/plugin-sdk";
 import { rest } from "../../shared/api/runtime.js";
 import { AudioStemLanes, audioWaveHeight } from "../../audio/audio-stems.js";
+import { AUTOMATION_LANES_CSS, AutomationLanes, AutomationOverlay, useAutomationHeight } from "../../audio/audio-automation-lanes.js";
 import { SMAP_CSS } from "../map/song-map-rows.js";
 import { AUDIO_USE_CSS, AudioUseInCut, songFileOf, useInCutRefusal, useSongFileInCut } from "../../audio/audio-use-in-cut.js";
 import { AUDIO_BOARD2_CSS } from "../../audio/audio-board2.js";
@@ -169,6 +170,7 @@ function FilmSuiteMusicView({ wb, suite }) {
   const savedIsArtist = timingState === 'saved' && savedLayer?.tempo?.grid_source === 'regular_grid'
   const gridLayer = useMemo(() => musicTimingLayer(previewLayer, savedLayer, savedIsArtist), [previewLayer, savedLayer, savedIsArtist])
   const savedBars = useMemo(() => musicLayerTimes(savedLayer?.bars), [savedLayer])
+  const automationH = useAutomationHeight()
   // Effects automation snaps to the song's beats: the artist's saved timing when there is one, else the detected beats.
   const fxBeats = useMemo(() => musicLayerTimes((savedIsArtist && savedLayer?.beats?.length ? savedLayer : musicAnalysis)?.beats), [savedIsArtist, savedLayer, musicAnalysis])
   const draftBody = musicTimingDraft?.draftBody || null
@@ -348,8 +350,10 @@ function FilmSuiteMusicView({ wb, suite }) {
     parts: songPartsNow.parts, partsSource: songPartsNow.source,
     // w6-song: the song map rows under the waveform read/start the map of this file with these roots and lyrics.
     songMap: { approvedRoots, projectId: activeProject?.project_id || null },
-    waveHeight: audioWaveHeight(stemsView && stemsView.stems ? stemsView.stems.length : 0),
-    underWave: stemsView && stemsView.stems && stemsView.stems.length ? v => jsx(AudioStemLanes, v, 'stems') : null
+    // The Effects automation lanes sit under the stems and take their height from the waveform (down to its minimum).
+    waveHeight: Math.max(80, audioWaveHeight(stemsView && stemsView.stems ? stemsView.stems.length : 0) - automationH),
+    underWave: (stemsView && stemsView.stems && stemsView.stems.length) || automationH > 0 ? v => [stemsView && stemsView.stems && stemsView.stems.length ? jsx(AudioStemLanes, v, 'stems') : null, jsx(AutomationLanes, v, 'automation')] : null,
+    overWave: v => jsx(AutomationOverlay, v, 'automation-over')
   }
   // The classic Music tab's ghost + inspector, rendered from the same wb with
   // the same props. Collapsing hides the body (it stays mounted, so the
@@ -404,7 +408,7 @@ function FilmSuiteMusicView({ wb, suite }) {
     onDragOver: event => { if (event.dataTransfer && [...(event.dataTransfer.types || [])].includes(SOUND_DRAG)) { event.preventDefault(); event.dataTransfer.dropEffect = 'copy' } },
     onDrop: event => { const path = droppedSoundPath(event.dataTransfer); if (path) { event.preventDefault(); openPicked(path) } },
     children: [
-    jsx('style', { children: FIM_CSS + FMU_CSS + AUDIO_TOOLROW_CSS + TRANSPORT_CSS + AUDIO_EDIT_HEAD_CSS + AUDIO_STEMS_CSS + AUDIO_EDIT_INSPECTOR_CSS + MTI_CSS + AUDIO_USE_CSS + AUDIO_UNDO_CSS + MPRO_CSS + MLAYER_CSS + MUSIC_MARKER_CSS + INOUT_CSS + SMAP_CSS + AUDIO_BOARD2_CSS }, 'css'),
+    jsx('style', { children: FIM_CSS + FMU_CSS + AUDIO_TOOLROW_CSS + TRANSPORT_CSS + AUDIO_EDIT_HEAD_CSS + AUDIO_STEMS_CSS + AUTOMATION_LANES_CSS + AUDIO_EDIT_INSPECTOR_CSS + MTI_CSS + AUDIO_USE_CSS + AUDIO_UNDO_CSS + MPRO_CSS + MLAYER_CSS + MUSIC_MARKER_CSS + INOUT_CSS + SMAP_CSS + AUDIO_BOARD2_CSS }, 'css'),
     creating ? jsx('div', { className: 'fmu-create', 'data-testid': 'fmu-create', children: jsx(AudioCreate, { visible, project: activeProject || null, lead: modeSeg }) }, 'create') : null,
     jsxs(PanelHeader, { skin: 'music', className: 'fmu-head', 'aria-label': 'Music track', 'data-testid': 'fmu-controls', hidden: creating, children: [
       musicDirtyDecisionDialog,
@@ -438,7 +442,7 @@ function FilmSuiteMusicView({ wb, suite }) {
       }, 'tl'),
       // w3-audio (E15 ⑤ ⑧): stems under the waveform (Separate stems, then one lane per stem with S / M).
       musicTrack ? jsx(AudioStems, { track: musicTrack, approvedRoots, project: activeProject || null, visible: visible && !creating, api: $audioStemsApi }, 'stems') : null,
-      musicTrack ? jsx(AudioEffects, { track: musicTrack, approvedRoots, project: activeProject || null, seconds: songSeconds || 0, beats: fxBeats, visible: visible && !creating, api: $audioEffectsApi }, 'effects') : null,
+      musicTrack ? jsx(AudioEffects, { track: musicTrack, approvedRoots, project: activeProject || null, seconds: songSeconds || 0, beats: fxBeats, range: artistRange, playheadRef: musicPlayheadRef, visible: visible && !creating, api: $audioEffectsApi }, 'effects') : null,
       state === 'none'
         // AUD-055: the empty surface takes a dropped song; no system file picker on the page.
         ? jsx(EmptySurface, { skin: 'music', className: 'fmu-empty', 'data-testid': 'fmu-empty' }, 'empty')

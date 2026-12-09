@@ -169,6 +169,47 @@ def automation_facts(doc: Mapping[str, Any] | None) -> dict[str, Any] | None:
     return {"lanes": len(doc["lanes"]), "digest": hashlib.sha256(blob.encode("utf-8")).hexdigest()}
 
 
+# Preview: only IN -> OUT of the song, with a short run-up before IN so reverb and delay tails are already sounding,
+# which is cut off the result. Loudness is off for a preview: a short piece matched to a target would not sound as the
+# whole song does.
+PREVIEW_MAX_SECONDS = 60.0
+PREVIEW_RUN_UP = 2.0
+
+
+def lane_position(points: list[list[Any]], t: float) -> float:
+    """A lane's knob position at time t, as the pack computes it (linear, smooth = raised cosine, hold)."""
+    import math
+    if t <= points[0][0]:
+        return float(points[0][1])
+    for i in range(1, len(points)):
+        t1, x1 = points[i][0], points[i][1]
+        if t < t1:
+            t0, x0 = points[i - 1][0], points[i - 1][1]
+            shape = points[i][2] if len(points[i]) > 2 else "linear"
+            f = (t - t0) / (t1 - t0) if t1 > t0 else 1.0
+            f = (1 - math.cos(math.pi * f)) / 2 if shape == "smooth" else (0.0 if shape == "hold" else f)
+            return float(x0 + (x1 - x0) * f)
+    return float(points[-1][1])
+
+
+def automation_window(doc: Mapping[str, Any] | None, start: float, seconds: float) -> dict[str, Any] | None:
+    """The lanes as they sound from `start` for `seconds`, on a clock that starts at 0 there: the knob position at the
+    window's start, the points inside it, and the position at its end (so the window plays exactly as the song does)."""
+    if not doc:
+        return None
+    end = start + seconds
+    lanes = []
+    for lane in doc["lanes"]:
+        pts = lane["points"]
+        rows = [[0.0, round(lane_position(pts, start), 4)]]
+        for p in pts:
+            if start < p[0] < end:
+                rows.append([round(p[0] - start, 3), p[1], *p[2:]])
+        rows.append([round(seconds, 3), round(lane_position(pts, end), 4)])
+        lanes.append({"stage": lane["stage"], "param": lane["param"], "points": rows})
+    return {"lanes": lanes}
+
+
 def pack_can_automate(pack_health: Mapping[str, Any] | None) -> bool:
     version = str((pack_health or {}).get("pack_version") or "")
     try:
@@ -403,7 +444,7 @@ def _engine_error(done: Mapping[str, Any]) -> str:
 def run(*, source: Path, source_info: Mapping[str, Any], source_digest: str, chain: str, revision: str, effective: Mapping[str, Any], comfy: Any, out_dir: Path,
         ffmpeg: str | os.PathLike[str], on_progress: Callable[[float, str], None] = lambda _f, _s: None,
         should_stop: Callable[[], bool] = lambda: False, clock: Callable[[], float] = time.monotonic,
-        sleep: Callable[[float], None] = time.sleep, automation: Mapping[str, Any] | None = None) -> dict[str, Any]:
+        sleep: Callable[[float], None] = time.sleep, automation: Mapping[str, Any] | None = None, trim_head: float = 0.0) -> dict[str, Any]:
     """One chain on one file, blocking. Returns the kept result; on stop or error nothing is kept."""
     started = clock()
     entry, _graph = load_apply()
@@ -440,6 +481,13 @@ def run(*, source: Path, source_info: Mapping[str, Any], source_digest: str, cha
     try:
         result_file = staging / "result.flac"
         result_file.write_bytes(comfy.view(files[0]))
+        if trim_head > 0:  # a preview's run-up is cut off: the result starts at IN
+            cut = staging / "cut.flac"
+            done_cut = subprocess.run([str(ffmpeg), "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{trim_head:.3f}", "-i", str(result_file), "-c:a", "flac", str(cut)],
+                                      capture_output=True, text=True, timeout=300, check=False, env=child_env())
+            if done_cut.returncode != 0:
+                raise EffectsError("effects_measure_failed", "The preview could not be cut to IN")
+            os.replace(cut, result_file)
         measured = measure(result_file, source_info, effective, ffmpeg)
         digest = hashlib.sha256(result_file.read_bytes()).hexdigest()
         result = {"schema": SCHEMA, "result_id": out_dir.name, "source_sha256": source_digest, "chain": chain, "revision": revision,
@@ -472,4 +520,13 @@ def stored(out_dir: Path) -> dict[str, Any] | None:
 
 __all__ = ["CHAIN_NAME", "EffectsError", "LOUDNESS_MODES", "SCHEMA", "chain_rows", "check_chain_name", "check_source", "compile_graph",
            "load_apply", "loudness_of", "manifest", "measure", "probe", "readiness", "render_key", "run", "settings", "stored",
-           "automation_doc", "automation_facts", "pack_can_automate"]
+           "automation_doc", "automation_facts", "automation_window", "lane_position", "pack_can_automate", "cut_source"]
+
+
+def cut_source(source: Path, start: float, seconds: float, out: Path, ffmpeg: str | os.PathLike[str]) -> Path:
+    """`seconds` of the source from `start`, as 24-bit WAV (a preview's input)."""
+    done = subprocess.run([str(ffmpeg), "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{start:.3f}", "-t", f"{seconds:.3f}", "-i", str(source),
+                           "-c:a", "pcm_s24le", str(out)], capture_output=True, text=True, timeout=300, check=False, env=child_env())
+    if done.returncode != 0 or not out.is_file():
+        raise EffectsError("effects_decode_failed", "The sound file could not be cut for the preview")
+    return out

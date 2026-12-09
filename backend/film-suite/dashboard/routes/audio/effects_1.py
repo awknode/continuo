@@ -60,10 +60,17 @@ class AudioEffectsRequest(BaseModel):
     automation: list[AudioEffectsLane] | None = Field(default=None, max_length=64)
 
 
+class AudioEffectsPreview(BaseModel):
+    # Only IN -> OUT of the song (seconds in the song), up to a minute: a quick listen before the whole render.
+    start: float = Field(ge=0, le=3 * 3600)
+    end: float = Field(gt=0, le=3 * 3600)
+
+
 class AudioEffectsStartRequest(AudioEffectsRequest):
     chain: str = Field(pattern=_AUDIO_EFFECTS_CHAIN)
     # The revision the chain had when it was listed; a chain edited since is refused, not rendered unseen.
     revision: str = Field(min_length=1, max_length=80, pattern=r"^[A-Za-z0-9-]+$")
+    preview: AudioEffectsPreview | None = None
 
 
 class AudioEffectsJobRequest(BaseModel):
@@ -291,10 +298,18 @@ def _audio_effects_public(job: dict[str, Any]) -> dict[str, Any]:
 def _audio_effects_run(job: dict[str, Any], engine: Any, source: Path, source_info: Mapping[str, Any], digest: str) -> None:
     def progress(fraction: float, stage: str) -> None:
         job["progress"], job["stage"] = max(job["progress"], min(0.99, float(fraction))), stage
+    window = job.get("window")
+    cut = None
     try:
+        if window:  # a preview: the engine gets only the run-up and IN -> OUT
+            out_dir = _audio_effects_dir(job["key"])
+            out_dir.parent.mkdir(parents=True, exist_ok=True)
+            cut = _audio_effects_module.cut_source(source, window["from"], window["seconds"], out_dir.with_name(f".{out_dir.name}.{uuid.uuid4().hex}.src.wav"), FFMPEG_PATH)
+            source, source_info = cut, _audio_effects_module.probe(cut, FFMPEG_PATH)
         result = _audio_effects_module.run(source=source, source_info=source_info, source_digest=digest, chain=job["chain"], revision=job["revision"],
                                            effective=job["settings"], comfy=engine, out_dir=_audio_effects_dir(job["key"]), ffmpeg=FFMPEG_PATH,
-                                           on_progress=progress, should_stop=lambda: job["stop"], automation=job.get("automation"))
+                                           on_progress=progress, should_stop=lambda: job["stop"], automation=job.get("automation"),
+                                           trim_head=window["run_up"] if window else 0.0)
         job["result"] = result
         job["status"], job["progress"], job["stage"] = "done", 1.0, "done"
     except _audio_effects_module.EffectsError as exc:
@@ -304,6 +319,9 @@ def _audio_effects_run(job: dict[str, Any], engine: Any, source: Path, source_in
             job["status"], job["stage"], job["error"] = "error", "error", {"code": exc.code, "message": str(exc)}
     except Exception:  # noqa: BLE001 - the job reports a plain failure
         job["status"], job["stage"], job["error"] = "error", "error", {"code": "effects_failed", "message": "The chain could not be applied"}
+    finally:
+        if cut is not None:
+            cut.unlink(missing_ok=True)  # the preview's own cut input, made above
 
 
 def _audio_effects_start_sync(request: AudioEffectsStartRequest) -> dict[str, Any]:
@@ -320,6 +338,18 @@ def _audio_effects_start_sync(request: AudioEffectsStartRequest) -> dict[str, An
     effective, automation = _audio_effects_effective(request, row)
     if automation and not _audio_effects_module.pack_can_automate(engine.pack_health()):
         raise _audio_effects_module.EffectsError("effects_automation_refused", "Automation needs the VST chain pack 0.3 or later on the engine")
+    window = None
+    if request.preview is not None:
+        start, end = round(float(request.preview.start), 3), round(min(float(request.preview.end), float(source_info["seconds"])), 3)
+        if not 0.25 <= end - start <= _audio_effects_module.PREVIEW_MAX_SECONDS:
+            raise _audio_effects_module.EffectsError("effects_preview_refused", f"A preview is IN to OUT inside the song, from 0.25 to {int(_audio_effects_module.PREVIEW_MAX_SECONDS)} s")
+        run_up = min(_audio_effects_module.PREVIEW_RUN_UP, start)
+        effective = _audio_effects_module.settings("off", None, row)
+        if automation:
+            effective["automation"] = _audio_effects_module.automation_facts(automation)
+        effective["preview"] = {"start": start, "end": end}
+        automation = _audio_effects_module.automation_window(automation, start - run_up, end - start + run_up)
+        window = {"from": round(start - run_up, 3), "seconds": round(end - start + run_up, 3), "run_up": round(run_up, 3)}
     key = _audio_effects_module.render_key(revision=row["revision"], source_digest=digest, effective=effective, engine=engine.origin)
     kept = _audio_effects_module.stored(_audio_effects_dir(key))
     if kept is not None:
@@ -328,7 +358,7 @@ def _audio_effects_start_sync(request: AudioEffectsStartRequest) -> dict[str, An
         for job in _AUDIO_EFFECTS_JOBS.values():
             if job["key"] == key and job["status"] == "running":
                 return _audio_effects_public(job)
-        job = {"job_id": f"fx_{uuid.uuid4().hex}", "key": key, "chain": request.chain, "revision": row["revision"], "settings": effective, "automation": automation,
+        job = {"job_id": f"fx_{uuid.uuid4().hex}", "key": key, "chain": request.chain, "revision": row["revision"], "settings": effective, "automation": automation, "window": window,
                "status": "running", "progress": 0.0, "stage": "starting", "stop": False, "result": None, "error": None, "started": time.time(), "by": _film_caller()}
         _AUDIO_EFFECTS_JOBS[job["job_id"]] = job
         for old in sorted(_AUDIO_EFFECTS_JOBS.values(), key=lambda row_: row_["started"])[:-_AUDIO_EFFECTS_KEEP]:

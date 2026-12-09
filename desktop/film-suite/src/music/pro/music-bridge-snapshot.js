@@ -693,7 +693,8 @@ function MusicProPanel({
             markers.dots.length ? jsx('span', { className: 'mpro-beatrow', 'data-testid': 'mpro-beatrow', 'data-beats': markers.dots.length, children: markers.dots.map(time => jsx('i', { className: 'mpro-bdot', 'data-t': time, style: { left: `${Math.round(xAt(time))}px` } }, `d${time}`)) }, 'row') : null,
             markers.downbeats.map(time => jsx('i', { className: `mpro-mk is-down${gridUnsure ? ' is-unsure' : ''}`, 'data-kind': 'downbeat', 'data-t': time, title: gridUnsure ? 'Bar · unsure' : undefined, style: { left: `${xAt(time)}px` } }, `d${time}`))
           ] }, 'mk'),
-          markers.beatMode === 'hidden' && !audioRow ? jsx('span', { className: 'mpro-beatchip', 'data-testid': 'mpro-beats-hidden', title: 'Zoom in to see each beat', children: 'Beats hidden · zoom in' }, 'bh') : null
+          markers.beatMode === 'hidden' && !audioRow ? jsx('span', { className: 'mpro-beatchip', 'data-testid': 'mpro-beats-hidden', title: 'Zoom in to see each beat', children: 'Beats hidden · zoom in' }, 'bh') : null,
+          typeof timing?.overWave === 'function' ? timing.overWave({ viewStart, viewEnd, duration }) : null  // drawn over the sound (Effects automation)
         ]
       }),
       ] }),
