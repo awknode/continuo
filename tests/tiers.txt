@@ -321,6 +321,7 @@ tests/backend/test_plugin_identity_migration.py::test_real_default_consumers_kee
 tests/backend/test_plugin_identity_migration.py::test_real_default_consumers_keep_legacy_authority_and_bytes[shoot-ledger] | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_plugin_identity_migration.py::test_real_default_consumers_keep_legacy_authority_and_bytes[staging] | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_plugin_identity_migration.py::test_real_default_consumers_keep_legacy_authority_and_bytes[step-history] | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
+tests/backend/test_plugin_reload.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_private_operations.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_project_rebase.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_project_routes.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
