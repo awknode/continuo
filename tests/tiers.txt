@@ -9,6 +9,7 @@ tests/backend/test_agent_route_tools.py::test_review_start_names_what_shot_is | 
 tests/backend/test_agent_tool_names.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_agent_tool_safety.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_audio_effects.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
+tests/backend/test_audio_effects_builder.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_audio_stems.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_baseline_import.py::BaselineImportTests::test_desktop_baseline_check_accepts_repository_target | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_baseline_import.py::BaselineImportTests::test_plugin_api_is_loaded_from_repository_copy | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages

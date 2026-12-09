@@ -278,7 +278,7 @@ def plugin_list(answer: Any) -> dict[str, Any]:
     """The pack's plugin list (GET /vst_chain/plugins, pack 0.3+), reduced to name, kind and vendor; anything that looks
     like a path is dropped. Built-in effects are listed apart."""
     if not isinstance(answer, Mapping) or not isinstance(answer.get("plugins"), list):
-        raise EffectsError("effects_browser_unavailable", "The engine's VST chain pack cannot list plugins: update it to 0.3 or later")
+        raise EffectsError("effects_browser_unavailable", "The engine's VST chain pack is older than 0.3: it cannot list plugins")
     rows = []
     for row in answer["plugins"]:
         if not isinstance(row, Mapping) or not isinstance(row.get("name"), str) or not re.fullmatch(PLUGIN_NAME, row["name"]):
@@ -294,7 +294,7 @@ def chain_detail(answer: Any) -> dict[str, Any]:
     """One chain's stages as the chain builder shows them (GET /vst_chain/chain): kind, name, bypass, mix, a short text
     of its kept settings; editable is false for a chain written by hand with paths."""
     if not isinstance(answer, Mapping) or not isinstance(answer.get("stages"), list) or not isinstance(answer.get("name"), str):
-        raise EffectsError("effects_browser_unavailable", "The engine's VST chain pack cannot read chains: update it to 0.3 or later")
+        raise EffectsError("effects_browser_unavailable", "The engine's VST chain pack is older than 0.3: it cannot read chains")
     stages = []
     for row in answer["stages"][:32]:
         if not isinstance(row, Mapping):
@@ -323,7 +323,7 @@ def stage_knobs(answer: Any) -> dict[str, Any]:
     label, position 0..1, its text now, and a table of its text per step or per percent; a built-in knob carries its
     range and scale instead (the page computes its value)."""
     if not isinstance(answer, Mapping) or not isinstance(answer.get("knobs"), list):
-        raise EffectsError("effects_browser_unavailable", "The engine's VST chain pack cannot list knobs: update it to 0.4 or later")
+        raise EffectsError("effects_browser_unavailable", "The engine's VST chain pack is older than 0.4: it cannot list knobs")
     knobs = []
     for row in answer["knobs"][:2048]:
         if not isinstance(row, Mapping) or not isinstance(row.get("param"), str) or not re.fullmatch(KNOB_KEY, row["param"]):
@@ -488,7 +488,7 @@ def run(*, source: Path, source_info: Mapping[str, Any], source_digest: str, cha
                                       capture_output=True, text=True, timeout=300, check=False, env=child_env())
             if done_cut.returncode != 0:
                 raise EffectsError("effects_measure_failed", "The preview could not be cut to IN")
-            os.replace(cut, result_file)
+            _win_io.replace(cut, result_file)
         measured = measure(result_file, source_info, effective, ffmpeg)
         digest = hashlib.sha256(result_file.read_bytes()).hexdigest()
         result = {"schema": SCHEMA, "result_id": out_dir.name, "source_sha256": source_digest, "chain": chain, "revision": revision,

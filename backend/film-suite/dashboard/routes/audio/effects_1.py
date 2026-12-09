@@ -389,7 +389,7 @@ def _audio_effects_engine_up() -> Any:
 def _audio_effects_engine_refusal(code: int, answer: Any, fallback: str) -> Any:
     # The pack's own words for a refused chain (they never carry a path); a pack without these routes is older than 0.3.
     if code == 404 and not (isinstance(answer, Mapping) and answer.get("error")):
-        return _audio_effects_module.EffectsError("effects_browser_unavailable", "The engine's VST chain pack cannot build chains: update it to 0.3 or later")
+        return _audio_effects_module.EffectsError("effects_browser_unavailable", "The engine's VST chain pack is older than 0.3: it cannot build chains")
     message = str(answer.get("error"))[:300] if isinstance(answer, Mapping) and answer.get("error") else fallback
     return _audio_effects_module.EffectsError("effects_chain_refused" if code in (400, 404, 413, 422) else "effects_not_ready", message)
 
@@ -430,7 +430,7 @@ def _audio_effects_stage_knobs_sync(request: AudioEffectsStageKnobsRequest) -> d
         raise _audio_effects_module.EffectsError("effects_chain_refused", "Knobs are read for one plugin, one built-in effect or one stage of a chain")
     code, answer = _audio_effects_engine_up().stage_knobs(given)
     if code == 404 and not (isinstance(answer, Mapping) and answer.get("error")):
-        raise _audio_effects_module.EffectsError("effects_browser_unavailable", "The engine's VST chain pack cannot list knobs: update it to 0.4 or later")
+        raise _audio_effects_module.EffectsError("effects_browser_unavailable", "The engine's VST chain pack is older than 0.4: it cannot list knobs")
     if code != 200:
         raise _audio_effects_engine_refusal(code, answer, "That stage's knobs could not be read")
     return {"ok": True, **_audio_effects_module.stage_knobs(answer)}

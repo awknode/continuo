@@ -1530,8 +1530,10 @@ def test_extracted_declarations_are_ast_identical_to_generic_image_admission():
     # audio_effects.py (automation_window, lane_position, cut_source). 2072 -> 2073; 859513f7.. -> 288beaff..
     # Body changed: _audio_effects_start_sync and _audio_effects_run (a preview keeps exactly IN -> OUT: the engine's
     # tail is cut too, so it loops without a gap). Declaration count unchanged. 288beaff.. -> 1bd521b9..
+    # Body changed: the old-pack refusals in routes/audio/effects_1.py state the fact ("is older than 0.3: it cannot
+    # build chains") instead of an instruction. Declaration count unchanged. 1bd521b9.. -> 00aeffbd..
     assert hashlib.sha256(canonical.encode()).hexdigest() == (
-        '1bd521b9a10318ad1b162d00c6271814839775088555baa6f41618abd498070c'
+        '00aeffbd807ae3494738582ec2ff8ff30b39c297204242f2a3ffd70cc96fb634'
     )
 
 

@@ -290,7 +290,9 @@ def test_every_process_the_plugin_starts_gets_the_minimal_environment():
     # unchanged), so render_film's own subprocess.run is gone; no start without its env.
     # 77 with audio effects (issue #14): ffprobe + ebur128 in generation/audio_effects.py, the source-to-FLAC copy in
     # routes/audio/effects_1.py; each with its env.
-    assert sites == 77, sites
+    # 79 with effects automation: the preview's source window (cut_source) and the cut of its render to exactly
+    # IN -> OUT, both in generation/audio_effects.py; each with its env.
+    assert sites == 79, sites
 
 
 def test_only_the_helper_reads_the_whole_environment():
