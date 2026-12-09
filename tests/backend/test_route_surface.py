@@ -1516,8 +1516,11 @@ def test_extracted_declarations_are_ast_identical_to_generic_image_admission():
     # and the route /audio/effects/stage/knobs (one agent tool); bodies changed: AudioEffectsStage (knobs {key: 0..1},
     # checked by _knob_positions) and _AudioEffectsEngine (stage_knobs, a shared _post). The check lives in
     # generation/audio_effects.py (stage_knobs). 2067 -> 2070; e1fdba26.. -> 819791c7..
+    # Audio page effects: body changed _audio_effects_to_media_sync (the result goes to output/Effects/ with the song in
+    # its name, two levels below the project folder where Media reads; the answer carries its path for Use in Cut).
+    # Declaration count unchanged. 819791c7.. -> 2e6eaf11..
     assert hashlib.sha256(canonical.encode()).hexdigest() == (
-        '819791c72d54d9f078a7d15c6b6f4a787015defd5dfcd0caf578de75370a0cf2'
+        '2e6eaf11ae7332a04ad432235b28483eaa0d88bb426b9c4c41321549495081f1'
     )
 
 

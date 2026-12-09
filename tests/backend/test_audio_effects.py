@@ -323,9 +323,10 @@ def test_play_and_add_use_the_auditioned_result_and_reuse_identical_bytes(env):
     assert source["which"] == "source" and source["data_b64"] != sound["data_b64"]
     env.engine.chain_defs["warm-master"]["gain_db"] = -12.0  # edited after the audition: Add still adds what was heard
     added = env.call("continuo_audio_effects_to_media", project_ref=env.ref, **body)["data"]
-    target = env.directory / "output" / "Effects" / "porch-theme"
+    target = env.directory / "output" / "Effects"   # two levels below the project folder, where Media reads
     files = sorted(p.name for p in target.iterdir())
-    assert len(files) == 1 and files[0].endswith(" · warm-master.flac") and added["added"]["name"] == files[0]
+    assert len(files) == 1 and files[0].endswith(" · porch-theme · warm-master.flac") and added["added"]["name"] == files[0]
+    assert added["folder"] == "Effects" and added["added"]["path"] == str(target / files[0])
     assert __import__("re").fullmatch(r"[^_]+_audio_free_1_\d{8}-\d{6}", files[0].split(" · ")[0]), files
     kept = (target / files[0]).read_bytes()
     assert added["added"]["item_id"] == "file:" + hashlib.sha256(kept).hexdigest() and added["added"]["result_id"] == result["result_id"]

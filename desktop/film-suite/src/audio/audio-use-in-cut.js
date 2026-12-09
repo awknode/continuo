@@ -11,18 +11,25 @@ import { jsx, jsxs } from "react/jsx-runtime";
 const SOURCES = [{ id: 'mix-range', label: 'Mix · IN–OUT', whole: false }, { id: 'mix-whole', label: 'Mix · Whole file', whole: true }]
 const clock = s => { const t = Math.max(0, Number(s) || 0); return `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}` }
 
-function AudioUseInCut({ song, why = '', onUse, dragType, note = '' }) {
+// effects: the song's last applied Effects result ({ chain, seconds, track }) or null. Its source puts the processed
+// sound on the music lane instead of the dry song (the IN–OUT applies to it alike); onUse gets { effects: true, ... }
+// and adds the result to Media first, so the Cut places a project file.
+function AudioUseInCut({ song, why = '', onUse, dragType, note = '', effects = null }) {
   const [source, setSource] = useState('mix-range')
-  const pick = SOURCES.find(s => s.id === source) || SOURCES[0]
+  const sources = effects ? [...SOURCES, { id: 'fx', label: `Effects · ${effects.chain}`, whole: false, fx: true }] : SOURCES
+  const pick = sources.find(s => s.id === source) || SOURCES[0]
   const hasRange = Boolean(song && song.range && !(song.range.start <= 1e-6 && song.range.end >= song.seconds - 1e-6))
   // Without an IN–OUT the range choice is the whole file (nothing to cut down).
-  const whole = pick.whole || !hasRange
-  const payload = song ? { ...song, range: whole ? null : song.range } : null
+  const whole = (pick.whole || !hasRange)
+  const fxRange = !whole && song ? { start: song.range.start, end: Math.min(song.range.end, effects ? effects.seconds : song.range.end) } : null
+  const payload = !song ? null : pick.fx
+    ? { file: true, effects: true, path: null, seconds: effects.seconds, name: `${song.name || 'song'} · ${effects.chain}`.slice(0, 80), range: fxRange && fxRange.end > fxRange.start ? fxRange : null, replaces: effects.track }
+    : { ...song, range: whole ? null : song.range }
   const off = !payload
-  const what = !payload ? '' : whole ? 'the whole song' : `${clock(song.range.start)}–${clock(song.range.end)} of the song`
+  const what = !payload ? '' : `${whole ? 'the whole song' : `${clock(song.range.start)}–${clock(song.range.end)} of the song`}${pick.fx ? ` with ${effects.chain}` : ''}`
   return jsxs('div', { className: 'aud-use', 'data-testid': 'aud-use', children: [
     jsx('select', { className: 'fw-select aud-use-src', 'data-testid': 'aud-use-source', 'aria-label': 'Source for the Cut', title: 'What goes to the Cut', value: source, onChange: event => setSource(event.target.value),
-      children: SOURCES.map(s => jsx('option', { value: s.id, children: s.label }, s.id)) }, 'src'),
+      children: sources.map(s => jsx('option', { value: s.id, children: s.label }, s.id)) }, 'src'),
     jsx(FwButton, { variant: 'primary', large: true, 'data-testid': 'aud-use-in-cut', disabled: off, draggable: off || payload.file ? undefined : true,
       title: off ? (why || 'Song not analysed') : `Put ${what} on the Cut's music lane at the start (or drag onto the lane)${song.name ? ` · ${song.name}` : ''}`,
       onDragStart: off || payload.file ? undefined : event => { event.dataTransfer.setData(dragType, JSON.stringify(payload)); event.dataTransfer.effectAllowed = 'copy' },
@@ -89,14 +96,16 @@ async function useSongFileInCut(project, payload) {
   // CUT-021 (one representation; as place_music replaces the song lane): the song already on a music sound track is
   // replaced in the same apply (one undo step), never refused as an overlap with itself.
   const known = songClipsOf(timeline, payload.path)
-  if (payload.range || known.ids.length) {
+  // Effects · <chain>: the processed sound takes the dry song's place on the music lane (one undo step).
+  const dry = payload.replaces ? songClipsOf(timeline, payload.replaces).ids : []
+  if (payload.range || known.ids.length || dry.length) {
     const reg = await rest('/projects/timeline/audio/add', { method: 'POST', body: { project_ref: projectRef, paths: [payload.path] }, timeoutMs: 300_000 })
     const entry = reg && !reg.error && Array.isArray(reg.audio) ? reg.audio[0] : null
     if (!entry) return { ok: false, reason: (reg && reg.error && reg.error.code) || (reg && reg.errors && reg.errors[0] && reg.errors[0].code) || 'not_placed' }
     const range = payload.range || { start: 0, end: payload.seconds }
     const placed = rangeOps(timeline, entry, range)
     if (!placed) return { ok: false, reason: 'not_placed' }
-    const same = songClipsOf(timeline, payload.path, entry.ref).ids
+    const same = [...new Set([...songClipsOf(timeline, payload.path, entry.ref).ids, ...dry])]
     const ops = [...(same.length ? [{ op: 'delete', clips: same }] : []), ...placed]
     const what = payload.range ? `${clock(range.start)}–${clock(range.end)} of ${payload.name || 'the song'}` : (payload.name || 'the song')
     const out = await rest('/projects/timeline/apply', { method: 'POST', body: { project_ref: projectRef, expected_revision: revision, ops, label: `${same.length ? 'Replace' : 'Add'} ${what}`.slice(0, 120), by: 'artist' }, timeoutMs: 30_000 })

@@ -46,7 +46,7 @@ module.exports = PL => async () => {
       }
       if (url === '/audio/effects/stop') { S.job.stopped = true; return { ok: true, job_id: S.job.id, chain: S.job.body.chain, status: 'running', progress: 0.4, stage: 'rendering' } }
       if (url === '/audio/effects/sound') return { ok: true, mime: 'audio/flac', which: b.which, result_id: b.result_id, data_b64: 'ZkxhQw==' }
-      if (url === '/audio/effects/to-media') return { ok: true, folder: 'long-song', added: { name: 'long-song_audio_free_1_20261207-120000 · warm-master.flac', chain: 'warm-master', result_id: b.result_id, item_id: 'file:' + 'c'.repeat(64) } }
+      if (url === '/audio/effects/to-media') return { ok: true, folder: 'Effects', added: { name: 'Harbour_audio_free_1_20261207-120000 · long-song · ' + b.chain + '.flac', path: 'C:/music/output/Effects/Harbour_audio_free_1 · long-song.flac', chain: b.chain, result_id: b.result_id, item_id: 'file:' + 'c'.repeat(64) } }
       // Chain builder: the engine's plugins, one chain's stages, one stage's knobs, a save by names.
       if (url === '/audio/effects/plugins') return { ok: true, builtins: ['Delay', 'Reverb'], plugins: [
         { name: 'Ember', kind: 'effect', vendor: 'awk studios' }, { name: 'Bigsynth', kind: 'instrument', vendor: 'Synthco' }, { name: 'Oldtape', kind: 'unknown', vendor: null }] }
@@ -163,10 +163,37 @@ module.exports = PL => async () => {
     await noteIs(/In Media/)
     const r5 = await read()
     const m5 = await last('/audio/effects/to-media')
-    PL.step(m5 && m5.body.result_id === 'b'.repeat(64) && m5.body.project_ref.project_id === PROJECT.project_id && r5.note === 'In Media · Effects/long-song',
+    PL.step(m5 && m5.body.result_id === 'b'.repeat(64) && m5.body.project_ref.project_id === PROJECT.project_id && r5.note === 'In Media · Effects',
       `AE ${W}: Add to Media adds the result that was heard (${r5.note})`)
 
     if (W === 1600) {
+      // Use in Cut, Effects source: the applied result is added to Media, registered with the Cut and put in the dry
+      // song's place on the music lane in one apply (here the apply is refused, so the page stays and says why).
+      await page.evaluate(() => {
+        const C = window.__cut = { calls: [] }, prev = window.fakeRest
+        C.prev = prev
+        window.fakeRest = async (url, opts = {}) => {
+          if (url === '/projects/timeline/read') return { revision: 7, state: { active: 't1', timelines: [{ id: 't1', rate: { num: 24, den: 1 }, tracks: [{ kind: 'audio', role: 'music', items: [{ id: 'dry1', type: 'clip', label: 'long-song.wav', source: { kind: 'media', ref: 'file:' + 'd'.repeat(64) } }] }] }] } }
+          if (url === '/projects/timeline/audio/add') { C.calls.push({ url, body: opts.body }); return { audio: [{ ref: 'file:' + 'f'.repeat(64), samples: 48000 * 32, sample_rate: 48000, channels: 2, name: 'fx.flac' }] } }
+          if (url === '/projects/timeline/apply') { C.calls.push({ url, body: opts.body }); return { error: { code: 'timeline_conflict' } } }
+          return prev(url, opts)
+        }
+      })
+      const opts = await page.evaluate(s => [...document.querySelectorAll(s + '[data-testid="aud-use-source"] option')].map(o => `${o.value}:${o.textContent}`), SH)
+      await page.selectOption(SH + '[data-testid="aud-use-source"]', 'fx')
+      const mediaBefore = await page.evaluate(() => window.__fx.calls.filter(c => c.url === '/audio/effects/to-media').length)
+      await page.click(SH + '[data-testid="aud-use-in-cut"]')
+      await until(s => /Not placed/.test((document.querySelector(s + '[data-testid="aud-use-note"]') || {}).textContent || ''), SH)
+      const cut = await page.evaluate(() => window.__cut.calls)
+      const mediaAfter = await page.evaluate(() => window.__fx.calls.filter(c => c.url === '/audio/effects/to-media').length)
+      const apply = cut.find(c => c.url === '/projects/timeline/apply')
+      const ops = apply ? apply.body.ops : []
+      PL.step(opts.includes('fx:Effects · big-room') && mediaAfter === mediaBefore + 1 && cut[0] && cut[0].body.paths[0] === 'C:/music/output/Effects/Harbour_audio_free_1 · long-song.flac'
+        && ops.length === 2 && ops[0].op === 'delete' && JSON.stringify(ops[0].clips) === '["dry1"]' && ops[1].op === 'place_audio' && ops[1].clip.source.ref === 'file:' + 'f'.repeat(64) && ops[1].role === 'music',
+        `AE Use in Cut: "Effects · big-room" adds the result to Media and puts it in the dry song's place in one apply ${JSON.stringify({ opts, ops: ops.map(o => o.op) })}`)
+      await page.evaluate(() => { window.fakeRest = window.__cut.prev })
+      await page.selectOption(SH + '[data-testid="aud-use-source"]', 'mix-range')
+
       // Chain builder: effects only by default, a plugin added opens its knobs, a moved knob shows the plugin's own text
       // and is saved by key with the stage; the saved chain is chosen; Edit reads a kept stage's knobs from the chain.
       const CB = '[data-testid="aud-cb"] '

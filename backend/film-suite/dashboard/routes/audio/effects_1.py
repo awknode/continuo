@@ -512,16 +512,18 @@ async def audio_effects_sound(request: AudioEffectsSoundRequest):
 def _audio_effects_to_media_sync(request: AudioEffectsToMediaRequest) -> dict[str, Any]:
     source, _digest, folder, kept = _audio_effects_result(request)
     directory = _project_reference_directory(request.project_ref)
-    # A generated result: under the project's output folder, Effects/<song>/, where Media lists it as a sound.
-    target = _project_output_dir(directory, request.project_ref.project_id, create=True) / "Effects" / (_voice_runner_module.safe_name(source.stem, 48) or "song")
+    # A generated result: in the project's output folder, Effects/, where Media lists it as a sound. The song is named in
+    # the file, not as a folder of its own: Media reads folders two levels below an approved root (root/output/Effects).
+    target = _project_output_dir(directory, request.project_ref.project_id, create=True) / "Effects"
     target.mkdir(parents=True, exist_ok=True)
     data = _win_io.read_bytes(folder / "result.flac")
     chain = kept["chain"]
-    # The project naming rule, "<rule> · <chain>.flac"; the same bytes added again keep their file (nothing new is written).
-    out = next((p for p in sorted(target.glob(f"* · {chain}.flac")) if p.is_file() and _win_io.read_bytes(p) == data), None)
+    song = _voice_runner_module.safe_name(source.stem, 48) or "song"
+    # The project naming rule, "<rule> · <song> · <chain>.flac"; the same bytes added again keep their file.
+    out = next((p for p in sorted(target.glob(f"* · {song} · {chain}.flac")) if p.is_file() and _win_io.read_bytes(p) == data), None)
     if out is None:
         rule_stem = _project_result_name(directory, target, _voice_project_name(directory, request.project_ref.project_id), "audio", "")
-        out = target / f"{rule_stem} · {chain}.flac"
+        out = target / f"{rule_stem} · {song} · {chain}.flac"
         temporary = out.with_name(f".{out.name}.{uuid.uuid4().hex}.tmp")
         temporary.write_bytes(data)
         _win_io.replace(temporary, out)
@@ -529,13 +531,13 @@ def _audio_effects_to_media_sync(request: AudioEffectsToMediaRequest) -> dict[st
         film_events.media_changed(f"film_owner:{request.project_ref.project_id}")
     except Exception:  # noqa: BLE001
         pass
-    return {"ok": True, "folder": target.name, "added": {"name": out.name, "chain": chain, "result_id": kept["result_id"],
+    return {"ok": True, "folder": target.name, "added": {"name": out.name, "path": str(out), "chain": chain, "result_id": kept["result_id"],
                                                          "item_id": "file:" + hashlib.sha256(data).hexdigest()}}
 
 
 @router.post("/audio/effects/to-media")
 async def audio_effects_to_media(request: AudioEffectsToMediaRequest):
-    """Add the auditioned result to Media: copied into the project's output folder (Effects/<song>/)."""
+    """Add the auditioned result to Media: copied into the project's output folder (Effects/, the song in its name)."""
     try:
         return await asyncio.to_thread(_audio_effects_to_media_sync, request)
     except Exception as exc:  # noqa: BLE001

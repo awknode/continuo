@@ -26,7 +26,7 @@ import { AudioCreate } from "../../audio/audio-create.js";
 import { AUDIO_EDIT_HEAD_CSS, AudioEditHead, audioKeyText } from "../../audio/audio-edit-head.js";
 import { AUDIO_STEMS_CSS, AudioStems } from "../../audio/audio-stems.js";
 import { $audioEffectsApi, $audioOpenSong, $audioStemsApi } from "../../audio/audio-mode.js";
-import { AudioEffects } from "../../audio/audio-effects.js";
+import { $audioEffectsResult, AudioEffects } from "../../audio/audio-effects.js";
 import { $audioOpenRequest, SOUND_DRAG, droppedSoundPath } from "./audio-open-request.js";
 import { musicTimingWriteFence } from "../timing/music-timing-preview-debounce-ms.js";
 import { lyricsSaved } from "../../audio/lyrics-section.js";
@@ -138,9 +138,20 @@ function FilmSuiteMusicView({ wb, suite }) {
   const [useNote, setUseNote] = useState('')
   useEffect(() => { setUseNote('') }, [musicTrack])
   const useFile = async payload => { setUseNote(''); const r = await useSongFileInCut(activeProject, payload); if (!r || !r.ok) setUseNote(useInCutRefusal(r)) }
+  // Effects · <chain>: the applied result is added to Media (a project file), then placed like any sound file.
+  const fxResult = useValue($audioEffectsResult)
+  const fxForSong = fxResult && fxResult.track === musicTrack ? fxResult : null
+  const useEffects = async payload => {
+    setUseNote('')
+    const added = await fxForSong.toMedia()
+    if (!added || !added.ok || !added.path) { setUseNote(`Not placed · ${(added && added.message) || 'The Effects result could not be added to Media'}`); return }
+    // Placed in the project whose Media now holds the result.
+    const r = await useSongFileInCut(fxForSong.project || activeProject, { ...payload, path: added.path })
+    if (!r || !r.ok) setUseNote(useInCutRefusal(r))
+  }
   // w17-ainsp item 1 (Tafel 2 D2.s2a footer; DESIGN.md Inspector 6 + Disabled): the footer is always there with a song;
   // without the Cut's hand-over (no project) Use in Cut keeps its place, disabled with its reason in the tooltip.
-  const useFoot = musicTrack ? jsx(AudioUseInCut, { song: suite.onUseSongInCut ? songPick.song || songFile : null, why: suite.onUseSongInCut ? songPick.why : 'Not in a project', note: useNote, onUse: payload => payload && payload.file ? void useFile(payload) : suite.onUseSongInCut(payload), dragType: SONG_DRAG }, 'use') : null
+  const useFoot = musicTrack ? jsx(AudioUseInCut, { song: suite.onUseSongInCut ? songPick.song || songFile : null, why: suite.onUseSongInCut ? songPick.why : 'Not in a project', note: useNote, effects: suite.onUseSongInCut ? fxForSong : null, onUse: payload => payload && payload.effects ? void useEffects(payload) : payload && payload.file ? void useFile(payload) : suite.onUseSongInCut(payload), dragType: SONG_DRAG }, 'use') : null
   const formatMusicClock = s => { const t = Math.max(0, Number(s) || 0); return `${Math.floor(t / 60)}:${(t % 60).toFixed(3).padStart(6, '0')}` }
   const formatMusicSeconds = s => { const t = Math.max(0, Number(s) || 0); return `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}` }
   const retryMap = () => {

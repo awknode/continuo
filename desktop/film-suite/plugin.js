@@ -118377,6 +118377,7 @@ var CHAIN_BUILDER_CSS = CHAIN_KNOBS_CSS + `
 
 // desktop/film-suite/src/audio/audio-effects.js
 var $audioEffectsView = atom33(null);
+var $audioEffectsResult = atom33(null);
 var TARGETS = [-14, -16, -23];
 var failure3 = (out) => out && out.error && (out.error.message || out.error) || out && out.message || "Effects are unavailable.";
 var minus2 = (n) => String(n).replace("-", "−");
@@ -118556,8 +118557,13 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
       setNote(failure3(out));
       return { ok: false, reason_code: "effects_to_media_failed", message: failure3(out) };
     }
-    setNote(`In Media · Effects/${out.folder}`);
-    return { ok: true, added: out.added.item_id, name: out.added.name };
+    setNote(`In Media · ${out.folder}`);
+    try {
+      if (shootMediaApi) void Promise.resolve(shootMediaApi.refresh()).catch(() => {
+      });
+    } catch {
+    }
+    return { ok: true, added: out.added.item_id, name: out.added.name, path: out.added.path || null };
   };
   const setChain = (name2) => {
     if (job && job.status === "running") return { ok: false, reason_code: "effects_running", message: "Stop the run first" };
@@ -118592,6 +118598,13 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
   };
   const kit = { apply, stop: stop2, play: () => play("result"), playSource: () => play("source"), toMedia, setChain, setLoudness, chainSaved, state };
   if (api) api.current = kit;
+  const kitRef = useRef(kit);
+  kitRef.current = kit;
+  const seconds2 = result && result.measured ? Number(result.measured.seconds) : 0;
+  useEffect(() => {
+    $audioEffectsResult.set(track && result && seconds2 > 0 ? { track, chain: result.chain, seconds: seconds2, resultId: result.result_id, project: project && project.project_id ? { project_id: project.project_id } : null, toMedia: () => kitRef.current.toMedia() } : null);
+  }, [track, result ? result.result_id : "", seconds2, project ? project.project_id : ""]);
+  useEffect(() => () => $audioEffectsResult.set(null), []);
   const viewKey = `${track}|${chain}|${setting.loudness}|${setting.target}|${job ? job.status : ""}|${job ? Math.round((job.progress || 0) * 100) : ""}|${result ? result.result_id : ""}|${note}|${playing}|${readiness ? readiness.state : ""}|${chains.map((c) => c.name + c.revision).join()}`;
   useEffect(() => {
     $audioEffectsView.set(track && visible ? { track, chain, row: row2, chains, setting, info, result, running, pct: running ? Math.round((job.progress || 0) * 100) : 0, note, playing, kit } : null);
@@ -122584,14 +122597,16 @@ var clock5 = (s) => {
   const t2 = Math.max(0, Number(s) || 0);
   return `${Math.floor(t2 / 60)}:${(t2 % 60).toFixed(1).padStart(4, "0")}`;
 };
-function AudioUseInCut({ song, why = "", onUse, dragType, note = "" }) {
+function AudioUseInCut({ song, why = "", onUse, dragType, note = "", effects = null }) {
   const [source, setSource] = useState("mix-range");
-  const pick = SOURCES.find((s) => s.id === source) || SOURCES[0];
+  const sources = effects ? [...SOURCES, { id: "fx", label: `Effects · ${effects.chain}`, whole: false, fx: true }] : SOURCES;
+  const pick = sources.find((s) => s.id === source) || SOURCES[0];
   const hasRange = Boolean(song && song.range && !(song.range.start <= 1e-6 && song.range.end >= song.seconds - 1e-6));
   const whole2 = pick.whole || !hasRange;
-  const payload = song ? { ...song, range: whole2 ? null : song.range } : null;
+  const fxRange = !whole2 && song ? { start: song.range.start, end: Math.min(song.range.end, effects ? effects.seconds : song.range.end) } : null;
+  const payload = !song ? null : pick.fx ? { file: true, effects: true, path: null, seconds: effects.seconds, name: `${song.name || "song"} · ${effects.chain}`.slice(0, 80), range: fxRange && fxRange.end > fxRange.start ? fxRange : null, replaces: effects.track } : { ...song, range: whole2 ? null : song.range };
   const off = !payload;
-  const what = !payload ? "" : whole2 ? "the whole song" : `${clock5(song.range.start)}–${clock5(song.range.end)} of the song`;
+  const what = !payload ? "" : `${whole2 ? "the whole song" : `${clock5(song.range.start)}–${clock5(song.range.end)} of the song`}${pick.fx ? ` with ${effects.chain}` : ""}`;
   return jsxs135("div", { className: "aud-use", "data-testid": "aud-use", children: [
     jsx156("select", {
       className: "fw-select aud-use-src",
@@ -122600,7 +122615,7 @@ function AudioUseInCut({ song, why = "", onUse, dragType, note = "" }) {
       title: "What goes to the Cut",
       value: source,
       onChange: (event) => setSource(event.target.value),
-      children: SOURCES.map((s) => jsx156("option", { value: s.id, children: s.label }, s.id))
+      children: sources.map((s) => jsx156("option", { value: s.id, children: s.label }, s.id))
     }, "src"),
     jsx156(FwButton, {
       variant: "primary",
@@ -122668,14 +122683,15 @@ async function useSongFileInCut(project, payload) {
   const st = read2 && read2.state;
   const timeline = st && Array.isArray(st.timelines) ? st.timelines.find((t2) => t2.id === st.active) || st.timelines[0] : null;
   const known = songClipsOf(timeline, payload.path);
-  if (payload.range || known.ids.length) {
+  const dry = payload.replaces ? songClipsOf(timeline, payload.replaces).ids : [];
+  if (payload.range || known.ids.length || dry.length) {
     const reg = await rest("/projects/timeline/audio/add", { method: "POST", body: { project_ref: projectRef, paths: [payload.path] }, timeoutMs: 3e5 });
     const entry2 = reg && !reg.error && Array.isArray(reg.audio) ? reg.audio[0] : null;
     if (!entry2) return { ok: false, reason: reg && reg.error && reg.error.code || reg && reg.errors && reg.errors[0] && reg.errors[0].code || "not_placed" };
     const range = payload.range || { start: 0, end: payload.seconds };
     const placed = rangeOps2(timeline, entry2, range);
     if (!placed) return { ok: false, reason: "not_placed" };
-    const same3 = songClipsOf(timeline, payload.path, entry2.ref).ids;
+    const same3 = [.../* @__PURE__ */ new Set([...songClipsOf(timeline, payload.path, entry2.ref).ids, ...dry])];
     const ops = [...same3.length ? [{ op: "delete", clips: same3 }] : [], ...placed];
     const what = payload.range ? `${clock5(range.start)}–${clock5(range.end)} of ${payload.name || "the song"}` : payload.name || "the song";
     const out2 = await rest("/projects/timeline/apply", { method: "POST", body: { project_ref: projectRef, expected_revision: revision, ops, label: `${same3.length ? "Replace" : "Add"} ${what}`.slice(0, 120), by: "artist" }, timeoutMs: 3e4 });
@@ -122883,7 +122899,19 @@ function FilmSuiteMusicView({ wb, suite }) {
     const r = await useSongFileInCut(activeProject, payload);
     if (!r || !r.ok) setUseNote(useInCutRefusal(r));
   };
-  const useFoot = musicTrack ? jsx158(AudioUseInCut, { song: suite.onUseSongInCut ? songPick.song || songFile : null, why: suite.onUseSongInCut ? songPick.why : "Not in a project", note: useNote, onUse: (payload) => payload && payload.file ? void useFile(payload) : suite.onUseSongInCut(payload), dragType: SONG_DRAG }, "use") : null;
+  const fxResult = useValue38($audioEffectsResult);
+  const fxForSong = fxResult && fxResult.track === musicTrack ? fxResult : null;
+  const useEffects = async (payload) => {
+    setUseNote("");
+    const added = await fxForSong.toMedia();
+    if (!added || !added.ok || !added.path) {
+      setUseNote(`Not placed · ${added && added.message || "The Effects result could not be added to Media"}`);
+      return;
+    }
+    const r = await useSongFileInCut(fxForSong.project || activeProject, { ...payload, path: added.path });
+    if (!r || !r.ok) setUseNote(useInCutRefusal(r));
+  };
+  const useFoot = musicTrack ? jsx158(AudioUseInCut, { song: suite.onUseSongInCut ? songPick.song || songFile : null, why: suite.onUseSongInCut ? songPick.why : "Not in a project", note: useNote, effects: suite.onUseSongInCut ? fxForSong : null, onUse: (payload) => payload && payload.effects ? void useEffects(payload) : payload && payload.file ? void useFile(payload) : suite.onUseSongInCut(payload), dragType: SONG_DRAG }, "use") : null;
   const formatMusicClock = (s) => {
     const t2 = Math.max(0, Number(s) || 0);
     return `${Math.floor(t2 / 60)}:${(t2 % 60).toFixed(3).padStart(6, "0")}`;

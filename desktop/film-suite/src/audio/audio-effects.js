@@ -12,9 +12,13 @@ import { $shootContext } from "../shared/api/state.js";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { requestContext } from "../project/context/request-context.js";
 import { CHAIN_BUILDER_CSS, ChainBuilder, openChainBuilder } from "./audio-chain-builder.js";
+import { shootMediaApi } from "../shoot/workbench.js";
 
 // What the inspector's Effects section reads (null = no sound file open in Edit).
 const $audioEffectsView = atom(null)
+// The last applied result of the song open in Audio, for Use in Cut ("Effects · <chain>"): its chain, length and the
+// Add to Media that makes it a project file the Cut can place. Kept while the Effects section is closed too.
+const $audioEffectsResult = atom(null)
 const TARGETS = [-14, -16, -23]
 const failure = out => (out && out.error && (out.error.message || out.error)) || (out && out.message) || 'Effects are unavailable.'
 const minus = n => String(n).replace('-', '−')
@@ -147,8 +151,10 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
     if (!result) return { ok: false, reason_code: 'effects_no_result', message: 'Nothing applied' }
     const out = await rest('/audio/effects/to-media', { method: 'POST', body: { ...base, project_ref: { project_id: project.project_id }, result_id: result.result_id }, timeoutMs: 120_000 }).catch(() => null)
     if (!out || !out.ok) { setNote(failure(out)); return { ok: false, reason_code: 'effects_to_media_failed', message: failure(out) } }
-    setNote(`In Media · Effects/${out.folder}`)
-    return { ok: true, added: out.added.item_id, name: out.added.name }
+    setNote(`In Media · ${out.folder}`)
+    // Media lists folder files from its last read: read again so the new file shows in the column now.
+    try { if (shootMediaApi) void Promise.resolve(shootMediaApi.refresh()).catch(() => {}) } catch { /* the column reads again when shown */ }
+    return { ok: true, added: out.added.item_id, name: out.added.name, path: out.added.path || null }
   }
   // While a run is in progress the choice stays put: a new choice would leave the run unseen.
   const setChain = name => {
@@ -172,6 +178,13 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
   const chainSaved = name => { if (job && job.status === 'running') return; setChainState(name); setReread(n => n + 1) }
   const kit = { apply, stop, play: () => play('result'), playSource: () => play('source'), toMedia, setChain, setLoudness, chainSaved, state }
   if (api) api.current = kit
+  const kitRef = useRef(kit)
+  kitRef.current = kit
+  const seconds = result && result.measured ? Number(result.measured.seconds) : 0
+  useEffect(() => {
+    $audioEffectsResult.set(track && result && seconds > 0 ? { track, chain: result.chain, seconds, resultId: result.result_id, project: project && project.project_id ? { project_id: project.project_id } : null, toMedia: () => kitRef.current.toMedia() } : null)
+  }, [track, result ? result.result_id : '', seconds, project ? project.project_id : ''])
+  useEffect(() => () => $audioEffectsResult.set(null), [])
 
   const viewKey = `${track}|${chain}|${setting.loudness}|${setting.target}|${job ? job.status : ''}|${job ? Math.round((job.progress || 0) * 100) : ''}|${result ? result.result_id : ''}|${note}|${playing}|${readiness ? readiness.state : ''}|${chains.map(c => c.name + c.revision).join()}`
   useEffect(() => {
@@ -257,4 +270,4 @@ const AUDIO_EFFECTS_CSS = CHAIN_BUILDER_CSS + `
 .aei-fx-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 `
 
-export { $audioEffectsView, AUDIO_EFFECTS_CSS, AudioEffects, EffectsSection, applyReason, effectsValue, loudnessId, loudnessOptions, loudnessSetting, measuredText }
+export { $audioEffectsResult, $audioEffectsView, AUDIO_EFFECTS_CSS, AudioEffects, EffectsSection, applyReason, effectsValue, loudnessId, loudnessOptions, loudnessSetting, measuredText }
