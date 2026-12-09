@@ -123495,6 +123495,10 @@ var failure5 = (out) => out && out.error && (out.error.message || out.error) || 
 var $rack = atom38({});
 var rackOf = (chain) => $rack.get()[chain] || { edits: {}, bypass: {}, pins: {} };
 var setRack = (chain, fn) => $rack.set({ ...$rack.get(), [chain]: fn(rackOf(chain)) });
+function mainKnob(stage, knobs) {
+  if (!stage || !/filter/i.test(String(stage.name || ""))) return null;
+  return (knobs || []).find((k) => /cutoff/i.test(k.param)) || null;
+}
 function laneFor(stage, knob, position2 = knob.position) {
   const spec = {
     param: knob.param,
@@ -123534,12 +123538,12 @@ function useRackKnobs(ctx, stages) {
   }, [key]);
   return knobs;
 }
-function RackKnob({ ctx, lanes, stage, knob, value, moved, onMove }) {
+function RackKnob({ ctx, lanes, stage, knob, value, moved, onMove, main = false }) {
   const id = `${stage.index}:${knob.param}`;
   const lane = lanes.find((l) => laneId(l) === id);
   const step2 = knob.steps ? 1 / (knob.steps - 1) : 1e-3;
   const label2 = knob.param === "stage_mix" ? "Mix" : knob.label;
-  return jsxs136("div", { className: "fxr-knob", "data-testid": "fxr-knob", "data-param": knob.param, "data-moved": moved ? "true" : "false", children: [
+  return jsxs136("div", { className: "fxr-knob", "data-testid": "fxr-knob", "data-param": knob.param, "data-moved": moved ? "true" : "false", "data-main": main ? "true" : void 0, children: [
     tip(knob.label, jsx158("span", { className: "fxr-kl", children: label2 })),
     jsx158(FwSlider, { label: `${stage.name} ${label2}`, value, min: 0, max: 1, step: step2, onChange: onMove }),
     jsx158("span", { className: "fxr-kv", "data-testid": "fxr-value", children: knobText(knob, value) }),
@@ -123562,9 +123566,10 @@ function RackCard({ ctx, lanes, stage, knobs, rack }) {
   const all = knobs || [];
   const pins = rack.pins[stage.index] || [];
   const mix2 = all.find((k) => k.param === "stage_mix");
-  const rest_ = all.filter((k) => k.param !== "stage_mix");
-  const shown = [...mix2 ? [mix2] : [], ...rest_.slice(0, SHOWN4), ...rest_.slice(SHOWN4).filter((k) => pins.includes(k.param))];
-  const more = rest_.slice(SHOWN4).filter((k) => !pins.includes(k.param));
+  const main = mainKnob(stage, all);
+  const rest_ = all.filter((k) => k.param !== "stage_mix" && k !== main);
+  const shown = [...main ? [main] : [], ...mix2 ? [mix2] : [], ...rest_.slice(0, SHOWN4 - (main ? 1 : 0)), ...rest_.slice(SHOWN4 - (main ? 1 : 0)).filter((k) => pins.includes(k.param))];
+  const more = rest_.slice(SHOWN4 - (main ? 1 : 0)).filter((k) => !pins.includes(k.param));
   const move2 = (param) => (v) => setRack(ctx.chain, (r) => ({ ...r, edits: { ...r.edits, [stage.index]: { ...r.edits[stage.index] || {}, [param]: v } } }));
   const kind = stage.kind === "builtin" ? "Built-in" : "VST3";
   return jsxs136("section", { className: `fxr-card${bypass ? " is-off" : ""}`, "data-testid": "fxr-card", "data-stage": String(stage.index), "data-kind": stage.kind, style: { "--fxa-c": laneColor(stage.index) }, children: [
@@ -123591,7 +123596,8 @@ function RackCard({ ctx, lanes, stage, knobs, rack }) {
       knob: k,
       value: Object.prototype.hasOwnProperty.call(edits, k.param) ? edits[k.param] : k.position,
       moved: Object.prototype.hasOwnProperty.call(edits, k.param),
-      onMove: move2(k.param)
+      onMove: move2(k.param),
+      main: k === main
     }, k.param)),
     more.length ? jsxs136("select", {
       className: "fw-select fxr-more",
@@ -123695,6 +123701,7 @@ var AUTOMATION_RACK_CSS = `
 .fxr-card input.fw-slider{-webkit-appearance:none;appearance:none;min-width:0;width:100%;height:16px;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;outline-offset:2px}
 .fxr-card input.fw-slider::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--fxa-c) var(--v),color-mix(in srgb,var(--ui-text-secondary) 30%,transparent) var(--v))}
 .fxr-card input.fw-slider::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;margin-top:-3.5px;border-radius:50%;background:var(--ui-text-primary);border:0;box-shadow:0 0 0 1px color-mix(in srgb,#000 40%,transparent)}
+.fxr-knob[data-main=true] .fxr-kl{color:var(--fxa-c);font-weight:600}
 .fxr-knob[data-moved=true] .fxr-kl{font-weight:600;color:var(--ui-text-primary)}
 .fxr-kl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.6875rem;color:var(--ui-text-secondary)}
 .fxr-kv{text-align:right;font-variant-numeric:tabular-nums;font-size:.6875rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -123768,7 +123775,7 @@ function AddLane({ ctx, lanes, stages }) {
   }, [pick, ctx && ctx.chain, ctx && ctx.revision]);
   const taken = new Set(lanes.filter((l) => String(l.stage) === pick).map((l) => l.param));
   const choices = (knobs || []).filter((k) => !taken.has(k.param));
-  const chosen = choices.find((k) => k.param === param) || choices[0] || null;
+  const chosen = choices.find((k) => k.param === param) || mainKnob(usable.find((s) => String(s.index) === pick), choices) || choices[0] || null;
   const add = () => {
     const st = usable.find((s) => String(s.index) === pick);
     if (!chosen || !st) return;

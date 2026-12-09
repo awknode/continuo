@@ -23,6 +23,12 @@ const $rack = atom({})
 const rackOf = chain => $rack.get()[chain] || { edits: {}, bypass: {}, pins: {} }
 const setRack = (chain, fn) => $rack.set({ ...$rack.get(), [chain]: fn(rackOf(chain)) })
 
+/** The knob a stage is played with, when it is not Mix: a filter is swept by its cutoff. */
+function mainKnob(stage, knobs) {
+  if (!stage || !/filter/i.test(String(stage.name || ''))) return null
+  return (knobs || []).find(k => /cutoff/i.test(k.param)) || null
+}
+
 /** A new lane for a knob of a stage, starting where the knob rests. */
 function laneFor(stage, knob, position = knob.position) {
   const spec = { param: knob.param, label: knob.label, ...(knob.table ? { table: knob.table } : {}), ...(knob.steps ? { steps: knob.steps } : {}),
@@ -59,12 +65,12 @@ function useRackKnobs(ctx, stages) {
   return knobs
 }
 
-function RackKnob({ ctx, lanes, stage, knob, value, moved, onMove }) {
+function RackKnob({ ctx, lanes, stage, knob, value, moved, onMove, main = false }) {
   const id = `${stage.index}:${knob.param}`
   const lane = lanes.find(l => laneId(l) === id)
   const step = knob.steps ? 1 / (knob.steps - 1) : 0.001
   const label = knob.param === 'stage_mix' ? 'Mix' : knob.label
-  return jsxs('div', { className: 'fxr-knob', 'data-testid': 'fxr-knob', 'data-param': knob.param, 'data-moved': moved ? 'true' : 'false', children: [
+  return jsxs('div', { className: 'fxr-knob', 'data-testid': 'fxr-knob', 'data-param': knob.param, 'data-moved': moved ? 'true' : 'false', 'data-main': main ? 'true' : undefined, children: [
     tip(knob.label, jsx('span', { className: 'fxr-kl', children: label })),
     jsx(FwSlider, { label: `${stage.name} ${label}`, value, min: 0, max: 1, step, onChange: onMove }),
     jsx('span', { className: 'fxr-kv', 'data-testid': 'fxr-value', children: knobText(knob, value) }),
@@ -80,9 +86,11 @@ function RackCard({ ctx, lanes, stage, knobs, rack }) {
   const all = knobs || []
   const pins = rack.pins[stage.index] || []
   const mix = all.find(k => k.param === 'stage_mix')
-  const rest_ = all.filter(k => k.param !== 'stage_mix')
-  const shown = [...(mix ? [mix] : []), ...rest_.slice(0, SHOWN), ...rest_.slice(SHOWN).filter(k => pins.includes(k.param))]
-  const more = rest_.slice(SHOWN).filter(k => !pins.includes(k.param))
+  const main = mainKnob(stage, all)
+  const rest_ = all.filter(k => k.param !== 'stage_mix' && k !== main)
+  // The knob the stage is played with comes first (a filter's cutoff), then Mix, then the others.
+  const shown = [...(main ? [main] : []), ...(mix ? [mix] : []), ...rest_.slice(0, SHOWN - (main ? 1 : 0)), ...rest_.slice(SHOWN - (main ? 1 : 0)).filter(k => pins.includes(k.param))]
+  const more = rest_.slice(SHOWN - (main ? 1 : 0)).filter(k => !pins.includes(k.param))
   const move = param => v => setRack(ctx.chain, r => ({ ...r, edits: { ...r.edits, [stage.index]: { ...(r.edits[stage.index] || {}), [param]: v } } }))
   const kind = stage.kind === 'builtin' ? 'Built-in' : 'VST3'
   return jsxs('section', { className: `fxr-card${bypass ? ' is-off' : ''}`, 'data-testid': 'fxr-card', 'data-stage': String(stage.index), 'data-kind': stage.kind, style: { '--fxa-c': laneColor(stage.index) }, children: [
@@ -96,7 +104,7 @@ function RackCard({ ctx, lanes, stage, knobs, rack }) {
     ] }, 'h'),
     knobs == null ? jsx('span', { className: 'fxr-note', children: 'Reading the knobs' }, 'r')
       : shown.map(k => jsx(RackKnob, { ctx, lanes, stage, knob: k, value: Object.prototype.hasOwnProperty.call(edits, k.param) ? edits[k.param] : k.position,
-        moved: Object.prototype.hasOwnProperty.call(edits, k.param), onMove: move(k.param) }, k.param)),
+        moved: Object.prototype.hasOwnProperty.call(edits, k.param), onMove: move(k.param), main: k === main }, k.param)),
     more.length ? jsxs('select', { className: 'fw-select fxr-more', 'data-testid': 'fxr-more', 'aria-label': `More knobs of ${stage.name}`, value: '',
       onChange: e => { const p = e.target.value; if (p) setRack(ctx.chain, r => ({ ...r, pins: { ...r.pins, [stage.index]: [...(r.pins[stage.index] || []), p] } })) }, children: [
         jsx('option', { value: '', children: `+ Knob (${more.length})` }, ''), ...more.map(k => jsx('option', { value: k.param, children: k.label }, k.param))] }, 'more') : null
@@ -168,6 +176,7 @@ const AUTOMATION_RACK_CSS = `
 .fxr-card input.fw-slider{-webkit-appearance:none;appearance:none;min-width:0;width:100%;height:16px;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;outline-offset:2px}
 .fxr-card input.fw-slider::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--fxa-c) var(--v),color-mix(in srgb,var(--ui-text-secondary) 30%,transparent) var(--v))}
 .fxr-card input.fw-slider::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;margin-top:-3.5px;border-radius:50%;background:var(--ui-text-primary);border:0;box-shadow:0 0 0 1px color-mix(in srgb,#000 40%,transparent)}
+.fxr-knob[data-main=true] .fxr-kl{color:var(--fxa-c);font-weight:600}
 .fxr-knob[data-moved=true] .fxr-kl{font-weight:600;color:var(--ui-text-primary)}
 .fxr-kl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.6875rem;color:var(--ui-text-secondary)}
 .fxr-kv{text-align:right;font-variant-numeric:tabular-nums;font-size:.6875rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -179,4 +188,4 @@ const AUTOMATION_RACK_CSS = `
 .fxr-err{flex:none;align-self:center;max-width:280px;margin:0;color:var(--ui-danger,#e5484d);font-size:.75rem}
 `
 
-export { $rack, AUTOMATION_RACK_CSS, AutomationRack, RACK_H, laneFor, openLane }
+export { $rack, AUTOMATION_RACK_CSS, AutomationRack, RACK_H, laneFor, mainKnob, openLane }

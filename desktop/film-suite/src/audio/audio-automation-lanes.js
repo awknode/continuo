@@ -8,7 +8,7 @@ import { useEffect, useState } from "../shared/util/react.js";
 import { $automation, $automationUi, AUTOMATION_CURVE_CSS, AutomationCurve, editLanes, laneColor, laneId, setAutomationUi, snapChoices, snapGrid, useLanes } from "./audio-automation.js";
 import { readKnobs } from "./audio-chain-knobs.js";
 import { copyRange, fillPattern, pasteAt, removeRange } from "./audio-automation-edit.js";
-import { AUTOMATION_RACK_CSS, AutomationRack, RACK_H, laneFor } from "./audio-automation-rack.js";
+import { AUTOMATION_RACK_CSS, AutomationRack, RACK_H, laneFor, mainKnob } from "./audio-automation-rack.js";
 import { jsx, jsxs } from "react/jsx-runtime";
 
 const HEAD_ROW_H = 30, SUB_ROW_H = 28, LANE_ROW_H = 44
@@ -56,7 +56,8 @@ function AddLane({ ctx, lanes, stages }) {
   }, [pick, ctx && ctx.chain, ctx && ctx.revision])
   const taken = new Set(lanes.filter(l => String(l.stage) === pick).map(l => l.param))
   const choices = (knobs || []).filter(k => !taken.has(k.param))
-  const chosen = choices.find(k => k.param === param) || choices[0] || null
+  // A filter's lane is its cutoff unless another knob is picked: that is how a filter is played.
+  const chosen = choices.find(k => k.param === param) || mainKnob(usable.find(s => String(s.index) === pick), choices) || choices[0] || null
   const add = () => {
     const st = usable.find(s => String(s.index) === pick)
     if (!chosen || !st) return
