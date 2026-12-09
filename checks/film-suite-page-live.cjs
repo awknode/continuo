@@ -1538,6 +1538,7 @@ print(json.dumps(out))
   if (want('MediaColumn')) await timed('MediaColumn', require('./page-live/media-column.cjs')(PL)) // lane w2-shell: the G1 Media column on Image, Video, Cut, Audio + the 496 drawer
   if (want('Settings')) await timed('Settings', require('./page-live/settings.cjs')(PL)) // lane w41-settings: Continuo's page in Hermes Settings > Plugins
   for (const [n, f] of [['FrameBar', 'frame-bar'], ['Start', 'start'], ['Jobs', 'jobs'], ['ScriptShell', 'script-shell']]) if (want(n)) await timed(n, require('./page-live/' + f + '.cjs')(PL)) // lane w1-frame: want('FrameBar') want('Start') want('Jobs') want('ScriptShell')
+  if (want('WindowControls')) await timed('WindowControls', require('./page-live/window-controls.cjs')(PL)) // lane 1.2.6 (issue #18): nothing of Continuo under Hermes' self-drawn window buttons; classic unchanged
   if (want('ScriptWrite')) await timed('ScriptWrite', require('./page-live/script-write.cjs')(PL)) // lane w2-script: the Script page Write on the editor core
   if (want('ScriptShots')) await timed('ScriptShots', require('./page-live/script-shots.cjs')(PL)) // lane w5-script: shots at the margin, + Frame
   if (want('W10Shared')) await timed('W10Shared', require('./page-live/shared-parts.cjs')(PL)) // lane w10-shared: vocabulary, counters, prose, pictures, AA, running card, Start mosaic
