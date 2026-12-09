@@ -1108,7 +1108,7 @@ def test_extracted_declarations_are_ast_identical_to_generic_image_admission():
     # Take length (VID-214): new generation/take_length_1.py +7 (_load_take_length_module, _take_length_module,
     # TakeLengthRequest, _take_length_manifest, _take_length_named_rules, _take_length_answer and the route
     # generation_take_length). No existing declaration changed. 2013 -> 2020.
-    assert len(declarations) == 2070
+    assert len(declarations) == 2072
     # Lane p13c-safe item 1: body changed: recipe_stamp (_rebase_pending_refusal before the confinement; the
     # refusal answers reason_code project_rebase_pending), _stamp_v4_take (the published take at the old place).
     # 1445 unchanged; sha 42cbdc54.. -> 3cb8bcfb..
@@ -1519,8 +1519,13 @@ def test_extracted_declarations_are_ast_identical_to_generic_image_admission():
     # Audio page effects: body changed _audio_effects_to_media_sync (the result goes to output/Effects/ with the song in
     # its name, two levels below the project folder where Media reads; the answer carries its path for Use in Cut).
     # Declaration count unchanged. 819791c7.. -> 2e6eaf11..
+    # Audio page effects, automation: +2 in audio/effects_1.py: AudioEffectsLane (stage, knob key, points) and
+    # _audio_effects_effective (settings plus the lanes' count and digest, shared by the read and Apply); bodies changed:
+    # AudioEffectsRequest (automation), AudioEffectsStartRequest, _audio_effects_kept_for, _audio_effects_start_sync (an
+    # older pack is refused), _audio_effects_run and audio_effects_read (the file's own length for the lanes). The check
+    # lives in generation/audio_effects.py (automation_doc). 2070 -> 2072; 2e6eaf11.. -> 859513f7..
     assert hashlib.sha256(canonical.encode()).hexdigest() == (
-        '2e6eaf11ae7332a04ad432235b28483eaa0d88bb426b9c4c41321549495081f1'
+        '859513f7e49d30fa11fbeafef07431d043a439a85a768bc37368fccf0b83b1c0'
     )
 
 

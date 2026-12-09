@@ -28,7 +28,7 @@ module.exports = PL => async () => {
       if (!url.startsWith('/audio/effects/')) return base(url, opts)
       S.calls.push({ url, body: JSON.parse(JSON.stringify(b)) })
       if (url === '/audio/effects/read' && S.refuse) return { ok: false, reason_code: 'folder_not_approved', error: 'Folder not approved.' }
-      if (url === '/audio/effects/read') return { ok: true, engine: { label: 'VST chain', local: true }, readiness: readiness(), chains: chains(), result: b.chain ? S.done[key(b)] || null : null, contract: { loudness_targets: [-14, -16, -23], ceiling_dbtp: -1, max_channels: 2 } }
+      if (url === '/audio/effects/read') return { ok: true, source: { seconds: 30 }, engine: { label: 'VST chain', local: true }, readiness: readiness(), chains: chains(), result: b.chain ? S.done[key(b)] || null : null, contract: { loudness_targets: [-14, -16, -23], ceiling_dbtp: -1, max_channels: 2 } }
       if (url === '/audio/effects/start') {
         const row = chains().find(c => c.name === b.chain)
         if (!S.ready) return { error: { code: 'effects_not_ready', message: readiness().reason } }
@@ -246,6 +246,52 @@ module.exports = PL => async () => {
         `AE builder: Edit reads a kept stage's knobs from its chain, with the settings it has ${JSON.stringify(k2 && k2.body)}`)
       await page.click(CB + '[data-testid="aud-cb-cancel"]')
       await until(c => !document.querySelector(c.trim()), CB)
+
+      // Automation: a lane per knob of the chosen chain; click adds a snapped point, drag moves it, a double-click on a
+      // segment changes its curve, right-click removes a point; Apply sends the lanes with the chain.
+      const FA = '[data-testid="fxa"] '
+      await page.click(SH + '[data-testid="aud-fx-automate"]')
+      await until(c => { const s = document.querySelector(c + 'select[aria-label="Knob"]'); return s && s.options.length > 1 }, FA)
+      await page.selectOption(FA + 'select[aria-label="Knob"]', 'drive')
+      await page.click(FA + '[data-testid="fxa-add"]')
+      await until(c => document.querySelectorAll(c + '[data-testid="fxa-lane"]').length === 1, FA)
+      const box = await page.locator(FA + '[data-testid="fxa-area"]').boundingBox()
+      await page.mouse.click(box.x + box.width * 0.5 + 3, box.y + box.height * 0.25)       // 15.1 s -> snaps to 15 s, 75 %
+      await until(c => document.querySelectorAll(c + '[data-testid="fxa-point"]').length === 2, FA)
+      const lane = () => page.evaluate(() => { const k = Object.keys(window.__storage || {}).find(x => /fxAutomation/.test(x)); const all = k ? window.__storage[k] : null
+        const row = all && Object.values(typeof all === 'string' ? JSON.parse(all) : all)[0]; return row ? row.lanes[0].points : null })
+      const p1 = await lane()
+      const v1 = await page.evaluate(c => document.querySelector(c + '[data-testid="fxa-lane-value"]').textContent, FA)
+      // Drag the new point to 20 s (snapped), 50 %.
+      const pt = await page.locator(FA + '[data-testid="fxa-point"]').nth(1).boundingBox()
+      await page.mouse.move(pt.x + pt.width / 2, pt.y + pt.height / 2)
+      await page.mouse.down()
+      await page.mouse.move(box.x + box.width * (20 / 30) - 2, box.y + box.height * 0.5, { steps: 4 })
+      await page.mouse.up()
+      const p2 = await lane()
+      // A right-click on the curve before it: smooth.
+      await page.mouse.click(box.x + box.width * 0.3, box.y + box.height * 0.9, { button: 'right' })
+      const p3 = await lane()
+      PL.step(JSON.stringify(p1) === '[[0,0.6],[15,0.75]]' && /^75% · 0:15\.0$/.test(v1) && JSON.stringify(p2) === '[[0,0.6],[20,0.5]]' && JSON.stringify(p3) === '[[0,0.6],[20,0.5,"smooth"]]',
+        `AE automation: a lane starts at the knob's own setting; click adds a point snapped to 1 s with the plugin's own text, drag moves it, right-click on the curve makes it smooth ${JSON.stringify({ p1, v1, p2, p3 })}`)
+      await PL.shot('audio-automation-1600')
+      // Right-click removes a point (never the last one).
+      await page.click(FA + '[data-testid="fxa-point"] >> nth=1', { button: 'right' })
+      await until(c => document.querySelectorAll(c + '[data-testid="fxa-point"]').length === 1, FA)
+      await page.mouse.click(box.x + box.width * 0.5, box.y + box.height * 0.5)
+      await until(c => document.querySelectorAll(c + '[data-testid="fxa-point"]').length === 2, FA)
+      await page.click(FA + '[data-testid="fxa-done"]')
+      await until(c => !document.querySelector(c.trim()), FA)
+      await until(s => /1 lane/.test((document.querySelector(s + '[data-testid="aud-fx-lanes"]') || {}).textContent || ''), SH)
+      const lanesText = await page.evaluate(s => document.querySelector(s + '[data-testid="aud-fx-lanes"]').textContent, SH)
+      const rd = await last('/audio/effects/read')
+      await page.click(SH + '[data-testid="aud-fx-apply"]')
+      await until(() => window.__fx.calls.some(c => c.url === '/audio/effects/start' && c.body.automation))
+      const st = await last('/audio/effects/start')
+      PL.step(lanesText === '1 lane' && rd && JSON.stringify(rd.body.automation) === JSON.stringify(st.body.automation)
+        && JSON.stringify(st.body.automation) === '[{"stage":0,"param":"drive","points":[[0,0.6],[15,0.5]]}]',
+        `AE automation: the lane count shows in Effects and Apply (and the read of the kept render) send the lanes ${JSON.stringify(st && st.body.automation)}`)
+      await state('done')
       await page.selectOption(SH + '[data-testid="aud-fx-chain"] select', 'warm-master')
 
       // A chain edited between the list and Apply: refused, the reason shown, the list read again.

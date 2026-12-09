@@ -13,6 +13,7 @@ import { jsx, jsxs } from "react/jsx-runtime";
 import { requestContext } from "../project/context/request-context.js";
 import { CHAIN_BUILDER_CSS, ChainBuilder, openChainBuilder } from "./audio-chain-builder.js";
 import { shootMediaApi } from "../shoot/workbench.js";
+import { AUTOMATION_CSS, AutomationEditor, laneKey, lanesForEngine, lanesOf, openAutomation, useLanes } from "./audio-automation.js";
 
 // What the inspector's Effects section reads (null = no sound file open in Edit).
 const $audioEffectsView = atom(null)
@@ -54,7 +55,7 @@ function measuredText(m) {
 }
 
 /** The effects state of the open file. `api` (a ref) receives the same functions for the agent bridge. */
-function AudioEffects({ track, approvedRoots, project: given = null, visible = true, api = null }) {
+function AudioEffects({ track, approvedRoots, project: given = null, visible = true, api = null, seconds: songSeconds = 0, beats = null }) {
   const context = useValue($shootContext)
   const project = (context && context.project) || given
   const [chain, setChainState] = useState(null)
@@ -73,6 +74,12 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
   const body = { ...base, ...(chain ? { chain } : {}), loudness: setting.loudness, ...(setting.loudness === 'target' ? { target_lufs: setting.target } : {}) }
   const chains = (info && info.chains) || []
   const row = chains.find(c => c.name === chain) || null
+  // Automation lanes of this song and chain: sent with the read (the kept render of this drawing) and with Apply.
+  const lanes = useLanes(track && chain ? laneKey(project, track, chain) : null)
+  const automation = lanesForEngine(lanes, row ? row.stages : null)
+  const autoSig = automation ? JSON.stringify(automation) : ''
+  const fileSeconds = Number(info && info.source && info.source.seconds) || Number(songSeconds) || 0
+  if (automation) body.automation = automation
 
   const read = async () => {
     if (!track) return
@@ -88,7 +95,7 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
     if (!chain) { const first = (out.chains || []).find(c => c.runnable) || (out.chains || [])[0]; if (first) setChainState(first.name) }
   }
   const stopSound = () => { if (audio.current) { audio.current.pause(); URL.revokeObjectURL(audio.current.src) } audio.current = null; setPlaying('') }
-  useEffect(() => { settle(); setResult(null); setJob(null); setNote(''); stopSound(); if (track && visible) void read() }, [track, chain, setting.loudness, setting.target, visible && 'v', reread])
+  useEffect(() => { settle(); setResult(null); setJob(null); setNote(''); stopSound(); if (track && visible) void read() }, [track, chain, setting.loudness, setting.target, visible && 'v', reread, autoSig])
   useEffect(() => () => { stopSound(); settle() }, [])
   useEffect(() => { if (!visible) stopSound() }, [visible])
   useEffect(() => {
@@ -114,7 +121,8 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
     if (!use) return { ok: false, reason_code: 'effects_no_chain', message: 'No chain chosen' }
     const set = over.loudness ? loudnessSetting(over.loudness, use.defaults ? use.defaults.target_lufs : null) : setting
     setNote('')
-    const sent = { ...base, chain: use.name, revision: use.revision, loudness: set.loudness, ...(set.loudness === 'target' ? { target_lufs: set.target } : {}) }
+    const lanesUsed = use.name === chain ? automation : lanesForEngine(lanesOf(laneKey(project, track, use.name)), use.stages)
+    const sent = { ...base, chain: use.name, revision: use.revision, loudness: set.loudness, ...(set.loudness === 'target' ? { target_lufs: set.target } : {}), ...(lanesUsed ? { automation: lanesUsed } : {}) }
     const out = await rest('/audio/effects/start', { method: 'POST', body: sent, timeoutMs: 60_000 }).catch(() => null)
     if (!out || !out.ok) {
       const message = failure(out)
@@ -188,8 +196,9 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
 
   const viewKey = `${track}|${chain}|${setting.loudness}|${setting.target}|${job ? job.status : ''}|${job ? Math.round((job.progress || 0) * 100) : ''}|${result ? result.result_id : ''}|${note}|${playing}|${readiness ? readiness.state : ''}|${chains.map(c => c.name + c.revision).join()}`
   useEffect(() => {
-    $audioEffectsView.set(track && visible ? { track, chain, row, chains, setting, info, result, running, pct: running ? Math.round((job.progress || 0) * 100) : 0, note, playing, kit } : null)
-  }, [viewKey, visible])
+    $audioEffectsView.set(track && visible ? { track, chain, row, chains, setting, info, result, running, pct: running ? Math.round((job.progress || 0) * 100) : 0, note, playing, kit,
+      automation: { key: chain ? laneKey(project, track, chain) : null, lanes: automation ? automation.length : 0, drawn: lanes.length, seconds: fileSeconds, beats: beats || [] } } : null)
+  }, [viewKey, visible, autoSig, lanes.length, fileSeconds, beats ? beats.length : 0])
   useEffect(() => () => $audioEffectsView.set(null), [])
   return null
 }
@@ -210,7 +219,7 @@ function applyReason(view) {
 function EffectsSection() {
   const view = useValue($audioEffectsView)
   if (!view) return null
-  const { track, chain, row, chains, setting, info, result, running, pct, note, playing, kit } = view
+  const { track, chain, row, chains, setting, info, result, running, pct, note, playing, kit, automation } = view
   const file = fileName(track)
   const readiness = info && info.readiness
   const engine = info && info.engine
@@ -232,13 +241,21 @@ function EffectsSection() {
       jsx(FwButton, { variant: 'secondary', icon: 'plus', disabled: !canBuild, disabledReason: !canBuild ? 'New chain · the engine is not ready' : '', onClick: () => openChainBuilder({ mode: 'new' }), 'data-testid': 'aud-fx-new-chain', children: 'New chain' }, 'n'),
       jsx(FwButton, { variant: 'secondary', icon: 'pencil', disabled: notReady || !row, disabledReason: notReady || !row ? 'Edit chain · no chain chosen' : '', onClick: () => openChainBuilder({ mode: 'edit', name: chain }), 'data-testid': 'aud-fx-edit-chain', children: 'Edit' }, 'e')
     ], 'build', 'aud-fx-build'),
+    // Automation: knobs of the chosen chain moving over the song (lanes kept per song and chain, sent with Apply).
+    prow('Automate', [
+      jsx(FwButton, { variant: 'secondary', icon: 'kf-track', disabled: notReady || !row || !(automation.seconds > 0) || running,
+        disabledReason: notReady || !row ? 'Automation · no chain chosen' : !(automation.seconds > 0) ? 'Automation · the song length is not known yet' : running ? 'Automation · applying' : '',
+        onClick: () => openAutomation({ key: automation.key, chain, seconds: automation.seconds, beats: automation.beats }), 'data-testid': 'aud-fx-automate', children: 'Automation' }, 'a'),
+      jsx('span', { className: 'aei-fx-meta', 'data-testid': 'aud-fx-lanes', children: automation.lanes ? `${automation.lanes} lane${automation.lanes === 1 ? '' : 's'}${automation.drawn > automation.lanes ? ` · ${automation.drawn - automation.lanes} for stages that moved` : ''}` : 'None' }, 'n')
+    ], 'automate', 'aud-fx-automate-row'),
+    jsx(AutomationEditor, {}, 'automation'),
     jsx(ChainBuilder, { onSaved: name => kit.chainSaved(name) }, 'builder'),
     // The full name, what it does and its stages stay visible (no tooltip carries them).
     row ? jsx('p', { className: 'aei-fx-about', 'data-testid': 'aud-fx-about', children: [row.name, row.description, row.stages.join(' → ')].filter(Boolean).join(' · ') }, 'about') : null,
     prow('Loudness', jsx(FwSeg, { label: 'Loudness', testid: 'aud-fx-loudness', value: loudnessId(setting, target), onChange: id => kit.setLoudness(id), fill: true,
       options: loudnessOptions(target).map(o => ({ ...o, attrs: { 'data-chain': o.id === loudnessId({ loudness: 'chain' }, target) ? 'true' : undefined } })) }), 'loud'),
     prow('Ceiling', `${minus(((info && info.contract && info.contract.ceiling_dbtp) ?? -1).toFixed(1))} dBTP`, 'ceiling', 'aud-fx-ceiling'),
-    result && !running ? prow('Result', jsx('span', { className: 'aei-fx-name', 'data-testid': 'aud-fx-result', 'data-id': result.result_id, children: `${file.replace(/\.[^.]+$/, '')} · ${result.chain}` }), 'result') : null,
+    result && !running ? prow('Result', jsx('span', { className: 'aei-fx-name', 'data-testid': 'aud-fx-result', 'data-id': result.result_id, children: `${file.replace(/\.[^.]+$/, '')} · ${result.chain}${result.settings && result.settings.automation ? ` · ${result.settings.automation.lanes} lane${result.settings.automation.lanes === 1 ? '' : 's'}` : ''}` }), 'result') : null,
     // A/B: the result that was heard against its untouched source, at the same place in the inspector.
     result && !running ? prow('Listen', [
       jsx(FwButton, { variant: 'secondary', 'aria-pressed': playing === 'result', onClick: () => void kit.play(), 'data-testid': 'aud-fx-play', children: playing === 'result' ? 'Stop' : 'Play' }, 'p'),
@@ -261,7 +278,8 @@ function effectsValue(view) {
   return view.result ? view.result.chain : 'none'
 }
 
-const AUDIO_EFFECTS_CSS = CHAIN_BUILDER_CSS + `
+const AUDIO_EFFECTS_CSS = CHAIN_BUILDER_CSS + AUTOMATION_CSS + `
+.aei-fx-meta{color:var(--fw-t3,var(--ui-text-secondary));font-size:var(--fw-fs-meta,.6875rem);align-self:center}
 .aei-fx{display:flex;flex-direction:column;gap:8px;min-width:0;padding:4px 12px 12px}
 .aei-fx-ctl{display:flex;align-items:center;gap:4px;min-width:0}
 .aei-fx-ctl .fw-select,.aei-fx-ctl .fw-seg{flex:1 1 auto;min-width:0;max-width:100%}

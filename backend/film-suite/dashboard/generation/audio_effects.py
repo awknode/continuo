@@ -104,7 +104,81 @@ def settings(loudness: str, target_lufs: float | None, chain_row: Mapping[str, A
     return {"loudness": loudness, "target_lufs": target, "ceiling_dbtp": float(contract["ceiling_dbtp"])}
 
 
-def compile_graph(source_name: str, chain: str, effective: Mapping[str, Any], revision: str, root: Path | None = None) -> dict[str, Any]:
+# Automation: knobs that move over the song. A lane moves one knob of one chain stage (by its index in the chain and the
+# knob's key from that stage's knob list); its points are [seconds, position 0..1, shape], the shape saying how the
+# knob travels INTO the point (linear, smooth, hold). The pack reads the same document (comfyui-vst-chain 0.3+).
+AUTOMATION_SHAPES = ("linear", "smooth", "hold")
+AUTOMATION_MAX_LANES = 64
+AUTOMATION_MAX_POINTS = 5000        # per lane (a drawn curve is dense)
+AUTOMATION_MAX_TOTAL = 40000
+AUTOMATION_MAX_SECONDS = 3 * 3600.0
+AUTOMATION_MIN_PACK = (0, 3)
+
+
+def automation_doc(lanes: Any) -> dict[str, Any] | None:
+    """The lanes checked and in one canonical form (times to the millisecond, positions to 1/10000), or None without
+    any. The same drawing always gives the same document, so a repeat is the same render."""
+    if lanes in (None, []):
+        return None
+    if not isinstance(lanes, list) or len(lanes) > AUTOMATION_MAX_LANES:
+        raise EffectsError("effects_automation_refused", f"Automation is up to {AUTOMATION_MAX_LANES} lanes")
+    out, seen, total = [], set(), 0
+    for n, lane in enumerate(lanes, 1):
+        if not isinstance(lane, Mapping):
+            raise EffectsError("effects_automation_refused", f"Lane {n} is not a lane")
+        stage, param, points = lane.get("stage"), lane.get("param"), lane.get("points")
+        if isinstance(stage, bool) or not isinstance(stage, int) or not 0 <= stage <= 31:
+            raise EffectsError("effects_automation_refused", f"Lane {n}: the stage is its place in the chain, from 0")
+        if not isinstance(param, str) or not re.fullmatch(KNOB_KEY, param):
+            raise EffectsError("effects_automation_refused", f"Lane {n}: the knob is a key from the stage's knob list")
+        if (stage, param) in seen:
+            raise EffectsError("effects_automation_refused", f"Lane {n}: that knob already has a lane")
+        seen.add((stage, param))
+        if not isinstance(points, list) or not 1 <= len(points) <= AUTOMATION_MAX_POINTS:
+            raise EffectsError("effects_automation_refused", f"Lane {n}: 1 to {AUTOMATION_MAX_POINTS} points")
+        total += len(points)
+        if total > AUTOMATION_MAX_TOTAL:
+            raise EffectsError("effects_automation_refused", f"Automation is up to {AUTOMATION_MAX_TOTAL} points in all")
+        rows, last = [], 0.0
+        for point in points:
+            if not isinstance(point, (list, tuple)) or len(point) not in (2, 3):
+                raise EffectsError("effects_automation_refused", f"Lane {n}: a point is [seconds, position] or [seconds, position, shape]")
+            t, x = point[0], point[1]
+            shape = point[2] if len(point) == 3 else "linear"
+            if any(isinstance(v, bool) or not isinstance(v, (int, float)) or v != v or v in (float("inf"), float("-inf")) for v in (t, x)):
+                raise EffectsError("effects_automation_refused", f"Lane {n}: point values are numbers")
+            t, x = round(float(t), 3), round(float(x), 4)
+            if not 0.0 <= t <= AUTOMATION_MAX_SECONDS or t < last:
+                raise EffectsError("effects_automation_refused", f"Lane {n}: point times are in order, from 0 s")
+            if not 0.0 <= x <= 1.0:
+                raise EffectsError("effects_automation_refused", f"Lane {n}: a knob position is from 0 to 1")
+            if shape not in AUTOMATION_SHAPES:
+                raise EffectsError("effects_automation_refused", f"Lane {n}: a shape is linear, smooth or hold")
+            rows.append([t, x] if shape == "linear" else [t, x, shape])
+            last = t
+        out.append({"stage": stage, "param": param, "points": rows})
+    out.sort(key=lambda lane_: (lane_["stage"], lane_["param"]))
+    return {"lanes": out}
+
+
+def automation_facts(doc: Mapping[str, Any] | None) -> dict[str, Any] | None:
+    """What a render's settings record of its automation: how many lanes and the drawing's digest (never the points)."""
+    if not doc:
+        return None
+    blob = json.dumps(doc, sort_keys=True, separators=(",", ":"))
+    return {"lanes": len(doc["lanes"]), "digest": hashlib.sha256(blob.encode("utf-8")).hexdigest()}
+
+
+def pack_can_automate(pack_health: Mapping[str, Any] | None) -> bool:
+    version = str((pack_health or {}).get("pack_version") or "")
+    try:
+        return tuple(int(part) for part in version.split(".")[:2]) >= AUTOMATION_MIN_PACK
+    except ValueError:
+        return False
+
+
+def compile_graph(source_name: str, chain: str, effective: Mapping[str, Any], revision: str, root: Path | None = None,
+                  automation: Mapping[str, Any] | None = None) -> dict[str, Any]:
     entry, graph = load_apply(root)
 
     def put(pointer: str, value: Any) -> None:
@@ -119,6 +193,8 @@ def compile_graph(source_name: str, chain: str, effective: Mapping[str, Any], re
         put(pointers["target_lufs"], float(effective["target_lufs"]))
     put(pointers["ceiling_dbtp"], float(effective["ceiling_dbtp"]))
     put(pointers["expected_revision"], str(revision))
+    if automation:  # only with lanes: a render without automation sends the graph exactly as before
+        put(pointers["automation"], json.dumps(automation, separators=(",", ":")))
     for item in graph.values():
         item.pop("_meta", None)
     return graph
@@ -327,7 +403,7 @@ def _engine_error(done: Mapping[str, Any]) -> str:
 def run(*, source: Path, source_info: Mapping[str, Any], source_digest: str, chain: str, revision: str, effective: Mapping[str, Any], comfy: Any, out_dir: Path,
         ffmpeg: str | os.PathLike[str], on_progress: Callable[[float, str], None] = lambda _f, _s: None,
         should_stop: Callable[[], bool] = lambda: False, clock: Callable[[], float] = time.monotonic,
-        sleep: Callable[[float], None] = time.sleep) -> dict[str, Any]:
+        sleep: Callable[[float], None] = time.sleep, automation: Mapping[str, Any] | None = None) -> dict[str, Any]:
     """One chain on one file, blocking. Returns the kept result; on stop or error nothing is kept."""
     started = clock()
     entry, _graph = load_apply()
@@ -335,7 +411,7 @@ def run(*, source: Path, source_info: Mapping[str, Any], source_digest: str, cha
     name = hashlib.sha256(data).hexdigest() + source.suffix.lower()
     on_progress(0.02, "uploading")
     uploaded = comfy.upload(data, name)
-    graph = compile_graph(uploaded, chain, effective, revision)
+    graph = compile_graph(uploaded, chain, effective, revision, automation=automation)
     comfy.queue()  # read before the submit; we only ever append behind what is there
     prompt_id = comfy.submit(graph)
     on_progress(0.05, "waiting")
@@ -395,4 +471,5 @@ def stored(out_dir: Path) -> dict[str, Any] | None:
 
 
 __all__ = ["CHAIN_NAME", "EffectsError", "LOUDNESS_MODES", "SCHEMA", "chain_rows", "check_chain_name", "check_source", "compile_graph",
-           "load_apply", "loudness_of", "manifest", "measure", "probe", "readiness", "render_key", "run", "settings", "stored"]
+           "load_apply", "loudness_of", "manifest", "measure", "probe", "readiness", "render_key", "run", "settings", "stored",
+           "automation_doc", "automation_facts", "pack_can_automate"]

@@ -40,6 +40,14 @@ class AudioEffectsChainsRequest(BaseModel):
     pass
 
 
+class AudioEffectsLane(BaseModel):
+    # One knob of one stage moving over the song: stage = its place in the chain (from 0), param = the knob's key from
+    # /audio/effects/stage/knobs, points = [seconds, position 0..1] or [seconds, position, "linear"|"smooth"|"hold"].
+    stage: int = Field(ge=0, le=31)
+    param: str = Field(pattern=r"^[A-Za-z_][A-Za-z0-9_]{0,99}$")
+    points: list[list[float | str]] = Field(min_length=1, max_length=5000)
+
+
 class AudioEffectsRequest(BaseModel):
     path: str = Field(min_length=1, max_length=4096)
     approved_roots: list[str] = Field(default_factory=list, max_length=32)
@@ -48,6 +56,8 @@ class AudioEffectsRequest(BaseModel):
     chain: str | None = Field(default=None, pattern=_AUDIO_EFFECTS_CHAIN)
     loudness: Literal["chain", "off", "target"] = "chain"
     target_lufs: float | None = None
+    # Knobs moving over the song (the Effects automation lanes); part of what a kept result answers for.
+    automation: list[AudioEffectsLane] | None = Field(default=None, max_length=64)
 
 
 class AudioEffectsStartRequest(AudioEffectsRequest):
@@ -254,9 +264,19 @@ def _audio_effects_kept_for(request: AudioEffectsRequest, inspected: Mapping[str
     row = next((r for r in inspected["chains"] if r["name"] == request.chain and r["runnable"]), None)
     if row is None:
         return None
-    effective = _audio_effects_module.settings(request.loudness, request.target_lufs, row)
+    effective, _automation = _audio_effects_effective(request, row)
     key = _audio_effects_module.render_key(revision=row["revision"], source_digest=digest, effective=effective, engine=engine.origin)
     return _audio_effects_module.stored(_audio_effects_dir(key))
+
+
+def _audio_effects_effective(request: AudioEffectsRequest, row: Mapping[str, Any]) -> tuple[dict[str, Any], dict[str, Any] | None]:
+    """The effective settings (loudness, ceiling and, with lanes, the automation's count and digest) and the checked
+    automation document the engine is sent."""
+    effective = _audio_effects_module.settings(request.loudness, request.target_lufs, row)
+    automation = _audio_effects_module.automation_doc([lane.model_dump() for lane in request.automation] if request.automation else None)
+    if automation:
+        effective["automation"] = _audio_effects_module.automation_facts(automation)
+    return effective, automation
 
 
 def _audio_effects_public(job: dict[str, Any]) -> dict[str, Any]:
@@ -274,7 +294,7 @@ def _audio_effects_run(job: dict[str, Any], engine: Any, source: Path, source_in
     try:
         result = _audio_effects_module.run(source=source, source_info=source_info, source_digest=digest, chain=job["chain"], revision=job["revision"],
                                            effective=job["settings"], comfy=engine, out_dir=_audio_effects_dir(job["key"]), ffmpeg=FFMPEG_PATH,
-                                           on_progress=progress, should_stop=lambda: job["stop"])
+                                           on_progress=progress, should_stop=lambda: job["stop"], automation=job.get("automation"))
         job["result"] = result
         job["status"], job["progress"], job["stage"] = "done", 1.0, "done"
     except _audio_effects_module.EffectsError as exc:
@@ -297,7 +317,9 @@ def _audio_effects_start_sync(request: AudioEffectsStartRequest) -> dict[str, An
     row = next(r for r in inspected["chains"] if r["name"] == request.chain)
     if row["revision"] != request.revision:
         raise _audio_effects_module.EffectsError("effects_chain_changed", f"{request.chain} changed since it was listed: the listed revision is out of date")
-    effective = _audio_effects_module.settings(request.loudness, request.target_lufs, row)
+    effective, automation = _audio_effects_effective(request, row)
+    if automation and not _audio_effects_module.pack_can_automate(engine.pack_health()):
+        raise _audio_effects_module.EffectsError("effects_automation_refused", "Automation needs the VST chain pack 0.3 or later on the engine")
     key = _audio_effects_module.render_key(revision=row["revision"], source_digest=digest, effective=effective, engine=engine.origin)
     kept = _audio_effects_module.stored(_audio_effects_dir(key))
     if kept is not None:
@@ -306,7 +328,7 @@ def _audio_effects_start_sync(request: AudioEffectsStartRequest) -> dict[str, An
         for job in _AUDIO_EFFECTS_JOBS.values():
             if job["key"] == key and job["status"] == "running":
                 return _audio_effects_public(job)
-        job = {"job_id": f"fx_{uuid.uuid4().hex}", "key": key, "chain": request.chain, "revision": row["revision"], "settings": effective,
+        job = {"job_id": f"fx_{uuid.uuid4().hex}", "key": key, "chain": request.chain, "revision": row["revision"], "settings": effective, "automation": automation,
                "status": "running", "progress": 0.0, "stage": "starting", "stop": False, "result": None, "error": None, "started": time.time(), "by": _film_caller()}
         _AUDIO_EFFECTS_JOBS[job["job_id"]] = job
         for old in sorted(_AUDIO_EFFECTS_JOBS.values(), key=lambda row_: row_["started"])[:-_AUDIO_EFFECTS_KEEP]:
@@ -431,13 +453,17 @@ async def audio_effects_read(request: AudioEffectsRequest):
     """The engine's readiness, the chain list, the fixed contract (loudness targets, true-peak ceiling) and the kept
     result of this file for the chosen chain and settings (null when not applied yet)."""
     try:
-        _source, digest = await asyncio.to_thread(_audio_effects_source, request)
+        source, digest = await asyncio.to_thread(_audio_effects_source, request)
+        try:  # the file's own length, for the automation lanes (a song need not be analysed)
+            seconds = float((await asyncio.to_thread(_audio_effects_module.probe, source, FFMPEG_PATH))["seconds"])
+        except Exception:  # noqa: BLE001 - the page then waits for the analysis' length
+            seconds = None
         engine = _audio_effects_engine()
         inspected = await asyncio.to_thread(_audio_effects_inspect, engine, request.chain)
         kept = await asyncio.to_thread(_audio_effects_kept_for, request, inspected, engine, digest) if inspected["readiness"]["ready"] else None
         contract = _audio_effects_module.manifest()["contract"]
         return {"ok": True, "engine": {"label": _audio_effects_module.manifest()["engine_label"], "local": inspected["local"]},
-                "readiness": inspected["readiness"], "chains": inspected["chains"], "result": kept,
+                "readiness": inspected["readiness"], "chains": inspected["chains"], "result": kept, "source": {"seconds": seconds},
                 "contract": {"loudness_targets": contract["loudness_targets"], "ceiling_dbtp": contract["ceiling_dbtp"], "max_channels": contract["max_channels"]}}
     except Exception as exc:  # noqa: BLE001
         return _audio_effects_error(exc)

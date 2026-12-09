@@ -13,6 +13,15 @@ const SHOWN = 160
 // Answers by stage, for the session (the engine keeps them too; this saves the round trip).
 const knobCache = new Map()
 
+/** One stage's knobs (kept for the session); null with the engine's reason in .error when refused. */
+async function readKnobs(spec) {
+  const key = JSON.stringify(spec)
+  if (knobCache.has(key)) return knobCache.get(key)
+  const out = await rest('/audio/effects/stage/knobs', { method: 'POST', body: spec, timeoutMs: 240_000 }).catch(() => null)
+  if (out && out.ok) { knobCache.set(key, out); return out }
+  return { ok: false, error: (out && out.error && (out.error.message || out.error)) || 'The engine did not answer.' }
+}
+
 /** What the engine is asked for this stage: a kept stage by its index in the chain read, else the plugin or built-in. */
 function knobSpec(stage, baseName) {
   if (stage.keep != null && baseName) return { chain: baseName, stage: stage.keep }
@@ -103,4 +112,4 @@ const CHAIN_KNOBS_CSS = `
 .aei-cb-ktext{font-variant-numeric:tabular-nums;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--fw-t2,inherit)}
 `
 
-export { CHAIN_KNOBS_CSS, StageKnobs, knobSpec, knobText, matchKnobs }
+export { CHAIN_KNOBS_CSS, StageKnobs, knobSpec, knobText, matchKnobs, readKnobs }

@@ -338,3 +338,44 @@ def test_play_and_add_use_the_auditioned_result_and_reuse_identical_bytes(env):
     refused = env.call("continuo_audio_effects_sound", path=str(other), approved_roots=env.roots, project_ref=env.ref, result_id=result["result_id"])
     assert refused["ok"] is False and refused["data"]["error"]["code"] == "effects_missing"
     assert env.song.read_bytes()  # the source is never changed
+
+
+# ---- Automation: knobs that move over the song ---------------------------------------------------------------------
+LANES = [{"stage": 0, "param": "wet_level", "points": [[0, 0.0], [2.0, 0.8, "smooth"], [3.5, 0.2, "hold"]]},
+         {"stage": 0, "param": "stage_mix", "points": [[0.5, 1]]}]
+
+
+def test_automation_goes_to_the_engine_in_one_canonical_form_and_keys_the_render(env):
+    env.engine.health = {"ok": True, "missing": [], "pack_version": "0.4.0"}
+    plain = env.wait(env.apply("big-room")["data"]["job_id"])
+    assert "automation" not in env.engine.graphs[-1]["2"]["inputs"]          # without lanes the graph is as before
+    done = env.wait(env.apply("big-room", automation=LANES)["data"]["job_id"])
+    sent = json.loads(env.engine.graphs[-1]["2"]["inputs"]["automation"])
+    assert sent == {"lanes": [{"stage": 0, "param": "stage_mix", "points": [[0.5, 1.0]]},
+                              {"stage": 0, "param": "wet_level", "points": [[0.0, 0.0], [2.0, 0.8, "smooth"], [3.5, 0.2, "hold"]]}]}
+    facts = done["result"]["settings"]["automation"]
+    assert facts["lanes"] == 2 and len(facts["digest"]) == 64 and done["result"]["result_id"] != plain["result"]["result_id"]
+    again = env.apply("big-room", automation=list(reversed(LANES)))["data"]          # the same drawing: the kept render
+    assert again["stage"] == "stored" and submits(env.engine) == 2
+    moved = [{**LANES[0], "points": [[0, 0.0], [2.0, 0.9, "smooth"]]}]
+    env.wait(env.apply("big-room", automation=moved)["data"]["job_id"])
+    assert submits(env.engine) == 3
+
+
+@pytest.mark.parametrize("lanes", [
+    [{"stage": 0, "param": "wet_level", "points": [[2, 0.5], [1, 0.5]]}],        # times out of order
+    [{"stage": 0, "param": "wet_level", "points": [[0, 1.5]]}],                  # past full travel
+    [{"stage": 0, "param": "wet_level", "points": [[0, 0.5, "wobble"]]}],        # unknown shape
+    [{"stage": 0, "param": "../x", "points": [[0, 0.5]]}],                       # not a knob key
+    [{"stage": 0, "param": "wet_level", "points": [[0, 0.5]]}] * 2,              # one knob, two lanes
+])
+def test_bad_automation_is_refused_before_anything_is_queued(env, lanes):
+    env.engine.health = {"ok": True, "missing": [], "pack_version": "0.4.0"}
+    out = env.apply("big-room", automation=lanes)
+    assert out["ok"] is False and submits(env.engine) == 0
+
+
+def test_automation_needs_a_pack_that_can_move_knobs(env):
+    env.engine.health = {"ok": True, "missing": [], "pack_version": "0.2.1"}
+    out = env.apply("big-room", automation=LANES)
+    assert out["ok"] is False and "0.3" in json.dumps(out) and submits(env.engine) == 0

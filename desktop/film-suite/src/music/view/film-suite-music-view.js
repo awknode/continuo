@@ -169,6 +169,8 @@ function FilmSuiteMusicView({ wb, suite }) {
   const savedIsArtist = timingState === 'saved' && savedLayer?.tempo?.grid_source === 'regular_grid'
   const gridLayer = useMemo(() => musicTimingLayer(previewLayer, savedLayer, savedIsArtist), [previewLayer, savedLayer, savedIsArtist])
   const savedBars = useMemo(() => musicLayerTimes(savedLayer?.bars), [savedLayer])
+  // Effects automation snaps to the song's beats: the artist's saved timing when there is one, else the detected beats.
+  const fxBeats = useMemo(() => musicLayerTimes((savedIsArtist && savedLayer?.beats?.length ? savedLayer : musicAnalysis)?.beats), [savedIsArtist, savedLayer, musicAnalysis])
   const draftBody = musicTimingDraft?.draftBody || null
   const sequence = useMemo(() => musicLayerTimes(inspectorSequence), [inspectorSequence])
   const firstBar = musicLayerTimes((previewLayer || savedLayer)?.downbeats)[0]
@@ -436,7 +438,7 @@ function FilmSuiteMusicView({ wb, suite }) {
       }, 'tl'),
       // w3-audio (E15 ⑤ ⑧): stems under the waveform (Separate stems, then one lane per stem with S / M).
       musicTrack ? jsx(AudioStems, { track: musicTrack, approvedRoots, project: activeProject || null, visible: visible && !creating, api: $audioStemsApi }, 'stems') : null,
-      musicTrack ? jsx(AudioEffects, { track: musicTrack, approvedRoots, project: activeProject || null, visible: visible && !creating, api: $audioEffectsApi }, 'effects') : null,
+      musicTrack ? jsx(AudioEffects, { track: musicTrack, approvedRoots, project: activeProject || null, seconds: songSeconds || 0, beats: fxBeats, visible: visible && !creating, api: $audioEffectsApi }, 'effects') : null,
       state === 'none'
         // AUD-055: the empty surface takes a dropped song; no system file picker on the page.
         ? jsx(EmptySurface, { skin: 'music', className: 'fmu-empty', 'data-testid': 'fmu-empty' }, 'empty')
