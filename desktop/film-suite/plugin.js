@@ -118047,7 +118047,7 @@ function useMusicTransportActions(ctx) {
 }
 
 // desktop/film-suite/src/audio/audio-effects.js
-import { Tip as Tip6, atom as atom35, useValue as useValue35 } from "@hermes/plugin-sdk";
+import { Tip as Tip6, atom as atom36, useValue as useValue35 } from "@hermes/plugin-sdk";
 import { jsx as jsx150, jsxs as jsxs128 } from "react/jsx-runtime";
 
 // desktop/film-suite/src/audio/audio-chain-builder.js
@@ -118982,9 +118982,116 @@ var AUTOMATION_CURVE_CSS = `
 .fxa-tip{position:absolute;z-index:2;pointer-events:none;white-space:nowrap;padding:1px 5px;border-radius:3px;font-size:.6875rem;font-variant-numeric:tabular-nums;color:var(--ui-text-primary);background:color-mix(in srgb,var(--ui-bg-chrome,#111) 88%,transparent);border:1px solid color-mix(in srgb,var(--fxa-c) 60%,transparent)}
 `;
 
+// desktop/film-suite/src/audio/audio-effects-live.js
+import { atom as atom35 } from "@hermes/plugin-sdk";
+
+// desktop/film-suite/src/music/transport/music-audio-el.js
+var musicAudio = { current: null };
+
+// desktop/film-suite/src/audio/audio-effects-live.js
+var DRIFT = 0.06;
+var $hear = atom35("effects");
+function useLiveVoice({ key, load, on }) {
+  const voice = useRef(null);
+  const main = useRef(null);
+  useEffect(() => {
+    let live2 = true;
+    const drop2 = (v) => {
+      if (!v) return;
+      v.el.pause();
+      v.el.removeAttribute("src");
+      try {
+        v.el.load();
+      } catch {
+      }
+      URL.revokeObjectURL(v.url);
+    };
+    const releaseMain = () => {
+      const m = main.current;
+      main.current = null;
+      if (m && m.el) {
+        for (const [type, fn] of m.handlers) m.el.removeEventListener(type, fn);
+        m.el.muted = m.wasMuted;
+      }
+    };
+    const release2 = () => {
+      releaseMain();
+      drop2(voice.current);
+      voice.current = null;
+    };
+    if (!on || !key) {
+      release2();
+      return () => {
+        live2 = false;
+      };
+    }
+    if (voice.current && voice.current.key === key) return () => {
+      live2 = false;
+    };
+    void Promise.resolve(load()).then((blob2) => {
+      const el0 = musicAudio.current;
+      if (!live2 || !blob2 || !el0) return;
+      const url = URL.createObjectURL(blob2);
+      const el = new Audio(url);
+      el.preload = "auto";
+      const sync = () => {
+        const m = musicAudio.current, v = voice.current;
+        if (!m || !v) return;
+        v.el.playbackRate = m.playbackRate || 1;
+        if (Math.abs(v.el.currentTime - m.currentTime) > DRIFT) {
+          try {
+            v.el.currentTime = m.currentTime;
+          } catch {
+          }
+        }
+        if (m.paused && !v.el.paused) v.el.pause();
+        if (!m.paused && v.el.paused) void v.el.play().catch(() => {
+        });
+      };
+      el.addEventListener("canplay", () => {
+        if (!live2) {
+          drop2({ el, url });
+          return;
+        }
+        const old = voice.current;
+        voice.current = { el, url, key };
+        try {
+          el.currentTime = el0.currentTime;
+        } catch {
+        }
+        if (!main.current || main.current.el !== el0) {
+          releaseMain();
+          const handlers2 = ["play", "pause", "seeking", "seeked", "ratechange", "timeupdate", "ended"].map((type) => [type, sync]);
+          for (const [type, fn] of handlers2) el0.addEventListener(type, fn);
+          main.current = { el: el0, wasMuted: el0.muted, handlers: handlers2 };
+          el0.muted = true;
+        }
+        sync();
+        if (old && old.el !== el) drop2(old);
+      }, { once: true });
+    });
+    return () => {
+      live2 = false;
+    };
+  }, [key, on]);
+  useEffect(() => () => {
+    const m = main.current;
+    if (m && m.el) {
+      for (const [type, fn] of m.handlers) m.el.removeEventListener(type, fn);
+      m.el.muted = m.wasMuted;
+    }
+    if (voice.current) {
+      voice.current.el.pause();
+      URL.revokeObjectURL(voice.current.url);
+    }
+    main.current = null;
+    voice.current = null;
+  }, []);
+}
+
 // desktop/film-suite/src/audio/audio-effects.js
-var $audioEffectsView = atom35(null);
-var $audioEffectsResult = atom35(null);
+var $audioEffectsView = atom36(null);
+var $audioEffectsResult = atom36(null);
 var TARGETS = [-14, -16, -23];
 var failure3 = (out) => out && out.error && (out.error.message || out.error) || out && out.message || "Effects are unavailable.";
 var minus2 = (n) => String(n).replace("-", "−");
@@ -119028,6 +119135,10 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
   const [note, setNote] = useState("");
   const [playing, setPlaying] = useState("");
   const [reread, setReread] = useState(0);
+  const [heard, setHeard] = useState(null);
+  const [readSig, setReadSig] = useState("");
+  const failedSig = useRef("");
+  const hear = useValue35($hear);
   const audio = useRef(null);
   const settleRef = useRef(null);
   const settle = () => {
@@ -119046,8 +119157,10 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
   const autoSig = automation ? JSON.stringify(automation) : "";
   const fileSeconds = Number(info && info.source && info.source.seconds) || Number(songSeconds) || 0;
   if (automation) body2.automation = automation;
+  const sig = [track, chain, row2 ? row2.revision : "", setting.loudness, setting.target, autoSig].join("|");
   const read2 = async () => {
     if (!track) return;
+    const asked = sig;
     const out = await rest("/audio/effects/read", { method: "POST", body: body2, timeoutMs: 3e4 }).catch(() => null);
     if (!out || !out.ok) {
       const message = failure3(out);
@@ -119057,6 +119170,7 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
     }
     setInfo(out);
     setResult(out.result || null);
+    setReadSig(asked);
     if (!chain) {
       const first = (out.chains || []).find((c) => c.runnable) || (out.chains || [])[0];
       if (first) setChainState(first.name);
@@ -119070,11 +119184,14 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
     audio.current = null;
     setPlaying("");
   };
+  const keepJob = (j) => Boolean(j && j.status === "running" && j.auto && j.sig.startsWith(`${track}|${chain}|`));
   useEffect(() => {
-    settle();
+    if (!keepJob(jobRef.current)) {
+      settle();
+      setJob2(null);
+    }
     setResult(null);
     setPreview(null);
-    setJob2(null);
     setNote("");
     stopSound2();
     if (track && visible) void read2();
@@ -119118,11 +119235,13 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
         if (job.kind === "preview") {
           setPreview(out.result);
           void loop(out.result);
-        } else setResult(out.result);
+        } else if (job.sig === sigRef.current) setResult(out.result);
+        else if (job.sig.startsWith(`${sigRef.current.split("|").slice(0, 2).join("|")}|`)) setHeard(out.result);
         settle();
       }
       if (out.status === "error") {
         setNote(failure3(out));
+        if (job.auto) failedSig.current = job.sig;
         settle();
       }
       if (out.status === "stopped") {
@@ -119135,6 +119254,29 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
       clearInterval(t2);
     };
   }, [job && job.job_id, job && job.status]);
+  const sigRef = useRef(sig);
+  sigRef.current = sig;
+  const jobRef = useRef(job);
+  jobRef.current = job;
+  useEffect(() => {
+    setHeard(null);
+  }, [track, chain]);
+  useEffect(() => {
+    if (result) setHeard(result);
+  }, [result ? result.result_id : ""]);
+  useLiveVoice({ key: visible && heard ? heard.result_id : null, on: hear === "effects", load: async () => {
+    const out = await rest("/audio/effects/sound", { method: "POST", body: { ...base2, result_id: heard.result_id, which: "result" }, timeoutMs: 12e4 }).catch(() => null);
+    return out && out.ok ? new Blob([Uint8Array.from(atob(out.data_b64), (c) => c.charCodeAt(0))], { type: out.mime }) : null;
+  } });
+  const busy2 = Boolean(job && job.status === "running");
+  useEffect(() => {
+    if (hear !== "effects" || !visible || !track || !row2 || !row2.runnable || busy2 || result || readSig !== sig || failedSig.current === sig) return void 0;
+    if (!heard && !lanes.length) return void 0;
+    const t2 = setTimeout(() => {
+      void kitRef.current.apply({ auto: true });
+    }, 1200);
+    return () => clearTimeout(t2);
+  }, [sig, readSig, busy2, result ? result.result_id : "", hear, visible, heard ? heard.result_id : "", lanes.length]);
   const apply = async (over = {}) => {
     if (!track) return { ok: false, reason_code: "effects_no_file", message: "No sound file open" };
     if (job && job.status === "running") return { ok: false, reason_code: "effects_running", message: "Already running" };
@@ -119157,6 +119299,7 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
     if (!out || !out.ok) {
       const message = failure3(out);
       setNote(message);
+      if (over.auto) failedSig.current = sig;
       if (out && out.error && out.error.code === "effects_chain_changed") void read2();
       return { ok: false, reason_code: out && out.error && out.error.code || "effects_unavailable", message };
     }
@@ -119168,11 +119311,11 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
       return { ok: true, status: "done", job_id: null, result_id: out.result.result_id };
     }
     settle();
-    frameJob("music", kind === "preview" ? "Effects preview" : "Effects", () => new Promise((resolve) => {
+    if (!over.auto) frameJob("music", kind === "preview" ? "Effects preview" : "Effects", () => new Promise((resolve) => {
       settleRef.current = resolve;
     })).catch(() => {
     });
-    setJob2({ ...out, kind });
+    setJob2({ ...out, kind, sig, auto: Boolean(over.auto) });
     return { ok: true, status: out.status, job_id: out.job_id };
   };
   const stop2 = async () => {
@@ -119309,9 +119452,10 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
       playing,
       kit,
       previewText: range && range.end > range.start ? `IN–OUT · ${clockText2(w.start)}–${clockText2(w.end)}` : `${clockText2(w.start)}–${clockText2(w.end)} from the playhead`,
-      automation: { lanes: automation ? automation.length : 0, drawn: lanes.length, seconds: fileSeconds }
+      automation: { lanes: automation ? automation.length : 0, drawn: lanes.length, seconds: fileSeconds },
+      live: { hear, heard: Boolean(heard), auto: Boolean(job && job.auto && job.status === "running") }
     } : null);
-  }, [viewKey, visible, autoSig, lanes.length, fileSeconds, range ? `${range.start}-${range.end}` : ""]);
+  }, [viewKey, visible, autoSig, lanes.length, fileSeconds, range ? `${range.start}-${range.end}` : "", hear, heard ? heard.result_id : ""]);
   useEffect(() => () => $audioEffectsView.set(null), []);
   return null;
 }
@@ -119328,7 +119472,7 @@ function applyReason(view) {
 function EffectsSection() {
   const view = useValue35($audioEffectsView);
   if (!view) return null;
-  const { track, chain, row: row2, chains, setting, info, result, running, runKind, pct: pct4, note, playing, kit, automation, previewText } = view;
+  const { track, chain, row: row2, chains, setting, info, result, running, runKind, pct: pct4, note, playing, kit, automation, previewText, live: live2 } = view;
   const lanesShown = useValue35($automationUi).shown;
   const file = fileName2(track);
   const readiness = info && info.readiness;
@@ -119366,6 +119510,11 @@ function EffectsSection() {
       }, "a"),
       jsx150("span", { className: "aei-fx-meta", "data-testid": "aud-fx-lanes", children: automation.lanes ? `${automation.lanes} lane${automation.lanes === 1 ? "" : "s"}${automation.drawn > automation.lanes ? ` · ${automation.drawn - automation.lanes} for stages that moved` : ""}` : "None" }, "n")
     ], "automate", "aud-fx-automate-row"),
+    // What the timeline's Play hears: the effects (the latest render, made again by itself after each edit) or the song.
+    prow2("Hear", [
+      jsx150(FwSeg, { label: "Hear on the timeline", testid: "aud-fx-hear", value: live2.hear, onChange: (id) => $hear.set(id), options: [{ id: "effects", label: "Effects" }, { id: "original", label: "Original" }] }, "s"),
+      jsx150("span", { className: "aei-fx-meta", role: "status", "data-testid": "aud-fx-hear-state", children: live2.hear !== "effects" ? "The song as it is" : live2.auto ? `Rendering · ${pct4} %` : result ? "Up to date" : live2.heard ? "The last render" : "No render" }, "t")
+    ], "hear", "aud-fx-hear-row"),
     jsx150(ChainBuilder, { onSaved: (name2) => kit.chainSaved(name2) }, "builder"),
     // The full name, what it does and its stages stay visible (no tooltip carries them).
     row2 ? jsx150("p", { className: "aei-fx-about", "data-testid": "aud-fx-about", children: [row2.name, row2.description, row2.stages.join(" → ")].filter(Boolean).join(" · ") }, "about") : null,
@@ -119421,7 +119570,7 @@ var AUDIO_EFFECTS_CSS = CHAIN_BUILDER_CSS + `
 `;
 
 // desktop/film-suite/src/audio/audio-edit-inspector.js
-import { atom as atom36, cn as cn50, useValue as useValue36 } from "@hermes/plugin-sdk";
+import { atom as atom37, cn as cn50, useValue as useValue36 } from "@hermes/plugin-sdk";
 
 // desktop/film-suite/src/audio/voice-api.js
 var isObj8 = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
@@ -119528,8 +119677,8 @@ async function generateMusic(ref, targetId, values2, count3) {
 // desktop/film-suite/src/audio/audio-edit-inspector.js
 import { jsx as jsx151, jsxs as jsxs129 } from "react/jsx-runtime";
 var SPLITS = [{ id: "vocals_rest", label: "Vocals + rest" }, { id: "four", label: "4 stems" }];
-var $audioStemsView = atom36(null);
-var $audioEditLog = atom36([]);
+var $audioStemsView = atom37(null);
+var $audioEditLog = atom37([]);
 var $audioEditRef = { current: null };
 function logAudioEdit(text2, by = audioActor.current) {
   $audioEditLog.set([{ by, text: String(text2).slice(0, 200), at: Date.now() / 1e3 }, ...$audioEditLog.get() || []].slice(0, 60));
@@ -119609,7 +119758,7 @@ function HistoryTab3({ projectRef }) {
   return rows.length ? jsx151("ol", { className: "aei-hist fw-hist", "data-testid": "aud-insp-history", children: rows.map((h, i2) => jsx151(HistoryRow, { by: h.by === "hermes" ? "hermes" : "artist", what: h.text, at: hhmm5(h.at), className: "aei-hist-r" }, i2)) }) : jsx151("div", { className: "aei-hist", "data-testid": "aud-insp-history", children: jsx151("p", { className: "aei-empty", "data-testid": "aud-insp-history-none", children: "—" }) });
 }
 var AUDIO_INSP_KEY = "filmSuite.audio.inspector";
-var $audioInspOpen = atom36(null);
+var $audioInspOpen = atom37(null);
 var audioInspOpen = () => {
   const v = $audioInspOpen.get();
   return v === null ? storageGet(AUDIO_INSP_KEY, "open") !== "hidden" : v;
@@ -119625,7 +119774,7 @@ function useAudioInspOpen() {
   return v === null ? audioInspOpen() : v;
 }
 var audioInspKey = (event) => Boolean(event && !event.defaultPrevented && (event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key === "[");
-var $audioInspSecs = atom36({});
+var $audioInspSecs = atom37({});
 var AUDIO_INSP_TABS = [{ id: "song", label: "Song" }, { id: "history", label: "History" }];
 var fileFormat = (name2) => {
   const m = /\.([a-z0-9]{2,5})$/i.exec(String(name2 || ""));
@@ -120340,6 +120489,13 @@ function MusicTimeline({
   const [followSuspended, setFollowSuspended] = useState(false);
   const [loopSelection, setLoopSelection] = useState(false);
   const audioRef = useRef(null);
+  useEffect(() => {
+    const el = audioRef.current;
+    musicAudio.current = el;
+    return () => {
+      if (musicAudio.current === el) musicAudio.current = null;
+    };
+  });
   const transportRef = useRef(transport);
   const duration = musicEvidenceDuration(analysis);
   const selectionMax = variant2 === "pro" ? Infinity : maxGenerationSeconds;
@@ -123324,7 +123480,7 @@ import { useValue as useValue41 } from "@hermes/plugin-sdk";
 import { Tip as Tip9, useValue as useValue40 } from "@hermes/plugin-sdk";
 
 // desktop/film-suite/src/audio/audio-automation-rack.js
-import { Tip as Tip8, atom as atom37, useValue as useValue39 } from "@hermes/plugin-sdk";
+import { Tip as Tip8, atom as atom38, useValue as useValue39 } from "@hermes/plugin-sdk";
 import { jsx as jsx158, jsxs as jsxs136 } from "react/jsx-runtime";
 var RACK_H = 150;
 var SHOWN4 = 3;
@@ -123336,7 +123492,7 @@ var press = (run) => ({ role: "button", tabIndex: 0, onClick: run, onKeyDown: (e
 } });
 var tip = (label2, el) => label2 ? jsx158(Tip8, { label: label2, children: el }) : el;
 var failure5 = (out) => out && out.error && (out.error.message || out.error) || out && out.message || "The engine did not answer.";
-var $rack = atom37({});
+var $rack = atom38({});
 var rackOf = (chain) => $rack.get()[chain] || { edits: {}, bypass: {}, pins: {} };
 var setRack = (chain, fn) => $rack.set({ ...$rack.get(), [chain]: fn(rackOf(chain)) });
 function laneFor(stage, knob, position2 = knob.position) {
@@ -123639,7 +123795,7 @@ function AddLane({ ctx, lanes, stages }) {
       onChange: (e) => setParam(e.target.value),
       children: choices.map((k) => jsx159("option", { value: k.param, children: k.label }, k.param))
     }, "k"),
-    tip2(why || "Add a lane for this knob", jsx159("button", { type: "button", className: "fw-btn fw-btn-ghost fxa-btn", "data-testid": "fxa-add", "aria-disabled": why ? "true" : void 0, onClick: () => {
+    tip2(why || "Add a lane for this knob", jsx159("button", { type: "button", className: "fw-btn fw-btn-secondary fxa-btn fxa-cta", "data-testid": "fxa-add", "aria-disabled": why ? "true" : void 0, onClick: () => {
       if (!why) add();
     }, children: "+ Lane" }))
   ] });
@@ -123764,6 +123920,10 @@ function AutomationLanes({ viewStart = 0, viewEnd = 0 }) {
     jsxs137("div", { className: "mpro-trk fxa-row is-head", children: [
       jsx159("div", { className: "mpro-hd", "data-testid": "trk-head", "data-id": "automation", "aria-label": `Automation · ${ctx.chain}`, children: jsx159("span", { className: "mpro-hd-name", children: jsx159("span", { className: "mpro-hd-full", children: "Automation" }) }) }, "hd"),
       jsxs137("div", { className: "fxa-bar", children: [
+        tip2(
+          ui.rack ? "Hide the rack" : "Show the rack: every effect of the chain with its values, its Mix and a lane button per knob",
+          jsx159("button", { type: "button", className: "fw-btn fw-btn-secondary fxa-btn fxa-cta", "data-testid": "fxa-rack", "aria-pressed": Boolean(ui.rack), onClick: () => setAutomationUi({ rack: !ui.rack }), children: ui.rack ? "▾ Rack" : "▸ Rack" })
+        ),
         jsx159(AddLane, { ctx, lanes, stages }, "add"),
         seg("fxa-tool", ui.tool, [
           { id: "point", label: "Points", title: "Click adds a point, drag moves it · Ctrl+drag chooses a stretch" },
@@ -123771,10 +123931,6 @@ function AutomationLanes({ viewStart = 0, viewEnd = 0 }) {
           { id: "draw", label: "Draw", title: "Paint the curve" }
         ], (id) => setAutomationUi({ tool: id })),
         seg("fxa-snap", snap, choices.map((c) => ({ ...c, title: c.id === "off" ? "No snap" : `Snap to ${c.label}` })), (id) => setAutomationUi({ snap: id })),
-        tip2(
-          ui.rack ? "Hide the rack" : "Show the rack: every effect of the chain with its values, its Mix and a lane button per knob",
-          jsx159("button", { type: "button", className: "fw-btn fw-btn-ghost fxa-btn", "data-testid": "fxa-rack", "aria-pressed": Boolean(ui.rack), onClick: () => setAutomationUi({ rack: !ui.rack }), children: "Rack" })
-        ),
         jsx159("span", { className: "fxa-hint", children: lanes.length ? "Click a lane name to edit it on the waveform · drag a round middle handle to bend · right-click a point removes it, the curve changes its shape · Shift: no snap" : `Knobs of ${ctx.chain} that move over the song` }, "h")
       ] }, "bar")
     ] }, "head"),
@@ -123916,6 +124072,11 @@ var AUTOMATION_LANES_CSS = AUTOMATION_CURVE_CSS + AUTOMATION_RACK_CSS + `
 .fxa-add{display:inline-flex;align-items:center;gap:4px;flex:none;min-width:max-content}
 .fxa-bar .fxa-sel{flex:none;width:132px;min-width:132px;max-width:132px;height:22px;min-height:22px;padding:0 20px 0 6px;font-size:.75rem}
 .fxa-btn{height:22px;min-height:22px;padding:0 8px;font-size:.75rem}
+/* + Lane and Rack read as buttons at a glance: a filled face and a border, lit while the rack is open. */
+.fxa-bar .fxa-cta{flex:none;padding:0 10px;font-weight:600;border:1px solid color-mix(in srgb,var(--ui-text-primary,#fff) 28%,transparent);background:color-mix(in srgb,var(--ui-text-primary,#fff) 10%,transparent);color:var(--ui-text-primary,inherit);border-radius:5px;cursor:pointer}
+.fxa-bar .fxa-cta:hover{background:color-mix(in srgb,var(--ui-text-primary,#fff) 18%,transparent);border-color:color-mix(in srgb,var(--ui-text-primary,#fff) 45%,transparent)}
+.fxa-bar .fxa-cta[aria-pressed=true]{border-color:var(--ui-accent,#4c8dff);background:color-mix(in srgb,var(--ui-accent,#4c8dff) 22%,transparent)}
+.fxa-bar .fxa-cta[aria-disabled=true]{opacity:.5;cursor:default}
 .fxa-seg{display:inline-flex;flex:none;border:1px solid var(--fw-line);border-radius:4px;overflow:hidden}
 .fxa-segb{height:20px;padding:0 8px;border:0;background:none;color:var(--ui-text-secondary);font-size:.75rem;cursor:pointer}
 .fxa-segb+.fxa-segb{border-left:1px solid var(--fw-line)}
@@ -128151,7 +128312,7 @@ function ShootWorkspaceView({ wb }) {
 import { cn as cn62, useValue as useValue43 } from "@hermes/plugin-sdk";
 
 // desktop/film-suite/src/shoot/review/take-review.js
-import { atom as atom38, cn as cn61, useValue as useValue42 } from "@hermes/plugin-sdk";
+import { atom as atom39, cn as cn61, useValue as useValue42 } from "@hermes/plugin-sdk";
 import { jsx as jsx170, jsxs as jsxs148 } from "react/jsx-runtime";
 
 // desktop/film-suite/src/shoot/review/compare-clock.js
@@ -128332,7 +128493,7 @@ function seekTo(video, time) {
 // desktop/film-suite/src/shoot/review/take-review.js
 var REVIEW_POLL_MS = 4e3;
 var OPEN3 = { cmp: null, pid: "" };
-var $reviewRequest = atom38(null);
+var $reviewRequest = atom39(null);
 var SHOT_TAG = /^shot:(sh-[0-9a-f]{8})$/;
 function reviewShotKey(takeIds, marks2) {
   for (const id of takeIds) {
@@ -128341,8 +128502,8 @@ function reviewShotKey(takeIds, marks2) {
   }
   return takeIds[0] || "shot";
 }
-var $reviewOpen = atom38(false);
-var $reviewCloseRequest = atom38(0);
+var $reviewOpen = atom39(false);
+var $reviewCloseRequest = atom39(0);
 var closeReview = () => {
   OPEN3.cmp = null;
   $reviewOpen.set(false);
@@ -133160,7 +133321,7 @@ function useSuiteBridge(snapshot, onAction, fixedId) {
 }
 
 // desktop/film-suite/src/page/context-shell.js
-import { Button as Button11, atom as atom39, cn as cn69, useValue as useValue47 } from "@hermes/plugin-sdk";
+import { Button as Button11, atom as atom40, cn as cn69, useValue as useValue47 } from "@hermes/plugin-sdk";
 import { jsx as jsx185, jsxs as jsxs163 } from "react/jsx-runtime";
 function ShootPane({ tabRequest = null, suite = null } = {}) {
   const [leaseId] = useState(() => "shoot_" + Math.random().toString(36).slice(2));
@@ -133222,7 +133383,7 @@ function dropPayload(event) {
   const paths = pathsFromDrop(event).filter((path) => !/^https?:/i.test(path));
   return { paths, file: paths.length ? null : [...event.dataTransfer && event.dataTransfer.files || []][0] || null };
 }
-var $startDrop = atom39(null);
+var $startDrop = atom40(null);
 async function openDroppedFile({ paths, file }, ownerScope, wake, onOpened) {
   const name2 = paths[0] || file && file.name || "";
   if (!paths.length && !file) return "That drop carried no readable file.";

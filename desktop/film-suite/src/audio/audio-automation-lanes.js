@@ -70,7 +70,7 @@ function AddLane({ ctx, lanes, stages }) {
       children: usable.map(s => jsx('option', { value: String(s.index), children: `${s.index + 1} · ${s.name}` }, s.index)) }, 's'),
     jsx('select', { className: 'fw-select fxa-sel', 'aria-label': 'Knob', 'data-testid': 'fxa-knob', value: chosen ? chosen.param : '', disabled: !choices.length, onChange: e => setParam(e.target.value),
       children: choices.map(k => jsx('option', { value: k.param, children: k.label }, k.param)) }, 'k'),
-    tip(why || 'Add a lane for this knob', jsx('button', { type: 'button', className: 'fw-btn fw-btn-ghost fxa-btn', 'data-testid': 'fxa-add', 'aria-disabled': why ? 'true' : undefined, onClick: () => { if (!why) add() }, children: '+ Lane' }))
+    tip(why || 'Add a lane for this knob', jsx('button', { type: 'button', className: 'fw-btn fw-btn-secondary fxa-btn fxa-cta', 'data-testid': 'fxa-add', 'aria-disabled': why ? 'true' : undefined, onClick: () => { if (!why) add() }, children: '+ Lane' }))
   ] })
 }
 
@@ -174,12 +174,12 @@ function AutomationLanes({ viewStart = 0, viewEnd = 0 }) {
     jsxs('div', { className: 'mpro-trk fxa-row is-head', children: [
       jsx('div', { className: 'mpro-hd', 'data-testid': 'trk-head', 'data-id': 'automation', 'aria-label': `Automation · ${ctx.chain}`, children: jsx('span', { className: 'mpro-hd-name', children: jsx('span', { className: 'mpro-hd-full', children: 'Automation' }) }) }, 'hd'),
       jsxs('div', { className: 'fxa-bar', children: [
+        tip(ui.rack ? 'Hide the rack' : 'Show the rack: every effect of the chain with its values, its Mix and a lane button per knob',
+          jsx('button', { type: 'button', className: 'fw-btn fw-btn-secondary fxa-btn fxa-cta', 'data-testid': 'fxa-rack', 'aria-pressed': Boolean(ui.rack), onClick: () => setAutomationUi({ rack: !ui.rack }), children: ui.rack ? '▾ Rack' : '▸ Rack' })),
         jsx(AddLane, { ctx, lanes, stages }, 'add'),
         seg('fxa-tool', ui.tool, [{ id: 'point', label: 'Points', title: 'Click adds a point, drag moves it · Ctrl+drag chooses a stretch' },
           { id: 'select', label: 'Select', title: 'Drag a box: the stretch to copy, repeat, remove or fill' }, { id: 'draw', label: 'Draw', title: 'Paint the curve' }], id => setAutomationUi({ tool: id })),
         seg('fxa-snap', snap, choices.map(c => ({ ...c, title: c.id === 'off' ? 'No snap' : `Snap to ${c.label}` })), id => setAutomationUi({ snap: id })),
-        tip(ui.rack ? 'Hide the rack' : 'Show the rack: every effect of the chain with its values, its Mix and a lane button per knob',
-          jsx('button', { type: 'button', className: 'fw-btn fw-btn-ghost fxa-btn', 'data-testid': 'fxa-rack', 'aria-pressed': Boolean(ui.rack), onClick: () => setAutomationUi({ rack: !ui.rack }), children: 'Rack' })),
         jsx('span', { className: 'fxa-hint', children: lanes.length ? 'Click a lane name to edit it on the waveform · drag a round middle handle to bend · right-click a point removes it, the curve changes its shape · Shift: no snap' : `Knobs of ${ctx.chain} that move over the song` }, 'h')
       ] }, 'bar')
     ] }, 'head'),
@@ -278,6 +278,11 @@ const AUTOMATION_LANES_CSS = AUTOMATION_CURVE_CSS + AUTOMATION_RACK_CSS + `
 .fxa-add{display:inline-flex;align-items:center;gap:4px;flex:none;min-width:max-content}
 .fxa-bar .fxa-sel{flex:none;width:132px;min-width:132px;max-width:132px;height:22px;min-height:22px;padding:0 20px 0 6px;font-size:.75rem}
 .fxa-btn{height:22px;min-height:22px;padding:0 8px;font-size:.75rem}
+/* + Lane and Rack read as buttons at a glance: a filled face and a border, lit while the rack is open. */
+.fxa-bar .fxa-cta{flex:none;padding:0 10px;font-weight:600;border:1px solid color-mix(in srgb,var(--ui-text-primary,#fff) 28%,transparent);background:color-mix(in srgb,var(--ui-text-primary,#fff) 10%,transparent);color:var(--ui-text-primary,inherit);border-radius:5px;cursor:pointer}
+.fxa-bar .fxa-cta:hover{background:color-mix(in srgb,var(--ui-text-primary,#fff) 18%,transparent);border-color:color-mix(in srgb,var(--ui-text-primary,#fff) 45%,transparent)}
+.fxa-bar .fxa-cta[aria-pressed=true]{border-color:var(--ui-accent,#4c8dff);background:color-mix(in srgb,var(--ui-accent,#4c8dff) 22%,transparent)}
+.fxa-bar .fxa-cta[aria-disabled=true]{opacity:.5;cursor:default}
 .fxa-seg{display:inline-flex;flex:none;border:1px solid var(--fw-line);border-radius:4px;overflow:hidden}
 .fxa-segb{height:20px;padding:0 8px;border:0;background:none;color:var(--ui-text-secondary);font-size:.75rem;cursor:pointer}
 .fxa-segb+.fxa-segb{border-left:1px solid var(--fw-line)}
