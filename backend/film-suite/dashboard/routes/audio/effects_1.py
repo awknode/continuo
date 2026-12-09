@@ -92,6 +92,28 @@ class AudioEffectsStage(BaseModel):
     keep: int | None = Field(default=None, ge=0, le=31)
     bypass: bool | None = None
     stage_mix: float | None = Field(default=None, ge=0.0, le=1.0)
+    # Knobs moved in the chain builder, by key from the stage's knob list: position 0..1 (a plugin's are saved on top
+    # of its state; a built-in's become its settings).
+    knobs: dict[str, float] | None = Field(default=None, max_length=512)
+
+    @field_validator("knobs")
+    @classmethod
+    def _knob_positions(cls, knobs: dict[str, float] | None) -> dict[str, float] | None:
+        import math
+        for key, pos in (knobs or {}).items():
+            if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,99}", key):
+                raise ValueError("a knob is a key from the stage's knob list")
+            if not math.isfinite(pos) or not 0.0 <= pos <= 1.0:
+                raise ValueError(f"knob {key} is a position from 0 to 1")
+        return knobs
+
+
+class AudioEffectsStageKnobsRequest(BaseModel):
+    # Exactly one of: an installed plugin by name, a built-in effect, or stage `stage` of a saved chain.
+    plugin: str | None = Field(default=None, pattern=_AUDIO_EFFECTS_PLUGIN)
+    builtin: str | None = Field(default=None, pattern=r"^[A-Za-z][A-Za-z0-9]{0,39}$")
+    chain: str | None = Field(default=None, pattern=_AUDIO_EFFECTS_CHAIN)
+    stage: int | None = Field(default=None, ge=0, le=31)
 
 
 class AudioEffectsChainBase(BaseModel):
@@ -156,10 +178,16 @@ class _AudioEffectsEngine:
         return self._get("/vst_chain/chain?name=" + quote(name, safe=""))
 
     def save_chain(self, doc: Mapping[str, Any]) -> tuple[int, Any]:
+        return self._post("/vst_chain/chain", doc)
+
+    def stage_knobs(self, spec: Mapping[str, Any]) -> tuple[int, Any]:
+        return self._post("/vst_chain/stage_knobs", spec)
+
+    def _post(self, path: str, doc: Mapping[str, Any]) -> tuple[int, Any]:
         import urllib.error
         body = json.dumps(doc).encode("utf-8")
         try:
-            return 200, self.http._json("POST", "/vst_chain/chain", body, {"Content-Type": "application/json"})
+            return 200, self.http._json("POST", path, body, {"Content-Type": "application/json"})
         except urllib.error.HTTPError as exc:
             try:
                 return exc.code, json.loads(exc.read(1 << 20).decode("utf-8"))
@@ -342,6 +370,29 @@ def _audio_effects_save_sync(request: AudioEffectsSaveRequest) -> dict[str, Any]
         raise _audio_effects_engine_refusal(code, answer, "The chain could not be saved")
     row = _audio_effects_module.chain_rows({"chains": [answer.get("chain")]})
     return {"ok": True, "saved": request.name, "replaced": answer.get("replaced") is True, "chain": row[0] if row else None}
+
+
+def _audio_effects_stage_knobs_sync(request: AudioEffectsStageKnobsRequest) -> dict[str, Any]:
+    given = {k: v for k, v in request.model_dump().items() if v is not None}
+    if not (set(given) in ({"plugin"}, {"builtin"}, {"chain", "stage"})):
+        raise _audio_effects_module.EffectsError("effects_chain_refused", "Knobs are read for one plugin, one built-in effect or one stage of a chain")
+    code, answer = _audio_effects_engine_up().stage_knobs(given)
+    if code == 404 and not (isinstance(answer, Mapping) and answer.get("error")):
+        raise _audio_effects_module.EffectsError("effects_browser_unavailable", "The engine's VST chain pack cannot list knobs: update it to 0.4 or later")
+    if code != 200:
+        raise _audio_effects_engine_refusal(code, answer, "That stage's knobs could not be read")
+    return {"ok": True, **_audio_effects_module.stage_knobs(answer)}
+
+
+@router.post("/audio/effects/stage/knobs")
+async def audio_effects_stage_knobs(request: AudioEffectsStageKnobsRequest):
+    """Every knob of one stage for the chain builder (plugin, builtin, or chain + stage of a saved chain, with its
+    state applied): key, the plugin's own label, position 0..1 and text, and a table of its text per step or percent.
+    The first read of a plugin loads it on the engine (seconds); the engine keeps the answer."""
+    try:
+        return await asyncio.to_thread(_audio_effects_stage_knobs_sync, request)
+    except Exception as exc:  # noqa: BLE001
+        return _audio_effects_error(exc)
 
 
 @router.post("/audio/effects/plugins")

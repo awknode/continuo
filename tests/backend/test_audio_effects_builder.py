@@ -20,6 +20,7 @@ class BuilderEngine:
 
     def __init__(self):
         self.saved: list[dict] = []
+        self.knob_reads: list[dict] = []
         self.up = True
         self.old_pack = False
         self.chains = {"film-warm": {"revision": "r1-aaa", "stages": [
@@ -47,6 +48,19 @@ class BuilderEngine:
             return 404, {"error": f"no chain named {name!r}"}
         return 200, {"name": name, "revision": row["revision"], "runnable": True, "reason": None, "description": "Warm",
                      "defaults": {}, "editable": True, "example": False, "stages": row["stages"]}
+
+    def stage_knobs(self, spec):
+        self.knob_reads.append(spec)
+        if self.old_pack:
+            return 404, None
+        if spec.get("plugin") == "Missing":
+            return 422, {"error": "plugin 'Missing' is not installed in a VST3 folder"}
+        return 200, {"label": spec.get("plugin") or spec.get("builtin") or "Ember", "kind": "builtin" if "builtin" in spec else "plugin", "count": 4, "knobs": [
+            {"param": "stage_mix", "label": "mix", "position": 1.0, "text": "100%", "range": [0.0, 1.0], "scale": "lin"},
+            {"param": "drive", "label": "Drive\x07", "position": 0.25, "text": "25%", "table": [f"{i}%" for i in range(101)]},
+            {"param": "mode", "label": "Mode", "position": 0.0, "text": "Clean", "steps": 3, "table": ["Clean", "Warm", "Hot"]},
+            {"param": "../evil", "label": "x", "position": 0.5},
+            {"param": "big", "label": "Big", "position": 1.5}]}
 
     def save_chain(self, doc):
         self.saved.append(doc)
@@ -160,3 +174,41 @@ def test_bad_saves_never_reach_the_engine(env, api, body):
 def test_a_stage_is_exactly_one_thing_and_keep_needs_a_base(env, stage):
     out = env.call("continuo_audio_effects_chain_save", name="x", stages=[stage])
     assert out["ok"] is False and env.engine.saved == []
+
+
+def test_stage_knobs_carry_labels_text_and_tables_and_drop_bad_rows(env):
+    out = env.call("continuo_audio_effects_stage_knobs", chain="film-warm", stage=1)
+    assert out["ok"] is True and env.engine.knob_reads == [{"chain": "film-warm", "stage": 1}]
+    knobs = {k["param"]: k for k in out["knobs"]}
+    assert set(knobs) == {"stage_mix", "drive", "mode"}
+    assert knobs["drive"]["label"] == "Drive" and len(knobs["drive"]["table"]) == 101
+    assert knobs["mode"]["steps"] == 3 and knobs["mode"]["table"] == ["Clean", "Warm", "Hot"]
+    assert knobs["stage_mix"]["range"] == [0.0, 1.0] and knobs["stage_mix"]["scale"] == "lin"
+
+
+@pytest.mark.parametrize("body", [{}, {"plugin": "Ember", "builtin": "Gain"}, {"chain": "film-warm"}, {"stage": 1}, {"plugin": "Ember", "stage": 0}])
+def test_stage_knobs_need_exactly_one_stage(env, body):
+    out = env.call("continuo_audio_effects_stage_knobs", **body)
+    assert out["ok"] is False and env.engine.knob_reads == []
+
+
+def test_stage_knobs_refusals_and_old_packs(env):
+    out = env.call("continuo_audio_effects_stage_knobs", plugin="Missing")
+    assert out["ok"] is False and "not installed" in json.dumps(out)
+    env.engine.old_pack = True
+    out = env.call("continuo_audio_effects_stage_knobs", plugin="Ember")
+    assert out["ok"] is False and "0.4" in json.dumps(out)
+
+
+def test_knob_positions_are_saved_with_the_stage(env):
+    out = env.call("continuo_audio_effects_chain_save", name="film-warm", replace=True, base={"name": "film-warm", "revision": "r1-aaa"},
+                   stages=[{"keep": 1, "knobs": {"drive": 0.6, "stage_mix": 0.5}}, {"builtin": "Delay", "knobs": {"mix": 0.2}}])
+    assert out["ok"] is True
+    assert env.engine.saved[-1]["stages"] == [{"keep": 1, "knobs": {"drive": 0.6, "stage_mix": 0.5}}, {"builtin": "Delay", "knobs": {"mix": 0.2}}]
+
+
+@pytest.mark.parametrize("knobs", [{"drive": 1.5}, {"drive": -0.1}, {"../x": 0.5}, {"a b": 0.1}, {f"k{i}": 0.1 for i in range(513)}])
+def test_bad_knob_positions_never_reach_the_engine(env, api, knobs):
+    body = {"name": "x", "stages": [{"plugin": "Ember", "knobs": knobs}]}
+    assert _post(api, "/audio/effects/chain/save", body).status_code == 422
+    assert env.engine.saved == []

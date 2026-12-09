@@ -111,6 +111,7 @@ def test_route_surface_matches_c599f7f():
         ['POST', '/audio/effects/to-media'],
         # Audio page effects, chain builder: the engine's plugins, one chain's stages, saving a chain by plugin names.
         ['POST', '/audio/effects/plugins'], ['POST', '/audio/effects/chain'], ['POST', '/audio/effects/chain/save'],
+        ['POST', '/audio/effects/stage/knobs'],
         # Audio page takes (lane w4-audio): a recording as a take of a line.
         ['POST', '/voice/take/import'], ['POST', '/voice/take/words'], ['POST', '/voice/take/recut'],
         ['POST', '/voice/history/read'], ['POST', '/voice/history/add'],
@@ -1107,7 +1108,7 @@ def test_extracted_declarations_are_ast_identical_to_generic_image_admission():
     # Take length (VID-214): new generation/take_length_1.py +7 (_load_take_length_module, _take_length_module,
     # TakeLengthRequest, _take_length_manifest, _take_length_named_rules, _take_length_answer and the route
     # generation_take_length). No existing declaration changed. 2013 -> 2020.
-    assert len(declarations) == 2067
+    assert len(declarations) == 2070
     # Lane p13c-safe item 1: body changed: recipe_stamp (_rebase_pending_refusal before the confinement; the
     # refusal answers reason_code project_rebase_pending), _stamp_v4_take (the published take at the old place).
     # 1445 unchanged; sha 42cbdc54.. -> 3cb8bcfb..
@@ -1511,8 +1512,12 @@ def test_extracted_declarations_are_ast_identical_to_generic_image_admission():
     # _plugins_sync/_chain_sync/_save_sync and the routes /audio/effects/plugins, /chain, /chain/save (one agent tool
     # each); body changed _AudioEffectsEngine (plugins, chain, save_chain on the node pack's 0.3 routes). The checks live
     # in generation/audio_effects.py (plugin_list, chain_detail). 2053 -> 2067; 088f4634.. -> e1fdba26..
+    # Audio page effects, knobs: +3 in audio/effects_1.py: AudioEffectsStageKnobsRequest, _audio_effects_stage_knobs_sync
+    # and the route /audio/effects/stage/knobs (one agent tool); bodies changed: AudioEffectsStage (knobs {key: 0..1},
+    # checked by _knob_positions) and _AudioEffectsEngine (stage_knobs, a shared _post). The check lives in
+    # generation/audio_effects.py (stage_knobs). 2067 -> 2070; e1fdba26.. -> 819791c7..
     assert hashlib.sha256(canonical.encode()).hexdigest() == (
-        'e1fdba26370caba3338bee8dca059569892896cd74f38665e3e120779afc35f9'
+        '819791c72d54d9f078a7d15c6b6f4a787015defd5dfcd0caf578de75370a0cf2'
     )
 
 

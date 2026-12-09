@@ -193,6 +193,46 @@ def chain_detail(answer: Any) -> dict[str, Any]:
             "reason": str(answer["reason"])[:300] if answer.get("reason") else None, "stages": stages}
 
 
+KNOB_KEY = r"[A-Za-z_][A-Za-z0-9_]{0,99}"
+_KNOB_TEXT = re.compile(r"[\x00-\x1f\x7f]")
+
+
+def _knob_text(value: Any, limit: int) -> str:
+    return _KNOB_TEXT.sub("", str(value))[:limit]
+
+
+def stage_knobs(answer: Any) -> dict[str, Any]:
+    """One stage's knobs as the chain builder shows them (POST /vst_chain/stage_knobs, pack 0.4+): key, the plugin's own
+    label, position 0..1, its text now, and a table of its text per step or per percent; a built-in knob carries its
+    range and scale instead (the page computes its value)."""
+    if not isinstance(answer, Mapping) or not isinstance(answer.get("knobs"), list):
+        raise EffectsError("effects_browser_unavailable", "The engine's VST chain pack cannot list knobs: update it to 0.4 or later")
+    knobs = []
+    for row in answer["knobs"][:2048]:
+        if not isinstance(row, Mapping) or not isinstance(row.get("param"), str) or not re.fullmatch(KNOB_KEY, row["param"]):
+            continue
+        pos = row.get("position")
+        if isinstance(pos, bool) or not isinstance(pos, (int, float)) or not 0.0 <= float(pos) <= 1.0:
+            continue
+        knob: dict[str, Any] = {"param": row["param"], "label": _knob_text(row.get("label") or row["param"], 80),
+                                "position": float(pos), "text": _knob_text(row.get("text") or "", 40)}
+        steps = row.get("steps")
+        if isinstance(steps, int) and not isinstance(steps, bool) and 1 < steps <= 64:
+            knob["steps"] = steps
+        table = row.get("table")
+        if isinstance(table, list) and len(table) == (knob.get("steps") or 101):
+            knob["table"] = [_knob_text(t, 24) for t in table]
+        rng, scale = row.get("range"), row.get("scale")
+        if (isinstance(rng, list) and len(rng) == 2 and all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in rng)
+                and scale in ("lin", "log", "int")):
+            knob["range"], knob["scale"] = [float(rng[0]), float(rng[1])], scale
+        if row.get("locked"):
+            knob["locked"] = _knob_text(row["locked"], 80)
+        knobs.append(knob)
+    return {"label": _knob_text(answer.get("label") or "", 120), "kind": "builtin" if answer.get("kind") == "builtin" else "plugin",
+            "count": int(answer["count"]) if isinstance(answer.get("count"), int) else len(knobs), "knobs": knobs}
+
+
 def readiness(*, reachable: bool, object_info: Mapping[str, Any] | None, pack_health: Mapping[str, Any] | None,
               chains: list[dict[str, Any]] | None, chain: str | None = None) -> dict[str, Any]:
     """One state the page and Hermes can name: engine_unreachable, pack_missing, engine_not_ready, no_chains,

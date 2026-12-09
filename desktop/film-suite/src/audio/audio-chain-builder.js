@@ -8,6 +8,8 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, Input, 
 import { rest } from "../shared/api/runtime.js";
 import { useEffect, useState } from "../shared/util/react.js";
 import { FwButton, FwSeg } from "../shared/ui/primitives/slider.js";
+import { CHAIN_KNOBS_CSS, StageKnobs } from "./audio-chain-knobs.js";
+import { FW_TOKENS } from "../shared/ui/theme.js";
 import { jsx, jsxs } from "react/jsx-runtime";
 
 // null = closed; { mode: 'new' } or { mode: 'edit', name } = open.
@@ -35,8 +37,11 @@ function stageBody(stage) {
   const body = stage.keep != null ? { keep: stage.keep } : stage.kind === 'builtin' ? { builtin: stage.name } : { plugin: stage.name }
   if (stage.bypass) body.bypass = true
   else if (stage.keep != null && stage.wasBypassed) body.bypass = false
+  if (stage.knobs && Object.keys(stage.knobs).length) body.knobs = { ...stage.knobs }
   return body
 }
+
+const movedText = knobs => { const n = Object.keys(knobs || {}).length; return n ? `${n} knob${n === 1 ? '' : 's'} moved` : null }
 
 /** Why Save cannot run now (null when it can). */
 function saveReason({ name, stages, base, busy }) {
@@ -59,11 +64,12 @@ function ChainBuilder({ onSaved }) {
   const [filter, setFilter] = useState('effect')
   const [note, setNote] = useState('')
   const [busy, setBusy] = useState(false)
+  const [picked, setPicked] = useState(null)   // the stage (by key) whose knobs show
 
   useEffect(() => {
     if (!open) return undefined
     let live = true
-    setNote(''); setQuery(''); setBusy(false); setBase(null); setStages([]); setDescription('')
+    setNote(''); setQuery(''); setBusy(false); setBase(null); setStages([]); setDescription(''); setPicked(null)
     setName(open.mode === 'edit' ? open.name : '')
     if (!pluginCache) {
       void rest('/audio/effects/plugins', { method: 'POST', body: {}, timeoutMs: 180_000 }).catch(() => null).then(out => {
@@ -80,7 +86,7 @@ function ChainBuilder({ onSaved }) {
         setDescription(chain.description || '')
         // An example chain is never overwritten here: its edit is saved as the artist's own copy.
         if (chain.example) setName(`${chain.name}-mine`.slice(0, 80))
-        setStages(chain.stages.map(s => ({ key: `k${s.index}`, keep: s.index, kind: s.kind, name: s.name, bypass: s.bypass, wasBypassed: s.bypass, settings: s.settings })))
+        setStages(chain.stages.map(s => ({ key: `k${s.index}`, keep: s.index, kind: s.kind, name: s.name, bypass: s.bypass, wasBypassed: s.bypass, settings: s.settings, knobs: {} })))
       })
     }
     return () => { live = false }
@@ -89,15 +95,28 @@ function ChainBuilder({ onSaved }) {
   if (!open) return null
   const add = item => {
     addedCount += 1
-    setStages(list_ => [...list_, { key: `n${addedCount}`, keep: null, kind: item.kind === 'builtin' ? 'builtin' : 'plugin', name: item.name, bypass: false, settings: '' }])
+    const key = `n${addedCount}`
+    setStages(list_ => [...list_, { key, keep: null, kind: item.kind === 'builtin' ? 'builtin' : 'plugin', name: item.name, bypass: false, settings: '', knobs: {} }])
+    setPicked(key)
   }
+  // A knob moved (position) or put back to the stage's own (null) on the picked stage; it travels with the stage.
+  const editKnob = (param, pos) => setStages(list_ => list_.map(s => {
+    if (s.key !== picked) return s
+    const knobs = { ...s.knobs }
+    if (pos == null) delete knobs[param]; else knobs[param] = pos
+    return { ...s, knobs }
+  }))
+  const pickedStage = stages.find(s => s.key === picked) || null
   const move = (i, by) => setStages(list_ => {
     const j = i + by
     if (j < 0 || j >= list_.length) return list_
     const next = [...list_]; [next[i], next[j]] = [next[j], next[i]]; return next
   })
   const toggle = i => setStages(list_ => list_.map((s, k) => (k === i ? { ...s, bypass: !s.bypass } : s)))
-  const remove = i => setStages(list_ => list_.filter((_s, k) => k !== i))
+  const remove = i => {
+    if (stages[i] && stages[i].key === picked) setPicked(null)
+    setStages(list_ => list_.filter((_s, k) => k !== i))
+  }
   const why = saveReason({ name, stages, base: open.mode === 'edit' ? base || { editable: false } : null, busy })
   const save = async () => {
     if (why) return
@@ -116,8 +135,8 @@ function ChainBuilder({ onSaved }) {
   const browse = jsxs('div', { className: 'aei-cb-col', 'data-testid': 'aud-cb-browse', children: [
     jsx(Input, { 'data-testid': 'aud-cb-search', 'aria-label': 'Search plugins', placeholder: 'Search plugins or vendors', value: query, spellCheck: false,
       onChange: event => setQuery(event.target.value) }, 'q'),
-    jsx(FwSeg, { label: 'Show', testid: 'aud-cb-filter', value: filter, onChange: setFilter, fill: true,
-      options: [{ id: 'effect', label: 'Effects' }, { id: 'all', label: 'All' }, { id: 'builtin', label: 'Built-in' }] }, 'f'),
+    jsx('div', { className: 'aei-cb-filter', children: jsx(FwSeg, { label: 'Show', testid: 'aud-cb-filter', value: filter, onChange: setFilter, fill: true,
+      options: [{ id: 'effect', label: 'Effects' }, { id: 'all', label: 'All' }, { id: 'builtin', label: 'Built-in' }] }) }, 'f'),
     jsx('div', { className: 'aei-cb-count', 'data-testid': 'aud-cb-count', children: list ? `${found.length}` : 'Reading the engine' }, 'n'),
     jsx('ul', { className: 'aei-cb-list', 'data-testid': 'aud-cb-plugins', children: found.slice(0, SHOWN).map(p => jsx('li', { children:
       jsxs('button', { type: 'button', className: 'aei-cb-plugin', 'data-testid': 'aud-cb-plugin', 'data-name': p.name, 'data-kind': p.kind, onClick: () => add(p), children: [
@@ -132,10 +151,12 @@ function ChainBuilder({ onSaved }) {
       jsx(Input, { 'data-testid': 'aud-cb-about', 'aria-label': 'What the chain does', value: description, maxLength: 300, onChange: event => setDescription(event.target.value) }, 'i')] }, 'about'),
     stages.length
       ? jsx('ol', { className: 'aei-cb-stages', 'data-testid': 'aud-cb-stages', children: stages.map((s, i) => jsxs('li', { className: 'aei-cb-stage', 'data-testid': 'aud-cb-stage',
-          'data-name': s.name, 'data-bypass': s.bypass ? 'true' : 'false', children: [
+          'data-name': s.name, 'data-bypass': s.bypass ? 'true' : 'false', 'data-picked': s.key === picked ? 'true' : 'false', children: [
             jsx('span', { className: 'aei-cb-idx', children: String(i + 1) }, 'i'),
             jsxs('span', { className: 'aei-cb-sname', children: [jsx('span', { className: 'aei-cb-pname', children: s.name }, 'n'),
-              jsx('span', { className: 'aei-cb-meta', children: [s.kind === 'builtin' ? 'Built-in' : null, s.settings || (s.keep == null ? 'Default settings' : null)].filter(Boolean).join(' · ') }, 'm')] }, 'n'),
+              jsx('span', { className: 'aei-cb-meta', children: [s.kind === 'builtin' ? 'Built-in' : null, s.settings || (s.keep == null ? 'Default settings' : null),
+                movedText(s.knobs)].filter(Boolean).join(' · ') }, 'm')] }, 'n'),
+            jsx(FwButton, { icon: 'sliders', 'aria-label': 'Knobs', title: 'Knobs', 'aria-pressed': s.key === picked, onClick: () => setPicked(s.key === picked ? null : s.key), 'data-testid': 'aud-cb-knobs-open' }, 'k'),
             jsx(FwButton, { icon: 'chev-up', 'aria-label': 'Move up', title: 'Move up', disabledReason: i === 0 ? 'Move up · first' : '', disabled: i === 0, onClick: () => move(i, -1), 'data-testid': 'aud-cb-up' }, 'u'),
             jsx(FwButton, { icon: 'chev', 'aria-label': 'Move down', title: 'Move down', disabledReason: i === stages.length - 1 ? 'Move down · last' : '', disabled: i === stages.length - 1, onClick: () => move(i, 1), 'data-testid': 'aud-cb-down' }, 'd'),
             jsx(FwButton, { icon: 'eye', 'aria-label': 'Bypass', title: s.bypass ? 'Turn on' : 'Bypass', 'aria-pressed': s.bypass, onClick: () => toggle(i), 'data-testid': 'aud-cb-bypass' }, 'b'),
@@ -146,7 +167,10 @@ function ChainBuilder({ onSaved }) {
   return jsx(Dialog, { open: true, onOpenChange: next => { if (!next) closeChainBuilder() }, children:
     jsxs(DialogContent, { className: 'aei-cb', 'data-testid': 'aud-cb', fitContent: true, children: [
       jsx(DialogHeader, { children: jsx(DialogTitle, { children: open.mode === 'edit' ? `Edit chain · ${open.name}` : 'New chain' }) }, 'h'),
-      jsxs('div', { className: 'aei-cb-body', children: [browse, chain] }, 'b'),
+      jsxs('div', { className: 'aei-cb-body', children: [browse, chain,
+        pickedStage
+          ? jsx(StageKnobs, { stage: pickedStage, baseName: base && base.name, edits: pickedStage.knobs, onEdit: editKnob }, pickedStage.key)
+          : jsx('div', { className: 'aei-cb-col aei-cb-empty', 'data-testid': 'aud-cb-noknobs', children: 'No stage chosen' }, 'k')] }, 'b'),
       note ? jsx('p', { className: 'aei-note', role: 'status', 'data-testid': 'aud-cb-note', children: note }, 'note') : null,
       jsxs(DialogFooter, { children: [
         jsx(FwButton, { variant: 'secondary', onClick: closeChainBuilder, 'data-testid': 'aud-cb-cancel', children: 'Cancel' }, 'c'),
@@ -155,9 +179,12 @@ function ChainBuilder({ onSaved }) {
     ] }) })
 }
 
-const CHAIN_BUILDER_CSS = `
-.aei-cb{width:min(860px,92vw)}
-.aei-cb-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;min-height:min(460px,60vh)}
+const CHAIN_BUILDER_CSS = CHAIN_KNOBS_CSS + `
+[data-slot="dialog-content"].aei-cb{width:min(1240px,95vw);max-width:95vw}
+.aei-cb{${FW_TOKENS}}
+.aei-cb-filter{display:flex;flex:none}
+.aei-cb-body{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1fr) minmax(0,1.3fr);gap:16px;min-height:min(460px,60vh)}
+.aei-cb-stage[data-picked=true]{outline:1px solid var(--fw-accent,var(--ui-accent,currentColor))}
 .aei-cb-col{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
 .aei-cb-count{color:var(--fw-t3,var(--ui-text-secondary));font-size:var(--fw-fs-meta,.6875rem)}
 .aei-cb-list,.aei-cb-stages{list-style:none;margin:0;padding:0;overflow:auto;max-height:min(380px,50vh);display:flex;flex-direction:column;gap:2px}

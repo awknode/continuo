@@ -15,6 +15,7 @@ module.exports = PL => async () => {
     const chains = () => [
       { name: 'warm-master', description: 'Gentle warmth.', stages: ['LowShelfFilter', 'Compressor'], defaults: { target_lufs: -14 }, revision: rev('warm-master', S.changed ? 2 : 1), runnable: true, reason: null },
       { name: 'big-room', description: 'A large room.', stages: ['Reverb'], defaults: { target_lufs: -18 }, revision: rev('big-room', 1), runnable: true, reason: null },
+      ...(S.saved || []).map(c => ({ name: c.name, description: '', stages: c.stages.map(st => st.plugin || st.builtin || 'kept'), defaults: { target_lufs: null }, revision: 'r1-' + 'e'.repeat(32), runnable: true, reason: null })),
       { name: 'plugin-example', description: 'Template.', stages: ['YourSaturator'], defaults: { target_lufs: -16 }, revision: rev('plugin-example', 1), runnable: false, reason: "YourSaturator: plugin 'YourSaturator' is not installed in a VST3 folder" }]
     const readiness = () => S.ready ? { ready: true, state: 'ready', reason: null } : { ready: false, state: 'pack_missing', reason: 'The VST chain node pack is not installed on the engine' }
     const key = b => `${b.chain}|${b.loudness}|${b.target_lufs ?? ''}`
@@ -46,6 +47,23 @@ module.exports = PL => async () => {
       if (url === '/audio/effects/stop') { S.job.stopped = true; return { ok: true, job_id: S.job.id, chain: S.job.body.chain, status: 'running', progress: 0.4, stage: 'rendering' } }
       if (url === '/audio/effects/sound') return { ok: true, mime: 'audio/flac', which: b.which, result_id: b.result_id, data_b64: 'ZkxhQw==' }
       if (url === '/audio/effects/to-media') return { ok: true, folder: 'long-song', added: { name: 'long-song_audio_free_1_20261207-120000 · warm-master.flac', chain: 'warm-master', result_id: b.result_id, item_id: 'file:' + 'c'.repeat(64) } }
+      // Chain builder: the engine's plugins, one chain's stages, one stage's knobs, a save by names.
+      if (url === '/audio/effects/plugins') return { ok: true, builtins: ['Delay', 'Reverb'], plugins: [
+        { name: 'Ember', kind: 'effect', vendor: 'awk studios' }, { name: 'Bigsynth', kind: 'instrument', vendor: 'Synthco' }, { name: 'Oldtape', kind: 'unknown', vendor: null }] }
+      if (url === '/audio/effects/chain') {
+        const kept = (S.saved || []).find(c => c.name === b.name)
+        return kept ? { ok: true, chain: { name: b.name, revision: 'r1-' + 'e'.repeat(32), description: '', editable: true, example: false, runnable: true, reason: null,
+          stages: kept.stages.map((st, i) => ({ index: i, kind: st.builtin ? 'builtin' : 'plugin', name: st.plugin || st.builtin, bypass: false, stage_mix: 1, settings: '1 setting' })) } }
+          : { error: { code: 'effects_chain_refused', message: 'no chain named ' + b.name } }
+      }
+      if (url === '/audio/effects/stage/knobs') return { ok: true, label: b.plugin || b.builtin || 'Ember', kind: b.builtin ? 'builtin' : 'plugin', count: 3, knobs: [
+        { param: 'stage_mix', label: 'mix', position: 1, text: '100%', range: [0, 1], scale: 'lin' },
+        { param: 'drive', label: 'Drive', position: b.chain ? 0.6 : 0.25, text: '25%', table: Array.from({ length: 101 }, (_, i) => `${i}%`) },
+        { param: 'mode', label: 'Mode', position: 0, text: 'Clean', steps: 3, table: ['Clean', 'Warm', 'Hot'] }] }
+      if (url === '/audio/effects/chain/save') {
+        S.saved = [...(S.saved || []).filter(c => c.name !== b.name), b]
+        return { ok: true, saved: b.name, replaced: false, chain: { name: b.name, description: '', stages: b.stages.map(st => st.plugin || st.builtin || 'kept'), defaults: { target_lufs: null }, revision: 'r1-' + 'e'.repeat(32), runnable: true, reason: null } }
+      }
       return { error: { code: 'effects_unknown', message: url } }
     }
   }
@@ -149,6 +167,55 @@ module.exports = PL => async () => {
       `AE ${W}: Add to Media adds the result that was heard (${r5.note})`)
 
     if (W === 1600) {
+      // Chain builder: effects only by default, a plugin added opens its knobs, a moved knob shows the plugin's own text
+      // and is saved by key with the stage; the saved chain is chosen; Edit reads a kept stage's knobs from the chain.
+      const CB = '[data-testid="aud-cb"] '
+      const cb = () => page.evaluate(c => {
+        const q = x => document.querySelector(c + x), qa = x => [...document.querySelectorAll(c + x)]
+        return { open: !!document.querySelector(c.trim()), plugins: qa('[data-testid="aud-cb-plugin"]').map(e => e.dataset.name),
+          stages: qa('[data-testid="aud-cb-stage"]').map(e => `${e.dataset.name}${e.dataset.picked === 'true' ? '*' : ''}: ${(e.querySelector('.aei-cb-meta') || {}).textContent || ''}`),
+          knobs: qa('[data-testid="aud-cb-knob"]').map(e => `${e.dataset.param}=${e.querySelector('[data-testid="aud-cb-ktext"]').textContent}${e.dataset.edited === 'true' ? '!' : ''}`),
+          save: (q('[data-testid="aud-cb-save"]') || {}).getAttribute ? q('[data-testid="aud-cb-save"]').getAttribute('aria-disabled') : null }
+      }, CB)
+      const slide = (param, v) => page.evaluate(([c, param, v]) => {
+        const input = document.querySelector(`${c}[data-param="${param}"] input[type="range"]`)
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, String(v))
+        input.dispatchEvent(new Event('input', { bubbles: true }))
+      }, [CB, param, v])
+      await page.click(SH + '[data-testid="aud-fx-new-chain"]')
+      await until(c => document.querySelectorAll(c + '[data-testid="aud-cb-plugin"]').length > 0, CB)
+      const b0 = await cb()
+      PL.step(b0.open && JSON.stringify(b0.plugins) === '["Ember","Oldtape"]' && b0.save === 'true', `AE builder: effects only by default, Save waits for a name and a plugin ${JSON.stringify(b0.plugins)}`)
+      await page.click(CB + '[data-testid="aud-cb-plugin"][data-name="Ember"]')
+      await until(c => document.querySelectorAll(c + '[data-testid="aud-cb-knob"]').length === 3, CB)
+      await slide('drive', 0.6)
+      await slide('mode', 0.5)
+      await until(c => /60%/.test((document.querySelector(c + '[data-param="drive"] [data-testid="aud-cb-ktext"]') || {}).textContent || ''), CB)
+      const b1 = await cb()
+      const k1 = await last('/audio/effects/stage/knobs')
+      PL.step(k1 && k1.body.plugin === 'Ember' && JSON.stringify(b1.knobs) === '["stage_mix=100%","drive=60%!","mode=Warm!"]' && /^Ember\*: .*2 knobs moved/.test(b1.stages[0]),
+        `AE builder: an added plugin shows its knobs; moved knobs show the plugin's own text ${JSON.stringify(b1)}`)
+      await PL.shot('audio-chain-builder-1600')
+      await page.fill(CB + '[data-testid="aud-cb-name"]', 'my-chain')
+      await page.click(CB + '[data-testid="aud-cb-save"]')
+      await until(c => !document.querySelector(c.trim()), CB)
+      const sv = await last('/audio/effects/chain/save')
+      await until(s => (document.querySelector(s + '[data-testid="aud-fx-chain"] select') || {}).value === 'my-chain', SH)
+      const r10 = await read()
+      PL.step(sv && JSON.stringify(sv.body.stages) === '[{"plugin":"Ember","knobs":{"drive":0.6,"mode":0.5}}]' && sv.body.name === 'my-chain' && r10.chain === 'my-chain',
+        `AE builder: Save sends the plugin by name with its moved knobs and Effects chooses the new chain ${JSON.stringify(sv && sv.body.stages)}`)
+      await page.click(SH + '[data-testid="aud-fx-edit-chain"]')
+      await until(c => document.querySelectorAll(c + '[data-testid="aud-cb-stage"]').length === 1, CB)
+      await page.click(CB + '[data-testid="aud-cb-knobs-open"]')
+      await until(c => document.querySelectorAll(c + '[data-testid="aud-cb-knob"]').length === 3, CB)
+      const k2 = await last('/audio/effects/stage/knobs')
+      const b2 = await cb()
+      PL.step(k2 && JSON.stringify(k2.body) === '{"chain":"my-chain","stage":0}' && b2.knobs.includes('drive=60%'),
+        `AE builder: Edit reads a kept stage's knobs from its chain, with the settings it has ${JSON.stringify(k2 && k2.body)}`)
+      await page.click(CB + '[data-testid="aud-cb-cancel"]')
+      await until(c => !document.querySelector(c.trim()), CB)
+      await page.selectOption(SH + '[data-testid="aud-fx-chain"] select', 'warm-master')
+
       // A chain edited between the list and Apply: refused, the reason shown, the list read again.
       await page.selectOption(SH + '[data-testid="aud-fx-chain"] select', 'warm-master')
       await until(s => /warm-master/.test((document.querySelector(s + '[data-testid="aud-fx-about"]') || {}).textContent || ''), SH)
